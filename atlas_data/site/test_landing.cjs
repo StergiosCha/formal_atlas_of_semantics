@@ -21,11 +21,19 @@ script.runInContext(context, {timeout: 5000});
 const home = app.innerHTML;
 assert(html.includes('<title>Formal Atlas of Semantics'));
 assert(home.includes('What does formalization require?'));
-assert(home.includes(`${data.papers.length}-source survey`));
-assert(home.includes('P0–P5 describes intrinsic formality'));
-assert(home.includes('F0–F5 records progress'));
-assert(home.includes('explicitly scoped encodings'));
-assert(home.includes('0 accepted source-level reviews recorded'));
+const paths = require('child_process').execFileSync('git', ['ls-files', '-z', '--', '*.v'], {cwd:root}).toString().split('\0').filter(Boolean);
+const sources = [...Object.values(data.proof_sources), ...Object.values(data.research.sources), ...Object.values(data.reader_files)];
+assert.deepEqual([...new Set(sources.map(s=>s.path))].sort(), paths.sort());
+const statements = sources.flatMap(s=>s.declarations.filter(d=>d.kind==='theorem'));
+assert(home.includes(`>${paths.length}</b><span><a href="#/files"`));
+assert(home.includes(`>${statements.length.toLocaleString()}</b><span><a href="#/reading"`));
+assert(home.includes(`>${data.paper_index.length}</b><span><a href="#/papers"`));
+assert(home.includes(`survey covers ${data.papers.length} works`));
+assert(home.includes(`lists ${data.source_registry.sources.length + data.source_registry.supplementary_sources.length}.`));
+for(const f of data.files.filter(f=>f.description)) {
+  assert(f.description.trim(), f.key);
+  assert(vm.runInContext(`cardHTML(byKey[${JSON.stringify(f.key)}])`,context).includes(vm.runInContext(`esc(byKey[${JSON.stringify(f.key)}].description)`,context)),f.key);
+}
 assert(home.includes('href="#/reading"'));
 assert(!home.includes('Every theory, on one map'));
 assert(!home.includes('Every edge, machine-checked'));
@@ -59,23 +67,24 @@ for (const [id, [key, names]] of Object.entries(supports)) {
 // Exercise routing, not just the standalone reading-page function.
 vm.runInContext("location.hash = '#/reading'; route();", context);
 const guide = app.innerHTML;
-assert(guide.includes('Reading the atlas responsibly'));
-assert(guide.includes('0 accepted source-level reviews are recorded'));
-assert(guide.includes('LLM-assisted'));
-assert(guide.includes('not independent human semantic review'));
-assert(guide.includes('It is not framework equivalence'));
-assert(guide.includes('without selecting a default'));
-assert(guide.includes('filename/design heuristics'));
-assert(guide.includes('historical baseline pending migration review'));
+assert(guide.includes('How to read the Atlas'));
+assert(guide.includes('0 accepted source-level reviews'));
+assert(guide.includes('Language models assisted'));
+assert(guide.includes('independently reviewed'));
+assert(guide.includes('Projecting a record onto its individual'));
+assert(guide.includes('Historical survey grades are retained'));
+for(const [status,label] of [['proved','as proved'],['admitted','as admitted'],['aborted','as aborted']]){
+  assert(guide.includes(`${statements.filter(d=>d.status===status).length.toLocaleString()} ${label}`));
+}
 const atlasAdmissions = data.files.filter(f => f.file.startsWith('atlas/'))
   .reduce((sum, f) => sum + (f.counts?.admitted || 0), 0);
-assert(guide.includes(`${data.stats.admitted - atlasAdmissions} in legacy material`));
+assert(guide.includes(`${data.stats.admitted - atlasAdmissions} in earlier files`));
 
 // Counts should follow evidence rather than a hard-coded landing-page snapshot.
 vm.runInContext(`D.papers.push({id: 'test-only', determination_status: 'reviewed'});
   totals.papers = D.papers.length;
   totals.sourceReviews = D.papers.filter(hasReviewedSourceOutcome).length;`, context);
-assert(vm.runInContext('vHome()', context).includes(`${data.papers.length + 1}-source survey`));
+assert(vm.runInContext('vHome()', context).includes(`survey covers ${data.papers.length + 1} works`));
 assert(vm.runInContext('vReading()', context).includes('0 accepted source-level reviews'));
 vm.runInContext(`Object.assign(D.papers[D.papers.length - 1], {
   citation: 'Synthetic source', determination_actual: 'as_is',

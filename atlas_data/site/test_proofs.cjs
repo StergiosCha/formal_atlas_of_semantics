@@ -32,7 +32,7 @@ for(const file of tracked){
   assert.equal(loaded.sha256,crypto.createHash('sha256').update(raw).digest('hex'),file);
   run('location.hash='+JSON.stringify(href)+';route()');
   assert(app.innerHTML.includes('Download .v'),file);
-  assert.equal(app.innerHTML.includes('Edit and run in Coq'),Object.hasOwn(data.proof_sources,run('proofKeyByPath.get('+JSON.stringify(file)+')')),file);
+  assert.equal(app.innerHTML.includes('Edit and run in Rocq'),Object.hasOwn(data.proof_sources,run('proofKeyByPath.get('+JSON.stringify(file)+')')),file);
 }
 const comparison = fs.readFileSync(path.join(__dirname,'research/ttr-mtt-montague/index.html'),'utf8');
 assert(!/href="https:\/\/github\.com\/StergiosCha\/formal_atlas_of_semantics\/blob\/[^"]*\.v(?:#L\d+)?"/.test(comparison));
@@ -61,7 +61,7 @@ assert(declaration);
 const url = `#/proof/${key}?line=${declaration.line}`;
 assert(run(`vTheory('${key}')`).includes(`href="${url}"`));
 run(`location.hash = ${JSON.stringify(url)}; route();`);
-assert(app.innerHTML.includes('Full repository source'));
+assert(app.innerHTML.includes('Read or download this revision'));
 assert(app.innerHTML.includes('Proof.'));
 assert(app.innerHTML.includes('Qed.'));
 assert(app.innerHTML.includes('Recorded Print Assumptions: Closed under the global context'));
@@ -80,7 +80,7 @@ assert(run(`vProof('${key}', -1)`).includes('id="coq-L1" class="proof-line selec
 // Every countermodel exhibit now links its actual named supporting declarations.
 const exhibits = run('vExhibits()');
 for (const e of run('CEX')) {
-  assert(exhibits.includes(`Read full Coq proof: ${e.file}`));
+  assert(exhibits.includes(`Read the Rocq source: ${e.file}`));
   for (const name of e.thms) assert(run(`proofLink(${JSON.stringify(e.page)}, ${JSON.stringify(name)})`).includes('href='), name);
 }
 

@@ -17,7 +17,7 @@ for(const path of ['explore','experiment','result/witnesses','reading','papers',
   assert(!route(path).includes('Not on the map.'),path);
 }
 assert.equal((html.match(/data-r="(?:explore|compare|experiment|about)"/g)||[]).length,4);
-assert(route('explore').includes(`${data.papers.length} sources`));
+assert(route('explore').includes(`${data.papers.length} survey entries`));
 for(const file of data.files){
   assert(!run(`shortPath(${JSON.stringify(file.file)})`).startsWith('/'),file.file);
 }

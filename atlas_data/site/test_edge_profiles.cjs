@@ -16,7 +16,7 @@ script.runInContext(context, {timeout: 5000});
 const run = s => vm.runInContext(s, context);
 assert(app.innerHTML.includes('9 scoped comparison profiles'));
 assert(!app.innerHTML.includes('<th class="n">Similarity</th>'));
-assert(app.innerHTML.includes('No Coq bridge yet'));
+assert(app.innerHTML.includes('No comparison file listed'));
 for (const e of data.edges) {
   run(`location.hash = '#/edge/${e._key}'; route()`);
   const page = app.innerHTML;

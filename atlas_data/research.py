@@ -51,8 +51,8 @@ FEATURES = (
 GALLIN_FEATURES = (
     ("UntensedModels.v", "untensed_standard_consequence", "Compare consequence across models",
      "Untensed IL and its translation agree on consequence over the specified standard model classes, with explicit foundational premises."),
-    ("ILFullProofTranslation.v", "compile_il_proof", "Translate every implemented source proof",
-     "A proof-producing function covers all source axiom families and rules R1-R8. It takes a source derivation, not a semantic truth or completeness assumption."),
+    ("ILFullProofTranslation.v", "compile_il_proof", "Translate untensed IL derivations",
+     "The function translates derivations of the implemented untensed IL calculus, including its source axiom families and rules R1–R8."),
     ("ProofDischarge.v", "compile_il_from", "Carry assumptions through the translation",
      "Derivations from source premises become target derivations from the translated premises, with assumption discharge preserved."),
 )

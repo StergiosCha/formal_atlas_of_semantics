@@ -24,11 +24,9 @@ Checked proofs concern explicitly scoped encodings; whole-source fidelity needs
 separate review. No accepted source-level reviews are currently registered.
 See [Reading the atlas responsibly](atlas_data/READING_THE_ATLAS.md).
 
-## Rocq, Lean and Agda
+## Proof assistants and tutorials
 
-The [Lean library](lean/README.md) provides world-indexed meanings, presupposition and assertion, and distribution over named individuals. Its first study implements Chatzikyriakidis and Spathas’s Greek double-*ke* example in both proof assistants. Compare the [Lean proofs](lean/FormalAtlas/Greek/DoubleAdditive.lean) with their [Rocq counterparts](research/greek-double-ke/DoubleAdditive.v). The [historical account](docs/proof-assistants-and-linguistics.md) traces the use of proof assistants in mathematical vernacular, linguistic semantics and natural-language inference.
-
-The [side-by-side tutorial](atlas_data/site/research/three-assistants/index.html) starts with “Every student left”, then develops the forward prediction, a sufficient condition for its converse and a countermodel for Greek double-*ke* in all three assistants. The tutorial includes the six source files and build instructions through its source links.
+The Atlas is developed in Rocq. We plan to extend it to Lean and Agda and to develop tutorials for users. The [first tutorial](atlas_data/site/research/three-assistants/index.html) compares two examples across the three assistants: inferring that Eleni left from “Every student left,” and the distribution reading of Greek double *ke*. The [Lean package](lean/README.md) contains the definitions and proofs used in these examples. The [historical account](docs/proof-assistants-and-linguistics.md) places this work in the context of earlier uses of proof assistants in linguistics.
 
 ## Selected checked results
 

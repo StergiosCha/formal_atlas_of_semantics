@@ -421,8 +421,8 @@ function vHome(){
     <div class="herogrid"><div>
       <span class="kicker">Formal Atlas of Semantics</span>
       <h1>What does formalization require?</h1>
-      <p>The Atlas formalizes analyses of natural language in Rocq. The Lean library and the three-assistant tutorial also let you compare the same inference and Greek construction in Rocq, Lean and Agda. Find a paper, see how its definitions are represented, and inspect the derivations or countermodels that establish its predictions.</p>
-      <p><a class="textlink" href="#/extensions">Research extensions</a> · <a class="textlink" href="research/three-assistants/index.html">Rocq, Lean and Agda tutorial</a> · <a class="textlink" href="#/file/lean%2FFormalAtlas.lean">Lean library</a></p>
+      <p>The Atlas formalizes analyses of natural language in Rocq. Find a paper, inspect its definitions, and follow a derivation or countermodel. We plan to extend the Atlas to Lean and Agda and to develop tutorials for users.</p>
+      <p><a class="textlink" href="#/extensions">Research extensions</a> · <a class="textlink" href="research/three-assistants/index.html">Introductory tutorial</a></p>
       <p class="status">The original survey covers ${totals.papers} works. The <a class="textlink" href="#/sources">source registry</a> lists ${totals.registered}. The searchable catalogue also includes works cited by implementations and comparative studies.</p>
       <div class="cta"><a class="btn" href="#/explore">Explore the atlas</a>
         <a class="btn ghost" href="#/result/witnesses">Start with a concrete result →</a></div>
@@ -1265,7 +1265,7 @@ function vEdition(digest){
 }
 function vFiles(){
   const paths=[...proofKeyByPath.keys()].sort();
-  return `<div class="wrap"><section><div class="sechead"><h1>Proof files</h1></div><p>Read and download ${paths.filter(p=>p.endsWith('.v')).length} Rocq files, ${paths.filter(p=>p.endsWith('.lean')).length} Lean files and ${paths.filter(p=>p.endsWith('.agda')).length} Agda files in this revision. The Rocq paths contain ${distinctRocq.size} distinct source texts. Repeated package inputs and historical versions retain their filenames.</p><p><a class="textlink" href="#/extensions">Browse by research question</a> · <a class="textlink" href="research/three-assistants/index.html">Three-assistant tutorial</a></p>
+  return `<div class="wrap"><section><div class="sechead"><h1>Proof files</h1></div><p>Read and download ${paths.filter(p=>p.endsWith('.v')).length} Rocq files, ${paths.filter(p=>p.endsWith('.lean')).length} Lean files and ${paths.filter(p=>p.endsWith('.agda')).length} Agda files in this revision. The Lean and Agda material accompanies two tutorial examples: a basic inference and Greek double <i>ke</i>. The Rocq paths contain ${distinctRocq.size} distinct source texts. Repeated package inputs and historical versions retain their filenames.</p><p><a class="textlink" href="#/extensions">Browse by research question</a> · <a class="textlink" href="research/three-assistants/index.html">Three-assistant tutorial</a></p>
     <div class="controls"><input type="search" aria-label="Find a proof file" placeholder="Find a filename or folder…" oninput="filterFiles(this.value)"></div>
     <p class="small" id="file-count" aria-live="polite"></p>
     <ul id="file-list">${paths.map(path=>`<li data-path="${esc(path)}"><a class="textlink" href="${fileURL(path)}">${esc(path)}</a></li>`).join('')}</ul></section></div>`;

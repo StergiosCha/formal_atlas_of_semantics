@@ -6,6 +6,7 @@ identify downloaded bytes; they do not assert that a stored audit was rerun.
 """
 import hashlib
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -31,21 +32,63 @@ def indexed_source(path, relative, module=""):
             "declarations": entries, "index_warnings": warnings, "audit": None}
 
 
+def bundle_lean_sources(repo):
+    """Read the Lake package without requiring Lean on the static site builder."""
+    root = Path(repo) / "lean"
+    index = json.loads((root / "source-index.json").read_text())
+    modules = {p.relative_to(root).as_posix() for p in (root / "FormalAtlas").rglob("*.lean")}
+    if index.keys() != modules:
+        raise ValueError("Rebuild the Lean source index for the current modules.")
+    result = {}
+    for path in sorted([*root.glob("*.lean"), *(root / module for module in modules)]):
+        relative = path.relative_to(repo).as_posix()
+        raw = path.read_bytes()
+        digest = hashlib.sha256(raw).hexdigest()
+        entry = index.get(path.relative_to(root).as_posix())
+        if entry and entry["sha256"] != digest:
+            raise ValueError(f"Stale Lean source index for {relative}")
+        declarations = [
+            {"name": name.rsplit(".", 1)[-1], "qualified": name, "line": line,
+             "kind": keyword, "keyword": keyword}
+            for name, line, keyword in (entry or {}).get("declarations", [])
+        ]
+        result[relative] = {"path": relative, "text": raw.decode("utf-8"), "sha256": digest,
+                            "language": "Lean", "audit": None, "index_warnings": [],
+                            "declarations": declarations}
+    return result
+
+
+def agda_source(path, relative):
+    """Index single-name type signatures in the tutorial modules for navigation."""
+    raw = path.read_bytes()
+    text = raw.decode("utf-8")
+    declarations = []
+    for line, content in enumerate(text.splitlines(), 1):
+        match = re.fullmatch(r"(?:  )?([^\s:]+) : (.+)", content)
+        if match:
+            name = match[1]
+            declarations.append({"name": name, "qualified": name, "line": line,
+                                 "kind": "signature", "keyword": "signature"})
+    return {"path": relative, "text": text, "sha256": hashlib.sha256(raw).hexdigest(),
+            "language": "Agda", "declarations": declarations, "index_warnings": [], "audit": None}
+
+
 def bundle_reader_files(repo, existing_paths):
-    """Bundle the remaining public .v files for reading, outside the worker manifest."""
+    """Bundle the remaining public Rocq and Agda files for reading, outside the worker manifest."""
     repo = Path(repo).resolve()
     if (repo / ".git").exists():
-        tracked = subprocess.check_output(["git", "ls-files", "-z", "--", "*.v"], cwd=repo)
+        tracked = subprocess.check_output(["git", "ls-files", "-z", "--", "*.v", "*.agda"], cwd=repo)
         paths = {p for p in tracked.decode("utf-8").split("\0") if p}
     else:  # Building an unpacked source distribution without Git metadata.
         roots = [*ROOTS, "research", "atlas_data/audits", "atlas_data/probes"]
-        paths = {p.relative_to(repo).as_posix() for root in roots for p in (repo / root).rglob("*.v")}
+        paths = {p.relative_to(repo).as_posix() for root in roots for extension in ("*.v", "*.agda")
+                 for p in (repo / root).rglob(extension)}
     result = {}
     for relative in sorted(paths - existing_paths):
         path = repo / relative
         if path.resolve() != path or not path.is_file():
             raise ValueError(f"Expected a regular repository source: {relative}")
-        result[relative] = indexed_source(path, relative)
+        result[relative] = agda_source(path, relative) if path.suffix == ".agda" else indexed_source(path, relative)
     return result
 
 

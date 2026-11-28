@@ -64,3 +64,50 @@ assert(!run(`vProof('${key}',${line})`).includes('<script>bad()'));
 run(`D.proof_sources['${key}'].declarations=[]`);
 assert(run('vWitnessResult()').includes('Not on the map.'));
 console.log('Discovery routes, exact guided-proof links, provenance, reader audits and fail-closed rendering checked.');
+
+const historyPath='research/proof-assistants/index.html';
+assert(route('reading').includes('href="'+historyPath+'"'));
+const history=fs.readFileSync(__dirname+'/'+historyPath,'utf8');
+assert(history.includes('101167526'));
+for(const [,href] of history.matchAll(/href="\.\.\/\.\.\/index\.html#\/(file\/[^"]+)"/g)){
+  const suffix=decodeURIComponent(href).split('?')[0].split('.').pop();
+  assert(route(href).includes('Download .'+suffix),href);
+}
+
+const lessonPath = 'research/three-assistants/index.html';
+for (const entry of ['reading', 'research/greek-double-ke']) {
+  assert(route(entry).includes('href="' + lessonPath + '"'), entry);
+}
+const lesson = fs.readFileSync(__dirname + '/' + lessonPath, 'utf8');
+const panels = [...lesson.matchAll(/<h3>(Rocq|Lean|Agda)<\/h3><pre tabindex="0"><code>([\s\S]*?)<\/code><\/pre><a href="\.\.\/\.\.\/index\.html#\/(file\/([^?"]+)\?line=(\d+))"/g)];
+assert.equal(panels.length, 15);
+const entities = {'&lt;': '<', '&gt;': '>', '&quot;': '"', '&#x27;': "'", '&amp;': '&'};
+for (const [i, [, language, excerpt, target, encodedPath, first]] of panels.entries()) {
+  assert.equal(language, ['Rocq','Lean','Agda'][i % 3]);
+  const file = decodeURIComponent(encodedPath);
+  const proof = fs.readFileSync(__dirname + '/../../' + file, 'utf8').split('\n');
+  const displayed = excerpt.replace(/&(?:lt|gt|quot|#x27|amp);/g, m => entities[m]).split('\n');
+  const start = Number(first) - 1;
+  const original = proof.slice(start, start + displayed.length);
+  const indent = Math.min(...original.filter(x => x.trim()).map(x => x.match(/^ */)[0].length));
+  assert.deepEqual(displayed, original.map(x => x.slice(indent)), target);
+  assert(route(target).includes('id="coq-L' + first + '" class="proof-line selected"'), target);
+}
+const model = Object.fromEntries(['john', 'george', 'allowGeorge', 'allowJohn'].map(id => [id, {checked: true}]));
+model.observation = {};
+let update;
+model.model = {addEventListener(event, fn) {assert.equal(event, 'change'); update = fn;}};
+vm.runInNewContext(lesson.match(/<script>([\s\S]*?)<\/script>/)[1], {
+  document: {getElementById: id => model[id]}
+});
+for (let state = 0; state < 16; state++) {
+  ['john', 'george', 'allowGeorge', 'allowJohn'].forEach((id, i) => { model[id].checked = !!(state & (1 << i)); });
+  update();
+  const distribution = (state & 3) === 3;
+  const result = model.observation.textContent;
+  assert(result.startsWith('Distribution: ' + (distribution ? 'true.' : 'false.')));
+  assert(result.includes('Double additive defined and true: ' + (state === 15 ? 'yes.' : 'no.')));
+  assert.equal(result.includes('John lacks a witness.'), (state & 6) !== 6);
+  assert.equal(result.includes('George lacks a witness.'), (state & 9) !== 9);
+}
+console.log('All fifteen tutorial excerpts, reader lines and sixteen settings of the two-person model checked.');

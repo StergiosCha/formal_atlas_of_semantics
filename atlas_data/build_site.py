@@ -7,8 +7,9 @@ brand handoff folder is present alongside, it is re-synced first so a re-theme
 propagates without a manual copy."""
 import json, os, re, sys, shutil, datetime
 from source_registry import load_registry, report as registry_report
-from proof_sources import bundle_reader_files, bundle_sources, library_fingerprint
+from proof_sources import bundle_lean_sources, bundle_reader_files, bundle_sources, library_fingerprint
 from research import bundle_research
+from tutorial import build_tutorial
 from paper_search import build_paper_index
 from pathlib import Path
 
@@ -121,10 +122,23 @@ def main():
     data["research"] = bundle_research(os.path.dirname(HERE))
     indexed_paths = known_files | {s["path"] for s in data["research"]["sources"].values()}
     data["reader_files"] = bundle_reader_files(Path(HERE).parent, indexed_paths)
+    data["reader_files"].update(bundle_lean_sources(Path(HERE).parent))
+    build_tutorial(Path(HERE).parent, data["reader_files"])
+    extension_dir = Path(HERE).parent / "research/extensions"
+    data["extension_studies"] = json.loads((extension_dir / "studies.json").read_text())
+    data["source_editions"] = json.loads((extension_dir / "source-editions.json").read_text())
+    for study in data["extension_studies"]:
+        for path in study["files"]:
+            if path not in data["reader_files"]:
+                raise ValueError(f"Missing file in {study['id']}: {path}")
     data["paper_index"] = build_paper_index(data, Path(HERE).parent)
     greek_path = "research/greek-double-ke/DoubleAdditive.v"
     greek_source = data["reader_files"][greek_path]
+    lean_path = "lean/FormalAtlas/Greek/DoubleAdditive.lean"
+    lean_source = data["reader_files"][lean_path]
     data["greek_double_ke"] = {
+        "lean_path": lean_path,
+        "lean_lines": {d["name"]: d["line"] for d in lean_source["declarations"] if d["kind"] == "theorem"},
         "path": greek_path,
         "lines": {d["name"].rsplit(".", 1)[-1]: d["line"] for d in greek_source["declarations"] if d["kind"] == "theorem"},
     }

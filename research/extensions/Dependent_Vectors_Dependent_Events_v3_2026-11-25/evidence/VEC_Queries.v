@@ -1,0 +1,29 @@
+Require Import VEC_Arbitrary_Arity_spec.
+Print finite_quantifier_statement.
+Check finite_quantifier_statement.
+Print Assumptions finite_quantifier_statement.
+Print slot_roundtrip_statement.
+Check slot_roundtrip_statement.
+Print Assumptions slot_roundtrip_statement.
+Print selection_boundary_statement.
+Check selection_boundary_statement.
+Print Assumptions selection_boundary_statement.
+Print geometry_observations_statement.
+Check geometry_observations_statement.
+Print Assumptions geometry_observations_statement.
+Check mixed_signature_direction.
+Print Assumptions mixed_signature_direction.
+Check diagonal_is_addressable.
+Print Assumptions diagonal_is_addressable.
+Check ternary_order_matters.
+Print Assumptions ternary_order_matters.
+Check nullary_on_empty_domain.
+Print Assumptions nullary_on_empty_domain.
+Check matching_after_decode.
+Print Assumptions matching_after_decode.
+Check duplicate_roster_loses_a_person.
+Print Assumptions duplicate_roster_loses_a_person.
+Check inverse_laws_for_two_people.
+Print Assumptions inverse_laws_for_two_people.
+Check same_atlas_majority_for_three_of_four.
+Print Assumptions same_atlas_majority_for_three_of_four.

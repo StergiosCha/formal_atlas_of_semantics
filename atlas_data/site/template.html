@@ -270,12 +270,13 @@ const inRegion = r => nodes.concat(bridges).filter(f=>{
 });
 const proofKeyByPath=new Map([D.proof_sources,D.research?.sources,D.reader_files].flatMap(group=>
   Object.entries(group||{}).map(([key,source])=>[source.path,key])));
-const publicStatements = [...proofKeyByPath.values()].flatMap(key =>
-  proofSource(key).declarations.filter(d => d.kind === 'theorem'));
+const rocqSources = [...proofKeyByPath.entries()].filter(([path])=>path.endsWith('.v')).map(([,key])=>proofSource(key));
+const distinctRocq = new Map(rocqSources.map(source=>[source.sha256,source]));
+const publicStatements = [...distinctRocq.values()].flatMap(source=>source.declarations.filter(d=>d.kind==='theorem'));
 const totals = {
   catalogue: (D.paper_index || []).length,
   registered: (D.source_registry?.sources || []).length + (D.source_registry?.supplementary_sources || []).length,
-  publicFiles: proofKeyByPath.size,
+  publicFiles: rocqSources.length,
   statements: publicStatements.length,
   proved: publicStatements.filter(d => d.status === 'proved').length,
   admittedStatements: publicStatements.filter(d => d.status === 'admitted').length,
@@ -420,7 +421,8 @@ function vHome(){
     <div class="herogrid"><div>
       <span class="kicker">Formal Atlas of Semantics</span>
       <h1>What does formalization require?</h1>
-      <p>The Atlas formalizes analyses of natural language in Rocq. Find a paper, see how its definitions are represented, and inspect the derivations or countermodels that establish its predictions.</p>
+      <p>The Atlas formalizes analyses of natural language in Rocq. Find a paper, inspect its definitions, and follow a derivation or countermodel. We plan to extend the Atlas to Lean and Agda and to develop tutorials for users.</p>
+      <p><a class="textlink" href="#/extensions">Research extensions</a> · <a class="textlink" href="research/three-assistants/index.html">Introductory tutorial</a></p>
       <p class="status">The original survey covers ${totals.papers} works. The <a class="textlink" href="#/sources">source registry</a> lists ${totals.registered}. The searchable catalogue also includes works cited by implementations and comparative studies.</p>
       <div class="cta"><a class="btn" href="#/explore">Explore the atlas</a>
         <a class="btn ghost" href="#/result/witnesses">Start with a concrete result →</a></div>
@@ -430,8 +432,8 @@ function vHome(){
     </div>
     <div class="stats">
       <div class="stat"><b>${totals.catalogue}</b><span><a href="#/papers">entries in the searchable catalogue</a></span></div>
-      <div class="stat"><b>${totals.publicFiles}</b><span><a href="#/files">public Rocq files</a></span></div>
-      <div class="stat"><b>${totals.statements.toLocaleString()}</b><span><a href="#/reading">named statements in those files</a></span></div>
+      <div class="stat"><b>${totals.publicFiles}</b><span><a href="#/files">Rocq file paths in the reader</a></span></div>
+      <div class="stat"><b>${totals.statements.toLocaleString()}</b><span><a href="#/reading">named statements across distinct Rocq texts</a></span></div>
       <div class="stat"><b>${totals.edges}</b><span><a href="#/edges">comparisons on the theory map</a></span></div>
     </div>
   </div>
@@ -493,6 +495,8 @@ function vHome(){
 function vReading(){
   return `<div class="wrap"><div class="crumb"><a href="#/">Atlas</a> / Reading guide</div>
     <div class="discovery-links" style="margin-top:24px"><a class="textlink" href="#/sources">Source registry</a>
+      <a class="textlink" href="research/proof-assistants/index.html">Proof assistants, mathematical vernacular and linguistics</a>
+      <a class="textlink" href="research/three-assistants/index.html">Rocq, Lean and Agda side by side</a>
       <a class="textlink" href="${repoFileURL('CONTRIBUTING.md')}">Contribute or request review</a>
       <a class="textlink" href="${repoFileURL('README.md')}">Build and reproduce</a></div>
   <section style="padding-top:24px">
@@ -502,7 +506,7 @@ function vReading(){
       <p>P0–P5 describes the formal detail in the source. F0–F5 records whether the survey located a text, a design, an implementation or a checked connection. Both apply to the original ${totals.papers} survey entries.</p></div>
     <div class="block"><h3>Proof scope and review status</h3>
       <p>The registry contains ${totals.sourceReviews} accepted source-level reviews under its paper-review procedure. Individual files also have implementation assessments. A paper can have several files with different assessments.</p>
-      <p style="margin-top:14px">Across ${totals.publicFiles} public files the source index lists ${totals.statements.toLocaleString()} named theorems, lemmas, examples and related statements. It marks ${totals.proved.toLocaleString()} as proved, ${totals.admittedStatements} as admitted and ${totals.aborted} as aborted.${totals.unclassified ? ` Unclassified proof endings: ${totals.unclassified}.` : ''} These counts include helper lemmas and repeated material in distinct files. A proved statement may depend on hypotheses or axioms.</p><p>The ${totals.records} implementation records cover ${totals.theorems.toLocaleString()} of those statements. Their admission count also includes admitted definitions: ${totals.atlasAdmitted} in <code>atlas/</code> and ${totals.admitted - totals.atlasAdmitted} in earlier files.</p></div>
+      <p style="margin-top:14px">Across ${distinctRocq.size} distinct Rocq source texts in ${totals.publicFiles} public file paths, the source index lists ${totals.statements.toLocaleString()} named theorems, lemmas, examples and related statements. It marks ${totals.proved.toLocaleString()} as proved, ${totals.admittedStatements} as admitted and ${totals.aborted} as aborted.${totals.unclassified ? ` Unclassified proof endings: ${totals.unclassified}.` : ''} It counts byte-identical copies once. Different versions of a file may contain the same lemma. Examples, scratch proofs and helper lemmas are included. A proved statement may depend on hypotheses or axioms.</p><p>The ${totals.records} implementation records cover ${totals.theorems.toLocaleString()} of those statements. Their admission count also includes admitted definitions: ${totals.atlasAdmitted} in <code>atlas/</code> and ${totals.admitted - totals.atlasAdmitted} in earlier files.</p></div>
     <div class="block"><h3>Read comparisons with their boundaries</h3>
       <p>A comparison identifies the constructions being mapped and the observations the map preserves. The detailed record gives assumptions, examples and questions that remain open. The map positions have no numerical interpretation.
       <a class="textlink" href="https://github.com/StergiosCha/formal_atlas_of_semantics/blob/main/atlas_data/COMPARISON_METHOD.md">Comparison method and migration</a>.</p>
@@ -518,7 +522,7 @@ function vReading(){
 
 function journeyNav(active){
   return `<nav class="journey-nav" aria-label="Explore the atlas">${[
-    ['explore','Overview'],['papers','Papers'],['files','Rocq files'],['theories','Proof records'],['plate','Theory map'],['sources','Source registry']
+    ['explore','Overview'],['papers','Papers'],['files','Proof files'],['theories','Proof records'],['plate','Theory map'],['sources','Source registry']
   ].map(([route,label])=>`<a href="#/${route}"${route===active?' aria-current="page"':''}>${label}</a>`).join('')}</nav>`;
 }
 function vExplore(){
@@ -808,14 +812,15 @@ function relatedGreekKe(key){
 
 function vGreekDoubleKe(){
   const source=D.greek_double_ke;
-  const proof=name=>`<a class="textlink" href="${fileURL(source.path,source.lines[name])}"><code>${esc(name)}</code></a>`;
+  const proof=name=>`<a class="textlink" href="${fileURL(source.path,source.lines[name])}"><code>${esc(name)}</code></a> · <a class="textlink" aria-label="Lean proof of ${esc(name)}" href="${fileURL(source.lean_path,source.lean_lines[name])}">Lean</a>`;
   return `<div class="wrap discovery research-page"><section>
     <div class="crumb"><a href="#/research">Atlas research</a> / Greek double <i>ke</i></div>
     <h1>Bisyndetic Distributive Conjunction and Additive <i>ke</i> under a Diachronic Perspective</h1>
     <p>Stergios Chatzikyriakidis and Giorgos Spathas. AMGL36, Thessaloniki, 24 April 2015.</p>
     <p class="discovery-lead" lang="el">Και ο Γιάννης και ο Γιώργος παίνεψαν τη Μαρία.</p>
     <p>“Both John and George praised Mary.” What follows if we take the two occurrences of <i>ke</i> as additives and read this as “John too praised Mary, and George too praised Mary”?</p>
-    <h2>What the Rocq proofs establish</h2>
+    <p><a class="textlink" href="research/three-assistants/index.html">Work through this example in Rocq, Lean and Agda</a></p>
+    <h2>What the Rocq and Lean proofs establish</h2>
     <ol>
       <li>In both entries on slide 6, “John too praised Mary” presupposes that someone else praised her. The revised entry also asserts this. The entries agree on when the utterance is both defined and true. ${proof('original_revised_on_defined_truth')}</li>
       <li>If the double additive is defined and true, then John praised Mary and George praised Mary. This direction holds for any choice of contextual alternatives (slides 14 and 18). ${proof('double_entails_distribution')}</li>
@@ -824,7 +829,7 @@ function vGreekDoubleKe(){
       <li>The talk requires another individual. The focus paper by Chatzikyriakidis, Michelioudakis and Spathas requires another true proposition in (5b). For alternatives generated by applying a predicate to individuals, the two requirements agree if every eligible individual distinct from the associate gives a different proposition. The file also gives a counterexample using a constant predicate. ${proof('individual_proposition_witness')} · ${proof('individual_distinctness_is_not_proposition_distinctness')}</li>
     </ol>
     <p>The fragment treats distribution over the two named individuals. Its explicit worlds and context restrictions are Atlas choices. <a class="textlink" href="${repoFileURL('research/greek-double-ke/README.md')}">Slide references and reproduction instructions</a></p>
-    <p><a class="textlink" href="${fileURL(source.path)}">Read the complete Rocq file · DoubleAdditive.v</a></p>
+    <p><a class="textlink" href="${fileURL(source.path)}">Read the complete Rocq file · DoubleAdditive.v</a> · <a class="textlink" href="${fileURL(source.lean_path)}">Read the Lean file · DoubleAdditive.lean</a></p>
     <h2>What the Greek evidence tells us</h2>
     <p>The talk proposes that paired additives could be reanalysed on the model of <i>te … te</i> and <i>te … ke</i>. In <i>Iliad</i> 18.419–420, the golden attendants already have intelligence when the poet adds “voice and strength”, <span lang="grc">ἐν δὲ καὶ αὐδὴ καὶ σθένος</span>. The first <i>καί</i> can add the pair to what precedes, or the two nouns can each bear a marker. In 15.498, “house and holding” raises a similar question about where the first particle attaches. These are reasons to keep the classification of Homeric examples open. <a href="https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:18.419-18.420/">Iliad 18.419–420</a> · <a href="https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:15.497-15.499/">Iliad 15.497–499</a></p>
     <p>Herodotus gives us a closer comparison. The queen’s offer to Gyges of herself and the kingship uses <span lang="grc">τε … καί</span>. The account of Gyges gaining the wife and the kingship uses <span lang="grc">καί … καί</span>. Both patterns were available for the same two referents. The date and direction of reanalysis remain open. <a href="https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0016.tlg001.perseus-grc2:1.11.2/">Herodotus 1.11.2</a> · <a href="https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0016.tlg001.perseus-grc2:1.12.2/">1.12.2</a></p>
@@ -837,6 +842,7 @@ function vResearch(){
   const main=research.packages.find(p=>p.id==='montague_ptq');
   return `<div class="wrap discovery research-page"><section>
     <span class="kicker">Research checkpoint / separate from atlas assessments</span>
+    <p><a class="textlink" href="#/extensions">All research extensions</a> · <a class="textlink" href="research/three-assistants/index.html">Rocq, Lean and Agda tutorial</a></p>
     <h1>Montague’s PTQ</h1>
     <p class="discovery-lead">Follow an English analysis through typed intensional logic to its interpretation. Read the proofs, their model assumptions and the questions that remain open.</p>
     <div class="research-notice"><b>Machine-checked encodings. Independent semantic review pending.</b> The <a class="textlink" href="#/research/gallin">Gallin study</a> treats model correspondence and the translation of derivations separately.</div>
@@ -880,6 +886,8 @@ function proofLink(key,text){
 function proofAudit(source,decl){
   const audit=source.audit, assumptions=audit?.assumptions;
   if(!decl) return 'Select a declaration to inspect its recorded assumption audit.';
+  if(source.language==='Agda')return 'The tutorial checks this module in Agda safe mode, which rejects postulates and unsolved holes. Read the declaration for its premises.';
+  if(source.language==='Lean')return `The <a class="textlink" href="${fileURL('lean/Audit.lean')}">Lean axiom checks</a> cover the introductory inference, five named Greek results and four finite examples. Each theorem’s parameters and premises appear in its declaration.`;
   if(decl.status==='admitted'||decl.status==='aborted') return `${esc(decl.status)} — no completed proof.`;
   if(source.research){
     const dependencies=source.research.global_dependencies[decl.qualified];
@@ -905,6 +913,10 @@ function vProof(key,requestedLine,pin={}){
       <a class="textlink" href="${fileURL(source.path)}">Read the current file in the Atlas</a></section></div>`;
   }
   const research=source.research;
+  const lean=source.language==='Lean';
+  const agda=source.language==='Agda';
+  const language=source.language||'Rocq';
+  const suffix=source.path.slice(source.path.lastIndexOf('.'));
   const fileOnly=Object.hasOwn(D.reader_files||{},key);
   const researchHome=research?.package==='montague_gallin'?'#/research/gallin':'#/research';
   const lines=source.text.split('\n');
@@ -914,12 +926,14 @@ function vProof(key,requestedLine,pin={}){
   const record=byKey[key]||(research?{summary:research.summary}:{}), theorem=(record.theorems||[]).find(t=>t.name===decl?.name||t.name===decl?.qualified);
   const revision=/^[a-f0-9]{40}$/.test(D.revision||'')?D.revision:'main';
   const github=repoFileURL(source.path)+'#L'+line;
-  return `<div class="reader-wrap"><div class="crumb"><a href="#/files">Rocq files</a>${research?` / <a href="${researchHome}">${esc(research.title)}</a>`:fileOnly?'':` / <a href="#/theory/${encodeURIComponent(key)}">Proof record</a>`}</div>
+  return `<div class="reader-wrap"><div class="crumb"><a href="#/files">Proof files</a>${research?` / <a href="${researchHome}">${esc(research.title)}</a>`:fileOnly?'':` / <a href="#/theory/${encodeURIComponent(key)}">Proof record</a>`}</div>
     <section class="proof-reader"><div class="reader-heading"><div><span class="kicker">Read the evidence</span>
       <h1>${esc(source.path.split('/').pop())}</h1><p>Read or download this revision of the file.</p></div>
       ${research?`<a class="btn ghost" href="${researchHome}">Back to research →</a>`:fileOnly?'':`<a class="btn" href="#/edit/${encodeURIComponent(key)}?line=${line}">Edit and run in Rocq →</a>`}</div>
     ${research?`<div class="research-notice"><b>Research library: read and download.</b> Live execution of these separately namespaced packages is not enabled in the public worker. ${esc(research.boundary)}</div>`:''}
     ${relatedGreekKe(key)}
+    ${agda?'<p><a class="textlink" href="research/three-assistants/index.html">Rocq, Lean and Agda tutorial and build commands</a></p>':''}
+    ${lean?`<p>From the repository’s <code>lean/</code> directory, run <code>lake build</code> and <code>lake env lean Audit.lean</code>. <a class="textlink" href="${greekKeStudyURL}">Greek double <i>ke</i> study</a></p>`:''}
     <div class="reader-layout"><aside class="reader-sidebar" aria-label="Claim and declarations">
       ${key==='atlas__witness_contract'||key==='atlas__ttr_model'?'<a class="reader-guided" href="#/result/witnesses">New here? Walk through “Witnesses matter” →</a>':''}
       ${fileOnly?'':`<details class="reader-context" open><summary>What is being encoded?</summary><p>${esc(record.description||record.summary||'No summary recorded. Inspect the full source and its proof record.')}</p>
@@ -928,23 +942,23 @@ function vProof(key,requestedLine,pin={}){
         <p class="reader-disclaimer">The implementation record gives the scope of the source comparison.</p></details>`}
       <details class="reader-outline" open><summary>Find a declaration <span>${source.declarations.length}</span></summary>
         <label for="proof-search">Search names</label><input type="search" id="proof-search" placeholder="e.g. shared_empty" oninput="filterProofOutline(this.value)">
-        <nav aria-label="Coq declarations" id="proof-outline">${source.declarations.map(d=>`<a href="${proofURL(key,d.line)}" data-name="${esc(d.name.toLowerCase())}"${d===decl?' aria-current="location"':''}><span>${esc(d.name)}</span><small>${esc(d.keyword)} · L${d.line}</small></a>`).join('')}</nav>
+        <nav aria-label="${language} declarations" id="proof-outline">${source.declarations.map(d=>`<a href="${proofURL(key,d.line)}" data-name="${esc(d.name.toLowerCase())}"${d===decl?' aria-current="location"':''}><span>${esc(d.name)}</span><small>${esc(d.keyword)} · L${d.line}</small></a>`).join('')}</nav>
         <p id="proof-no-match" hidden role="status">No matching declarations.</p></details>
     </aside><div class="reader-main">
       <div class="reader-selection"><span class="kicker">${decl?esc(decl.keyword):'Full file'} / ${decl?esc(decl.status||decl.kind):'select a declaration'}</span>
         <h2>${decl?esc(decl.name):'Definitions, statements and proof scripts'}</h2>
-        <p class="tiny dim">${decl?esc(decl.qualified):'The index helps navigation; Coq remains the parser and proof checker.'}</p></div>
+        <p class="tiny dim">${decl?esc(decl.qualified):`The index links to declarations. ${language} checks the proofs.`}</p></div>
       <div class="evidence-strip">
-        <details><summary>Compilation <span>${research?'Research checkpoint':source.audit?.compile?source.audit.compile.ok?'Recorded pass':'Recorded failure':'Not recorded'}</span></summary>
-          <p>${research?`Recorded Coq ${esc(research.coq_version)} compilation and kernel checkpoint; source hash matches. CI reruns the package checker.`:source.audit?`Recorded compiler: Coq ${esc(source.audit.coq_version)}; compile ${source.audit.compile?.ok?'passed':'failed'}.`:'No mechanical audit sidecar.'} This page does not rerun the compiler.</p>
+        <details><summary>Compilation <span>${agda?'Agda safe mode':lean?'Lake build':research?'Research checkpoint':source.audit?.compile?source.audit.compile.ok?'Recorded pass':'Recorded failure':'Not recorded'}</span></summary>
+          <p>${agda?'The verification workflow runs the Agda type checker with --safe and the built-in library.':lean?'The pinned Lean toolchain builds the library. The verification workflow rechecks its compiled modules with leanchecker.':research?`Recorded Coq ${esc(research.coq_version)} compilation and kernel checkpoint; source hash matches. CI reruns the package checker.`:source.audit?`Recorded compiler: Coq ${esc(source.audit.coq_version)}; compile ${source.audit.compile?.ok?'passed':'failed'}.`:'No mechanical audit sidecar.'} This page does not rerun the compiler.</p>
           ${source.audit?.compile?.unsafe_flags?.length?`<p>Unsafe flags: ${source.audit.compile.unsafe_flags.map(esc).join(', ')}</p>`:''}</details>
         <details open><summary>Assumptions <span>${decl?'Selected declaration':'Choose a declaration'}</span></summary><div>${proofAudit(source,decl)}</div></details>
         <details><summary>Source correspondence <span>Separate review required</span></summary><p>Compilation and an assumptions audit do not establish faithfulness to a paper. Consult the source-specific review records; no whole-source approval is inferred here.</p></details>
       </div>
       <div class="reader-codebar"><span>${esc(source.path)} · read-only</span><button class="reader-action" onclick="copyProofLink()">Copy link to this view</button><span id="proof-copy-status" role="status"></span></div>
       <div id="proof-editor" hidden></div>
-      <pre id="proof-fallback" class="proof-code mono tiny" aria-label="Full Coq source">${lines.map((text,i)=>`<span id="coq-L${i+1}" class="proof-line${i+1===line?' selected':''}"><a class="line-no" href="${proofURL(key,i+1)}" aria-label="Line ${i+1}">${i+1}</a>${esc(text)}</span>`).join('')}</pre>
-      <div class="reader-tools"><button class="reader-action" onclick="downloadCoq()">Download .v</button>
+      <pre id="proof-fallback" class="proof-code mono tiny" aria-label="Full ${language} source">${lines.map((text,i)=>`<span id="coq-L${i+1}" class="proof-line${i+1===line?' selected':''}"><a class="line-no" href="${proofURL(key,i+1)}" aria-label="Line ${i+1}">${i+1}</a>${esc(text)}</span>`).join('')}</pre>
+      <div class="reader-tools"><button class="reader-action" onclick="downloadProof()">Download ${suffix}</button>
         <a class="textlink" href="${esc(github)}">${revision==='main'?'GitHub main (may differ)':'GitHub at this revision'}</a>
         <button class="reader-action" id="proof-view-toggle" hidden aria-pressed="false" onclick="toggleProofView()">Plain text &amp; line links</button>
         <span class="tiny dim">Ctrl / ⌘ + F to search focused code</span></div>
@@ -953,7 +967,7 @@ function vProof(key,requestedLine,pin={}){
         ${research?`<p>Research checkpoint: <a class="textlink" href="${esc(repoFileURL(research.checkpoint_path))}">${esc(research.checkpoint_path)}</a><br>Checkpoint SHA256: <code>${esc(research.checkpoint_sha256)}</code>.</p>`:''}
         <p>Audit records are not rerun by opening this page. Source bytes alone do not establish source fidelity or fresh verification. Original audits never transfer to edited copies.</p>
         ${source.index_warnings.length?`<p>Navigation-index warnings: ${source.index_warnings.map(esc).join('; ')}. Inspect the full file.</p>`:''}
-        <p>A downloaded .v is not necessarily standalone. Use the <a class="textlink" href="https://github.com/StergiosCha/formal_atlas_of_semantics">repository build instructions</a> for its imports.</p></details>
+        <p>To build this file with its imports, use the <a class="textlink" href="https://github.com/StergiosCha/formal_atlas_of_semantics">repository build instructions</a>.</p></details>
     </div></div></section></div>`;
 }
 let proofReader=null;
@@ -961,7 +975,7 @@ function mountProofReader(key,line){
   const source=proofSource(key), el=document.getElementById('proof-editor');
   if(window.matchMedia?.('(max-width:750px)').matches)
     document.querySelectorAll('.reader-sidebar details').forEach(detail=>detail.open=false);
-  if(!source||!el||!window.AtlasCodeEditor?.read)return;
+  if(!source||source.language||!el||!window.AtlasCodeEditor?.read)return;
   el.hidden=false;
   try{proofReader=window.AtlasCodeEditor.read(el,source.text,line);}
   catch(_){el.hidden=true;el.textContent='';return;}
@@ -982,7 +996,7 @@ async function copyProofLink(){
   try{await navigator.clipboard.writeText(location.href);status.textContent='Link copied.';}
   catch(_){status.textContent='Copy the page address from your browser.';}
 }
-function downloadCoq(){
+function downloadProof(){
   const [,route,id]=location.hash.split('?')[0].split('/');
   const key=route==='file'?proofKeyByPath.get(decodeURIComponent(id)):decodeURIComponent(id||'');
   const source=proofSource(key); if(!source) return;
@@ -1235,10 +1249,24 @@ function searchWorkList(query){
     ${w.links.map(link=>`<a class="textlink small" href="${esc(link.href)}">${esc(link.label)}</a>`).join(' · ')}</li>`).join('');
   return `<p class="small">${works.length} ${works.length===1?'entry':'entries'}</p><ul>${list}</ul>`;
 }
+function vExtensions(id){
+  const studies=D.extension_studies;
+  const study=studies.find(s=>s.id===id);
+  if(id&&!study) return notFound();
+  if(!id) return '<div class="wrap"><section><h1>Research extensions</h1><p>Read the source and inspect the examples for each question. The collection includes statement files, finite tests and general proofs.</p><div class="grid g3">'+studies.map(s=>'<a class="card" href="#/extensions/'+esc(s.id)+'"><h2>'+esc(s.title)+'</h2><p>'+esc(s.description)+'</p></a>').join('')+'</div><a class="textlink" href="#/files">All proof files and historical packages</a></section></div>';
+  const files=study.files.map(path=>'<li><a class="textlink" href="'+fileURL(path)+'">'+esc(path.slice("research/extensions/".length))+'</a></li>').join('');
+  const works=study.works.map(c=>'<li>'+esc(c.replace('Ranta, A. (1995). Type-Theoretical Grammar. OUP.','Aarne Ranta (1994), Type-Theoretical Grammar'))+'</li>').join('');
+  return '<div class="wrap"><section><a class="textlink" href="#/extensions">Research extensions</a><h1>'+esc(study.title)+'</h1><p>'+esc(study.description)+'</p><h2>Rocq files</h2><ul>'+files+'</ul>'+(works?'<h2>Sources</h2><ul>'+works+'</ul>':'')+'</section></div>';
+}
+function vEdition(digest){
+  const item=D.source_editions.find(e=>e.sha256===digest);
+  if(!item) return notFound();
+  return '<div class="wrap"><section><a class="textlink" href="#/papers">Papers</a><h1>'+esc(item.citation)+'</h1><p>The '+esc(item.collection.replaceAll('_',' '))+' source collection holds this edition. Its PDF fingerprint identifies the copy used for bibliographic comparison.</p><code style="overflow-wrap:anywhere">'+esc(item.sha256)+'</code></section></div>';
+}
 function vFiles(){
   const paths=[...proofKeyByPath.keys()].sort();
-  return `<div class="wrap"><section><div class="sechead"><h1>Rocq files</h1></div><p>Read and download all ${paths.length} files in this revision.</p>
-    <div class="controls"><input type="search" aria-label="Find a Rocq file" placeholder="Find a filename or folder…" oninput="filterFiles(this.value)"></div>
+  return `<div class="wrap"><section><div class="sechead"><h1>Proof files</h1></div><p>Read and download ${paths.filter(p=>p.endsWith('.v')).length} Rocq files, ${paths.filter(p=>p.endsWith('.lean')).length} Lean files and ${paths.filter(p=>p.endsWith('.agda')).length} Agda files in this revision. The Lean and Agda material accompanies two tutorial examples: a basic inference and Greek double <i>ke</i>. The Rocq paths contain ${distinctRocq.size} distinct source texts. Repeated package inputs and historical versions retain their filenames.</p><p><a class="textlink" href="#/extensions">Browse by research question</a> · <a class="textlink" href="research/three-assistants/index.html">Three-assistant tutorial</a></p>
+    <div class="controls"><input type="search" aria-label="Find a proof file" placeholder="Find a filename or folder…" oninput="filterFiles(this.value)"></div>
     <p class="small" id="file-count" aria-live="polite"></p>
     <ul id="file-list">${paths.map(path=>`<li data-path="${esc(path)}"><a class="textlink" href="${fileURL(path)}">${esc(path)}</a></li>`).join('')}</ul></section></div>`;
 }
@@ -1624,6 +1652,8 @@ function route(){
   else if(seg[0]==='edge') {html=vEdge(seg[1]); tab='edges';}
   else if(seg[0]==='region') {html=vRegion(seg[1]); tab='';}
   else if(seg[0]==='papers') html=vPapers(q);
+  else if(seg[0]==='extensions') html=vExtensions(seg[1]);
+  else if(seg[0]==='edition') html=vEdition(seg[1]);
   else if(seg[0]==='files') html=vFiles();
   else if(seg[0]==='file'&&seg.length===2) html=vProof(proofKeyByPath.get(decodeURIComponent(seg[1])),q.line,q);
   else if(seg[0]==='comparison') html=vComparison();

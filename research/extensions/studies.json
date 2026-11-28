@@ -1,0 +1,457 @@
+[
+  {
+    "id": "castoriadis",
+    "title": "Castoriadis on magmas",
+    "description": "A model satisfies five interpreted conditions on marking and residual structure. A separate binary operation tests when an observation also preserves an algebraic magma.",
+    "files": [
+      "research/extensions/PHILOSOPHY_CHECKPOINTS_2026-11-26/Castoriadis/Castoriadis.v",
+      "research/extensions/PHILOSOPHY_CHECKPOINTS_2026-11-26/Castoriadis/Castoriadis_proofs.v"
+    ],
+    "works": [
+      "Cornelius Castoriadis, The Logic of Magmas and the Question of Autonomy, in Human Domains, pp. 378–385"
+    ]
+  },
+  {
+    "id": "hegel",
+    "title": "Hegel on “Now is night”",
+    "description": "Reading the same inscription at noon gives different truth values according to whether its index is fixed at writing or supplied at reading.",
+    "files": [
+      "research/extensions/PHILOSOPHY_CHECKPOINTS_2026-11-26/Hegel/Hegel.v",
+      "research/extensions/PHILOSOPHY_CHECKPOINTS_2026-11-26/Hegel/Hegel_proofs.v"
+    ],
+    "works": [
+      "G. W. F. Hegel (1807), Phenomenology of Spirit, “Sense-certainty”, §§95–97"
+    ]
+  },
+  {
+    "id": "rhizome",
+    "title": "Deleuze and Guattari on rupture",
+    "description": "After a break, an existing detour and a newly formed relation can lead to the same final network. The proofs distinguish their histories.",
+    "files": [
+      "research/extensions/PHILOSOPHY_CHECKPOINTS_2026-11-26/Deleuze_Guattari/Rhizome.v",
+      "research/extensions/PHILOSOPHY_CHECKPOINTS_2026-11-26/Deleuze_Guattari/Rhizome_proofs.v"
+    ],
+    "works": [
+      "Gilles Deleuze and Félix Guattari (1987 English edition), A Thousand Plateaus, “Introduction: Rhizome”, principle 4"
+    ]
+  },
+  {
+    "id": "cooper",
+    "title": "Cooper’s negation and typed records",
+    "description": "The joint model gives witnesses for individuals and an empty type at every order and possibility. It establishes relative semantic consistency of the specified fragment. The earlier model uses a different condition on record values.",
+    "files": [
+      "research/extensions/COOPER_JOINT_MODEL_2026-11-27/CooperExistence.v",
+      "research/extensions/COOPER_JOINT_MODEL_2026-11-27/CooperJoint.v",
+      "research/extensions/TTR_Model_2026-11-26/TTR_Model.v",
+      "research/extensions/TTR_Model_2026-11-26/TTR_Model_review_checks.v"
+    ],
+    "works": [
+      "Robin Cooper (2023), From Perception to Communication: A Theory of Types for Action and Meaning"
+    ]
+  },
+  {
+    "id": "hug",
+    "title": "Dependent records and the two arguments of hug",
+    "description": "Compare path-dependent fields in TTR, constructive record selection and the interpretation of a binary relation in a Montague model.",
+    "files": [
+      "research/extensions/TTR_CONSTRUCTIVE_HUG_2026-11-22/appendix/spec_skeletons/HUG_Comparison_spec.v",
+      "research/extensions/TTR_CONSTRUCTIVE_HUG_2026-11-22/appendix/spec_skeletons/HUG_Comparison_spec_probe.v",
+      "research/extensions/TTR_CONSTRUCTIVE_HUG_2026-11-22/appendix/spec_skeletons/HUG_Syntax.v"
+    ],
+    "works": [
+      "Robin Cooper (2023), From Perception to Communication: A Theory of Types for Action and Meaning",
+      "Chatzikyriakidis and Luo, Formal Semantics in Modern Type Theories (2020)",
+      "Richard Montague (1973), The Proper Treatment of Quantification in Ordinary English",
+      "Gustavo Betarte (1998), Dependent Record Types and Formal Abstract Reasoning: Theory and Practice"
+    ]
+  },
+  {
+    "id": "vectors",
+    "title": "Counting participants, events and located vectors",
+    "description": "The comparison tests exactly three, no and most, event existence and projections from located vectors. The unification file contains general results on which observations survive projection.",
+    "files": [
+      "research/extensions/Dependent_Vectors_Dependent_Events_v5_2026-11-25/evidence/CL2012_Collective_Coordination_spec.v",
+      "research/extensions/Dependent_Vectors_Dependent_Events_v5_2026-11-25/evidence/CL2012_Vector_Events_spec.v",
+      "research/extensions/Dependent_Vectors_Dependent_Events_v5_2026-11-25/evidence/CL2012_Vector_Quantifiers_spec.v",
+      "research/extensions/Dependent_Vectors_Dependent_Events_v5_2026-11-25/evidence/COURT_Queries.v",
+      "research/extensions/Dependent_Vectors_Dependent_Events_v5_2026-11-25/evidence/COURT_Temporal_Vector_spec.v",
+      "research/extensions/Dependent_Vectors_Dependent_Events_v5_2026-11-25/evidence/DVE_Unification.v",
+      "research/extensions/Dependent_Vectors_Dependent_Events_v5_2026-11-25/evidence/Noun_Source_Queries.v",
+      "research/extensions/Dependent_Vectors_Dependent_Events_v5_2026-11-25/evidence/R94_Temporal_Anaphora_spec.v",
+      "research/extensions/Dependent_Vectors_Dependent_Events_v5_2026-11-25/evidence/VEC_Arbitrary_Arity_spec.v",
+      "research/extensions/Dependent_Vectors_Dependent_Events_v5_2026-11-25/evidence/VEC_Queries.v",
+      "research/extensions/RANTA_AND_VECTOR_ANALYSES_2026-11-24/COURTYARD_EXPERIMENT/appendix/spec_skeletons/COURT_Queries.v",
+      "research/extensions/RANTA_AND_VECTOR_ANALYSES_2026-11-24/COURTYARD_EXPERIMENT/appendix/spec_skeletons/COURT_Temporal_Vector_spec.v",
+      "research/extensions/RANTA_AND_VECTOR_ANALYSES_2026-11-24/appendix/spec_skeletons/VEC_Arbitrary_Arity_spec.v",
+      "research/extensions/RANTA_AND_VECTOR_ANALYSES_2026-11-24/appendix/spec_skeletons/VEC_Queries.v"
+    ],
+    "works": [
+      "Stergios Chatzikyriakidis and Zhaohui Luo (2013), An Account of Natural Language Coordination in Type Theory with Coercive Subtyping",
+      "Chatzikyriakidis and Luo, Formal Semantics in Modern Type Theories (2020)",
+      "Barwise, J. & Cooper, R. (1981). Generalized quantifiers and natural language. Linguistics and Philosophy 4(2): 159-219.",
+      "Luo and Soloviev, “Dependent Event Types” (WoLLIC, 2017)",
+      "Joost Zwarts and Yoad Winter (2000), Vector Space Semantics: A Modeltheoretic Analysis of Locative Prepositions",
+      "Yoad Winter and Joost Zwarts (2011), Event Semantics and Abstract Categorial Grammar",
+      "Sela Mador-Haim and Yoad Winter (2015), Far from Obvious: The Semantics of Locative Indefinites",
+      "Sundholm, G. (1989). Constructive Generalized Quantifiers. Synthese 79(1): 1-12."
+    ]
+  },
+  {
+    "id": "oi1",
+    "title": "Greek állos and additive ke",
+    "description": "The examples compare another film, a focus alternative and an additive presupposition. The three tests can give different results in one context.",
+    "files": [
+      "research/extensions/OIKONOMOU_2026-11-21/appendix/spec_skeletons/OI1_Alos_spec.v"
+    ],
+    "works": [
+      "Despina Oikonomou (2026), Exclusive and Inclusive Inferences under Non-identity: The Case of alos (Other/Else) in Greek",
+      "Chatzikyriakidis, Michelioudakis and Spathas, Greek Focus Operators and Their Associates",
+      "Stergios Chatzikyriakidis and Giorgos Spathas (2015), Bisyndetic Distributive Conjunction and Additive ke under a Diachronic Perspective"
+    ]
+  },
+  {
+    "id": "oi2",
+    "title": "Variable force in Greek imperatives",
+    "description": "The finite examples distinguish permission to paint just the round table from prohibition against painting the square table.",
+    "files": [
+      "research/extensions/OIKONOMOU_2026-11-21/appendix/spec_skeletons/OI2_Imperatives_spec.v",
+      "research/extensions/OIKONOMOU_2026-11-21/appendix/spec_skeletons/OI2_Kratzer_spec.v"
+    ],
+    "works": [
+      "Despina Oikonomou (2023), Detecting variable force in imperatives: A modalized minimal approach"
+    ]
+  },
+  {
+    "id": "plurals",
+    "title": "Link sums and Schwarzschild covers",
+    "description": "The files compare plural predication under overlapping covers with the distribution required for paired Greek ke.",
+    "files": [
+      "research/extensions/DOWTY_SAUERLAND_LINEAR_AUDIT_2026-11-21/Plural_Review_Probe.v",
+      "research/extensions/PLURAL_COVERS_2026-11-21/PL_Covers_spec.v",
+      "research/extensions/PLURAL_COVERS_2026-11-21/PL_Finite.v",
+      "research/extensions/PLURAL_COVERS_2026-11-21/PL_LinkBoundary.v"
+    ],
+    "works": [
+      "Link, G. (1983). The Logical Analysis of Plurals and Mass Terms: A Lattice-theoretical Approach. In R. Bäuerle, C. Schwarze & A. von Stechow (eds.), Meaning, Use, and Interpretation of Language, de Gruyter, 302-323. The copy on disk is the reprint as ch. 4 of P. Portner & B. Partee (eds.) 2002, Formal Semantics: The Essential Readings, Blackwell, pp. 127-146 (20 scanned pages); all page numbers below refer to the reprint. Relevant parts: Sec. 1 pp. 130-134 (star operator, atoms, (15) Π-biconditional, (16), (17) σ/σ*, (18) μ, (19)-(22) material part and h, (23)-(26) ᵐP, (27) Distr, (28)-(32) distributive inference and ᵀ, (33)-(46) formalisations); Sec. 2 pp. 135-139 (LPM: (D.1)-(D.21), (MP.1)-(MP.2), boosk (D.22), (D.23)-(D.24) ≤m/∼m, model (D.25), truth conditions (D.26)-(D.32), (47)-(64), theorems (T.1)-(T.32)); Sec. 3 pp. 140-144 (TITL', (65)-(76)).",
+      "Schwarzschild, R. (1996) - \"Pluralities\"",
+      "Stergios Chatzikyriakidis and Giorgos Spathas (2015), Bisyndetic Distributive Conjunction and Additive ke under a Diachronic Perspective"
+    ]
+  },
+  {
+    "id": "focus",
+    "title": "Greek focus, alternatives and distribution",
+    "description": "The files compare a distinct alternative proposition with a distinct individual, and test the conditions under which the two analyses agree.",
+    "files": [
+      "research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/focus_greek/Alternatives_and_Krifka_Proofs.v",
+      "research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/focus_greek/Focus_Subject_Proofs.v",
+      "research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/focus_greek/Greek_Additive_Proofs.v",
+      "research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/focus_greek/Greek_Titles_and_Referents.v",
+      "research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/focus_greek/inputs/AB1_Alternatives_spec.v",
+      "research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/focus_greek/inputs/Focus_Subject_spec.v",
+      "research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/focus_greek/inputs/KE1_AdditiveKe_spec.v",
+      "research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/focus_greek/inputs/KE2_DoubleAdditive_spec.v",
+      "research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/focus_greek/inputs/KE2_DoubleAdditive_spec_probe.v",
+      "research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/focus_greek/inputs/KF1_Krifka_spec.v",
+      "research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/focus_greek/inputs/KF1_review_probe_by_Claude.v",
+      "research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/questions/AB1_Alternatives_spec.v",
+      "research/extensions/appendix/spec_skeletons/AB1_Alternatives_spec.v",
+      "research/extensions/appendix/spec_skeletons/AB1_Legacy_spec_probe.v",
+      "research/extensions/appendix/spec_skeletons/Focus_Subject_review_probe.v",
+      "research/extensions/appendix/spec_skeletons/Focus_Subject_spec.v",
+      "research/extensions/appendix/spec_skeletons/KE1_AdditiveKe_spec.v",
+      "research/extensions/appendix/spec_skeletons/KE2_DoubleAdditive_spec.v",
+      "research/extensions/appendix/spec_skeletons/KE2_DoubleAdditive_spec_probe.v",
+      "research/extensions/appendix/spec_skeletons/KF1_Krifka_spec.v",
+      "research/extensions/appendix/spec_skeletons/KF1_review_probe_by_Claude.v"
+    ],
+    "works": [
+      "Chatzikyriakidis, Michelioudakis and Spathas, Greek Focus Operators and Their Associates",
+      "Stergios Chatzikyriakidis and Giorgos Spathas (2015), Bisyndetic Distributive Conjunction and Additive ke under a Diachronic Perspective",
+      "Rooth, M. (1992). A Theory of Focus Interpretation. Natural Language Semantics 1:75-116 (author preprint, 41 pp.; page numbers below are preprint pages).",
+      "Krifka, M. (1993) - \"Focus and Presupposition in Dynamic Interpretation\""
+    ]
+  },
+  {
+    "id": "polydefinites",
+    "title": "Greek polydefinites and prominence",
+    "description": "Finite cases cover rankings, restrictive readings, recall and the smallest-cat example under seldom. The bridge compares these cases with the earlier implementation.",
+    "files": [
+      "research/extensions/appendix/spec_skeletons/POLY_Atlas_Bridge_spec.v",
+      "research/extensions/appendix/spec_skeletons/POLY_Prominence_spec.v"
+    ],
+    "works": [
+      "Stergios Chatzikyriakidis and Giorgos Spathas, Polydefinites as Markers of Prominence: A Unified Analysis of Greek Polydefinites"
+    ]
+  },
+  {
+    "id": "quantifiers",
+    "title": "Constructive quantifiers and donkey anaphora",
+    "description": "The developments compare witness types, strong and weak sums, distinct counting and truth conditions under a chosen criterion of identity.",
+    "files": [
+      "research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/constructive/Donkey_Relative.v",
+      "research/extensions/appendix/integration/C1_statement_check.v",
+      "research/extensions/appendix/spec_skeletons/C10_Numerals_proofs.v",
+      "research/extensions/appendix/spec_skeletons/C10_Numerals_spec.v",
+      "research/extensions/appendix/spec_skeletons/C10_Numerals_spec_probe.v",
+      "research/extensions/appendix/spec_skeletons/C1_Donkey_Sums_proofs.v",
+      "research/extensions/appendix/spec_skeletons/C1_Donkey_Sums_spec.v",
+      "research/extensions/appendix/spec_skeletons/C1_Donkey_Sums_spec_probe.v",
+      "research/extensions/appendix/spec_skeletons/GQ_Properties.v"
+    ],
+    "works": [
+      "Barwise, J. & Cooper, R. (1981). Generalized quantifiers and natural language. Linguistics and Philosophy 4(2): 159-219.",
+      "Luo, Z. (2021). On Type-Theoretical Semantics of Donkey Anaphora. The 14-page version on the author's page; its file name indicates LACL 2021. A shorter version, 'Donkey Anaphora: Type-Theoretic Semantics with Both Strong and Weak Sums', is in the proceedings of the ESSLLI 2021 workshop CSTFRS, pp. 45-52.",
+      "Chatzikyriakidis and Luo, Formal Semantics in Modern Type Theories (2020)",
+      "Sundholm, G. (1989). Constructive Generalized Quantifiers. Synthese 79(1): 1-12."
+    ]
+  },
+  {
+    "id": "mass",
+    "title": "Mass, count and measurement",
+    "description": "Compare the original mass/count sketch with its repaired enumerator and a finite weighted measure.",
+    "files": [
+      "research/extensions/appendix/spec_skeletons/MASS_Count_Measure_spec.v",
+      "research/extensions/appendix/spec_skeletons/MASS_Sketch_Repaired.v",
+      "research/extensions/historical-sources/count_mass.v"
+    ],
+    "works": [
+      "Chatzikyriakidis and Luo, Formal Semantics in Modern Type Theories (2020)"
+    ]
+  },
+  {
+    "id": "types",
+    "title": "Common nouns, coercions and negation",
+    "description": "The files compare types with their image predicates and test the hypotheses of the book’s negation laws under two interpretations of equality.",
+    "files": [
+      "research/extensions/appendix/spec_skeletons/C2_C1_review_probe.v",
+      "research/extensions/appendix/spec_skeletons/C2_CN_Dual_spec.v",
+      "research/extensions/appendix/spec_skeletons/C2_CN_Dual_spec_probe.v",
+      "research/extensions/appendix/spec_skeletons/C2_review_probe_by_Claude.v",
+      "research/extensions/appendix/spec_skeletons/C9B_Relational_NOT_spec.v",
+      "research/extensions/appendix/spec_skeletons/C9B_Relational_NOT_spec_probe.v",
+      "research/extensions/appendix/spec_skeletons/C9B_review_probe_by_Claude.v",
+      "research/extensions/appendix/spec_skeletons/C9_C1_review2_probe.v",
+      "research/extensions/appendix/spec_skeletons/C9_Theorem71_spec.v",
+      "research/extensions/appendix/spec_skeletons/C9_Theorem71_spec_probe.v",
+      "research/extensions/appendix/spec_skeletons/C9_review_probe_by_Claude.v",
+      "research/extensions/appendix/spec_skeletons/CLBOOK_Criterion_Selection_spec.v",
+      "research/extensions/appendix/spec_skeletons/CLBOOK_Directed_Grammar_spec.v"
+    ],
+    "works": [
+      "Chatzikyriakidis and Luo, Formal Semantics in Modern Type Theories (2020)",
+      "William Babonnaud (2021), On the Dual Interpretation of Nouns as Types and Predicates in Semantic Type Theories",
+      "Stergios Chatzikyriakidis and Zhaohui Luo (2017), On the Interpretation of Common Nouns: Types versus Predicates",
+      "Tao Xue, Zhaohui Luo and Stergios Chatzikyriakidis (2023), Propositional Forms of Judgemental Interpretations",
+      "Conor McBride (2002), Elimination with a Motive"
+    ]
+  },
+  {
+    "id": "ranta",
+    "title": "Ranta on contexts, time and sugaring",
+    "description": "Examples distinguish the time supplied by context, its precision and the information recoverable from a projection. Separate files investigate changes of context and grammatical sugaring.",
+    "files": [
+      "research/extensions/Dependent_Vectors_Dependent_Events_v5_2026-11-25/evidence/R94_Temporal_Anaphora_spec.v",
+      "research/extensions/appendix/spec_skeletons/R94_D79_Time_Bridge_spec.v",
+      "research/extensions/appendix/spec_skeletons/R94_Temporal_Anaphora_spec.v",
+      "research/extensions/appendix/spec_skeletons/RBOOK_Contexts_spec.v",
+      "research/extensions/appendix/spec_skeletons/RBOOK_Sugaring_spec.v"
+    ],
+    "works": [
+      "Ranta, A. (1995). Type-Theoretical Grammar. OUP.",
+      "Dowty, D. R. (1979). Word Meaning and Montague Grammar. Reidel. Relevant sections per the on-disk TOC: ch. 3 'Interval Semantics and the Progressive Tense' (§3.1 The Imperfective Paradox p. 133; §3.2 Truth Conditions Relative to Intervals, not Moments p. 138; §3.4 Truth Conditions for the Progressive p. 145; §3.6 On the Notion of 'Likeness' Among Possible Worlds); ch. 7 'The Syntax and Semantics of Tenses and Time Adverbials in English' (§7.4 The Syntactic Structure of the Auxiliary p. 336; §7.5 The Present Perfect p. 339; §7.7 An English Fragment p. 350); ch. 2 §2.3.6 Accomplishments and CAUSE p. 91. Foreword p. vii states ch. 3's innovation is truth relative to an interval rather than a moment. ONLY the 23-page front matter is on disk."
+    ]
+  },
+  {
+    "id": "piwek",
+    "title": "Piwek’s chandelier and Ranta’s belief contexts",
+    "description": "The constructive examples track evidence for locating an object in discourse and for attributing a belief under a description.",
+    "files": [
+      "research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/constructive/Attitudes_Oedipus_spec.v",
+      "research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/constructive/Attitudes_Proofs.v",
+      "research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/constructive/Piwek_Chandelier_spec.v",
+      "research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/constructive/Piwek_Proofs.v",
+      "research/extensions/appendix/spec_skeletons/Attitudes_Oedipus_spec.v",
+      "research/extensions/appendix/spec_skeletons/Piwek_Chandelier_spec.v"
+    ],
+    "works": [
+      "Paul Piwek (1998), Logic, Information and Conversation",
+      "Ranta, A. (1995). Type-Theoretical Grammar. OUP."
+    ]
+  },
+  {
+    "id": "linear",
+    "title": "Linear terms, discourse and inverse parsing",
+    "description": "The files compare the interpretation of a supplied unicorn derivation with recovering analyses from a string. Glue examples test the use of resources for optional arguments.",
+    "files": [
+      "research/extensions/DOWTY_SAUERLAND_LINEAR_AUDIT_2026-11-21/ACG_Determiner_spec.v",
+      "research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/linear/ACG_Unicorn_proofs.v",
+      "research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/linear/ACG_Unicorn_spec.v",
+      "research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/linear/DeGroote_Discourse_proofs.v",
+      "research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/linear/DeGroote_Discourse_spec.v",
+      "research/extensions/appendix/spec_skeletons/ACG_Unicorn_controls.v",
+      "research/extensions/appendix/spec_skeletons/ACG_Unicorn_spec.v",
+      "research/extensions/appendix/spec_skeletons/DG15_Inverse_spec.v",
+      "research/extensions/appendix/spec_skeletons/DeGroote_Discourse_controls.v",
+      "research/extensions/appendix/spec_skeletons/DeGroote_Discourse_spec.v",
+      "research/extensions/appendix/spec_skeletons/GLUE_Optional_Arguments_spec.v"
+    ],
+    "works": [
+      "Philippe de Groote (2001), Towards Abstract Categorial Grammars",
+      "Philippe de Groote (2006), Towards a Montagovian Account of Dynamics",
+      "Philippe de Groote (2015), Abstract Categorial Parsing as Linear Logic Programming",
+      "Asudeh, A. & Giorgolo, G. (2012) - \"Flexible Composition for Optional and Derived Arguments\""
+    ]
+  },
+  {
+    "id": "lexicon",
+    "title": "Retoré’s polymorphic lexicon",
+    "description": "The examples instantiate lexical types and test compatibility conditions on coercions.",
+    "files": [
+      "research/extensions/appendix/spec_skeletons/RET14_Lexicon_spec.v"
+    ],
+    "works": [
+      "Retoré, The Montagovian Generative Lexicon (arXiv v3, 2014)"
+    ]
+  },
+  {
+    "id": "bayes",
+    "title": "Bayesian semantics and pragmatic inference",
+    "description": "The files implement finite probabilistic models, box volumes and pragmatic anaphora. Separate controls test which scalar alternatives a listener can exclude.",
+    "files": [
+      "research/extensions/DOWTY_SAUERLAND_LINEAR_AUDIT_2026-11-21/Sauerland_RSA_spec.v",
+      "research/extensions/appendix/logs/A4_edu_edit_values.v",
+      "research/extensions/appendix/spec_skeletons/A4_Bayes_RSA_spec.v",
+      "research/extensions/appendix/spec_skeletons/A4_Bayes_RSA_spec_probe.v",
+      "research/extensions/appendix/spec_skeletons/R3_Bayesian_proofs.v",
+      "research/extensions/appendix/spec_skeletons/R3_Bayesian_spec.v",
+      "research/extensions/appendix/spec_skeletons/R3_gaussian_feasibility_test.v",
+      "research/extensions/appendix/spec_skeletons/R3b_Boxes_proofs.v",
+      "research/extensions/appendix/spec_skeletons/R3b_Boxes_spec.v",
+      "research/extensions/appendix/spec_skeletons/R3b_Grid.v",
+      "research/extensions/appendix/spec_skeletons/R3c_Pragmatic_Anaphora.v"
+    ],
+    "works": [
+      "Bernardy, J.-P., Blanck, R., Chatzikyriakidis, S. & Lappin, S. (2018). A Compositional Bayesian Semantics for Natural Language. Proc. First International Workshop on Language Cognition and Computational Models, pp. 1-10 (ACL Anthology W18-4101).",
+      "Bernardy, J.-P., Blanck, R., Chatzikyriakidis, S., Lappin, S. & Maskharashvili, A. (2019). Bayesian Inference Semantics: A Modelling System and A Test Suite. *SEM 2019, pp. 263-272 (ACL Anthology S19-1029).",
+      "Bernardy, J.-P., Blanck, R., Chatzikyriakidis, S., Lappin, S. & Maskharashvili, A. (2019). Predicates as Boxes in Bayesian Semantics for Natural Language. NoDaLiDa 2019, pp. 333-337 (ACL Anthology W19-6137).",
+      "Grove, J., Bernardy, J.-P. & Chatzikyriakidis, S. (2021). From compositional semantics to Bayesian pragmatics via logical inference. Proc. NALOMA 2021, pp. 60-70 (ACL Anthology 2021.naloma-1.8).",
+      "Frank, M. & Goodman, N. (2012). Predicting pragmatic reasoning in language games. Science 336:998 (+ Supplement).",
+      "Sauerland, U. (2004) - \"Scalar Implicatures in Complex Sentences\""
+    ]
+  },
+  {
+    "id": "dynamics",
+    "title": "Dynamic predicate logic, defaults and inertia",
+    "description": "The studies compare assignment updates and accessibility, then test defaults and progressive readings against finite models.",
+    "files": [
+      "research/extensions/DOWTY_SAUERLAND_LINEAR_AUDIT_2026-11-21/Dowty_Incremental_spec.v",
+      "research/extensions/DOWTY_SAUERLAND_LINEAR_AUDIT_2026-11-21/Dowty_spec.v",
+      "research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/defaults/Defaults_Proofs.v",
+      "research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/defaults/V1_Veltman_spec.v",
+      "research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/defaults/V1_review_probe_by_Claude.v",
+      "research/extensions/appendix/spec_skeletons/A2_DRT_DPL_spec.v",
+      "research/extensions/appendix/spec_skeletons/A2_DRT_DPL_spec_probe.v",
+      "research/extensions/appendix/spec_skeletons/A2_coordinator_check.v",
+      "research/extensions/appendix/spec_skeletons/D79_Atlas_Bridge_spec.v",
+      "research/extensions/appendix/spec_skeletons/D79_Inertia_spec.v",
+      "research/extensions/appendix/spec_skeletons/V1_Veltman_spec.v",
+      "research/extensions/appendix/spec_skeletons/V1_review_probe_by_Claude.v"
+    ],
+    "works": [
+      "Groenendijk, J. & Stokhof, M. (1991). Dynamic Predicate Logic. Linguistics and Philosophy 14(1):39-100.",
+      "Veltman, F. (1996) - \"Defaults in Update Semantics\"",
+      "Dowty, D. R. (1979). Word Meaning and Montague Grammar. Reidel. Relevant sections per the on-disk TOC: ch. 3 'Interval Semantics and the Progressive Tense' (§3.1 The Imperfective Paradox p. 133; §3.2 Truth Conditions Relative to Intervals, not Moments p. 138; §3.4 Truth Conditions for the Progressive p. 145; §3.6 On the Notion of 'Likeness' Among Possible Worlds); ch. 7 'The Syntax and Semantics of Tenses and Time Adverbials in English' (§7.4 The Syntactic Structure of the Auxiliary p. 336; §7.5 The Present Perfect p. 339; §7.7 An English Fragment p. 350); ch. 2 §2.3.6 Accomplishments and CAUSE p. 91. Foreword p. vii states ch. 3's innovation is truth relative to an interval rather than a moment. ONLY the 23-page front matter is on disk.",
+      "Dowty, David (1991). Thematic Proto-Roles and Argument Selection. Language 67(3): 547-619. Relevant: §7 lists (27) p.572 and (28) p.572 with fn.16; §8.1 (31) ASP, (32) Corollary 1, (33) Corollary 2, (34) Nondiscreteness, p.576; p.574 remarks on movement and weighting; §8.2 hierarchies (36)-(37) p.578."
+    ]
+  },
+  {
+    "id": "questions",
+    "title": "Questions, partitions and exceptional scope",
+    "description": "The source files compare question denotations, partition cells and exceptional scope with explicit examples and counterexamples.",
+    "files": [
+      "research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/focus_greek/inputs/CH2_Focus_Alternatives.v",
+      "research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/questions/KQ1_Instances.v",
+      "research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/questions/KQ1_Karttunen_spec.v",
+      "research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/questions/KQ1_Proofs.v",
+      "research/extensions/appendix/spec_skeletons/CH1_Exceptional_Scope.v",
+      "research/extensions/appendix/spec_skeletons/CH2_Focus_Alternatives.v",
+      "research/extensions/appendix/spec_skeletons/KQ1_Karttunen_spec.v",
+      "research/extensions/appendix/spec_skeletons/KQ1_review_probe_by_Claude.v",
+      "research/extensions/appendix/spec_skeletons/Questions_Partitions.v"
+    ],
+    "works": [
+      "Groenendijk, J. & Stokhof, M. (1984). Studies on the Semantics of Questions and the Pragmatics of Answers. Dissertation, University of Amsterdam.",
+      "Karttunen, L. (1977) - \"Syntax and Semantics of Questions\"",
+      "Charlow, S. (2014). On the semantics of exceptional scope. PhD dissertation, New York University."
+    ]
+  },
+  {
+    "id": "effects",
+    "title": "Monads, scales and counterfactuals",
+    "description": "Separate files examine semantic effects, the treatment of gradable predicates and counterfactual evaluation.",
+    "files": [
+      "research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/constructive/Effects_Comparisons.v",
+      "research/extensions/appendix/spec_skeletons/Counterfactuals.v",
+      "research/extensions/appendix/spec_skeletons/Scale_Structure.v",
+      "research/extensions/appendix/spec_skeletons/Semantic_Monads.v"
+    ],
+    "works": [
+      "Shan, C. (2001). Monads for natural language semantics. Proc. ESSLLI 2001 Student Session, pp. 285-298 (arXiv:cs/0205026).",
+      "Giorgolo, G. & Asudeh, A. (2014). Monads as a solution for generalized opacity. Proc. EACL 2014 Workshop TTNLS, pp. 19-27.",
+      "Kennedy, C. & McNally, L. (2005) - \"Scale Structure and the Semantic Typology of Gradable Predicates\"",
+      "Lewis, D. (1973). Counterfactuals. Blackwell.",
+      "von Fintel, K. (2001). Counterfactuals in a dynamic context. In Ken Hale: A Life in Language. MIT Press."
+    ]
+  },
+  {
+    "id": "categorical",
+    "title": "Compositional distributional semantics",
+    "description": "The lexical interface connects a typed reduction with the tensor contraction for a transitive sentence.",
+    "files": [
+      "research/extensions/appendix/spec_skeletons/A1_DisCoCat_Lexical_spec.v",
+      "research/extensions/appendix/spec_skeletons/A1_DisCoCat_Lexical_spec_probe.v"
+    ],
+    "works": [
+      "Coecke, B., Sadrzadeh, M. & Clark, S. (2010). Mathematical foundations for a compositional distributional model of meaning. Linguistic Analysis 36.",
+      "Coecke, B., Grefenstette, E. & Sadrzadeh, M. (2013). Lambek vs Lambek. APAL 164."
+    ]
+  },
+  {
+    "id": "ttr",
+    "title": "TTR dependent fields and comparisons",
+    "description": "The comparison relates record witnesses to existential propositions in a fixed model and tests what can be recovered after projection.",
+    "files": [
+      "research/extensions/COOPER_MTT_MONTAGUE_2026-11-22/appendix/spec_skeletons/CMM_Comparison_spec.v",
+      "research/extensions/COOPER_MTT_MONTAGUE_2026-11-22/appendix/spec_skeletons/CMM_Comparison_spec_probe.v",
+      "research/extensions/appendix/spec_skeletons/A3_TTR_Dependent_spec.v",
+      "research/extensions/appendix/spec_skeletons/A3_TTR_Dependent_spec_probe.v"
+    ],
+    "works": [
+      "Robin Cooper (2023), From Perception to Communication: A Theory of Types for Action and Meaning",
+      "Chatzikyriakidis and Luo, Formal Semantics in Modern Type Theories (2020)",
+      "Richard Montague (1973), The Proper Treatment of Quantification in Ordinary English"
+    ]
+  },
+  {
+    "id": "historical",
+    "title": "Earlier versions of the Atlas sources",
+    "description": "These historical versions preserve earlier definitions and unfinished proofs. The implementation records identify the versions used by the online checker.",
+    "files": [
+      "research/extensions/historical-sources/CoqFiles/Champollion.v",
+      "research/extensions/historical-sources/CoqFiles/DonkeyScope.v",
+      "research/extensions/historical-sources/CoqFiles/FCS2.v",
+      "research/extensions/historical-sources/CoqFiles/ImperfectiveParadox.v",
+      "research/extensions/historical-sources/CoqFiles/PTQ_deep.v",
+      "research/extensions/historical-sources/CoqFiles/PolydefiniteSemantics.v",
+      "research/extensions/historical-sources/CoqFiles/Quantifiers.v",
+      "research/extensions/historical-sources/CoqFiles/additive.v",
+      "research/extensions/historical-sources/CoqFiles/mass.v",
+      "research/extensions/historical-sources/CoqFiles/theorems_deep_PTQ.v",
+      "research/extensions/historical-sources/coq_all/Book_Inter_Sub.v",
+      "research/extensions/historical-sources/coq_all/Book_gradable.v",
+      "research/extensions/historical-sources/coq_all/TTR_types.v",
+      "research/extensions/historical-sources/count_mass.v"
+    ],
+    "works": []
+  }
+]

@@ -24,6 +24,10 @@ Checked proofs concern explicitly scoped encodings; whole-source fidelity needs
 separate review. No accepted source-level reviews are currently registered.
 See [Reading the atlas responsibly](atlas_data/READING_THE_ATLAS.md).
 
+## Proof assistants and tutorials
+
+The Atlas is developed in Rocq. We plan to extend it to Lean and Agda and to develop tutorials for users. The [first tutorial](atlas_data/site/research/three-assistants/index.html) compares two examples across the three assistants: inferring that Eleni left from “Every student left,” and the distribution reading of Greek double *ke*. The [Lean package](lean/README.md) contains the definitions and proofs used in these examples. The [historical account](docs/proof-assistants-and-linguistics.md) places this work in the context of earlier uses of proof assistants in linguistics.
+
 ## Selected checked results
 
 | Case study | What the encoding establishes | Evidence |

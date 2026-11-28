@@ -1,0 +1,106 @@
+{
+  "FormalAtlas/FirstInference.lean": {
+    "sha256": "25d63f0f28e2c5632d9e77479167ade3fd31eb773557afcdf95c3dccee206c0a",
+    "declarations": []
+  },
+  "FormalAtlas/Greek/DoubleAdditive.lean": {
+    "sha256": "9aea909595c324ed8f9679ffd202fc83da4d4de948b311cd035d2b8dec2e9fb6",
+    "declarations": [
+      [
+        "FormalAtlas.Greek.DoubleAdditive.antecedent",
+        15,
+        "def"
+      ],
+      [
+        "FormalAtlas.Greek.DoubleAdditive.originalAdditive",
+        19,
+        "def"
+      ],
+      [
+        "FormalAtlas.Greek.DoubleAdditive.revisedAdditive",
+        23,
+        "def"
+      ],
+      [
+        "FormalAtlas.Greek.DoubleAdditive.doubleAdditive",
+        27,
+        "def"
+      ],
+      [
+        "FormalAtlas.Greek.DoubleAdditive.original_revised_on_defined_truth",
+        36,
+        "theorem"
+      ],
+      [
+        "FormalAtlas.Greek.DoubleAdditive.double_entails_distribution",
+        40,
+        "theorem"
+      ],
+      [
+        "FormalAtlas.Greek.DoubleAdditive.mutual_antecedents",
+        50,
+        "theorem"
+      ],
+      [
+        "FormalAtlas.Greek.DoubleAdditive.unrestricted_nominals",
+        61,
+        "theorem"
+      ],
+      [
+        "FormalAtlas.Greek.DoubleAdditive.generatedAlternative",
+        68,
+        "def"
+      ],
+      [
+        "FormalAtlas.Greek.DoubleAdditive.individual_proposition_witness",
+        71,
+        "theorem"
+      ],
+      [
+        "FormalAtlas.Greek.DoubleAdditive.Models.praised",
+        82,
+        "def"
+      ],
+      [
+        "FormalAtlas.Greek.DoubleAdditive.Models.double_additive_with_mutual_witnesses",
+        89,
+        "theorem"
+      ],
+      [
+        "FormalAtlas.Greek.DoubleAdditive.Models.restricted_context_blocks_converse",
+        93,
+        "theorem"
+      ],
+      [
+        "FormalAtlas.Greek.DoubleAdditive.Models.coincident_associates_do_not_supply_each_other",
+        101,
+        "theorem"
+      ],
+      [
+        "FormalAtlas.Greek.DoubleAdditive.Models.individual_distinctness_is_not_proposition_distinctness",
+        109,
+        "theorem"
+      ]
+    ]
+  },
+  "FormalAtlas/Semantics.lean": {
+    "sha256": "2e6de544ed3380ccaf90f70909a5d6bbaf11d017ef5a080a617f36954f1cda6b",
+    "declarations": [
+      [
+        "FormalAtlas.Meaning",
+        9,
+        "structure"
+      ],
+      [
+        "FormalAtlas.Meaning.definedTrue",
+        13,
+        "def"
+      ],
+      [
+        "FormalAtlas.distributesOver",
+        17,
+        "def"
+      ]
+    ]
+  }
+}

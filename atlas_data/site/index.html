@@ -421,8 +421,8 @@ function vHome(){
     <div class="herogrid"><div>
       <span class="kicker">Formal Atlas of Semantics</span>
       <h1>What does formalization require?</h1>
-      <p>The Atlas formalizes analyses of natural language in Rocq. Find a paper, inspect its definitions, and follow a derivation or countermodel. We plan to extend the Atlas to Lean and Agda and to develop tutorials for users.</p>
-      <p><a class="textlink" href="#/extensions">Research extensions</a> · <a class="textlink" href="research/three-assistants/index.html">Introductory tutorial</a></p>
+      <p>The Atlas formalizes analyses of natural language in Rocq. Find a paper, inspect its definitions, and follow a derivation or countermodel. We plan to extend the Atlas to Lean and Agda. The app already offers tutorials in beta.</p>
+      <p><a class="textlink" href="#/extensions">Research extensions</a> · <a class="textlink" href="#/tutorials">Tutorials (beta)</a> · <a class="textlink" href="https://github.com/StergiosCha/CoqNL/tree/cb1c929ac45d4b447de66b6a8bc90d5da06c6c9c">Stergios Chatzikyriakidis’s Oslo Coq course</a></p>
       <p class="status">The original survey covers ${totals.papers} works. The <a class="textlink" href="#/sources">source registry</a> lists ${totals.registered}. The searchable catalogue also includes works cited by implementations and comparative studies.</p>
       <div class="cta"><a class="btn" href="#/explore">Explore the atlas</a>
         <a class="btn ghost" href="#/result/witnesses">Start with a concrete result →</a></div>
@@ -495,6 +495,7 @@ function vHome(){
 function vReading(){
   return `<div class="wrap"><div class="crumb"><a href="#/">Atlas</a> / Reading guide</div>
     <div class="discovery-links" style="margin-top:24px"><a class="textlink" href="#/sources">Source registry</a>
+      <a class="textlink" href="#/tutorials">App tutorials and earlier Coq courses</a>
       <a class="textlink" href="research/proof-assistants/index.html">Proof assistants, mathematical vernacular and linguistics</a>
       <a class="textlink" href="research/three-assistants/index.html">Rocq, Lean and Agda side by side</a>
       <a class="textlink" href="${repoFileURL('CONTRIBUTING.md')}">Contribute or request review</a>
@@ -1249,6 +1250,16 @@ function searchWorkList(query){
     ${w.links.map(link=>`<a class="textlink small" href="${esc(link.href)}">${esc(link.label)}</a>`).join(' · ')}</li>`).join('');
   return `<p class="small">${works.length} ${works.length===1?'entry':'entries'}</p><ul>${list}</ul>`;
 }
+function vTutorials(){
+  return `<div class="wrap"><section><h1>Tutorials</h1>
+    <h2>In the Atlas (beta)</h2><ul>
+    <li><a class="textlink" href="#/result/witnesses">Can two witnesses be joined?</a> Predict the result, inspect the Rocq counterexample and edit a proof.</li>
+    <li><a class="textlink" href="#/exhibits">Work through a countermodel</a> Compare a proposed inference with examples from dynamic semantics, pragmatics and Montague’s analysis of intensional verbs.</li>
+    <li><a class="textlink" href="research/three-assistants/index.html">Rocq, Lean and Agda side by side</a> Start with “Every student left”, then vary the assumptions for Greek double <i>ke</i>.</li></ul>
+    <h2>Earlier Coq courses</h2><ul>
+    <li><a class="textlink" href="https://github.com/StergiosCha/CoqNL/tree/cb1c929ac45d4b447de66b6a8bc90d5da06c6c9c">Coq for Natural Language Semantics</a>. Stergios Chatzikyriakidis, Centre for Advanced Study, Oslo, 2017. <a class="textlink" href="https://github.com/StergiosCha/CoqNL/tree/cb1c929ac45d4b447de66b6a8bc90d5da06c6c9c/Slides">Slides</a> · <a class="textlink" href="https://github.com/StergiosCha/CoqNL/tree/cb1c929ac45d4b447de66b6a8bc90d5da06c6c9c/Code">Example programs</a> · <a class="textlink" href="https://github.com/StergiosCha/CoqNL/tree/cb1c929ac45d4b447de66b6a8bc90d5da06c6c9c/Exercises">Exercises</a>.</li>
+    <li><a class="textlink" href="https://www.cs.rhul.ac.uk/home/zhaohui/ESSLLI14slides.pdf#page=72">Formal Semantics in Modern Type Theories: Theory and Implementation</a>. Stergios Chatzikyriakidis and Zhaohui Luo, ESSLLI 2014. Chatzikyriakidis’s Coq lectures begin on slide 72.</li></ul></section></div>`;
+}
 function vExtensions(id){
   const studies=D.extension_studies;
   const study=studies.find(s=>s.id===id);
@@ -1654,6 +1665,7 @@ function route(){
   else if(seg[0]==='papers') html=vPapers(q);
   else if(seg[0]==='extensions') html=vExtensions(seg[1]);
   else if(seg[0]==='edition') html=vEdition(seg[1]);
+  else if(seg[0]==='tutorials') html=vTutorials();
   else if(seg[0]==='files') html=vFiles();
   else if(seg[0]==='file'&&seg.length===2) html=vProof(proofKeyByPath.get(decodeURIComponent(seg[1])),q.line,q);
   else if(seg[0]==='comparison') html=vComparison();

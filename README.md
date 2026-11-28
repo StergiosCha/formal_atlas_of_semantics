@@ -26,7 +26,7 @@ See [Reading the atlas responsibly](atlas_data/READING_THE_ATLAS.md).
 
 ## Proof assistants and tutorials
 
-The Atlas is developed in Rocq. We plan to extend it to Lean and Agda and to develop tutorials for users. The [first tutorial](atlas_data/site/research/three-assistants/index.html) compares two examples across the three assistants: inferring that Eleni left from “Every student left,” and the distribution reading of Greek double *ke*. The [Lean package](lean/README.md) contains the definitions and proofs used in these examples. The [historical account](docs/proof-assistants-and-linguistics.md) places this work in the context of earlier uses of proof assistants in linguistics.
+The Atlas is developed in Rocq. We plan to extend it to Lean and Agda. The app already offers [beta tutorials](https://salmon-meadow-0d05c8710.5.azurestaticapps.net/#/tutorials), including a walkthrough of witnesses and exercises with countermodels. Stergios Chatzikyriakidis’s [2017 Oslo Coq course](https://github.com/StergiosCha/CoqNL/tree/cb1c929ac45d4b447de66b6a8bc90d5da06c6c9c) includes slides, code and exercises. The [first tutorial](atlas_data/site/research/three-assistants/index.html) compares two examples across the three assistants: inferring that Eleni left from “Every student left,” and the distribution reading of Greek double *ke*. The [Lean package](lean/README.md) contains the definitions and proofs used in these examples. The [historical account](docs/proof-assistants-and-linguistics.md) places this work in the context of earlier uses of proof assistants in linguistics.
 
 ## Selected checked results
 

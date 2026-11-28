@@ -33,7 +33,7 @@ assert(page.includes('Registered after the original survey.'));
 assert(!page.includes('<h2>Supplementary works'));
 const headings = [...page.matchAll(/data-source-search="([^"]+)"/g)].map(match=>match[1]);
 assert(headings.indexOf('Stergios Chatzikyriakidis and Giorgos Spathas (2015), Bisyndetic Distributive Conjunction and Additive ke under a Diachronic Perspective') < headings.findIndex(title=>title.startsWith('Tarski')));
-assert(page.includes('No source-reading record imported'));
+assert(page.includes('No consultation is recorded'));
 assert(!page.includes('href="foundations/'));
 assert(!page.includes('href="dynamic/'));
 assert(!html.includes('__REVISION__'));

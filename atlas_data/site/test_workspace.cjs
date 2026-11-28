@@ -30,10 +30,10 @@ for(const [key,source] of Object.entries(data.proof_sources)) {
   const view=vm.runInContext(`vProof(${JSON.stringify(key)},1)`,context);
   assert(view.includes(`#/edit/${key}?line=1`));
   vm.runInContext(`location.hash=${JSON.stringify('#/edit/'+key)}; route();`,context);
-  assert(app.innerHTML.includes('Editable Coq source'));
+  assert(app.innerHTML.includes('Editable Rocq source'));
   assert(app.innerHTML.includes('Explain selection'));
   assert(app.innerHTML.includes('id="live-key" type="password"'));
-  assert(app.innerHTML.includes('Original audits')||app.innerHTML.includes('original audit')||app.innerHTML.includes('source-fidelity'));
+  assert(app.innerHTML.includes('admitted statements or additional assumptions'));
 }
 const attack=workspace.render({path:'<img src=x>',text:'</textarea><script>alert(1)</script>'},'key');
 assert(!attack.includes('<img src=x>'));

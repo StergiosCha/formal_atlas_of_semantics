@@ -81,11 +81,13 @@ def main():
         papers = json.load(open(os.path.join(HERE, "papers.json")))
     for p in papers:
         p["region"] = TOPIC_TO_REGION.get(p["topic"], "philosophical")
+    descriptions = json.loads((Path(HERE) / "implementation_descriptions.json").read_text())
     slim_files = []
     for r in files:
         v = r.get("_verify") or {}
         slim_files.append({
             "file": r.get("file"), "key": r.get("_key"), "region": file_region(r, papers), "summary": r.get("summary"),
+            "description": descriptions.get(r.get("_key")),
             "sources": r.get("sources", []), "counts": r.get("counts", {}), "compiles": r.get("compiles"),
             "faithfulness": r.get("faithfulness", {}), "determination": r.get("determination"),
             "determination_rationale": r.get("determination_rationale"), "artifact_classes": r.get("artifact_classes", []),

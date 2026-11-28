@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Formal Atlas of Semantics — Sources, Proofs and Explicit Assumptions</title>
-<meta name="description" content="What does formalization require? A source survey connected to scoped Coq implementations, checked comparisons, countermodels and explicit assumptions.">
+<meta name="description" content="Find work in formal semantics, read its Rocq implementation and compare the predictions of different analyses.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -200,13 +200,11 @@ footer .r{margin-left:auto}
 <main id="app" tabindex="-1"></main>
 <noscript><div class="wrap" style="padding:64px 0">
   <h2>The atlas needs JavaScript.</h2>
-  <p style="margin-top:14px">Every page here is rendered from the audit records in
-  <span class="mono">atlas.json</span>. The underlying Coq sources and JSON records are in the
-  repository and need no browser at all.</p></div></noscript>
+  <p style="margin-top:14px">The <a href="https://github.com/StergiosCha/formal_atlas_of_semantics">public repository</a> contains the Rocq files, source survey and comparative studies.</p></div></noscript>
 
 <footer><div class="wrap" style="display:flex;gap:20px;width:100%;flex-wrap:wrap">
   <span>Formal Atlas of Semantics</span>
-  <a class="textlink" href="#/reading">Reading the atlas responsibly</a>
+  <a class="textlink" href="#/reading">How to read the Atlas</a>
   <a class="textlink" href="#/sources">Source registry</a>
   <a class="textlink" href="https://github.com/StergiosCha/formal_atlas_of_semantics">Repository</a>
   <span class="r">Generated __GENERATED__ · revision __REVISION__</span>
@@ -234,17 +232,17 @@ const META = {
 };
 /* records outside the atlas layer carry an absolute path; show it repo-relative */
 const shortPath = p => String(p||'').replace(/^(\/historical-checkout\/|.*\/revisiting-formal-semantics\/)/,'');
-const REGION_NAME = {montague:'Montague',typelogical:'Type-logical',mtt:'Modern type theory',
+const REGION_NAME = {montague:'Montague',typelogical:'Type-logical',mtt:'Type theories (MTT, TTR, DTS and TTG)',
   dynamic:'Dynamic',inquisitive:'Inquisitive',probabilistic:'Probabilistic',categorical:'Categorical'};
 const REGION_ORDER = ['montague','typelogical','categorical','mtt','dynamic','inquisitive','probabilistic'];
 const REGION_BLURB = {
-  montague:'Truth conditions in a model, meanings as functions.',
-  typelogical:'Syntax is a proof; the derivation *is* the composition.',
-  categorical:'Grammar and vector meaning in one compact closed category.',
-  mtt:'Types carry the ontology, so proofs carry the entailments.',
-  dynamic:'Meaning is a change in the context, not a set of worlds.',
-  inquisitive:'One semantics for what is said and what is asked.',
-  probabilistic:'Interpretation as recursive reasoning under uncertainty.',
+  montague:'Montague’s fragments assign denotations at world–time indices and interpret syntactic composition by rules on those denotations.',
+  typelogical:'Lambek derivations specify how syntactic categories combine and how to compose their meanings.',
+  categorical:'Pregroup reductions specify how to contract the vectors for the words in a sentence.',
+  mtt:'Examples use common nouns as types, dependent pairs for witnesses and coercions between types.',
+  dynamic:'Sentences relate input and output assignments. Later pronouns can depend on the referents an update retains.',
+  inquisitive:'Information states support statements and questions. Disjunction can present alternatives that a state has yet to settle.',
+  probabilistic:'Listener and speaker models use probabilities to infer a world from an utterance or select an utterance given a world.',
 };
 
 const byKey = {}; D.files.forEach(f=>byKey[f.key]=f);
@@ -260,7 +258,9 @@ const nodeKeys = new Set(nodes.map(n=>n.key));
 const liveEdges = edges.filter(e=>nodeKeys.has(e.a)&&nodeKeys.has(e.b));
 const name = k => (META[k]||[])[0] || (k||'').replace(/^atlas__/,'').toUpperCase();
 const nota = k => (META[k]||[])[1] || '';
-const rgn  = k => (META[k]||[])[2] || null;
+const directoryRegions = {montague:'montague', type_logical:'typelogical', categorical:'categorical',
+  mtt_ranta:'mtt', ttr:'mtt', dynamic:'dynamic', inquisitive:'inquisitive', probabilistic:'probabilistic'};
+const rgn = k => META[k]?.[2] || directoryRegions[(byKey[k]?.file || '').split('/')[1]] || null;
 const shortName = k => name(k).replace(/\s*\(.*\)\s*$/,'');
 const inRegion = r => nodes.concat(bridges).filter(f=>{
   if(rgn(f.key)===r) return true;
@@ -268,7 +268,19 @@ const inRegion = r => nodes.concat(bridges).filter(f=>{
   return (f.sources||[]).length && [f.key.replace(/^atlas__/,'').split('_vs_')[0],
     f.key.split('_vs_')[1]].some(s=>rgn('atlas__'+s)===r);
 });
+const proofKeyByPath=new Map([D.proof_sources,D.research?.sources,D.reader_files].flatMap(group=>
+  Object.entries(group||{}).map(([key,source])=>[source.path,key])));
+const publicStatements = [...proofKeyByPath.values()].flatMap(key =>
+  proofSource(key).declarations.filter(d => d.kind === 'theorem'));
 const totals = {
+  catalogue: (D.paper_index || []).length,
+  registered: (D.source_registry?.sources || []).length + (D.source_registry?.supplementary_sources || []).length,
+  publicFiles: proofKeyByPath.size,
+  statements: publicStatements.length,
+  proved: publicStatements.filter(d => d.status === 'proved').length,
+  admittedStatements: publicStatements.filter(d => d.status === 'admitted').length,
+  aborted: publicStatements.filter(d => d.status === 'aborted').length,
+  unclassified: publicStatements.filter(d => !['proved', 'admitted', 'aborted'].includes(d.status)).length,
   theories: nodes.length, edges: edges.length, bridges: bridges.length,
   theorems: (D.stats&&D.stats.theorems)||0, admitted:(D.stats&&D.stats.admitted)||0,
   records: D.files.length, papers: D.papers.length,
@@ -300,8 +312,7 @@ function plateSVG(W=1180,H=700){
   const linked=new Set(); liveEdges.forEach(e=>{linked.add(e.a);linked.add(e.b);});
   const mapped = nodes.filter(n=>linked.has(n.key));
   const loose  = nodes.filter(n=>!linked.has(n.key));
-  const REG = loose.length ? 104 : 0;           /* bottom register height */
-  const Hg = H - REG;
+  const Hg = H;
   const P={}; let ring=0;
   mapped.forEach(n=>{
     const f=POS[n.key];
@@ -335,20 +346,12 @@ function plateSVG(W=1180,H=700){
       <rect x="${(x-w/2).toFixed(1)}" y="${(y-h/2).toFixed(1)}" width="${w.toFixed(1)}" height="${h}"/>
       <text class="nm" x="${x.toFixed(1)}" y="${(y+(nt?-4:4)).toFixed(1)}" text-anchor="middle">${esc(nm)}</text>
       ${nt?`<text class="nt" x="${x.toFixed(1)}" y="${(y+13).toFixed(1)}" text-anchor="middle">${esc(nt)}</text>`:''}
-      <title>${esc(nm)}${pre?' — pre-atlas record, still uses Parameters':''}</title></g>`;
+      <title>${esc(nm)}${pre?' (outside atlas/)':''}</title></g>`;
   };
   let nd=''; mapped.forEach(n=>{const p=P[n.key]; nd+=plateOf(n.key,p.x,p.y,n.file);});
 
-  /* the honest bottom register: formalized, but not yet related to anything */
-  let reg='';
-  if(loose.length){
-    const ws=loose.map(n=>boxOf(n.key).w), tot=ws.reduce((a,b)=>a+b,0);
-    const gap=(W-64-tot)/(loose.length+1);
-    let x=32+gap;
-    reg+=`<path d="M0 ${Hg} H${W}" stroke="#1E2B1E" stroke-width="2"/>
-      <text x="16" y="${Hg+26}" style="font:600 11px Archivo;letter-spacing:.08em;fill:#5C6B5A">IMPLEMENTATION RECORDS · NO COMPARISON PROFILE YET</text>`;
-    loose.forEach((n,i)=>{ reg+=plateOf(n.key, x+ws[i]/2, Hg+66, n.file); x+=ws[i]+gap; });
-  }
+  const unlinked = loose.length ? `<details class="block"><summary>${loose.length} further records without a comparison on this map</summary>
+    <ul>${loose.map(n => `<li><a class="textlink" href="#/theory/${encodeURIComponent(n.key)}">${esc(shortPath(n.file))}</a></li>`).join('')}</ul></details>` : '';
 
   const lg=`<g transform="translate(${(W*0.42).toFixed(0)},${(Hg-108).toFixed(0)})">
     <rect x="0" y="0" width="220" height="100" fill="#FBFAF6" stroke="#1E2B1E" stroke-width="2"/>
@@ -360,7 +363,7 @@ function plateSVG(W=1180,H=700){
     <text x="12" y="82" style="font:11px Archivo;fill:#1E2B1E">Layout is not a distance measure</text></g>`;
 
   return `<svg viewBox="0 0 ${W} ${H}" role="img"
-    aria-label="Plate I — ${mapped.length} implementation records with ${liveEdges.length} scoped comparison profiles; layout is not a distance measure">${g}${e}${lg}${nd}${reg}</svg>`;
+    aria-label="Plate I — ${mapped.length} implementation records with ${liveEdges.length} scoped comparison profiles; layout is not a distance measure">${g}${e}${lg}${nd}</svg>${unlinked}`;
 }
 
 /* ---------- badges ---------- */
@@ -370,7 +373,7 @@ function detB(v){const m={'as_is':'ok','slight_modification':'mid','major_restru
   return v?`<span class="b ${m[v]||'q'}">${esc(String(v).replace(/_/g,' '))}</span>`:'';}
 function countsB(c){ if(!c) return '';
   const t=c.theorems||0, ad=c.admitted||0;
-  return `<span class="b ${ad?'bad':'ok'}">${t} thm · ${ad} admitted</span>`;}
+  return `<span class="b ${ad?'bad':'ok'}">${t} statements · ${ad} admissions</span>`;}
 
 function hasReviewedSourceOutcome(p){
   const review=p.determination_review;
@@ -417,25 +420,19 @@ function vHome(){
     <div class="herogrid"><div>
       <span class="kicker">Formal Atlas of Semantics</span>
       <h1>What does formalization require?</h1>
-      <p>What must be made explicit, assumed, or added to mechanize a semantic theory—and
-      what changes when different choices are made? Formal Atlas connects a
-      ${totals.papers}-source survey with Coq implementations, source-to-code audits,
-      checked comparisons and countermodels.</p>
-      <p class="status">Checked proofs concern explicitly scoped encodings; whole-source
-      fidelity needs separate review. ${totals.sourceReviews} accepted source-level reviews recorded.
-      <a class="textlink" href="#/reading">Reading the atlas responsibly</a>.</p>
+      <p>The Atlas formalizes analyses of natural language in Rocq. Find a paper, see how its definitions are represented, and inspect the derivations or countermodels that establish its predictions.</p>
+      <p class="status">The original survey covers ${totals.papers} works. The <a class="textlink" href="#/sources">source registry</a> lists ${totals.registered}. The searchable catalogue also includes works cited by implementations and comparative studies.</p>
       <div class="cta"><a class="btn" href="#/explore">Explore the atlas</a>
         <a class="btn ghost" href="#/result/witnesses">Start with a concrete result →</a></div>
-      <p class="small" style="margin-top:20px"><a class="textlink" href="#/research">New: source-first Montague research →</a><br><a class="textlink" href="#/research/gallin">Gallin: models and proof translation →</a><br>Separate proof packages, explicit assumptions and open questions. Atlas assessments are unchanged.</p>
+      <p class="small" style="margin-top:20px"><a class="textlink" href="#/research">Montague’s PTQ →</a><br><a class="textlink" href="#/research/gallin">Gallin’s models and proof translation →</a></p>
     </div>
     <img class="heromark" src="assets/svg/mark-a-meridian.svg" alt="Formal Atlas mark: a lambda drawn as a meridian, with the proof-locked wedge">
     </div>
     <div class="stats">
-      <div class="stat"><b>${totals.papers}</b><span>sources in the survey</span></div>
-      <div class="stat"><b>${totals.edges}</b><span>recorded comparison edges</span></div>
-      <div class="stat"><b>${totals.theorems.toLocaleString()}</b><span>statements across ${totals.records} records</span></div>
-      <div class="stat"><b>${totals.atlasAdmitted}</b><span>admitted in the atlas layer
-        <br>(${totals.admitted - totals.atlasAdmitted} in pre-atlas material)</span></div>
+      <div class="stat"><b>${totals.catalogue}</b><span><a href="#/papers">entries in the searchable catalogue</a></span></div>
+      <div class="stat"><b>${totals.publicFiles}</b><span><a href="#/files">public Rocq files</a></span></div>
+      <div class="stat"><b>${totals.statements.toLocaleString()}</b><span><a href="#/reading">named statements in those files</a></span></div>
+      <div class="stat"><b>${totals.edges}</b><span><a href="#/edges">comparisons on the theory map</a></span></div>
     </div>
   </div>
 
@@ -445,36 +442,30 @@ function vHome(){
     <div class="grid g3">
       <a class="card" data-result="ttr-meet" href="#/theory/atlas__ttr_model">
         <span class="kicker">TTR · model layer</span><h3>Witnesses matter</h3>
-        <p>Two component types can each be inhabited while their meet is empty.
-        The counterexample exposes why existence alone cannot replace witness identity.</p>
+        <p>One object can witness the first type and another the second. Their intersection requires an object that witnesses both.</p>
         <span class="foot small">Read the countermodel →</span></a>
       <a class="card" data-result="heim-policies" href="#/theory/atlas__heim1982_policies">
-        <span class="kicker">Heim · policy comparison</span><h3>Choices change predictions</h3>
-        <p>Local/global accommodation can change truth conditions and later anaphoric
-        accessibility. World preservation and assignment preservation impose different
-        proxy permissions. No default policy is selected.</p>
-        <span class="foot small">Read the policy comparisons →</span></a>
+        <span class="kicker">Heim · policy comparison</span><h3>Where is a presupposition accommodated?</h3>
+        <p>Accommodating a presupposition locally or globally can change a sentence’s truth conditions and which referents a later pronoun can pick up.</p>
+        <span class="foot small">Compare the readings →</span></a>
       <a class="card" data-result="dts-resolution" href="#/theory/atlas__dts_resolution">
-        <span class="kicker">DTS · typed resolution</span><h3>Resolution with a scope</h3>
-        <p>Substitution preserves typing. Resolution has soundness and bounded completeness
-        guarantees for the implemented projection-context fragment—not unrestricted DTS.</p>
+        <span class="kicker">DTS · typed resolution</span><h3>Which referent can a pronoun recover?</h3>
+        <p>Substitution preserves typing. For the finite contexts considered here, the search finds every eligible entity projection.</p>
         <span class="foot small">Read the resolution proofs →</span></a>
     </div>
   </section>
 
   <section class="wrap">
-    <div class="sechead"><span class="kicker">Plate I</span><h2>${totals.theories} implementation records, mapped.</h2>
-      <span class="note">Edges compare selected constructions and encodings.
-      Layout is editorial, not theoretical distance. No scalar similarity is inferred.</span></div>
+    <div class="sechead"><span class="kicker">Plate I</span><h2>${totals.theories} implementation records on the map</h2>
+      <span class="note">Each line opens a comparison of two constructions. Positions are chosen for readability.</span></div>
     <div class="plate">${plateSVG()}
       <div class="cap"><span>Formal Atlas — Plate I</span><span>·</span>
         <span>${liveEdges.length} drawn edges · click a plate or a line</span></div></div>
   </section>
 
   <section class="wrap">
-    <div class="sechead"><span class="kicker">Regions</span><h2>Seven traditions</h2>
-      <span class="note">Each region is a way of answering the same question —
-      what is a meaning, and what is composition?</span></div>
+    <div class="sechead"><span class="kicker">Regions</span><h2>Families on the map</h2>
+      <span class="note">Choose a tradition to see its implementation and comparison records.</span></div>
     <div class="embs">${REGION_ORDER.map(r=>{
       const n=inRegion(r).length;
       return `<a class="emb" href="#/region/${r}">
@@ -484,9 +475,8 @@ function vHome(){
   </section>
 
   <section class="wrap">
-    <div class="sechead"><span class="kicker">The corpus</span><h2>Two axes, different questions</h2>
-      <span class="note">P0–P5 describes intrinsic formality. F0–F5 records progress
-      through this project's evidence pipeline. Neither verifies a whole source.</span></div>
+    <div class="sechead"><span class="kicker">The corpus</span><h2>Grades in the original survey</h2>
+      <span class="note">P0–P5 describes the formal detail in the source. F0–F5 records the evidence available for its implementation.</span></div>
     <p class="small dim" style="margin-bottom:20px">P0 discursive · P1 systematic prose ·
       P2 semi-formal · P3 formal fragments · P4 full system · P5 machine-checked source.
       <a class="textlink" href="#/papers">Filter the survey by both axes</a>.</p>
@@ -495,7 +485,7 @@ function vHome(){
 
   <div class="band"><div class="wrap">
     <span class="kicker" style="color:#BFD8AB">Formal Atlas</span>
-    <h2 style="margin-top:14px">Inspect the claims.<br>Compare the commitments.</h2>
+    <h2 style="margin-top:14px">Implementation records</h2>
     <a class="btn" href="#/theories">Browse ${totals.records} records</a>
   </div></div>`;
 }
@@ -506,50 +496,22 @@ function vReading(){
       <a class="textlink" href="${repoFileURL('CONTRIBUTING.md')}">Contribute or request review</a>
       <a class="textlink" href="${repoFileURL('README.md')}">Build and reproduce</a></div>
   <section style="padding-top:24px">
-    <div class="sechead"><h2>Reading the atlas responsibly</h2></div>
-    <p>The atlas connects sources, encodings, proofs and comparisons. They are different
-    kinds of evidence: a checked theorem establishes its conclusion for the stated
-    definitions and assumptions, not automatic fidelity to a whole source.</p>
+    <div class="sechead"><h2>How to read the Atlas</h2></div>
+    <p>A proof establishes a statement under the definitions and hypotheses in its Rocq file. To assess a linguistic analysis, compare those definitions and hypotheses with the passage cited in its record.</p>
     <div class="block"><h3>Two axes</h3>
-      <p>P0–P5 describes a source's intrinsic formality, from discursive prose to a
-      machine-checked artifact. F0–F5 records project evidence: surveyed, sourced,
-      designed, piloted, formalized, verified/connected. F5 is not a whole-source
-      certificate; F0 is not evidence of impossibility.</p></div>
+      <p>P0–P5 describes the formal detail in the source. F0–F5 records whether the survey located a text, a design, an implementation or a checked connection. Both apply to the original ${totals.papers} survey entries.</p></div>
     <div class="block"><h3>Proof scope and review status</h3>
-      <p>${totals.sourceReviews} accepted source-level reviews are recorded. File assessments
-      describe particular implementation attempts; differing assessments need reconciliation,
-      not an automatic “survey disputed” badge. An unfinished implementation does not
-      establish necessary restructuring of the theory.</p>
-      <p style="margin-top:14px">The records contain ${totals.atlasAdmitted} admissions in the
-      atlas layer and ${totals.admitted - totals.atlasAdmitted} in legacy material. The
-      admission-free CI gate applies to the atlas layer. Statement counts include helpers
-      and conditional results, not just independent linguistic claims.</p></div>
+      <p>The registry contains ${totals.sourceReviews} accepted source-level reviews under its paper-review procedure. Individual files also have implementation assessments. A paper can have several files with different assessments.</p>
+      <p style="margin-top:14px">Across ${totals.publicFiles} public files the source index lists ${totals.statements.toLocaleString()} named theorems, lemmas, examples and related statements. It marks ${totals.proved.toLocaleString()} as proved, ${totals.admittedStatements} as admitted and ${totals.aborted} as aborted.${totals.unclassified ? ` Unclassified proof endings: ${totals.unclassified}.` : ''} These counts include helper lemmas and repeated material in distinct files. A proved statement may depend on hypotheses or axioms.</p><p>The ${totals.records} implementation records cover ${totals.theorems.toLocaleString()} of those statements. Their admission count also includes admitted definitions: ${totals.atlasAdmitted} in <code>atlas/</code> and ${totals.admitted - totals.atlasAdmitted} in earlier files.</p></div>
     <div class="block"><h3>Read comparisons with their boundaries</h3>
-      <p>Comparison profiles state fragments, observations, representation choices and named evidence.
-      Compositionality, preservation, reflection, model coverage and recoverability remain explicit
-      theory-level obligations; none is automatically discharged by an existing score or theorem name.
-      The old ordinal means and checklist Jaccard ratios are retired to annotation history.
-      Graph spacing, thickness and opacity do not encode theoretical similarity or distance.
+      <p>A comparison identifies the constructions being mapped and the observations the map preserves. The detailed record gives assumptions, examples and questions that remain open. The map positions have no numerical interpretation.
       <a class="textlink" href="https://github.com/StergiosCha/formal_atlas_of_semantics/blob/main/atlas_data/COMPARISON_METHOD.md">Comparison method and migration</a>.</p>
       <p>The <a class="textlink" href="#/theory/atlas__ttr_vs_mtt">TTR → MTT translation</a>
-      fixes a model and a selected construction; the subject projection loses witness
-      information and has no inverse. It is not framework equivalence. The
-      <a class="textlink" href="#/theory/atlas__heim1982_policies">Heim policy comparison</a>
-      compares candidate commitments without selecting a default. Bounded Derrida,
-      Austin, Horn and Rosch pilots are not whole-book formalizations.</p></div>
+      fixes a model. Projecting a record onto its individual can identify records carrying different evidence. MTT can retain the evidence in a dependent pair. The <a class="textlink" href="#/theory/atlas__heim1982_policies">Heim examples</a> show how the choice of accommodation rule affects truth and later anaphora.</p></div>
     <div class="block"><h3>Development method</h3>
-      <p>Development is LLM-assisted. Consult each source comparison's passages, scope,
-      assumptions and reviewer provenance. Assistant source reading and multiple agent
-      passes are not independent human semantic review. Machine checking, maintainer
-      approval and independent semantic review are separate.</p></div>
+      <p>Language models assisted with definitions, proofs and source comparisons. The records identify the evidence for each assessment and whether a researcher independently reviewed the interpretation.</p></div>
     <div class="block"><h3>Reproduction and source access</h3>
-      <p>The tested toolchain is Coq 8.20.1. Rebuilding this site from the checked-in
-      atlas data requires no source PDFs. Consolidation now uses the
-      <a class="textlink" href="#/sources">source registry</a>, not filename/design heuristics.
-      Published F0–F2 labels are retained as a historical baseline pending migration review;
-      the registry's documented-only comparison does not silently replace them.
-      Optional local PDF hash checks are separate from source identity and recorded reading.
-      Copyrighted PDFs are not redistributed.</p></div>
+      <p>The developments use Rocq 8.20.1. The public repository contains the code and the data for rebuilding this site. The <a class="textlink" href="#/sources">registry</a> distinguishes confirmed editions from possible matches. Historical survey grades are retained for comparison.</p></div>
     <a class="btn ghost" href="https://github.com/StergiosCha/formal_atlas_of_semantics/blob/main/atlas_data/READING_THE_ATLAS.md">Read the detailed guide and correction history</a>
   </section></div>`;
 }
@@ -561,23 +523,22 @@ function journeyNav(active){
 }
 function vExplore(){
   return `<div class="wrap discovery"><section>
-    <span class="kicker">Explore</span><h1>A way into the evidence.</h1>
-    <p class="discovery-lead">Start with a source, an implementation, or a question about how theories connect.
-    Every route leads back to the recorded evidence and its limits.</p>
+    <span class="kicker">Explore</span><h1>Explore the Atlas</h1>
+    <p class="discovery-lead">Search by paper, open an implementation record or follow a comparison between two analyses.</p>
     ${journeyNav('explore')}
     <div class="entry-grid">
-      <a class="entry-card" href="#/papers"><span class="kicker">01 / Sources</span><h2>Find a paper</h2>
-        <p>Search by author or title across implementations and studies. Browse ${totals.papers} sources by topic, formality and evidence.</p><span class="entry-action">Browse papers →</span></a>
-      <a class="entry-card" href="#/theories"><span class="kicker">02 / Implementations</span><h2>Inspect a proof record</h2>
+      <a class="entry-card" href="#/papers"><span class="kicker">Sources</span><h2>Find a paper</h2>
+        <p>Search ${totals.catalogue} catalogue entries by author or title. The original ${totals.papers} survey entries can also be filtered by topic, formality and implementation evidence.</p><span class="entry-action">Browse papers →</span></a>
+      <a class="entry-card" href="#/theories"><span class="kicker">Implementations</span><h2>Inspect a proof record</h2>
         <p>See what was encoded, what was proved, and which choices were added along the way.</p><span class="entry-action">Read proof records →</span></a>
-      <a class="entry-card" href="#/plate"><span class="kicker">03 / Connections</span><h2>Explore the map</h2>
+      <a class="entry-card" href="#/plate"><span class="kicker">Connections</span><h2>Explore the map</h2>
         <p>Find related constructions and recorded comparisons. Map positions are editorial, not theoretical distances.</p><span class="entry-action">Open the map →</span></a>
     </div>
     <div class="result-invitation"><div><span class="kicker">New to the atlas?</span><h2>Start with witnesses.</h2>
       <p>Two things can exist separately without one thing satisfying both conditions. See why this matters for a formal encoding.</p></div>
       <a class="btn" href="#/result/witnesses">Walk through the result →</a></div>
     <div class="discovery-links"><a class="textlink" href="#/comparison">Compare source-claim profiles</a>
-      <a class="textlink" href="#/edges">Browse recorded connections</a><a class="textlink" href="#/reading">How to read the evidence</a></div>
+      <a class="textlink" href="#/edges">Browse recorded connections</a><a class="textlink" href="#/reading">How to read the Atlas</a></div>
   </section></div>`;
 }
 function declarationURL(key,name,edit=false){
@@ -585,19 +546,19 @@ function declarationURL(key,name,edit=false){
   return decl?(edit?'#/edit/'+encodeURIComponent(key)+'?line='+decl.line:proofURL(key,decl.line)):null;
 }
 function vExperiment(){
-  return `<div class="wrap discovery"><section><span class="kicker">Experiment</span><h1>From a claim to a proof.</h1>
-    <p class="discovery-lead">Understand a small example, inspect its actual Coq source, then open a private copy and try a change.</p>
+  return `<div class="wrap discovery"><section><span class="kicker">Experiment</span><h1>Try a proof or a countermodel</h1>
+    <p class="discovery-lead">Understand a small example, inspect its Rocq source, then open an editable copy and try a change.</p>
     <div class="entry-grid">
       <a class="entry-card featured" href="#/result/witnesses"><span class="kicker">Guided / No API key needed</span>
-        <h2>Witnesses matter</h2><p>Predict whether separate witnesses guarantee a shared one. Follow the counterexample into Coq.</p><span class="entry-action">Start here →</span></a>
-      <a class="entry-card" href="#/exhibits"><span class="kicker">Explore / Countermodels</span><h2>Find the boundary</h2>
-        <p>Inspect examples where a tempting inference fails, with links to their supporting Coq declarations.</p><span class="entry-action">Browse countermodels →</span></a>
+        <h2>Witnesses matter</h2><p>Predict whether separate witnesses guarantee a shared one. Open the Rocq counterexample.</p><span class="entry-action">Start here →</span></a>
+      <a class="entry-card" href="#/exhibits"><span class="kicker">Explore / Countermodels</span><h2>Browse countermodels</h2>
+        <p>Inspect examples where a tempting inference fails, with links to their supporting Rocq declarations.</p><span class="entry-action">Browse countermodels →</span></a>
       <a class="entry-card" href="#/check"><span class="kicker">Advanced / Optional LLM</span><h2>Draft and check</h2>
-        <p>Try the existing proof-drafting workflow. Model calls use your OpenRouter key; an AI draft is not a source-fidelity verdict.</p><span class="entry-action">Open the proof lab →</span></a>
+        <p>Use your OpenRouter key to draft a Rocq statement and inspect what the checker returns.</p><span class="entry-action">Open the proof lab →</span></a>
     </div>
-    <div class="result-invitation"><div><h2>Already know the theorem?</h2><p>Open its proof record, select a declaration, then choose “Edit and run in Coq”. Reading never starts a worker or makes a model call.</p></div>
+    <div class="result-invitation"><div><h2>Already know the theorem?</h2><p>Open its proof record, select a declaration, then choose “Edit and run in Rocq”. Reading never starts a worker or makes a model call.</p></div>
       <a class="btn ghost" href="#/theories">Find a proof record →</a></div>
-    <p class="small dim">Live execution is single-file Coq against the atlas's precompiled imports. Guided explanations are curated text, not model output.</p>
+    <p class="small dim">Live execution is single-file Rocq against the atlas's precompiled imports. Guided explanations are curated text, not model output.</p>
   </section></div>`;
 }
 function vWitnessResult(){
@@ -640,7 +601,7 @@ function vWitnessResult(){
     </section>
     <section class="result-invitation"><div><span class="kicker">03 / Experiment</span><h2>Make Coq reject a bad step.</h2>
       <p>Open <code>shared_empty</code> in a private copy. Connect Coq, then run to the theorem. Replace <code>congruence</code> with <code>exact I</code> and compile: that term does not prove the contradiction. Undo the edit to restore the original.</p>
-      <p class="small dim">Only Check sends code to the worker. No API key is needed. Original audits never transfer to edited copies.</p></div><a class="btn" href="${edit}">Edit and run in Coq →</a></section>
+      <p class="small dim">Only Check sends code to the worker. No API key is needed. Original audits never transfer to edited copies.</p></div><a class="btn" href="${edit}">Edit and run in Rocq →</a></section>
   </div>`;
 }
 function revealWitness(button){
@@ -683,11 +644,11 @@ function vSources(q={}){
             <p>Identifiers: ${esc((link.identifiers||[]).map(i=>i.kind+': '+i.value).join('; ')||'not yet documented')}</p>
             ${link.identity_reference?`<p>Identity evidence: ${refLink(link.identity_reference)}</p>`:''}
           </div>`;
-        }).join(''):'<p>No artifact linked. This is not proof that the source is unavailable.</p>'}
+        }).join(''):'<p>No source file has been linked in the registry.</p>'}
         <h4 style="margin-top:18px">Recorded consultations</h4>
         ${source.consultations.length?source.consultations.map(c=>`<p class="small" style="margin-top:10px">
           ${esc(c.passages.join('; '))}. ${esc(c.reviewer)}. ${refLink(c.report)}.
-          Not independent semantic review.</p>`).join(''):'<p class="small">No source-reading record imported.</p>'}
+          Not independent semantic review.</p>`).join(''):'<p class="small">No consultation is recorded for this entry.</p>'}
         <h4 style="margin-top:18px">Design bindings</h4>
         ${source.designs.length?source.designs.map(d=>`<p class="small" style="margin-top:10px">
           ${esc(d.status)}: ${refLink(d)} — ${esc(d.scope)}</p>`).join(''):'<p class="small">No design binding recorded.</p>'}
@@ -734,15 +695,15 @@ function ladderHTML(){
 function vPlate(){
   return `<div class="wrap"><div class="crumb"><a href="#/">Atlas</a> / Plate I</div>
   <section style="padding-top:24px">
-    <div class="sechead"><h2>Plate I — the survey</h2>
-      <span class="note">${totals.theories} theories, ${liveEdges.length} drawn edges of ${totals.edges} recorded.
-      Dashed plates are pre-atlas records that still use <span class="mono">Parameter</span>s.</span></div>
+    <div class="sechead"><h2>Map of implementations and comparisons</h2>
+      <span class="note">${totals.theories} mapped records, ${liveEdges.length} drawn edges of ${totals.edges} recorded.
+      Dashed boxes identify records from outside the atlas/ directory.</span></div>
     <div class="plate">${plateSVG(1180,720)}
       <div class="cap"><span>Formal Atlas — Plate I</span><span>·</span><span>click a plate or a line</span></div></div>
   </section>
   <section>
-    <div class="sechead"><span class="kicker">Bridges</span><h2>Formalized translations</h2>
-      <span class="note">Files whose only job is to relate two theories inside Coq.</span></div>
+    <div class="sechead"><span class="kicker">Bridges</span><h2>Files comparing constructions</h2>
+      <span class="note">These files state mappings between selected fragments. Open a record for the hypotheses and theorems.</span></div>
     ${cardsGrid(bridges)}
   </section></div>`;
 }
@@ -770,7 +731,7 @@ function vRegion(r){
       <td><span class="b q">Unassessed</span></td></tr>`;}).join('')}
     </tbody></table></section>`:''}
   ${pap.length?`<section><div class="sechead"><span class="kicker">Sources</span>
-    <h2>${pap.length} paper${pap.length===1?'':'s'} formalized here</h2></div>
+    <h2>${pap.length} paper${pap.length===1?'':'s'} linked to these records</h2></div>
     <ul class="tick">${pap.map(p=>`<li><b>${esc(p.citation)}</b> <span class="dim">— ${esc(p.title||p.topic)}</span></li>`).join('')}</ul>
     </section>`:''}</div>`;
 }
@@ -781,15 +742,12 @@ function vTheories(){
   return `<div class="wrap"><div class="crumb"><a href="#/">Atlas</a> / Theories</div>
   <section style="padding-top:24px">
     <div class="sechead"><h2>The atlas layer</h2>
-      <span class="note">Zero <span class="mono">Admitted</span>, zero propositional axioms outside DPL's
-      documented classical and functional-extensionality groups.</span></div>
+      <span class="note">${inAtlas.length} implementation records for files under atlas/. Each record lists its declarations and the available assumption checks.</span></div>
     ${cardsGrid(inAtlas)}
   </section>
   <section>
-    <div class="sechead"><span class="kicker">Raw material</span><h2>${other.length} further records</h2>
-      <span class="note">Pre-atlas and exploratory files, including the two that Plate I draws with a
-      dashed border. Audited, but not held to the atlas discipline — several still use
-      <span class="mono">Parameter</span>s.</span></div>
+    <div class="sechead"><span class="kicker">Other source directories</span><h2>${other.length} further records</h2>
+      <span class="note">These files include earlier formalisations, worked examples and shared libraries. Some introduce parameters or admit statements. The file records give the details.</span></div>
     <div class="controls"><input type="search" id="q" placeholder="Filter records…" oninput="filterCards(this.value)"></div>
     <div class="grid g3" id="others">${other.map(cardHTML).join('')}</div>
   </section></div>`;
@@ -801,10 +759,10 @@ function cardsGrid(list,cols=3){
 }
 function cardHTML(f){
   const nm = META[f.key] ? name(f.key) : (f.file||'').split('/').pop().replace('.v','');
-  return `<a class="card" href="#/theory/${f.key}" data-s="${esc((nm+' '+(f.file||'')+' '+(f.summary||'')).toLowerCase())}">
+  return `<a class="card" href="#/theory/${f.key}" data-s="${esc((nm+' '+(f.file||'')+' '+(f.description||'')+' '+(f.summary||'')).toLowerCase())}">
     <div class="top"><h3>${esc(nm)}</h3></div>
     <div class="mono tiny dim">${esc(shortPath(f.file))}</div>
-    <p>${esc((f.summary||'').slice(0,175))}…</p>
+    <p>${esc(f.description||f.summary||'')}</p>
     <div class="foot">${countsB(f.counts)}${faithB(f.faithfulness&&f.faithfulness.verdict)}
       ${f.source_gap?'<span class="b bad">source gap</span>':''}</div></a>`;
 }
@@ -827,19 +785,19 @@ function vGallinResearch(){
   return `<div class="wrap discovery research-page gallin-page"><section>
     <a class="textlink" href="#/research">← Montague research</a><br>
     <span class="kicker">Gallin / separate research checkpoint</span>
-    <h1>Gallin: from models to proofs.</h1>
+    <h1>Gallin’s models and proof translation</h1>
     <p class="discovery-lead">Connect the source-first Montague implementation to explicit-index type theory. Compare specified model classes, then translate source derivations into target derivations.</p>
-    <div class="research-notice"><b>Machine-checked encodings. Independent semantic review pending.</b> This is a separate research section. It does not change atlas P/F grades, outcome labels, comparison edges, aggregate proof counts or the live Coq library.</div>
-    <div class="research-metrics" aria-label="Gallin checkpoint"><div><strong>${p.modules}</strong><span>separately checked Coq modules</span></div><div><strong>${p.statements}</strong><span>proved theorem, lemma and example statements</span></div><div><strong>${p.negative_fixtures}</strong><span>invalid fixtures rejected by its checker</span></div></div>
+    <div class="research-notice"><b>Machine-checked encodings. Independent semantic review pending.</b> The package covers the model classes and source calculus described below.</div>
+    <div class="research-metrics" aria-label="Gallin checkpoint"><div><strong>${p.modules}</strong><span>Rocq modules</span></div><div><strong>${p.statements}</strong><span>proved theorem, lemma and example statements</span></div><div><strong>${p.negative_fixtures}</strong><span>invalid fixtures rejected by its checker</span></div></div>
     <h2>Three results, with the code behind them</h2>
-    <p>The proof compiler is a Coq function producing target derivations. Its audited Definitions are included in the source reader, separately from the theorem count above.</p>
-    <div class="entry-grid">${research.gallin_features.map(f=>`<a class="entry-card" href="${proofURL(f.key,f.line)}"><span class="kicker">${f.kind==='definition'?'Proof-producing definition':'Model correspondence'}</span><h3>${esc(f.title)}</h3><p>${esc(f.summary)}</p><code>${esc(f.name)}</code><span class="entry-action">Read the real Coq proof →</span></a>`).join('')}</div>
+    <p>The proof compiler is a Rocq function producing target derivations. Its audited Definitions are included in the source reader, separately from the theorem count above.</p>
+    <div class="entry-grid">${research.gallin_features.map(f=>`<a class="entry-card" href="${proofURL(f.key,f.line)}"><span class="kicker">${f.kind==='definition'?'Proof-producing definition':'Model correspondence'}</span><h3>${esc(f.title)}</h3><p>${esc(f.summary)}</p><code>${esc(f.name)}</code><span class="entry-action">Read the proof →</span></a>`).join('')}</div>
     <div class="research-columns"><article><h2>How this connects to Montague</h2><p>The PTQ translation preserves interpretation of every implemented typed term. Independently specified target models on PTQ world-time frames reconstruct source models when their temporal relations satisfy the declared coherence laws. Translated meaning postulates delimit the admissible comparison.</p><p>A separate untensed result permits arbitrary inhabited index carriers and arbitrary premise theories. It uses standard models with full internal Rocq function spaces, not general Henkin models.</p></article>
     <article><h2>What the proof compiler establishes</h2><p>Every derivation in the implemented locally indexed alternative IL calculus translates into a derivation in the target Ty2 calculus. This covers every source axiom family, rules R1-R8 and derivations from assumptions.</p><p>The compiler takes no model, Boolean reflection, function extensionality, semantic truth or completeness premise. The semantic model results separately retain their explicit BooleanTruth and FunExt inputs.</p></article></div>
-    <div class="research-columns"><article><h2>What is not claimed</h2><p>This is not reverse proof equivalence, the description-principle extension, full Gallin Theorem 8.3 or Henkin completeness. Nor does a forward translation establish unrestricted equivalence of Montague, TTR and MTT.</p><p>Correspondence between the locally indexed source calculus and Gallin's printed named presentation still needs its own adequacy argument and independent source review.</p></article>
-    <article><h2>Read now. Reproduce locally.</h2><p>Every module has searchable Coq source, declaration links, recorded assumption audits and exact-byte downloads. Live execution of this research package is not enabled in the public worker. The existing atlas workspace is unchanged.</p><p>Start with the full proof-translation report below for the derivation-by-derivation account, or the source map for book passages and encoding choices.</p></article></div>
+    <div class="research-columns"><article><h2>Limits of the translation</h2><p>The construction translates source proofs in one direction. Reverse translation, the description principle, the full statement of Gallin’s Theorem 8.3 and Henkin completeness remain open here.</p><p>Correspondence between the locally indexed source calculus and Gallin's printed named presentation still needs its own adequacy argument and independent source review.</p></article>
+    <article><h2>Reading and building the research files</h2><p>Every module has searchable Coq source, declaration links, recorded assumption audits and exact-byte downloads. Live execution of this research package is not enabled in the public worker. The existing atlas workspace is unchanged.</p><p>Start with the full proof-translation report below for the derivation-by-derivation account, or the source map for book passages and encoding choices.</p></article></div>
     <h2>Sources, reports and reproducibility</h2><div class="research-packages">${researchPackage(p,true)}</div>
-    <p class="tiny dim">Deployment revision: ${esc(D.revision)}. Browsing makes no model calls and does not rerun Coq. CI reruns the isolated package checker; machine checking is not independent approval of source fidelity.</p>
+    <p class="tiny dim">Deployment revision: ${esc(D.revision)}. Browsing makes no model calls and does not run Rocq. The repository workflow reruns the package checks.</p>
   </section></div>`;
 }
 const greekKeStudyURL='#/research/greek-double-ke';
@@ -879,23 +837,23 @@ function vResearch(){
   const main=research.packages.find(p=>p.id==='montague_ptq');
   return `<div class="wrap discovery research-page"><section>
     <span class="kicker">Research checkpoint / separate from atlas assessments</span>
-    <h1>Montague, from source to proof.</h1>
-    <p class="discovery-lead">Follow an English analysis through typed intensional logic to its interpretation. Read the actual Coq proofs, their model assumptions and the questions that remain open.</p>
-    <div class="research-notice"><b>Machine-checked encodings. Independent semantic review pending.</b> This collection does not change the survey's P/F levels, outcome labels, comparison edges or theorem totals. The new <a class="textlink" href="#/research/gallin">Gallin model and proof translations</a> have their own section and explicit scope; unrestricted Gallin equivalence is not claimed.</div>
-    <div class="research-metrics" aria-label="Source-first PTQ checkpoint"><div><strong>${main.modules}</strong><span>source-first PTQ modules</span></div><div><strong>${main.statements}</strong><span>proved statements, including supporting lemmas</span></div><div><strong>${main.negative_fixtures}</strong><span>invalid fixtures rejected by its checker</span></div></div>
+    <h1>Montague’s PTQ</h1>
+    <p class="discovery-lead">Follow an English analysis through typed intensional logic to its interpretation. Read the proofs, their model assumptions and the questions that remain open.</p>
+    <div class="research-notice"><b>Machine-checked encodings. Independent semantic review pending.</b> The <a class="textlink" href="#/research/gallin">Gallin study</a> treats model correspondence and the translation of derivations separately.</div>
+    <div class="research-metrics" aria-label="Source-first PTQ checkpoint"><div><strong>${main.modules}</strong><span>PTQ modules</span></div><div><strong>${main.statements}</strong><span>proved statements, including supporting lemmas</span></div><div><strong>${main.negative_fixtures}</strong><span>invalid fixtures rejected by its checker</span></div></div>
     <div class="block"><h2>Counting, belief and events in TTR, MTT and Montague</h2><p>What counts as three books? Compare the readings on the same shelf, then follow the five-farmer example, attitude reports and event modifiers to the source passages and Rocq proofs.</p><a class="textlink" href="research/ttr-mtt-montague/index.html#books">Read the three-way comparison →</a></div>
-    <div class="block"><h2>Greek double <i>ke</i></h2><p>When do two occurrences of “too” give the reading of “both”? Chatzikyriakidis and Spathas’s AMGL36 talk, five checked results, and the passages in Homer and Herodotus.</p><a class="textlink" href="${greekKeStudyURL}">Read the study</a></div>
+    <div class="block"><h2>Greek double <i>ke</i></h2><p>When do two occurrences of “too” give the reading of “both”? Chatzikyriakidis and Spathas’s AMGL36 talk, the two directions of the entailment, and the passages in Homer and Herodotus.</p><a class="textlink" href="${greekKeStudyURL}">Read the study</a></div>
     <h2>Start with three results</h2>
-    <p>Each card opens the complete source at the supporting theorem. These are results about the stated encoding, not new linguistic discoveries.</p>
-    <div class="entry-grid">${research.features.map(f=>`<a class="entry-card" href="${proofURL(f.key,f.line)}"><span class="kicker">Source-first PTQ</span><h3>${esc(f.title)}</h3><p>${esc(f.summary)}</p><code>${esc(f.name)}</code><span class="entry-action">Read the real Coq proof →</span></a>`).join('')}</div>
-    <div class="research-columns"><article><h2>What the models commit to</h2><p>Entity, world and time carriers are inhabited; time is ordered. The truth domain is Boolean, with full internal Coq function spaces. Boolean reflection and function extensionality are explicit model inputs. No global axiom dependencies does not mean no assumptions.</p><p>The temperature countermodel satisfies all nine encoded PTQ postulate families. Source review remains separate from the proof that their formulas characterize the implemented model restrictions.</p></article>
+    <p>Open a link to see the statement, its proof and its assumptions.</p>
+    <div class="entry-grid">${research.features.map(f=>`<a class="entry-card" href="${proofURL(f.key,f.line)}"><span class="kicker">Source-first PTQ</span><h3>${esc(f.title)}</h3><p>${esc(f.summary)}</p><code>${esc(f.name)}</code><span class="entry-action">Read the proof →</span></a>`).join('')}</div>
+    <div class="research-columns"><article><h2>What the models commit to</h2><p>Entity, world and time carriers are inhabited; time is ordered. The truth domain is Boolean, with full function spaces in Rocq. Boolean reflection and function extensionality are explicit model inputs. The theorems quantify over models satisfying those conditions.</p><p>The temperature countermodel satisfies all nine encoded PTQ postulate families. Source review remains separate from the proof that their formulas characterize the implemented model restrictions.</p></article>
     <article><h2>What is still open</h2><p>All ${research.readings.witnesses.toLocaleString()} discovered analysis trees are certified against ${research.readings.registered_classes_reached} registered sentence-specific reading classes. This is not exhaustive classification of every possible reading.</p><p>Two printed strings are ungenerated under the implemented literal surface rules; a separately labelled inflection amendment restores them. Full source adequacy, Gallin equivalence and Henkin completeness are not claimed.</p></article></div>
     <h2>Three packages, three different purposes</h2>
     <p>Begin with source-first PTQ. The workbench and legacy bridge are supporting developments with different specifications and assumption boundaries.</p>
     <div class="research-packages">${research.packages.filter(p=>p.id!=='montague_gallin').map(p=>researchPackage(p,p.id==='montague_ptq')).join('')}</div>
-    <div class="research-columns"><article><span class="kicker">New separate research section</span><h2>A source-backed Gallin connection</h2><p>The direct PTQ translation now preserves interpretation, with correspondence over specified target model classes. A separate proof compiler translates every derivation of the implemented untensed source calculus, including derivations from assumptions. These are scoped results, not unrestricted equivalence.</p><a class="textlink" href="#/research/gallin">Explore Gallin: models and proof translation →</a></article>
-    <article><span class="kicker">Using the code</span><h2>Read now. Reproduce locally.</h2><p>All ${Object.keys(research.sources).length} research modules have searchable source, theorem links and exact-byte downloads. Live execution of these new packages is not enabled in the public worker; use their separate build commands locally. The existing atlas live Coq workspace is unchanged.</p><a class="textlink" href="#/experiment">Open the existing atlas workspace →</a></article></div>
-    <p class="tiny dim">Deployment revision: ${esc(D.revision)}. Browsing makes no model calls and does not rerun Coq. Counts describe the recorded proof inventory, not independently approved source claims.</p>
+    <div class="research-columns"><article><span class="kicker">Gallin</span><h2>Translation into Gallin’s type theory</h2><p>The direct PTQ translation now preserves interpretation, with correspondence over specified target model classes. A separate proof compiler translates every derivation of the implemented untensed source calculus, including derivations from assumptions. The source calculus for the proof translation is untensed.</p><a class="textlink" href="#/research/gallin">Explore Gallin: models and proof translation →</a></article>
+    <article><span class="kicker">Using the code</span><h2>Reading and building the research files</h2><p>All ${Object.keys(research.sources).length} research modules have searchable source, theorem links and exact-byte downloads. Live execution of these new packages is not enabled in the public worker; use their separate build commands locally. The implementation records identify files supported by the online checker.</p><a class="textlink" href="#/experiment">Open the existing atlas workspace →</a></article></div>
+    <p class="tiny dim">Deployment revision: ${esc(D.revision)}. Browsing makes no model calls and does not run Rocq. Counts describe the recorded proof inventory, not independently approved source claims.</p>
   </section></div>`;
 }
 
@@ -958,16 +916,16 @@ function vProof(key,requestedLine,pin={}){
   const github=repoFileURL(source.path)+'#L'+line;
   return `<div class="reader-wrap"><div class="crumb"><a href="#/files">Rocq files</a>${research?` / <a href="${researchHome}">${esc(research.title)}</a>`:fileOnly?'':` / <a href="#/theory/${encodeURIComponent(key)}">Proof record</a>`}</div>
     <section class="proof-reader"><div class="reader-heading"><div><span class="kicker">Read the evidence</span>
-      <h1>${esc(source.path.split('/').pop())}</h1><p>Full repository source, including declarations, proof scripts and context.</p></div>
-      ${research?`<a class="btn ghost" href="${researchHome}">Back to research →</a>`:fileOnly?'':`<a class="btn" href="#/edit/${encodeURIComponent(key)}?line=${line}">Edit and run in Coq →</a>`}</div>
+      <h1>${esc(source.path.split('/').pop())}</h1><p>Read or download this revision of the file.</p></div>
+      ${research?`<a class="btn ghost" href="${researchHome}">Back to research →</a>`:fileOnly?'':`<a class="btn" href="#/edit/${encodeURIComponent(key)}?line=${line}">Edit and run in Rocq →</a>`}</div>
     ${research?`<div class="research-notice"><b>Research library: read and download.</b> Live execution of these separately namespaced packages is not enabled in the public worker. ${esc(research.boundary)}</div>`:''}
     ${relatedGreekKe(key)}
     <div class="reader-layout"><aside class="reader-sidebar" aria-label="Claim and declarations">
       ${key==='atlas__witness_contract'||key==='atlas__ttr_model'?'<a class="reader-guided" href="#/result/witnesses">New here? Walk through “Witnesses matter” →</a>':''}
-      ${fileOnly?'':`<details class="reader-context" open><summary>What is being encoded?</summary><p>${esc(record.summary||'No summary recorded. Inspect the full source and its proof record.')}</p>
+      ${fileOnly?'':`<details class="reader-context" open><summary>What is being encoded?</summary><p>${esc(record.description||record.summary||'No summary recorded. Inspect the full source and its proof record.')}</p>
         ${theorem?`<h3>Claim in the record</h3><p>${esc(theorem.source_claim||'No source claim recorded for this theorem.')}</p>${theorem.note?`<p>${esc(theorem.note)}</p>`:''}`:''}
         <a class="textlink" href="${research?researchHome:'#/theory/'+encodeURIComponent(key)}">Source mapping, additions and limits →</a>
-        <p class="reader-disclaimer">Record descriptions are not independent source-fidelity approval.</p></details>`}
+        <p class="reader-disclaimer">The implementation record gives the scope of the source comparison.</p></details>`}
       <details class="reader-outline" open><summary>Find a declaration <span>${source.declarations.length}</span></summary>
         <label for="proof-search">Search names</label><input type="search" id="proof-search" placeholder="e.g. shared_empty" oninput="filterProofOutline(this.value)">
         <nav aria-label="Coq declarations" id="proof-outline">${source.declarations.map(d=>`<a href="${proofURL(key,d.line)}" data-name="${esc(d.name.toLowerCase())}"${d===decl?' aria-current="location"':''}><span>${esc(d.name)}</span><small>${esc(d.keyword)} · L${d.line}</small></a>`).join('')}</nav>
@@ -1048,18 +1006,18 @@ function claimProfileHTML(p){
     <span class="b q">source determination withheld</span></p>
     <p class="small" style="max-width:none">${esc(p.coverage)}</p>
     <dl class="small"><dt>Added semantic commitments</dt><dd>${esc(p.semantic_additions)}</dd>
-      <dt>Ordinary parameters — not automatically gaps</dt><dd>${esc(p.ordinary_parameters)}</dd>
+      <dt>Parameters taken as inputs</dt><dd>${esc(p.ordinary_parameters)}</dd>
       <dt>Source examples / counterexamples</dt><dd>${esc(p.preservation)}</dd>
       <dt>Within-model boundary checks</dt><dd>${esc(p.boundary_checks)}</dd>
       <dt>Alternative-encoding robustness</dt><dd>${esc(p.encoding_robustness.replace(/_/g,' '))}: ${esc(p.robustness_note)}</dd></dl>
-    <details style="margin-top:16px"><summary>Source-target ledger (${p.targets.length} groups; not a success rate)</summary>
-      <p class="tiny dim" style="margin-top:10px">${esc(p.grouping)}. Inventory: ${esc(p.inventory)}.</p>
+    <details style="margin-top:16px"><summary>Source passages and corresponding results (${p.targets.length} groups)</summary>
+      <p class="tiny dim" style="margin-top:10px">${esc(p.grouping)}. ${esc(p.inventory)}. The groups count passages and claims of different sizes.</p>
       <div style="overflow-x:auto"><table><thead><tr><th>Source target</th><th>Disposition</th><th>Established / evidence</th><th>Limit</th></tr></thead><tbody>
       ${p.targets.map(t=>`<tr><td><b>${esc(t.id)}</b> ${esc(t.source_claim)}<div class="tiny dim">${esc(t.pages)}</div></td>
         <td>${esc(labels[t.disposition]||t.disposition)}</td><td>${esc(t.established)}
         <div class="tiny mono" style="overflow-wrap:anywhere">${t.evidence.map(n=>proofLink(p.record_key,n)).join('<br>')}</div></td><td>${esc(t.limit)}</td></tr>`).join('')}
       </tbody></table></div></details>
-    <p class="tiny dim" style="margin-top:12px">Retrospective, single-researcher mapping; not independent semantic verification.
+    <p class="tiny dim" style="margin-top:12px">One researcher recorded these correspondences retrospectively.
       <a href="#/comparison">Compare all profiles and limitations</a>.</p></div>`;
 }
 function vComparison(){
@@ -1069,8 +1027,7 @@ function vComparison(){
     <section style="padding-top:24px"><h2>${esc(c.title)}</h2>
     <p style="margin-top:16px;max-width:none">${esc(c.method)}</p>
     <p>For a worked comparison, see <a href="research/ttr-mtt-montague/index.html#books">counting, belief and events in TTR, MTT and Montague</a>.</p>
-    <p style="margin-top:12px">P grades describe the source; F levels describe pipeline progress.
-      These profiles describe what the checked fragment actually establishes. They do not change either grade.</p>
+    <p style="margin-top:12px">The P grade describes the source. The F grade describes the implementation evidence in the survey. Each profile below names the claims examined.</p>
     <div style="overflow-x:auto"><table><thead><tr><th>Source</th><th>Source supplies</th><th>Checked scope</th><th>Examples preserved?</th><th>Encoding robustness</th></tr></thead><tbody>
       ${c.profiles.map(p=>`<tr><td><a href="#/theory/${encodeURIComponent(p.record_key)}">${esc(p.label)}</a>
         <div class="tiny dim">P${esc(p.formality)} · ${esc(p.cohort)}</div></td><td>${esc(p.source_supplies)}</td>
@@ -1095,10 +1052,11 @@ function vTheory(key){
     <h2 style="margin:12px 0 8px;display:flex;align-items:center;gap:14px">
       ${r?`<img src="assets/svg/emblem-${r}.svg" alt="" width="40" height="40">`:''}${esc(nm)}</h2>
     <div class="mono small dim" style="margin-bottom:20px">${esc(shortPath(f.file))}</div>
-    ${(D.proof_sources||{})[key]?`<p style="margin-bottom:20px"><a class="btn ghost" href="${proofURL(key)}">Read the actual Coq source and proofs</a></p>`:''}
-    <p style="font-size:16.5px">${esc(f.summary||'')}</p>
+    ${(D.proof_sources||{})[key]?`<p style="margin-bottom:20px"><a class="btn ghost" href="${proofURL(key)}">Read the Rocq source</a></p>`:''}
+    <p style="font-size:16.5px">${esc(f.description||f.summary||'')}</p>
+    ${f.description&&f.summary?`<details class="tiny" style="margin-top:14px"><summary>Original file assessment</summary><p>${esc(f.summary)}</p></details>`:''}
     ${relatedGreekKe(key)}
-    ${key==='atlas__ttr_model'||key==='atlas__witness_contract'?'<p class="record-guided-link"><a class="textlink" href="#/result/witnesses">Walk through “Witnesses matter”: the question, the counterexample and the real proofs →</a></p>':''}
+    ${key==='atlas__ttr_model'||key==='atlas__witness_contract'?'<p class="record-guided-link"><a class="textlink" href="#/result/witnesses">Walk through “Witnesses matter”: the question, the counterexample and the proofs →</a></p>':''}
 
     ${f.source_gap?`<div class="block gap"><span class="kicker">Recorded source note — not independently confirmed here</span>
       <h3 style="margin:8px 0 8px;border:0;padding:0">${esc(typeof f.source_gap==='object'?f.source_gap.kind||'':'')}</h3>
@@ -1198,7 +1156,7 @@ function vEdges(){
       return `<tr onclick="go('#/edge/${e._key}')" style="cursor:pointer">
       <td><a href="#/edge/${e._key}"><b>${esc(name(e.a))}</b> <span class="dim">↔</span> <b>${esc(name(e.b))}</b></a></td>
       <td class="small">${esc(p?.scope||'No profile recorded')}</td>
-      <td class="mono tiny">${e.bridge_file?esc(e.bridge_file.split('/').pop()):'No Coq bridge yet'}</td>
+      <td class="mono tiny">${e.bridge_file?esc(e.bridge_file.split('/').pop()):'No comparison file listed'}</td>
       <td class="n">${c?c.shared+'/'+c.listed:'—'}</td><td><span class="b q">Unassessed</span></td></tr>`;}).join('')}
     </tbody></table></section></div>`;
 }
@@ -1223,7 +1181,7 @@ function vEdge(key){
     <div class="block"><h3>Named fragment evidence</h3>
       ${p.support.length?p.support.map(s=>`<div style="margin-top:12px"><a class="textlink" href="${proofURL(s.record_key)}">Read supporting Coq file</a>
         <ul class="tick mono tiny">${Object.keys(s.theorems).map(n=>`<li>${proofLink(s.record_key,n)}</li>`).join('')}</ul></div>`).join(''):
-        '<p>No cross-framework Coq theorem is supplied in this profile. No Coq bridge yet.</p>'}
+        '<p>No cross-framework Coq theorem is supplied in this profile. No comparison file listed.</p>'}
       <p class="tiny dim">Links identify existing statements with pinned source hashes and recorded fingerprints.
       Inspect their premises and assumption audits; their existence does not discharge the theory-level obligations below.</p></div>
     <div class="block"><h3>Theory-level comparison obligations</h3>
@@ -1235,7 +1193,7 @@ function vEdge(key){
       These are checklist counts, not theoretical coverage or similarity. One-sided listing does not establish that the other theory cannot express a phenomenon.</p>
     ${e.bridge_file?Object.entries(D.proof_sources||{}).filter(([k,s])=>s.path===shortPath(e.bridge_file)).map(([k,s])=>`<p style="margin-top:16px"><a class="btn ghost" href="${proofURL(k)}">Open listed comparison file: ${esc(s.path)}</a></p>`).join(''):''}
     <div class="block"><h3>Recorded phenomenon evidence</h3>
-      <p class="tiny dim">Prior annotations are retained for traceability, not promoted to verified theoretical relationships.</p>
+      <p class="tiny dim">The original annotations appear below with their grading convention.</p>
       <table><thead><tr><th>Phenomenon</th><th>Recorded evidence</th><th>Prior annotation</th></tr></thead><tbody>
       ${(e.phenomena||[]).map(p=>`<tr>
         <td><b>${esc(p.name)}</b><div class="tiny dim" style="margin-top:5px">listed for ${
@@ -1253,7 +1211,7 @@ function vEdge(key){
       ${old?`<p class="tiny">Historical mean: ${esc(old.similarity??'not available')}; historical checklist Jaccard: ${esc(old.overlap??'not available')}.</p>`:''}
       <p class="tiny">Original grading convention: ${esc(e.grading||'')}</p>
       <p class="small">${esc(e.notes||'')}</p>
-      <p class="tiny">A missing bridge cannot be assumed to yield any future grade; annotations are not validated by compilation.</p></details>
+      </details>
   </section></div>`;
 }
 
@@ -1277,8 +1235,6 @@ function searchWorkList(query){
     ${w.links.map(link=>`<a class="textlink small" href="${esc(link.href)}">${esc(link.label)}</a>`).join(' · ')}</li>`).join('');
   return `<p class="small">${works.length} ${works.length===1?'entry':'entries'}</p><ul>${list}</ul>`;
 }
-const proofKeyByPath=new Map([D.proof_sources,D.research?.sources,D.reader_files].flatMap(group=>
-  Object.entries(group||{}).map(([key,source])=>[source.path,key])));
 function vFiles(){
   const paths=[...proofKeyByPath.keys()].sort();
   return `<div class="wrap"><section><div class="sechead"><h1>Rocq files</h1></div><p>Read and download all ${paths.length} files in this revision.</p>
@@ -1303,18 +1259,12 @@ function vPapers(q){
   const hasFm=D.papers.some(p=>p.formality!==undefined);
   return `<div class="wrap"><div class="crumb"><a href="#/">Atlas</a> / Papers</div>
   <section style="padding-top:24px">
-    <div class="sechead"><h1>Find a paper</h1></div>
+    <div class="sechead"><h1>Find a paper</h1></div><p>The catalogue lists ${totals.catalogue} entries from the survey, Rocq implementations and research studies. Topic and grade filters below apply to the original survey.</p>
     <div class="controls"><input type="search" id="pq" aria-label="Search papers by author, title or topic" placeholder="Search author, title, topic…" value="${esc(query)}" oninput="pFilter()"></div>
     <details class="block"${lvl||fm?' open':''}><summary>Grades and outcomes in the original survey</summary>
     <div class="sechead" style="margin-top:24px"><h2>${D.papers.length} papers surveyed</h2>
-      <span class="note">Two orthogonal axes. <b>Evidence</b> (F0–F5) is how far the paper has traveled
-      through this pipeline — ${totals.formalized} have reached F4/F5. <b>Formality</b> (P0–P5) is how
-      formal the paper is on its own pages, graded once and frozen
-      (the rubric is FORMALITY_RUBRIC.md). The project's question lives in the cross-table:
-      what happens to each formality stratum under a proof assistant.</span></div>
-    <p class="small">F levels describe pipeline evidence, not approval of a paper-level outcome.
-      A survey comparison requires a separate source-specific review. Original file assessments
-      remain available below, including conflicting opinions and coverage cautions.</p>
+      <span class="note">The survey grades each work on formal detail (P0–P5) and implementation evidence (F0–F5). ${totals.formalized} survey entries have grade F4 or F5.</span></div>
+    <p class="small">The grades apply to the surveyed work. Open a linked file to see which definitions and results were implemented.</p>
     <p class="small" style="margin-top:12px">F0–F2 labels currently retain the historical baseline
       pending <a class="textlink" href="#/sources">source-registry migration review</a>.
       Filename candidates are not certified source identities.</p>
@@ -1378,8 +1328,8 @@ function vCheck(){
   return `<div class="wrap"><div class="crumb"><a href="#/">Atlas</a> / Verifier</div>
   <section style="padding-top:24px">
     <div class="sechead"><h2>Check a claim against a theory</h2>
-      <span class="note">You state it in English. A model of your choice drafts the Coq.
-      The compiler decides — every verdict below is coqc's, never the model's.</span></div>
+      <span class="note">Enter an English claim and choose a model to draft a Rocq statement and proof.
+      Rocq checks the submitted code. Compare the formal statement with your English claim.</span></div>
     <div class="grid g2" style="align-items:start">
       <div>
         <span class="kicker">The claim</span>
@@ -1416,11 +1366,7 @@ function vCheck(){
           onchange="localStorage.setItem('atlas_api',this.value);loadModels()"> · rate-limited · model requests are not cached</p>
       </div>
       <div id="ck-out"><span class="kicker">Verdict</span>
-        <p class="tiny dim" style="margin-top:10px">Nothing checked yet. The four buckets:
-        <b>proved</b> (with its assumptions audit), <b>refuted</b> (with the countermodel),
-        <b>needs assumption</b> (named), <b>not statable</b> (with the reason the vocabulary
-        cannot express it). Set <i>Your prediction</i> before running — committing first is
-        the exercise. Warm up on the <a href="#/exhibits">countermodel exhibits</a>.</p></div>
+        <p class="tiny dim" style="margin-top:10px">Results show the model’s classification, any code that compiled, and the assumptions reported for its declarations. A failed draft does not establish that a claim is false or inexpressible. <a href="#/exhibits">See worked countermodels</a>.</p></div>
     </div></section></div>`;
 }
 async function loadModels(attempt=1){
@@ -1434,9 +1380,9 @@ async function loadModels(attempt=1){
       ${esc(m.model||m.deployment)} (${esc(j.provider||m.family)})</option>`).join('');
   }catch(e){
     if(attempt<8 && document.getElementById('ck-model')===sel){
-      sel.innerHTML=`<option value="">waking backend… (try ${attempt}/8)</option>`;
+      sel.innerHTML=`<option value="">contacting checker (attempt ${attempt}/8)</option>`;
       setTimeout(()=>loadModels(attempt+1), 6000*Math.min(attempt,3));
-    }else sel.innerHTML='<option value="">backend offline — check the Backend URL below</option>';
+    }else sel.innerHTML='<option value="">checker unavailable (check the backend URL)</option>';
   }
 }
 async function runCheck(){
@@ -1444,7 +1390,7 @@ async function runCheck(){
   const claim=document.getElementById('ck-claim').value.trim();
   if(!claim){out.innerHTML='<span class="kicker" style="color:var(--rust)">Verdict</span><p class="tiny" style="margin-top:10px">Write the claim first.</p>';return;}
   btn.disabled=true;
-  out.innerHTML='<span class="kicker">Verdict</span><p class="tiny dim" style="margin-top:10px">Drafting and compiling — up to a few minutes for reasoning models…</p>';
+  out.innerHTML='<span class="kicker">Verdict</span><p class="tiny dim" style="margin-top:10px">Drafting and checking the Rocq code…</p>';
   try{
     const backend=window.AtlasWorkspace.endpoint(api());
     const headers=window.AtlasWorkspace.keyHeaders(document.getElementById('ck-key').value);
@@ -1471,19 +1417,19 @@ async function runCheck(){
         sc.total++; if(hit){sc.right++;sc.streak++;}else sc.streak=0;
         localStorage.setItem('atlas_predict',JSON.stringify(sc));
         predHtml=`<p class="tiny" style="margin-top:8px">You predicted <b>${esc(pred.replaceAll('_',' ').toLowerCase())}</b> — ${
-          hit?'<span style="color:var(--accent)">the compiler agrees.</span>'
-             :'<span style="color:var(--rust)">the compiler disagrees. Before rerunning, ask what the countermodel or audit is telling you.</span>'}
+          hit?'<span style="color:var(--accent)">matches the recorded classification.</span>'
+             :'<span style="color:var(--rust)">differs from the recorded classification.</span>'}
           <span class="dim">Record ${sc.right}/${sc.total}${sc.streak>1?' · streak '+sc.streak:''}</span></p>`;
       }else predHtml=`<p class="tiny dim" style="margin-top:8px">You predicted ${esc(pred.replaceAll('_',' ').toLowerCase())}, but no compiler verdict was reached — the prediction is not scored.</p>`;
     }
-    out.innerHTML=`<span class="kicker">Verdict — coqc's, not the model's</span>
+    out.innerHTML=`<span class="kicker">Draft classification and compiler output</span>
       <div style="margin-top:10px"><span class="b ${cls}">${esc(b.replaceAll('_',' ').toLowerCase())}</span>
         <span class="tiny dim"> · ${esc(j.model)} · ${j.rounds} round${j.rounds>1?'s':''}${j.cached?' · cached':''}</span></div>
       ${predHtml}
       ${Object.keys(j.audit||{}).length?`<table style="margin-top:12px"><thead><tr><th>Audited theorem</th><th class="n">Assumptions</th></tr></thead>
         <tbody>${Object.entries(j.audit).map(([k,v])=>`<tr><td class="mono tiny">${esc(k)}</td>
         <td class="n"><span class="b ${v==='closed'?'ok':'q'}">${esc(v)}</span></td></tr>`).join('')}</tbody></table>`:''}
-      ${j.code?`<div style="margin-top:12px"><span class="kicker">The Coq the compiler accepted</span>
+      ${j.code?`<div style="margin-top:12px"><span class="kicker">Submitted Rocq code</span>
         <pre class="mono tiny" style="margin-top:8px;border-left:2px solid var(--n400);padding:10px 14px;overflow:auto;max-height:340px">${esc(j.code)}</pre></div>`:''}
       ${j.notes?`<p class="tiny dim" style="margin-top:10px;max-width:none">${esc(j.notes)}</p>`:''}
       ${(j.turns||[]).some(t=>t.signals&&t.signals.length)?`<p class="tiny dim" style="margin-top:8px">Repair signals along the way:
@@ -1512,8 +1458,7 @@ function exportLatex(){
   const vcol=/^PROVED$/.test(b)?'atlasgreen':/REFUTED/.test(b)?'atlasrust':'black';
   const audit=Object.entries(j.audit||{});
   const signals=(j.turns||[]).flatMap(t=>(t.signals||[]).map(s=>s.kind));
-  const tex=`% Machine-checked verdict — Formalizing Formal Semantics:
-% A Coq-verified Atlas of Semantic Structures
+  const tex=`% Formal Atlas of Semantics: proof-drafting report
 % Exported ${day}. The verdict is coqc's (Coq 8.20.1), never the model's.
 ${signals.length?'% Repair signals during drafting: '+signals.join(', ')+'\n':''}\\documentclass[11pt]{article}
 \\usepackage[T1]{fontenc}
@@ -1532,14 +1477,14 @@ ${signals.length?'% Repair signals during drafting: '+signals.join(', ')+'\n':''
   commentstyle=\\itshape\\color{gray!70!black},stringstyle=\\color{gray!70!black},
   frame=leftline,rulecolor=\\color{gray},framesep=10pt,aboveskip=1em}
 \\begin{document}
-\\section*{Machine-checked verdict}
+\\section*{Proof-drafting result}
 \\noindent\\textbf{Claim.} ${texEsc(c.claim)}
 
 \\medskip\\noindent\\textbf{Theory.} \\texttt{${texEsc(c.theory)}}
 
 \\medskip\\noindent\\textbf{Verdict.} {\\color{${vcol}}\\textbf{${texEsc(b.replaceAll('_',' '))}}}
 --- drafted by \\texttt{${texEsc(j.model||'?')}} in ${j.rounds||1} round${(j.rounds||1)>1?'s':''};
-compiled and audited by Coq~8.20.1. The verdict is the compiler's, not the model's.
+with the compiler output and assumption audit shown when available. The classification refers to the submitted formal statement. Compare it with the English claim.
 ${audit.length?`
 \\subsection*{Assumption audit (\\texttt{Print Assumptions})}
 \\begin{tabular}{@{}ll@{}}\\toprule
@@ -1547,7 +1492,7 @@ Theorem & Assumptions \\\\ \\midrule
 ${audit.map(([k,v])=>`\\texttt{${texEsc(k)}} & ${v==='closed'?'{\\color{atlasgreen}closed}':texEsc(v)} \\\\`).join('\n')}
 \\bottomrule\\end{tabular}
 `:''}${j.code?`
-\\subsection*{The Coq the compiler accepted}
+\\subsection*{Submitted Rocq code}
 \\begin{lstlisting}
 ${j.code.replace(/\\end\{lstlisting\}/g,'')}
 \\end{lstlisting}
@@ -1556,9 +1501,7 @@ ${j.code.replace(/\\end\{lstlisting\}/g,'')}
 ${texEsc(j.notes)}
 `:''}
 \\vfill\\noindent\\rule{\\linewidth}{0.4pt}\\\\
-{\\small Generated by \\emph{Formalizing Formal Semantics: A Coq-verified Atlas of
-Semantic Structures}. Every audited theorem ends in \\texttt{Qed}; \\emph{closed}
-means closed under the global context --- no axioms, no parameters.}
+{\\small Generated by \\emph{Formal Atlas of Semantics}. The audit reports the assumptions used by the named declarations.}
 \\end{document}
 `;
   const a=document.createElement('a');
@@ -1569,9 +1512,9 @@ means closed under the global context --- no axioms, no parameters.}
 
 /* ---- countermodel exhibits: commit before you look ---- */
 const CEX=[
- {key:'inqb-lem',theory:'inquisitive.InqB',page:'atlas__inqb',title:'Excluded middle survives the move to questions',
+ {key:'inqb-lem',theory:'inquisitive.InqB',page:'atlas__inqb',title:'Excluded middle at an information state',
   claim:'Every instance of p ∨ ¬p is valid.',
-  bait:'It is a tautology of classical logic, and InqB’s worlds are classical — so validity should lift.',
+  bait:'Classical valuations settle p at each individual world. InqB also evaluates support at states containing several worlds.',
   verdict:'REFUTED',
   thms:['LEM_fails_2','LEM_not_valid'],file:'atlas/inquisitive/InqB.v',line:2254,
   coq:`Theorem LEM_fails_2 : ~ support V2 ignorant (FOr p (Neg p)).
@@ -1583,10 +1526,10 @@ Qed.
 
 Theorem LEM_not_valid : ~ valid (FOr p (Neg p)).
 Proof. intros H; exact (LEM_fails_2 (H M2 ignorant)). Qed.`,
-  lesson:'InqB validity is support at every information state, and a disjunction is supported only when one disjunct is. The countermodel is minimal: two worlds and total ignorance. The ignorant state settles neither p nor ¬p — which is exactly what makes ?p a question. Truth at each world survives; support-validity does not. (Ciardelli–Roelofsen; the truth-conditional LEM characterisation is T52 in the same file.)'},
- {key:'dpl-d34',theory:'dynamic.DPL',page:'atlas__dpl',title:'Disjunction is idempotent (printed as D34 in the book)',
+  lesson:'At a state containing one p-world and one non-p-world, neither disjunct is supported. Each individual world still settles p. See also the characterization for truth-conditional formulas in the same file.'},
+ {key:'dpl-d34',theory:'dynamic.DPL',page:'atlas__dpl',title:'Idempotence of dynamic disjunction',
   claim:'φ is dynamically equivalent to φ ∨ φ.',
-  bait:'It is the most harmless-looking algebraic law there is — and Groenendijk & Stokhof 1991 print it.',
+  bait:'Groenendijk and Stokhof (1991) give the displayed law as D34. Here equivalence compares input and output assignments.',
   verdict:'REFUTED',
   thms:['d34_refuted','d34_clos'],file:'atlas/dynamic/DPL.v',line:1558,
   coq:`Theorem d34_refuted : exists (M : model Σ_ex) (g h : G M),
@@ -1596,10 +1539,10 @@ Proof.
   exists M_bool, g0, h1; split; [exact ex_px_g0_h1 |].
   intros [E _]; exact (h1_neq_g0 E).
 Qed.`,
-  lesson:'DPL disjunction is externally static: it seals off the bindings made inside it. ∃xPx changes the assignment; ∃xPx ∨ ∃xPx cannot. What the book meant survives as ♦φ ≃ φ ∨ φ (d34_clos, proved just above in the file) — a compiled countermodel settles what an erratum would leave fuzzy.'},
+  lesson:'Dynamic disjunction preserves the input assignment. The existential on its own can change that assignment. The file proves a related law for the externally closed formula, ♦φ ≃ φ ∨ φ (d34_clos).'},
  {key:'rsa-scalar',theory:'probabilistic.RSA',page:'atlas__rsa',title:'“Some” already implicates “not all” for the literal listener',
-  claim:'The literal listener L0, hearing “some”, already prefers the some-but-not-all world.',
-  bait:'The implicature feels baked into the word — surely you don’t need recursion to get it.',
+  claim:'In the scalar example, the literal listener assigns greater probability to some-but-not-all than to all after hearing “some”.',
+  bait:'The example compares a literal listener with one reasoning about a speaker who could also say “all”.',
   verdict:'REFUTED',
   thms:['scalar_L0_fails','scalar_implicature'],file:'atlas/probabilistic/RSA.v',line:1630,
   coq:`(* the literal listener is exactly flat: *)
@@ -1609,10 +1552,10 @@ Proof. vm_compute; reflexivity. Qed.
 (* one pragmatic layer up, the implicature appears: *)
 Theorem scalar_implicature : L1a 1 usome w2 < L1a 1 usome w1.
 Proof. vm_compute; reflexivity. Qed.`,
-  lesson:'The implicature is born at L1, from reasoning about a speaker who could have said “all”. These are not simulation outputs: the posteriors are exact rationals (L1 gives 3/4 vs 1/4) computed inside Coq by vm_compute, so the refutation and the positive result are both compiler-checked arithmetic.'},
- {key:'ptq-seek',theory:'montague.PTQ',page:'atlas__ptq',title:'“Seek” can be treated extensionally',
-  claim:'A transitive verb denotes a relation between individuals, so “seek” is a lift of a first-order relation — and “John seeks a unicorn” commits us to a unicorn.',
-  bait:'It works perfectly for “find”, “kiss”, and every other extensional verb.',
+  lesson:'With the specified prior, costs and rationality parameter, the literal listener assigns 1/2 to each compatible world. The pragmatic listener assigns 3/4 to some-but-not-all and 1/4 to all.'},
+ {key:'ptq-seek',theory:'montague.PTQ',page:'atlas__ptq',title:'Does seeking a unicorn entail that a unicorn exists?',
+  claim:'On the de dicto reading, “John seeks a unicorn” entails that a unicorn exists.',
+  bait:'Lifting an extensional relation makes an existential object require an individual satisfying its noun.',
   verdict:'REFUTED',
   thms:['seek_no_existence','seek_not_liftable'],file:'atlas/montague/PTQ.v',line:191,
   coq:`Theorem seek_no_existence :
@@ -1626,31 +1569,29 @@ Theorem seek_not_liftable :
          (seek0 : Entity -> Entity -> Prop) (john : Entity),
     dedicto Entity (lift Entity seek0) john (d_a Entity unicorn) ->
     exists u, unicorn u.`,
-  lesson:'Montague’s motivating datum as a pair of theorems: there is a model where de dicto seeking is true and no unicorn exists — and any LIFTED verb provably forces existence. So the intensional type for “seek” is not a stylistic choice; treating it as a lift is refuted, axiom-free.'}];
+  lesson:'A model makes de dicto seeking true with no unicorns. Lifting an extensional relation in this construction would entail a unicorn’s existence.'}];
 function vExhibits(){
   const sc=JSON.parse(localStorage.getItem('atlas_predict')||'{"right":0,"total":0}');
   return `<div class="wrap"><div class="crumb"><a href="#/">Atlas</a> / Countermodels</div>
   <section style="padding-top:24px">
     <div class="sechead"><h2>Countermodel exhibits</h2>
-      <span class="note">Four claims the literature (or intuition) tempts you into. Commit to a verdict
-      before opening the answer — that is the whole exercise. Every refutation below is a compiled
-      Coq witness, not prose.${sc.total?` Your verifier prediction record so far: ${sc.right}/${sc.total}.`:''}</span></div>
+      <span class="note">Each example links to a Rocq statement and the model or calculation that settles it in the stated fragment.${sc.total?` Your verifier prediction record so far: ${sc.right}/${sc.total}.`:''}</span></div>
     ${CEX.map(e=>`<article style="border:2px solid var(--ink);margin-top:22px;padding:18px 20px">
       <span class="kicker">${esc(e.theory)}</span>
       <h3 style="margin:8px 0 4px">${esc(e.title)}</h3>
-      <p style="margin-top:6px"><b>The claim.</b> ${esc(e.claim)}</p>
-      <p class="tiny dim" style="margin-top:4px">Why you’d bet on it: ${esc(e.bait)}</p>
+      <p style="margin-top:6px"><b>Claim</b> ${esc(e.claim)}</p>
+      <p class="tiny dim" style="margin-top:4px">Background: ${esc(e.bait)}</p>
       <details style="margin-top:12px">
-        <summary style="cursor:pointer;font-weight:600">Commit first — then open the compiler’s answer</summary>
+        <summary style="cursor:pointer;font-weight:600">Show the result and proof</summary>
         <div style="margin-top:10px"><span class="b bad">${esc(e.verdict.toLowerCase())}</span>
           <span class="tiny dim"> · ${e.thms.map(t=>`<span class="mono">${proofLink(e.page,t)}</span>`).join(', ')}
-          · <a href="${proofURL(e.page)}">Read full Coq proof: ${esc(e.file)}</a></span></div>
+          · <a href="${proofURL(e.page)}">Read the Rocq source: ${esc(e.file)}</a></span></div>
         <p class="tiny dim">Statement excerpt below; the linked source contains the proof script and context.</p>
         <pre class="mono tiny" style="margin-top:10px;border-left:2px solid var(--n400);padding:10px 14px;overflow:auto">${esc(e.coq)}</pre>
         <p class="tiny" style="margin-top:8px;max-width:none">${esc(e.lesson)}</p>
       </details></article>`).join('')}
     <p class="tiny dim" style="margin-top:26px">Now try one of your own: state a claim in the
-      <a href="#/check">Verifier</a>, set <i>Your prediction</i>, and let coqc referee.</p>
+      <a href="#/check">Verifier</a>, set <i>Your prediction</i>, and inspect the submitted proof.</p>
   </section></div>`;
 }
 

@@ -28,7 +28,7 @@ function renderContext(payload) {
 
 const {app, context} = renderContext(data);
 assert(app.innerHTML.includes('What transfers from a source into Coq?'));
-assert(app.innerHTML.includes('not a success rate'));
+assert(app.innerHTML.includes('groups count passages and claims of different sizes'));
 assert(app.innerHTML.includes('not tested'));
 let targets = 0;
 for (const profile of data.claim_comparison.profiles) {

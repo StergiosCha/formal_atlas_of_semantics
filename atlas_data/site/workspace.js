@@ -98,20 +98,20 @@
   function render(source,key) {
     return `<div class="live-workspace">
       <div class="live-heading"><div><a class="live-backlink" href="#/proof/${encodeURIComponent(key)}">← Original proof & audit</a>
-        <h1>${esc(source.path.split('/').pop())} <span>Coq workspace</span></h1></div>
-        <div class="live-heading-actions"><span id="live-badge" class="live-badge">Not connected</span><button id="live-connect" class="live-button">Connect Coq</button>
+        <h1>${esc(source.path.split('/').pop())} <span>Rocq workspace</span></h1></div>
+        <div class="live-heading-actions"><span id="live-badge" class="live-badge">Not connected</span><button id="live-connect" class="live-button">Connect Rocq</button>
         <details class="live-settings" id="live-settings"><summary>Settings & help</summary><div class="live-settings-card">
           <label for="live-api">Checker backend</label><input id="live-api" type="url" value="${esc(defaultBackend())}">
           <p id="live-connection" role="status">Not connected. No code or question has been sent.</p>
           <label for="live-execution">Proof execution</label><select id="live-execution"><option value="persistent">Persistent session when available</option><option value="replay">Fresh isolated replay</option></select>
           <p id="live-session-status">No persistent session. A session starts only when you run a prefix.</p>
-          <button id="live-session-close" class="live-button">End private Coq session</button>
+          <button id="live-session-close" class="live-button">End proof session</button>
           <p>Coq 8.20.1. Persistent steps reuse private language-server state. Full compilation always uses a fresh process. Imports use the precompiled atlas; edited dependents are not rebuilt. Sessions expire after 5 idle minutes or 30 minutes total.</p>
           <p>Check sends this file to the displayed backend. Explain sends your file and question there; only the selection and nearby context go to OpenRouter. Use a backend you trust.</p>
           <dl><dt>Next / previous</dt><dd>Alt + ↓ / ↑</dd><dt>Check to cursor</dt><dd>Ctrl / ⌘ + Enter</dd><dt>Compile file</dt><dd>Ctrl / ⌘ + Shift + Enter</dd><dt>Assistant</dt><dd>Alt + E</dd><dt>Search</dt><dd>Ctrl / ⌘ + F</dd></dl>
           <p>Tab indents. Escape then Tab moves focus out of the editor. <a href="https://github.com/StergiosCha/formal_atlas_of_semantics/pulls" target="_blank" rel="noopener noreferrer">Submit a review patch via pull request.</a> Nothing is submitted automatically.</p>
         </div></details></div></div>
-      <div class="live-toolbar" role="toolbar" aria-label="Coq proof controls">
+      <div class="live-toolbar" role="toolbar" aria-label="Rocq proof controls">
         <button class="live-button" id="live-back" title="Previous command (Alt+Up)">↑ Previous</button>
         <button class="live-button primary" id="live-next" title="Next command (Alt+Down)">↓ Next command</button>
         <button class="live-button" id="live-cursor" title="Check to cursor (Ctrl/Cmd+Enter)">Run to cursor</button>
@@ -120,9 +120,9 @@
         <button class="live-button quiet" id="live-patch">Review patch</button><button class="live-button quiet" id="live-reset">Restore</button>
       </div>
       <div class="live-grid" id="live-grid">
-        <div class="live-editor-pane"><div class="live-filebar"><span>${esc(source.path)}</span><span class="live-private">PRIVATE COPY</span></div>
-          <div id="live-code" aria-label="Editable Coq source"></div>
-          <div class="live-editor-footer"><span id="live-position">Ln 1, Col 1</span><span id="live-progress">Not checked</span><span class="live-legend"><i></i> Coq-accepted prefix</span></div>
+        <div class="live-editor-pane"><div class="live-filebar"><span>${esc(source.path)}</span><span class="live-private">BROWSER COPY</span></div>
+          <div id="live-code" aria-label="Editable Rocq source"></div>
+          <div class="live-editor-footer"><span id="live-position">Ln 1, Col 1</span><span id="live-progress">Not checked</span><span class="live-legend"><i></i> Checked prefix</span></div>
         </div>
         <div id="live-divider" class="live-divider" role="separator" tabindex="0" aria-label="Resize code and proof panels" aria-orientation="vertical" aria-valuemin="35" aria-valuemax="75" aria-valuenow="62"></div>
         <aside class="live-panels"><div class="live-tabs" role="tablist" aria-label="Proof workspace panels">
@@ -131,7 +131,7 @@
           <button id="live-tab-assistant" role="tab" aria-controls="live-panel-assistant" aria-selected="false" tabindex="-1">Assistant <span class="live-ai-tag">AI</span></button>
         </div>
         <div class="live-panel" id="live-panel-goals" role="tabpanel" aria-labelledby="live-tab-goals" tabindex="0">
-          <div id="live-goals"><div class="live-empty"><span class="live-empty-symbol">⊢</span><h2>One command at a time.</h2><p>Connect Coq, then step through the proof. Hypotheses and the current goal appear here.</p><kbd>Alt</kbd> + <kbd>↓</kbd><span> next command</span></div></div>
+          <div id="live-goals"><div class="live-empty"><span class="live-empty-symbol">⊢</span><h2>Proof goals</h2><p>Connect to the checker, then step through the proof. Hypotheses and the current goal appear here.</p><kbd>Alt</kbd> + <kbd>↓</kbd><span> next command</span></div></div>
         </div>
         <div class="live-panel" id="live-panel-diagnostics" role="tabpanel" aria-labelledby="live-tab-diagnostics" tabindex="0" hidden>
           <div class="live-panel-title">Compiler output <button id="live-error-jump" class="live-button" hidden>Jump to error</button></div>
@@ -147,12 +147,12 @@
           <label for="live-question">Question about this code</label><textarea id="live-question" rows="3" placeholder="What does this prove, and which assumptions does it need?"></textarea>
           <button class="live-button primary" id="live-explain">Explain selection</button><p id="live-explain-status" role="status" class="live-note">Optional. No model call yet.</p>
           <pre id="live-explanation" class="live-explanation" aria-live="polite"></pre>
-          <p class="live-note">AI explanation, not a checked proof. Coq does not need or receive your key.</p>
+          <p class="live-note">The model generates this explanation. Rocq proof checking uses no API key.</p>
         </div>
         <div class="live-check-footer"><span id="live-check-status" role="status">Not checked in this session.</span></div>
         </aside>
       </div>
-      <div class="live-bottom"><span id="live-copy-status" role="status">Original source loaded. This session has not checked it.</span><span>Compilation is not a source-fidelity verdict. Admissions or added assumptions may compile.</span></div>
+      <div class="live-bottom"><span id="live-copy-status" role="status">Original source loaded. This session has not checked it.</span><span>A file can compile with admitted statements or additional assumptions.</span></div>
     </div>`;
   }
   function dispose() {
@@ -178,7 +178,7 @@
     function changed() {
       state.generation++;state.processed=0;state.error=null;el('error-jump').hidden=true;progress();
       const code=editor.getValue(),saved=storage.set(draftKey,code);
-      status('copy-status',(code===source.text?'Original source bytes.':'Edited private copy; original audit does not apply.')+(saved?' Saved in this browser.':' Storage unavailable. Download to keep your work.'));
+      status('copy-status',(code===source.text?'Original source bytes.':'Edited copy. The published audit applies to the original file.')+(saved?' Saved in this browser.':' Storage unavailable. Download to keep your work.'));
       status('check-status','Current copy not checked. Previous output belongs to an earlier snapshot.');
       status('progress','Not checked');el('goals').classList.add('is-stale');status('goal-count','');
       if(el('explanation').textContent)status('explain-status','Explanation below concerns an earlier snapshot, not this edit.');
@@ -245,7 +245,7 @@
       const code=editor.getValue(),generation=state.generation;state.busy=true;state.error=null;el('error-jump').hidden=true;
       ['back','next','cursor','file','execution','session-close'].forEach(id=>el(id).disabled=true);progress({from:Math.min(state.processed,cursor),to:cursor});
       const persistent=mode==='prefix'&&state.sessionAvailable&&el('execution').value==='persistent';
-      status('check-status',mode==='file'?'Compiling this copy...':persistent?'Checking in your private Coq session...':'Replaying the selected prefix...');
+      status('check-status',mode==='file'?'Compiling this copy...':persistent?'Checking in your proof session...':'Replaying the selected prefix...');
       try {
         let result,sequence;
         if(persistent) {
@@ -269,7 +269,7 @@
         if(result.mode!==mode||result.checked_characters!==codepoints(code,cursor))throw new Error('Checked range mismatch. No check attributed to this copy.');
         if(result.ok===true) {
           state.processed=cursor;status('progress',mode==='file'?'Full copy compiled':`Accepted through line ${code.slice(0,cursor).split('\n').length}`);
-          status('check-status',mode==='file'?'This copy compiled in Coq 8.20.1. Original audits and source approval do not transfer.':persistent?`Session prefix accepted through line ${code.slice(0,cursor).split('\n').length}. Open goals may remain. Compile separately.`:`Coq accepted the prefix through line ${code.slice(0,cursor).split('\n').length}. Open goals may remain.`);
+          status('check-status',mode==='file'?'This copy compiled with Coq 8.20.1. The published assumption audit applies to the original file.':persistent?`Session prefix accepted through line ${code.slice(0,cursor).split('\n').length}. Open goals may remain. Compile separately.`:`Coq accepted the prefix through line ${code.slice(0,cursor).split('\n').length}. Open goals may remain.`);
           if(persistent){
             el('goals').innerHTML=sessionGoals(result.goals);el('goals').classList.remove('is-stale');
             const g=result.goals,count=(g?.goals?.length??0)+(g?.shelf?.length??0)+(g?.given_up?.length??0)+

@@ -13,10 +13,10 @@ const context=vm.createContext({document:{getElementById:()=>({textContent:JSON.
 const run=s=>vm.runInContext(s,context);
 script.runInContext(context,{timeout:5000});
 assert(html.includes('href="#/research" data-r="research"'));
-assert(app.innerHTML.includes('New: source-first Montague research'));
+assert(app.innerHTML.includes('Montague’s PTQ'));
 const before=run('JSON.stringify([D.files,D.papers,D.edges,D.stats,D.workspace_library_sha256])');
 run("location.hash='#/research';route()");
-assert(app.innerHTML.includes('Montague, from source to proof.'));
+assert(app.innerHTML.includes('Montague’s PTQ'));
 assert(app.innerHTML.includes('Independent semantic review pending'));
 assert(app.innerHTML.includes('Whole-search completeness is unproved'));
 assert(app.innerHTML.includes('Live execution of these new packages is not enabled'));
@@ -51,7 +51,7 @@ run(`location.hash='${greekRoute}';route()`);
 assert.equal(app.innerHTML,greek);
 run("location.hash='#/research/gallin';route()");
 const gallin=app.innerHTML;
-assert(gallin.includes('Gallin: from models to proofs.'));
+assert(gallin.includes('Gallin’s models and proof translation'));
 assert(gallin.includes('not reverse proof equivalence'));
 assert(gallin.includes('R1-R8'));
 assert(gallin.includes('Live execution of this research package is not enabled'));
@@ -74,7 +74,7 @@ for(const feature of [...data.research.features,...data.research.gallin_features
   assert(app.innerHTML.includes('Download .v'));
   assert(app.innerHTML.includes('no global axiom dependencies for this '+(feature.kind==='definition'?'declaration':'theorem')));
   assert(app.innerHTML.includes('Explicit model and theorem premises still apply'));
-  assert(!app.innerHTML.includes('Edit and run in Coq'));
+  assert(!app.innerHTML.includes('Edit and run in Rocq'));
   assert(!app.innerHTML.includes('href="#/theory/research__'));
   if(feature.key.startsWith('research__montague_gallin__')){
     assert(app.innerHTML.includes('href="#/research/gallin">Back to research'));

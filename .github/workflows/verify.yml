@@ -12,6 +12,33 @@ on:
   workflow_call:
 
 jobs:
+  agda:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the three-assistant tutorial in Agda 2.9.0
+        run: |
+          curl -fsSL --retry 3 https://github.com/agda/agda/releases/download/v2.9.0/Agda-v2.9.0-linux.tar.xz -o "$RUNNER_TEMP/agda.tar.xz"
+          echo "a9f9b19dc911b363e97f7f7938ae642d02e814f71d2e1eec5428825f1aede786  $RUNNER_TEMP/agda.tar.xz" | sha256sum --check
+          tar -xJf "$RUNNER_TEMP/agda.tar.xz" -C "$RUNNER_TEMP" agda
+          "$RUNNER_TEMP/agda" --safe --no-libraries -i research/three-assistants research/three-assistants/FirstInference.agda
+          "$RUNNER_TEMP/agda" --safe --no-libraries -i research/greek-double-ke research/greek-double-ke/DoubleAdditive.agda
+
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          leanchecker: "true"
+          leanchecker-args: "FormalAtlas.FirstInference FormalAtlas.Semantics FormalAtlas.Greek.DoubleAdditive FormalAtlas"
+      - name: Check assumptions of the introductory inference and Greek study
+        working-directory: lean
+        run: |
+          lake env lean Audit.lean
+          python3 index_sources.py --check
+
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -37,6 +64,12 @@ jobs:
           # public-tree test below calls git.
           git config --global --add safe.directory "$PWD"
           python3 -m unittest discover -s .github/tests -p 'test_*.py'
+
+      - name: Check the introductory Rocq proof
+        working-directory: research/three-assistants
+        run: |
+          coqc FirstInference.v
+          coqchk -silent FirstInference
 
       - name: Compile the corpus
         run: |

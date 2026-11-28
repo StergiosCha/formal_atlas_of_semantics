@@ -20,7 +20,7 @@ const context = vm.createContext({
 });
 script.runInContext(context, {timeout: 5000});
 const run = s => vm.runInContext(s, context);
-const tracked = require('node:child_process').execFileSync('git', ['ls-files','-z','--','*.v'], {cwd:root,encoding:'utf8'}).split('\0').filter(Boolean).sort();
+const tracked = require('node:child_process').execFileSync('git', ['ls-files','-z','--','*.v','lean/*.lean','*.agda'], {cwd:root,encoding:'utf8'}).split('\0').filter(Boolean).sort();
 const index = run('vFiles()');
 assert.deepEqual(Array.from(run('[...proofKeyByPath.keys()].sort()')), tracked);
 for(const file of tracked){
@@ -31,7 +31,8 @@ for(const file of tracked){
   assert.equal(loaded.text,raw.toString('utf8'),file);
   assert.equal(loaded.sha256,crypto.createHash('sha256').update(raw).digest('hex'),file);
   run('location.hash='+JSON.stringify(href)+';route()');
-  assert(app.innerHTML.includes('Download .v'),file);
+  assert(app.innerHTML.includes('Download '+path.extname(file)),file);
+  if(!file.endsWith('.v')) assert(!app.innerHTML.includes('Full Rocq source'),file);
   assert.equal(app.innerHTML.includes('Edit and run in Rocq'),Object.hasOwn(data.proof_sources,run('proofKeyByPath.get('+JSON.stringify(file)+')')),file);
 }
 const comparison = fs.readFileSync(path.join(__dirname,'research/ttr-mtt-montague/index.html'),'utf8');
@@ -107,7 +108,11 @@ context.URL = {createObjectURL() {return 'blob:test';}, revokeObjectURL() {}};
 context.setTimeout = fn => fn();
 context.document.createElement = () => ({click() {download = this.download;}, remove() {}});
 context.document.body = {appendChild() {}};
-run('downloadCoq()');
+run('downloadProof()');
 assert.equal(blob, context.attack);
 assert.equal(download, 'TTR_Model.v');
+const leanPath = data.greek_double_ke.lean_path;
+run('location.hash='+JSON.stringify('#/file/'+encodeURIComponent(leanPath))+';route();downloadProof()');
+assert.equal(blob, fs.readFileSync(path.join(root,leanPath),'utf8'));
+assert.equal(download, 'DoubleAdditive.lean');
 console.log('All source hashes, proof routes, theorem links, recorded audits, escaping, revision links and .v downloads checked.');

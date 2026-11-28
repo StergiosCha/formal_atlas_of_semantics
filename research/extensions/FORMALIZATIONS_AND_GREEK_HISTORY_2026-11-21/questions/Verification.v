@@ -1,0 +1,40 @@
+From MontaguePTQ Require Import Models Syntax.
+Require Import KQ1_Karttunen_spec KQ1_Proofs KQ1_Instances.
+Print FunExt.
+Print BooleanTruth.
+Print frame.
+Print model.
+Print translation_preservation_statement.
+Print polar_normalization_statement.
+Print shared_bridge_statement.
+Check reflection_requires_classical_truth.
+Check karttunen_translation_preservation.
+Print Assumptions karttunen_translation_preservation.
+Check karttunen_polar_normalization.
+Print Assumptions karttunen_polar_normalization.
+Check karttunen_shared_bridge.
+Print Assumptions karttunen_shared_bridge.
+Check karttunen_bridge_generic.
+Print Assumptions karttunen_bridge_generic.
+Check uniquely_answered_polar.
+Print Assumptions uniquely_answered_polar.
+Check translated_alternative_images.
+Print Assumptions translated_alternative_images.
+Check FourWorldIL.distinct_whole_intensions.
+Print Assumptions FourWorldIL.distinct_whole_intensions.
+Check FourWorldIL.neither_alternative_none.
+Print Assumptions FourWorldIL.neither_alternative_none.
+Check FourWorldIL.smokes_only_alternative.
+Print Assumptions FourWorldIL.smokes_only_alternative.
+Check FourWorldIL.drinks_only_alternative.
+Print Assumptions FourWorldIL.drinks_only_alternative.
+Check FourWorldIL.both_alternative_exactly_two.
+Print Assumptions FourWorldIL.both_alternative_exactly_two.
+Check FourWorldIL.neither_polar_negative.
+Print Assumptions FourWorldIL.neither_polar_negative.
+Check FourWorldIL.translated_readings_separate.
+Print Assumptions FourWorldIL.translated_readings_separate.
+Check FourWorldIL.positive_polar_world.
+Print Assumptions FourWorldIL.positive_polar_world.
+Check FourWorldIL.polar_exact_all_four.
+Print Assumptions FourWorldIL.polar_exact_all_four.

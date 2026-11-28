@@ -68,7 +68,9 @@ for (const p of data.papers) {
 // A new standalone Rocq study must have a discoverable source before it is deployed.
 const researchDir = path.resolve(__dirname, '../../research');
 const studyLinks = {
+  'extensions': '#/extensions/castoriadis',
   'greek-double-ke': '#/research/greek-double-ke',
+  'three-assistants': 'research/three-assistants/index.html#witness',
   'ttr-mtt-montague': 'research/ttr-mtt-montague/index.html#sources',
   'ttr-set-types': '#/proof/ttr_mtt__TTR_types',
 };
@@ -87,6 +89,9 @@ for (const work of data.paper_index) {
   for (const {href} of work.links) {
     if (href.startsWith('#/proof/')) assert(data.proof_sources[href.slice(8)], href);
     if (href.startsWith('#/research-proof/')) assert(data.research.sources[href.slice(17)], href);
+    if (href === 'https://arxiv.org/abs/2611.19509') continue;
+    if (href.startsWith('#/extensions/')) assert(data.extension_studies.some(s=>'#/extensions/'+s.id===href));
+    if (href.startsWith('#/edition/')) assert(data.source_editions.some(e=>'#/edition/'+e.sha256===href));
     if (!href.startsWith('#')) {
       const [filename, anchor] = href.split('#');
       const page = fs.readFileSync(path.join(__dirname, filename), 'utf8');

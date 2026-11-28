@@ -1,0 +1,3 @@
+import FormalAtlas.Semantics
+import FormalAtlas.Greek.DoubleAdditive
+import FormalAtlas.FirstInference

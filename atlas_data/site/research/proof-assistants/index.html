@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Proof assistants, mathematical vernacular and linguistic semantics</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+</head>
+<body>
+<p><a href="../../index.html#/reading">Formal Atlas of Semantics</a></p>
+<h1 id="proof-assistants-mathematical-vernacular-and-linguistic-semantics">Proof assistants, mathematical vernacular and linguistic semantics</h1>
+<p>The Formal Atlas of Semantics grew out of a research programme developed by Stergios Chatzikyriakidis and Zhaohui Luo. Their 2014 work used Coq to test which natural-language inferences follow from a semantic analysis. In 2016 they proposed using proof assistants more broadly to study linguistic semantics across frameworks. Their 2020 book, <em>Formal Semantics in Modern Type Theories</em>, brought together the linguistic analyses and the Rocq implementations that readers could use to examine them. Chatzikyriakidis subsequently developed the original Atlas. <a href="https://doi.org/10.1007/s10849-014-9208-x">Natural Language Inference in Coq (2014)</a> · <a href="https://doi.org/10.1007/978-3-662-53826-5_6">Proof Assistants for Natural Language Semantics (2016)</a> · <a href="https://doi.org/10.1002/9781119489252">Formal Semantics in Modern Type Theories (2020)</a></p>
+<h2 id="from-a-mathematical-book-to-a-machine-checked-proof">From a mathematical book to a machine-checked proof</h2>
+<p>In the late 1960s N. G. de Bruijn began Automath in Eindhoven. An author could introduce objects in a context, state a proposition depending on them, and supply a construction whose type the computer checked. The scale of the undertaking became clear when L. S. van Benthem Jutting formalised Landau’s <em>Grundlagen der Analysis</em>. A reader of Landau can carry a hypothesis through several sentences without seeing it repeated. The formaliser has to determine the context in which each step is licensed. That problem survives any improvement in the speed of proof search. <a href="https://doi.org/10.1007/978-3-642-81955-1_11">De Bruijn, <em>AUTOMATH, a Language for Mathematics</em></a> · <a href="https://automath.win.tue.nl/">Eindhoven Automath archive</a></p>
+<p>The LCF project developed a different answer to a question about trust. A small collection of inference operations produces values of a protected theorem type. Users can write programs, including tactics, that combine these operations. A tactic can fail, but a new tactic need not become a new axiom of the logic. Mike Gordon carried this approach into HOL in the 1980s, initially to reason about hardware. HOL and later members of the family, including HOL Light, provide classical higher-order logic with quantification over predicates and functions. One can see its attraction for Montague semantics by writing the denotation of <em>every</em> as a function taking two predicates, and necessity as a function taking a world-indexed proposition. A semanticist can vary the accessibility relation while keeping the modal clause fixed. This is an illustrative encoding, distinct from Gordon’s original applications. <a href="https://doi.org/10.7551/mitpress/5641.003.0012">Gordon, <em>From LCF to HOL</em></a> · <a href="https://www.cl.cam.ac.uk/~jrh13/hol-light/">Harrison, HOL Light</a></p>
+<p>Thierry Coquand and Gérard Huet began the system now called Rocq in 1984 with an implementation of the Calculus of Constructions. Later work on inductive definitions made it possible to define a syntax by its constructors, write an interpretation by recursion, and prove a property by induction on syntax. For linguistics, this gives a choice about what a claim ranges over. Representing a sentence directly by its truth conditions supports a proof of an entailment. Giving the grammar an inductive type of derivations also lets us ask whether a translation preserves interpretation for every derivation generated by those rules. The Atlas uses both techniques. <a href="https://rocq-prover.org/about">Rocq project history</a> · <a href="https://doi.org/10.1016/0890-5401(88)90005-3">Coquand and Huet, 1988</a> · <a href="../../index.html#/research">Atlas PTQ reconstruction</a></p>
+<h2 id="mathematical-vernacular">Mathematical vernacular</h2>
+<p>Mathematical vernacular is the language in which mathematicians introduce objects, abbreviate constructions and address a reader. Consider “Let G be a group. Take x in G. Its inverse also belongs to G.” The second sentence uses the underlying carrier of the group. The third refers back to x and uses the inverse operation of the same group. A formalisation must recover both dependencies. The passage can be perfectly intelligible even though its author has omitted the carrier projection, the group argument of inversion, and the type of the variable. De Bruijn studied how much of such usage could be accounted for in a language of mathematics with typed sets. <a href="https://doi.org/10.1016/S0049-237X(08)70231-3">De Bruijn, <em>The Mathematical Vernacular, a Language for Mathematics with Typed Sets</em></a></p>
+<p>Zhaohui Luo and Paul Callaghan asked when a mathematical expression is <em>conceptually well-formed</em>. Their account assigns expressions to conceptual categories, uses type checking to test combinations, and uses coercive subtyping to explain conventional abbreviations. The passage from a group to its carrier in the example above illustrates the design question. Which conversion is licensed here, and could a second available conversion give the expression a different interpretation? Their LACL paper outlines how to implement this approach to Mathematical Vernacular. Ranta investigated the informal language of mathematics in type theory as well. Another line of work, MathLang, studied how a mathematical text could acquire checkable annotations in stages. <a href="https://doi.org/10.1007/3-540-48975-4_12">Luo and Callaghan, LACL 1997, proceedings 1999</a> · <a href="https://doi.org/10.1007/3-540-58085-9_84">Ranta, <em>Type Theory and the Informal Language of Mathematics</em></a> · <a href="https://doi.org/10.1016/j.entcs.2008.03.063">Kamareddine and Wells, <em>Computerizing Mathematical Text with MathLang</em></a></p>
+<p>The ERC project <strong>MALINCA</strong>, <em>Mathematicae Lingua Franca: Bridging the Linguistic Gap Between the Mathematician and the Machine</em>, takes extended mathematical discourse as its object. Its Godement challenge asks for the formalisation of real mathematical vernacular in a high-level representation. The project combines research on mathematical and linguistic foundations with work on that text and on NLP tools for formalisation. Consider what happens when a writer moves from “fix an arbitrary x” to “choose some y depending on x” and later says “this choice”. Even if each sentence has an acceptable local translation, a proof can go wrong by treating y as independent of x. Tracking such dependencies is a problem that mathematical vernacular shares with semantic work on quantification and anaphora. The project record describes a research programme running from March 2025 to February 2031. <a href="https://cordis.europa.eu/project/id/101167526">MALINCA, European Commission project 101167526</a></p>
+<h2 id="ranta-alf-and-the-language-of-proof">Ranta, ALF and the language of proof</h2>
+<p>In <em>Type-Theoretical Grammar</em>, Aarne Ranta used ALF to study the relation between an English sentence and its possible analyses. Ranta gives ALF two different analyses and asks it to compute their English realisation. Both give <em>every man loves some woman</em>. In one reading the choice of woman can depend on the man. In the other there is a particular woman whom every man loves. A model with two men who each love a different woman, and no other pairs of lovers, satisfies only the first reading. The computation explains how the readings can sound alike. The model explains why a semanticist needs to keep both analyses. <a href="https://doi.org/10.1093/oso/9780198538578.001.0001">Ranta, 1994, §9.6, pp. 191–192 and appendix, pp. 203–210</a></p>
+<p>ALF was a proof editor for Martin-Löf type theory developed at Chalmers. In chapter 9 of his 1994 book, Ranta used it to implement <em>sugaring</em>. A typed analysis is mapped to functional phrase structure and then to an English realisation. More precisely, the ALF session on p. 192 produces a normal form representing the list of words. Ranta supplies its ordinary printed form. This lets the reader inspect exactly where information about scope disappears. It also explains a difference between the two directions of the grammar. Generating one string from each of two analyses leaves a parser with two possible analyses to recover. On p. 180 Ranta reports that the ALF parser was unfinished and refers to separate parsing work in Prolog. <a href="https://doi.org/10.1093/oso/9780198538578.001.0001">Ranta, <em>Type-Theoretical Grammar</em>, ch. 9 and “Sugaring in ALF”</a> · <a href="https://doi.org/10.1007/3-540-58085-9_78">Magnusson and Nordström, <em>The ALF Proof Editor and Its Proof Engine</em></a></p>
+<p>There is a useful historical detail in the names of the systems. The implementation printed in Ranta’s book is in <strong>ALF</strong>. Thomas Hallgren and Ranta’s 2000 paper describes the later editor <strong>Alfa</strong>, extended with natural-language input and output through Grammatical Framework (GF). A partially constructed proof could already be displayed as a text, with a hole corresponding to a missing part of the proof. The same formal object could be presented in English, French or Swedish. Ranta and Robin Cooper subsequently explored the connection between dialogue systems and proof editors. Ranta’s recent Informath work returns to the reverse direction, using a formal representation to produce mathematical prose in several languages. <a href="https://doi.org/10.1007/3-540-44404-1_6">Hallgren and Ranta, 2000</a> · <a href="https://doi.org/10.1023/B:JLLI.0000024736.34644.48">Ranta and Cooper, 2004</a> · <a href="https://arxiv.org/abs/2606.16893">Ranta, <em>Symbolic Informalization</em>, 2026</a></p>
+<h2 id="lego-plastic-and-lexical-semantics">LEGO, Plastic and lexical semantics</h2>
+<p>LEGO, implemented by Robert Pollack and documented with Luo, supported several related logical frameworks and type theories. Plastic, described by Callaghan and Luo in 2001, implemented a logical framework with coercive subtyping and universes. This matters to lexical semantics. In “The book is heavy but informative”, <em>heavy</em> selects a physical object and <em>informative</em> selects informational content. Which types and projections allow the same noun phrase to satisfy both selections? Tao Xue and Luo implemented dot-types in Plastic, making the formation of complex types and the availability of their coercions explicit. This is an early instance of using a proof assistant to investigate the machinery of a lexical analysis. <a href="https://www.lfcs.inf.ed.ac.uk/reports/92/ECS-LFCS-92-211/">Luo and Pollack, <em>LEGO Proof Development System</em></a> · <a href="https://doi.org/10.1023/A:1010648911114">Callaghan and Luo, 2001</a> · <a href="https://doi.org/10.1007/978-3-642-31262-5_17">Xue and Luo, <em>Dot-types and Their Implementation</em>, 2012</a></p>
+<h2 id="chatzikyriakidis-and-luos-programme-for-linguistic-semantics">Chatzikyriakidis and Luo’s programme for linguistic semantics</h2>
+<p>In their work on coordination, presented at CSLP in 2012, Chatzikyriakidis and Luo used vectors whose type records their length to analyse collective predication. The length matters for <em>meet</em>. Coordinating two individual names supplies a group large enough to meet, while applying the predicate separately to each name would lose the collective reading. The paper includes code in its appendix. This analysis fed directly into their treatment of inference. <a href="https://doi.org/10.1007/978-3-642-41578-4_3">Chatzikyriakidis and Luo, CSLP 2012, revised proceedings 2013, §3.3 and Appendix A.2</a></p>
+<p>In <em>Natural Language Inference in Coq</em> (2014), Chatzikyriakidis and Luo treated FraCaS inferences in modern type-theoretical semantics. One example asks whether Jones signed the contract given that Smith, Jones and Anderson signed it (§4.2, example 34). The interpretation needs a condition that distributes the relevant predication over the coordinated individuals. Replacing <em>signed the contract</em> with <em>met</em> makes apparent why unrestricted distribution would give the wrong semantics for collective predicates. The paper treats collective predication separately in §4.8. The inputs to its inference experiments had already received semantic analyses. This makes it possible to locate the work done by the lexical assumptions, the type system and the proof. <a href="https://doi.org/10.1007/s10849-014-9208-x">Chatzikyriakidis and Luo, 2014, §§4.2 and 4.8</a></p>
+<p>Chatzikyriakidis and Luo’s 2016 paper broadened the proposal. It included small semantic grammars for the Montagovian Generative Lexicon, Type Theory with Records and neo-Davidsonian semantics, alongside work in MTT. The question was whether implementing an analysis could help a semanticist investigate its predictions and experiment with alternatives. <a href="https://doi.org/10.1007/978-3-662-53826-5_6">Chatzikyriakidis and Luo, 2016</a></p>
+<p>Their 2020 book develops these questions through adjectival modification, events, copredication and individuation. Consider what it takes for someone to have picked up and mastered three books. Three physical copies of the same work can be distinct for the purposes of picking them up. Counting what was mastered also brings in the identity of the informational works. Chapter 5 asks which criterion supplies the numeral’s distinctness conditions. Section 6.3.2 and the companion Rocq code let readers inspect the different interpretations. The authors’ companion repository contains eight Rocq files, including code for adjective classes, event adverbs and book counting. <a href="https://doi.org/10.1002/9781119489252">Chatzikyriakidis and Luo, 2020, chs. 5–6</a> · <a href="https://github.com/StergiosCha/MTT-semantics_book/tree/126a573fdb1a2b687b1f64bf029b7fa2493bd32b">Authors’ companion code</a> · <a href="../../index.html#/file/ttr_mtt%2FBook_Individuation.v">Individuation in the Atlas reader</a></p>
+<h2 id="from-grammatical-analyses-to-fracas-inferences">From grammatical analyses to FraCaS inferences</h2>
+<p>Work on NLI also brought grammars back into the pipeline. Koji Mineshima, Pascual Martínez-Gómez, Yusuke Miyao and Daisuke Bekki constructed higher-order meanings from CCG derivations and used Coq for inference. Jean-Philippe Bernardy and Chatzikyriakidis connected GF analyses of FraCaS items to Coq. A well-typed derivation can thus be traced from a selected syntactic analysis to an inference. Evaluating the linguistic system requires checking which analysis was selected and which lexical assumptions licensed the conclusion. <a href="https://aclanthology.org/D15-1244/">Mineshima et al., 2015</a> · <a href="https://aclanthology.org/W17-6801/">Bernardy and Chatzikyriakidis, 2017</a></p>
+<h2 id="teaching-coq-for-natural-language-semantics">Teaching Coq for natural-language semantics</h2>
+<p>At ESSLLI 2014 in Tübingen, Stergios Chatzikyriakidis and Zhaohui Luo taught <em>Formal Semantics in Modern Type Theories: Theory and Implementation</em>. The course plan assigns lectures III and IV to Chatzikyriakidis. In the first he introduced the proof assistant and the implementation of MTT semantics. In the second he used Coq for natural-language inference. Luo taught lectures I, II and V. <a href="https://www.cs.rhul.ac.uk/home/zhaohui/ESSLLI14slides.pdf#page=6">Course plan, slide 6</a> · <a href="https://www.cs.rhul.ac.uk/home/zhaohui/ESSLLI14slides.pdf#page=72">Start of the Coq lectures, slide 72</a></p>
+<p>On 22–24 November 2017, Chatzikyriakidis taught the three-day invited tutorial <em>Coq for Natural Language Semantics</em> at the Centre for Advanced Study at the Norwegian Academy of Science and Letters in Oslo. CAS lists the hands-on tutorial under its project <em>SynSem: From Form to Meaning</em>. Participants began with Coq, applied it to constructive and other approaches to linguistic semantics on the second day, and studied FraCoq and inference on FraCaS examples on the third. The course repository preserves all three slide decks, the example programs and the exercises. <a href="https://cas-nor.no/events/tutorial-coq-natural-language-semantics">CAS event programme</a> · <a href="https://github.com/StergiosCha/CoqNL/tree/cb1c929ac45d4b447de66b6a8bc90d5da06c6c9c">Original teaching materials</a></p>
+<p>At NASSLLI 2018 at Carnegie Mellon University, Chatzikyriakidis gave <em>Formal Semantics in MTTs: Playing Around with the Coq Proof Assistant</em> on 29 June. The workshop programme lists it as a 30-minute session on the fifth day, separately from his opening-day introduction to MTT semantics. <a href="https://www.cmu.edu/nasslli2018/courses/index.html#natlangsem">Carnegie Mellon workshop programme</a></p>
+<p>In August 2019, Chatzikyriakidis and Luo taught <em>From Montague Semantics to Modern Type Theories: A Meaningful Comparison</em> at ESSLLI in Riga. The copredication lecture asked what follows when John picks up and masters three books. Students could see how the choice of an identity criterion enters the Coq formulation of the counting inferences. That autumn Chatzikyriakidis taught the doctoral course <em>Constructive Type Theories and Natural Language Semantics</em> at the University of Gothenburg. His fifth lecture, dated 19 November, covered the calculus underlying Coq, proof tactics and worked examples. <a href="https://www.cs.rhul.ac.uk/home/zhaohui/ESSLLI19proposal.pdf">Chatzikyriakidis and Luo’s Riga course outline</a> · <a href="https://stergioschatzikyriakidis.org/cv_cha.pdf#page=18">Chatzikyriakidis’s teaching record, p. 18</a></p>
+<h2 id="why-rocq-why-agda-why-lean">Why Rocq, why Agda, why Lean?</h2>
+<p><strong>Rocq gives the Atlas continuity with the semantic analyses from which it grew.</strong> A researcher can inspect the MTT encodings, change a lexical condition, use tactics to reconstruct the inference, and query the assumptions of the resulting theorem. For example, in the Greek study, try to derive “John too and George too praised Mary” from “John and George each praised Mary”. The proof needs a witness for each occurrence of <em>too</em>. Distinctness and mutual availability let each man witness the other occurrence. An empty set of candidates for John blocks the inference. A finite countermodel records precisely where the proof fails. <a href="../../index.html#/research/greek-double-ke">Greek study and source passages</a> · <a href="../../index.html#/file/research%2Fgreek-double-ke%2FDoubleAdditive.v">Rocq development</a></p>
+<p><strong>Agda is a natural choice when the shape of the evidence is central to the analysis.</strong> The Chalmers tradition continued from ALF through Catarina Coquand’s implementation of Agda 1 and Ulf Norell’s work on Agda 2, documented in his 2007 thesis. Its dependent functions, indexed datatypes and interactive holes let the formaliser inspect the type required at each step. Suppose a discourse referent is given as a pair consisting of a donkey and evidence that Pedro owns it. Projecting the first component supplies a referent for <em>it</em>. A later argument may need the second component too. Writing that argument as a dependent function makes the difference visible at its use site. For a published linguistic use, Colin Zwanziger’s 2019 study checks intensional analyses in <strong>Agda-flat</strong>, a modal variant with resources for dependently typed Montague semantics. The distinction matters when reproducing the examples. <a href="https://wiki.portal.chalmers.se/agda/pmwiki.php?n=Main.History">Agda project history</a> · <a href="https://www.cse.chalmers.se/~ulfn/papers/thesis.pdf">Norell, 2007</a> · <a href="https://agda.readthedocs.io/en/latest/getting-started/what-is-agda.html">Agda language documentation</a> · <a href="https://aclanthology.org/W19-5704/">Zwanziger, 2019</a></p>
+<p><strong>Lean gives the Atlas a second implementation that researchers can import into their own Lean projects.</strong> Lean was initiated by Leonardo de Moura in 2013. Lean 4 combines dependent type theory, a programming language and programmable tactics. Lake lets a project pin the toolchain and build the same modules locally or in CI. The mathematical library mathlib offers additional materials for developments that need them. There is also a direct linguistic reason to work in Lean. The independent linglib project already contains formal linguistic analyses, including work on Montague and Gallin. Expressing an Atlas result in Lean makes it possible to import developments into one environment and state precisely how their representations are related. Each such comparison still needs its own map and preservation proof. <a href="https://doi.org/10.1007/978-3-030-79876-5_37">de Moura and Ullrich, <em>The Lean 4 Theorem Prover and Programming Language</em></a> · <a href="https://doi.org/10.1145/3372885.3373824">The mathlib Community, 2020</a> · <a href="https://github.com/linglib-community/linglib/tree/cf18aecfe1518779e833f3e2d397c9d76b4d387e">linglib at the inspected revision</a></p>
+<p>A small design decision illustrates what a comparison of assistants can uncover. Suppose an analysis represents a referent as a person together with evidence of a claim about that person. In Lean, two proofs of the same proposition in <code>Prop</code> are definitionally equal. If the analysis distinguishes a signed declaration from an eyewitness account, it can put the two kinds of evidence in a datatype in <code>Type</code> and carry that datum with the person. Rocq can likewise retain evidence in a dependent pair in <code>Type</code>, and Agda can use a dependent pair whose second component belongs to an ordinary <code>Set</code> family. In all three systems the formaliser must decide which differences a later operation can observe. Projecting just the person erases the distinction in every implementation. <a href="https://lean-lang.org/doc/reference/latest/The-Type-System/Propositions/">Lean reference, propositions</a> · <a href="https://agda.readthedocs.io/en/latest/getting-started/what-is-agda.html">Agda documentation, dependent types</a> · <a href="../../index.html#/file/atlas%2Fttr%2FWitness_Contract.v">Atlas witness comparison</a></p>
+<p>The first Atlas Lean study keeps the Greek predicate, world, candidate sets and two named associates explicit. Both implementations prove the forward entailment with arbitrary candidate sets. Both prove the converse under the same sufficient hypotheses and exhibit the restricted-context countermodel. There is a further linguistic distinction worth testing in either assistant. Two individuals can satisfy a predicate while contributing the very same proposition. Counting a different individual then succeeds where demanding a different proposition fails. A proof in each system lets a reader inspect how each encoding represents identity of individuals and equality of world-indexed meanings. A translation between the two proof objects would be a further result. <a href="../../index.html#/file/lean%2FFormalAtlas%2FGreek%2FDoubleAdditive.lean">Lean study</a> · <a href="../../index.html#/file/research%2Fgreek-double-ke%2FDoubleAdditive.v">Rocq study</a> · <a href="../../index.html#/file/lean%2FAudit.lean">Lean axiom checks</a></p>
+</body>
+</html>

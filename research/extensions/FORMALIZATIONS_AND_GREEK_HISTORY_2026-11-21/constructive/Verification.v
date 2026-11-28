@@ -1,0 +1,15 @@
+Require Attitudes_Proofs Piwek_Proofs Donkey_Relative.
+Print Assumptions Attitudes_Proofs.consequence_in_a_context.
+Print Assumptions Attitudes_Proofs.collection_induced_by_context.
+Print Assumptions Attitudes_Proofs.substitute_subject.
+Print Assumptions Attitudes_Proofs.substitute_object.
+Print Assumptions Attitudes_Proofs.collect_equivalents_with_propext.
+Print Attitudes_Oedipus_spec.equivalence_under_propext_statement.
+Print Assumptions Attitudes_Proofs.factorization_respects_identified_contents.
+Print Assumptions Attitudes_Proofs.extensional_report_factors.
+Print Assumptions Piwek_Proofs.projection_returns_the_room.
+Print Assumptions Piwek_Proofs.completing_this_lamp_requires_its_chandelier_evidence.
+Print Assumptions Piwek_Proofs.TwoLamps.two_licensed_completions.
+Print Assumptions Donkey_Relative.relative_and_conditional.
+Print Assumptions Donkey_Relative.relative_strong_reading.
+Print Assumptions Donkey_Relative.TwoDonkeys.forgetting_the_donkey_loses_the_pronoun.

@@ -1,0 +1,15 @@
+Require Import ACG_Unicorn_proofs DeGroote_Discourse_proofs.
+Require Import ACG_Unicorn_spec DeGroote_Discourse_spec.
+Check unicorn_reading_equations.
+Print Assumptions unicorn_reading_equations.
+Check unicorn_surface_reflection_fails.
+Print Assumptions unicorn_surface_reflection_fails.
+Check relational_composition_preserved.
+Print Assumptions relational_composition_preserved.
+Check atlas_continuation_preserved.
+Print Assumptions atlas_continuation_preserved.
+Print ACG_Unicorn.reading_equations_statement.
+Print ACG_Unicorn.surface_reflection_fails_statement.
+Print DeGroote_Discourse.composition_statement.
+Print DeGroote_Discourse.atlas_observation_statement.
+Print DeGroote_Discourse.respects_values.

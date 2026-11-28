@@ -77,6 +77,7 @@ def build_paper_index(data, root):
         if key == "chatzikyriakidis-spathas-2015-ke":
             add(source["citation"], "Study and proofs", "#/research/greek-double-ke",
                 aliases=("AMGL36 double ke ke…ke καί καί",))
+            add(source["citation"], "Tutorial in Rocq, Lean and Agda", "research/three-assistants/index.html#witness")
             add(source["citation"], "DoubleAdditive.v", "#/file/" + quote("research/greek-double-ke/DoubleAdditive.v", safe=""))
         if key == "cooper-2023":
             add(source["citation"], "Set types in Rocq", "#/proof/ttr_mtt__TTR_types")
@@ -118,4 +119,19 @@ def build_paper_index(data, root):
         for path in paper.get("coq_present", []):
             add(paper["citation"], Path(path).name, "#/proof/" + proof_keys[path], identity=key)
 
+    by_citation = {entry["citation"]: key for key, entry in works.items()}
+    for study in data.get("extension_studies", []):
+        for citation in study["works"]:
+            key = by_citation.get(citation, citation)
+            work = add(citation, study["title"], "#/extensions/" + study["id"], identity=key)
+            if citation == "Ranta, A. (1995). Type-Theoretical Grammar. OUP.":
+                if citation not in work["aliases"]:
+                    work["aliases"].append(citation)
+                work["citation"] = "Aarne Ranta (1994), Type-Theoretical Grammar"
+    for edition in data.get("source_editions", []):
+        citation = edition["citation"]
+        add(citation, "Source edition", "#/edition/" + edition["sha256"],
+            identity=by_citation.get(citation, citation))
+    add("Stergios Chatzikyriakidis and Aarne Talman, Formalizing Formal Semantics: The Formal Atlas",
+        "System report on arXiv", "https://arxiv.org/abs/2611.19509")
     return sorted(works.values(), key=lambda work: work["citation"].casefold())

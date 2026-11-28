@@ -1,0 +1,117 @@
+[
+  {
+    "citation": "Dea Bankova, Bob Coecke, Martha Lewis and Dan Marsden, Graded Entailment for Compositional Distributional Semantics (preprint)",
+    "collection": "categorical",
+    "sha256": "b0322e20b66cb1a3ff9172bd90e295de18fe2d0533f01729886c0f9bb05a256f"
+  },
+  {
+    "citation": "Dea Bankova, Bob Coecke, Martha Lewis and Dan Marsden, Graded Hyponymy for Compositional Distributional Semantics",
+    "collection": "categorical",
+    "sha256": "46eab6e323e18fde2553835593b66b71d3071f287740de42483aec41dddd09e3"
+  },
+  {
+    "citation": "Dimitri Kartsaklis and Mehrnoosh Sadrzadeh, Prior Disambiguation of Word Tensors for Constructing Sentence Vectors",
+    "collection": "categorical",
+    "sha256": "4637b1b013515da961ca894be866309eead599f06f37bdb10b4448d6a62180e0"
+  },
+  {
+    "citation": "Mehrnoosh Sadrzadeh, Stephen Clark and Bob Coecke, The Frobenius Anatomy of Word Meanings II: Possessive Relative Pronouns",
+    "collection": "categorical",
+    "sha256": "3669d8d1bb17a27ff26f99aa87f95de9bbc798828d76fc0ab498c6416f16874b"
+  },
+  {
+    "citation": "Mehrnoosh Sadrzadeh, Dimitri Kartsaklis and Esma Balkır, Sentence Entailment in Compositional Distributional Semantics",
+    "collection": "categorical",
+    "sha256": "dd31fb5d4730de088d44a53c797cac9e8a95940600b847c324c015abb69028e3"
+  },
+  {
+    "citation": "Giovanni de Felice, Alexis Toumi and Bob Coecke, DisCoPy: Monoidal Categories in Python",
+    "collection": "categorical",
+    "sha256": "f2a466638b13723d54651091f506ada9e0f3e23cb554b3427f06ec28c32299b8"
+  },
+  {
+    "citation": "Paul Dekker, A Guide to Dynamic Semantics",
+    "collection": "dynamic",
+    "sha256": "7862caeb0f0120d6f73739297da55874d905451b247de45f17c429dcd4ecbea1"
+  },
+  {
+    "citation": "Jeroen Groenendijk and Martin Stokhof, Dynamic Montague Grammar",
+    "collection": "dynamic",
+    "sha256": "5e3cd9bc5c5715919429ca406879086a8bd9d72cc1cdbdfb344920e0923916cd"
+  },
+  {
+    "citation": "Daisuke Bekki and Ai Kawazoe, Implementing Variable Vectors in a CCG Parser",
+    "collection": "foundations",
+    "sha256": "58251ee8c13f1a2b657dda4f41bcd1dcbc5a1adc09245a895a8ece1d6fd6db5d"
+  },
+  {
+    "citation": "Anastasia Giannakidou and Alda Mari, Modal Sentences",
+    "collection": "foundations",
+    "sha256": "e95fa2969d06f1ee3a8a14fc3c7d9158607f6850fd2d5d6af6abda6344a32bdc"
+  },
+  {
+    "citation": "Barbara Partee and Mats Rooth, Generalized Conjunction and Type Ambiguity",
+    "collection": "foundations",
+    "sha256": "a5d46d7a3c289e1a27810ed5baad04ecd61385c37d649420aea5d023b66a5f81"
+  },
+  {
+    "citation": "Michael Franke and Gerhard Jäger, Probabilistic Pragmatics, or Why Bayes’ Rule Is Probably Important for Pragmatics",
+    "collection": "probabilistic",
+    "sha256": "5b8628e56f780b98bc4ac2d3e5e1d372615be324d6439b812955ac45c3639c86"
+  },
+  {
+    "citation": "Daniel Lassiter and Noah D. Goodman, Context, Scale Structure, and Statistics in the Interpretation of Positive-form Adjectives",
+    "collection": "probabilistic",
+    "sha256": "b464e3cdbe055ca4c39cfe86b9397520430aa5e6515b541f31e96f5ee875f702"
+  },
+  {
+    "citation": "Wojciech Buszkowski, Lambek Grammars Based on Pregroups",
+    "collection": "type_logical",
+    "sha256": "d544696e4e7874bf6916d876a8180c4eb48bac3b570a438b2a372506ed531fe1"
+  },
+  {
+    "citation": "Wojciech Buszkowski and Katarzyna Moroz, Pregroup Grammars and Context-free Grammars",
+    "collection": "type_logical",
+    "sha256": "2fdf887e68c60596f7845fa7351001f1ea34740a57ff870683b938c5f93e9e99"
+  },
+  {
+    "citation": "Konstantinos Kogkalidis, Michael Moortgat and Richard Moot, Neural Proof Nets",
+    "collection": "type_logical",
+    "sha256": "cdfff4a54df16f7a1383859561e503bcd68fd98c46c6fe2747aef37fddb7178a"
+  },
+  {
+    "citation": "Richard Moot, Proof Nets for Linguistic Analysis",
+    "collection": "type_logical",
+    "sha256": "2833e42017ed7840ddd31d3660ef3caabbfbbb36dfeed1f240379434ea516da5"
+  },
+  {
+    "citation": "Mati Pentus, Lambek Grammars Are Context Free",
+    "collection": "type_logical",
+    "sha256": "4df72264f95138f5187fd0f0426cda0f96ff50b1ca3aab1946c8f78e99d2dc3e"
+  },
+  {
+    "citation": "Mati Pentus, Product-free Lambek Calculus and Context-free Grammars",
+    "collection": "type_logical",
+    "sha256": "e32a59af50a8bac9c65ab3bed140b11e083c26943a51625332166607774482f2"
+  },
+  {
+    "citation": "Mati Pentus, Lambek Calculus and Formal Languages",
+    "collection": "type_logical",
+    "sha256": "9d113051155e8bdeb40ea0736fe46ebb57a22e94451b930fd0ebcb4ee8e32e94"
+  },
+  {
+    "citation": "Mati Pentus, Lambek Calculus Is NP-complete",
+    "collection": "type_logical",
+    "sha256": "4b7a864ae8d1d895e2996c6ddb44212380ecf3d41ddb540ec4536ecc8f1ded17"
+  },
+  {
+    "citation": "Christian Retoré, The Logic of Categorial Grammars: Lecture Notes",
+    "collection": "type_logical",
+    "sha256": "73aeed6e269d2a17f8e5811b3264b8edf54a441d9923b6f8ac27ded99572903f"
+  },
+  {
+    "citation": "Mark Steedman and Jason Baldridge, Combinatory Categorial Grammar",
+    "collection": "type_logical",
+    "sha256": "83e2b18c0e5f562c4c2237407970a5db5ece080f05d040a10307abeb5ececec1"
+  }
+]

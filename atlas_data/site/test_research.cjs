@@ -46,6 +46,15 @@ assert.equal(results.length,7);
 for(const [,line,name] of results){
   assert(greekSource.split('\n')[Number(line)-1].includes(name),name);
 }
+const leanResults=[...greek.matchAll(/aria-label="Lean proof of (\w+)" href="([^"]+\.lean\?line=(\d+))"/g)];
+assert.equal(leanResults.length,results.length);
+for(const [,name,href,line] of leanResults){
+  run('location.hash='+JSON.stringify(href)+';route()');
+  assert(app.innerHTML.includes('<h2>'+name+'</h2>'),name);
+  assert(app.innerHTML.includes('id="coq-L'+line+'" class="proof-line selected"'),name);
+  assert(app.innerHTML.includes('Download .lean'),name);
+}
+run("location.hash='#/research';route()");
 const montague=app.innerHTML;
 run(`location.hash='${greekRoute}';route()`);
 assert.equal(app.innerHTML,greek);
@@ -107,7 +116,7 @@ context.URL={createObjectURL(){return 'blob:test'},revokeObjectURL(){}};
 context.setTimeout=fn=>fn();
 context.document.createElement=()=>({click(){download=this.download},remove(){}});
 context.document.body={appendChild(){}};
-run(`location.hash='#/research-proof/${key}?line=1';downloadCoq()`);
+run(`location.hash='#/research-proof/${key}?line=1';downloadProof()`);
 assert.equal(blob,'<img src=x onerror=alert(1)>');
 assert.equal(download,'Meaning.v');
 assert.equal(run('JSON.stringify([D.files,D.papers,D.edges,D.stats,D.workspace_library_sha256])'),before);

@@ -552,5 +552,63 @@
         "label": "Adding a binder preserves the two free predicates"
       }
     ]
+  },
+  {
+    "id": "quantifier-coordination",
+    "title": "Which quantifiers distribute across “and”?",
+    "description": "For normalized extensional quantifiers on a finite domain, the two Partee–Rooth readings agree for all verbs exactly when a fixed nonempty group must satisfy the predicate. If a quantifier lives on the noun restrictor and treats its members alike, that group is the whole restrictor. Barwise and Cooper’s “both” preserves truth and undefinedness. Rocq checks these general results.",
+    "files": [
+      "research/extensions/quantifier-coordination/QuantifierCoordination.v",
+      "research/extensions/quantifier-coordination/QuantifierCoordinationProofs.v",
+      "research/extensions/quantifier-coordination/CoordinationReading.v",
+      "research/extensions/quantifier-coordination/CoordinationReadingProofs.v"
+    ],
+    "works": [
+      "Barwise, J. & Cooper, R. (1981). Generalized quantifiers and natural language. Linguistics and Philosophy 4(2): 159-219.",
+      "Barbara Partee and Mats Rooth, Generalized Conjunction and Type Ambiguity"
+    ],
+    "notes": "quantifier-coordination/README.md",
+    "results": [
+      {
+        "file": "research/extensions/quantifier-coordination/CoordinationReadingProofs.v",
+        "name": "classify_coordination_readings",
+        "label": "Classification for the two typed readings"
+      },
+      {
+        "file": "research/extensions/quantifier-coordination/QuantifierCoordinationProofs.v",
+        "name": "finite_reconstruction",
+        "label": "Recover the group by omitting individuals"
+      },
+      {
+        "file": "research/extensions/quantifier-coordination/QuantifierCoordinationProofs.v",
+        "name": "anonymous_on_restrictor",
+        "label": "Invariance under renaming yields the universal on the restrictor"
+      },
+      {
+        "file": "research/extensions/quantifier-coordination/QuantifierCoordinationProofs.v",
+        "name": "both_preserves_outcome",
+        "label": "Both readings of “both fish” have the same three-valued outcome"
+      },
+      {
+        "file": "research/extensions/quantifier-coordination/QuantifierCoordination.v",
+        "name": "both_three_undefined",
+        "label": "With three fish both readings are undefined"
+      },
+      {
+        "file": "research/extensions/quantifier-coordination/QuantifierCoordinationProofs.v",
+        "name": "principal_lives_on",
+        "label": "Barwise and Cooper’s C2"
+      },
+      {
+        "file": "research/extensions/quantifier-coordination/QuantifierCoordinationProofs.v",
+        "name": "definite_positive_when_defined",
+        "label": "Barwise and Cooper’s C3 on defined restrictors"
+      },
+      {
+        "file": "research/extensions/quantifier-coordination/CoordinationReadingProofs.v",
+        "name": "cofinite_separates",
+        "label": "On the natural numbers, the cofinite quantifier has no generator"
+      }
+    ]
   }
 ]

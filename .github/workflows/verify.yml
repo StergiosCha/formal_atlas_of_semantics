@@ -72,7 +72,9 @@ jobs:
           coqchk -silent FirstInference
 
       - name: Check the coordination studies and kernel assumptions
-        run: python3 research/extensions/coordination/check.py
+        run: |
+          python3 research/extensions/coordination/check.py
+          python3 research/extensions/quantifier-coordination/check.py
 
       - name: Compile the corpus
         run: |

@@ -21,6 +21,9 @@ assert(route('explore').includes(`${data.papers.length} survey entries`));
 for(const file of data.files){
   assert(!run(`shortPath(${JSON.stringify(file.file)})`).startsWith('/'),file.file);
 }
+for(const entry of [route(''),route('tutorials'),route('experiment')]){
+  for(const action of ['Open Rocq editor','Open Lean editor','Open Agda editor','Explain Rocq code with AI'])assert(entry.includes(action),action);
+}
 assert(route('experiment').includes('No API key needed'));
 const key='atlas__witness_contract', result=route('result/witnesses');
 for(const name of ['independent_inhabited','shared_empty','no_total_recovery']){

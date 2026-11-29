@@ -173,6 +173,7 @@ footer .r{margin-left:auto}
   .wrap{padding:0 18px}.g3,.g4,.embs{grid-template-columns:1fr}
   nav{gap:14px;flex-wrap:wrap;max-width:100%;margin-left:0}nav a{font-size:13px}.hd{height:auto;padding:10px 0;flex-wrap:wrap}
 }
+#draft-code{display:block;box-sizing:border-box;width:100%;height:45vh;margin:8px 0 18px;padding:12px;font:15px/1.5 monospace;tab-size:2;resize:vertical} #draft-output{white-space:pre-wrap;overflow-wrap:anywhere} .private-edit-links{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .proof-code{overflow:auto;max-height:65vh;border:2px solid var(--ink);padding:12px 0;tab-size:2}
 .proof-line{display:block;min-height:1.5em;padding:0 14px;white-space:pre}
 .proof-line.selected{background:#fff0bd;color:#111}
@@ -182,6 +183,7 @@ footer .r{margin-left:auto}
 <link rel="stylesheet" href="reading.css?v=__REVISION__">
 <script src="vendor/coq-editor.js?v=__REVISION__"></script>
 <script src="workspace.js?v=__REVISION__"></script>
+<script src="draft.js?v=__REVISION__"></script>
 </head>
 <body>
 <a class="skip-link" href="#app" onclick="document.getElementById('app').focus();return false">Skip to content</a>
@@ -191,7 +193,8 @@ footer .r{margin-left:auto}
   <nav id="nav" aria-label="Main navigation">
     <a href="#/explore" data-r="explore">Explore</a>
     <a href="#/comparison" data-r="compare">Compare</a>
-    <a href="#/experiment" data-r="experiment">Experiment</a>
+    <a href="#/experiment" data-r="experiment">Proof editors</a>
+    <a href="#/tutorials" data-r="tutorials">Tutorials</a>
     <a href="#/research" data-r="research">Research</a>
     <a href="#/reading" data-r="about">About &amp; methods</a>
   </nav>
@@ -421,8 +424,9 @@ function vHome(){
     <div class="herogrid"><div>
       <span class="kicker">Formal Atlas of Semantics</span>
       <h1>What does formalization require?</h1>
-      <p>The Atlas formalizes analyses of natural language in Rocq. Find a paper, inspect its definitions, and follow a derivation or countermodel. We plan to extend the Atlas to Lean and Agda. The app already offers tutorials in beta.</p>
-      <p><a class="textlink" href="#/extensions">Research extensions</a> · <a class="textlink" href="#/tutorials">Tutorials (beta)</a> · <a class="textlink" href="https://github.com/StergiosCha/CoqNL/tree/cb1c929ac45d4b447de66b6a8bc90d5da06c6c9c">Stergios Chatzikyriakidis’s Oslo Coq course</a></p>
+      <p>The Atlas formalizes analyses of natural language in Rocq. Find a paper, inspect its definitions, and follow a derivation or countermodel. Two tutorial examples also have Lean and Agda versions.</p>
+      ${editorLinks()}
+      <p><a class="textlink" href="#/tutorials">Tutorials (beta) and earlier Coq courses</a> · <a class="textlink" href="#/extensions">Research extensions</a></p>
       <p class="status">The original survey covers ${totals.papers} works. The <a class="textlink" href="#/sources">source registry</a> lists ${totals.registered}. The searchable catalogue also includes works cited by implementations and comparative studies.</p>
       <div class="cta"><a class="btn" href="#/explore">Explore the atlas</a>
         <a class="btn ghost" href="#/result/witnesses">Start with a concrete result →</a></div>
@@ -550,9 +554,16 @@ function declarationURL(key,name,edit=false){
   const decl=(D.proof_sources?.[key]?.declarations||[]).find(d=>d.name===name||d.qualified===name);
   return decl?(edit?'#/edit/'+encodeURIComponent(key)+'?line='+decl.line:proofURL(key,decl.line)):null;
 }
+function editorLinks(){
+  return `<p>Edit a private copy and check it. Your changes stay in this browser.</p>
+    <div class="private-edit-links"><a class="btn" href="#/edit/atlas__ptq">Open Rocq editor</a>
+    <a class="btn ghost" href="#/draft/${encodeURIComponent('lean/FormalAtlas/FirstInference.lean')}">Open Lean editor</a>
+    <a class="btn ghost" href="#/draft/${encodeURIComponent('research/three-assistants/FirstInference.agda')}">Open Agda editor</a>
+    <a class="textlink" href="#/edit/atlas__ptq?panel=assistant">Explain Rocq code with AI</a></div>`;
+}
 function vExperiment(){
   return `<div class="wrap discovery"><section><span class="kicker">Experiment</span><h1>Try a proof or a countermodel</h1>
-    <p class="discovery-lead">Understand a small example, inspect its Rocq source, then open an editable copy and try a change.</p>
+    <p class="discovery-lead">Choose a proof assistant or follow a worked example.</p>${editorLinks()}
     <div class="entry-grid">
       <a class="entry-card featured" href="#/result/witnesses"><span class="kicker">Guided / No API key needed</span>
         <h2>Witnesses matter</h2><p>Predict whether separate witnesses guarantee a shared one. Open the Rocq counterexample.</p><span class="entry-action">Start here →</span></a>
@@ -563,7 +574,7 @@ function vExperiment(){
     </div>
     <div class="result-invitation"><div><h2>Already know the theorem?</h2><p>Open its proof record, select a declaration, then choose “Edit and run in Rocq”. Reading never starts a worker or makes a model call.</p></div>
       <a class="btn ghost" href="#/theories">Find a proof record →</a></div>
-    <p class="small dim">Live execution is single-file Rocq against the atlas's precompiled imports. Guided explanations are curated text, not model output.</p>
+    <p class="small dim">The Rocq editor checks a file against the precompiled Atlas library. Select code in its Assistant tab to request an explanation with your OpenRouter key.</p>
   </section></div>`;
 }
 function vWitnessResult(){
@@ -800,7 +811,7 @@ function vGallinResearch(){
     <div class="research-columns"><article><h2>How this connects to Montague</h2><p>The PTQ translation preserves interpretation of every implemented typed term. Independently specified target models on PTQ world-time frames reconstruct source models when their temporal relations satisfy the declared coherence laws. Translated meaning postulates delimit the admissible comparison.</p><p>A separate untensed result permits arbitrary inhabited index carriers and arbitrary premise theories. It uses standard models with full internal Rocq function spaces, not general Henkin models.</p></article>
     <article><h2>What the proof compiler establishes</h2><p>Every derivation in the implemented locally indexed alternative IL calculus translates into a derivation in the target Ty2 calculus. This covers every source axiom family, rules R1-R8 and derivations from assumptions.</p><p>The compiler takes no model, Boolean reflection, function extensionality, semantic truth or completeness premise. The semantic model results separately retain their explicit BooleanTruth and FunExt inputs.</p></article></div>
     <div class="research-columns"><article><h2>Limits of the translation</h2><p>The construction translates source proofs in one direction. Reverse translation, the description principle, the full statement of Gallin’s Theorem 8.3 and Henkin completeness remain open here.</p><p>Correspondence between the locally indexed source calculus and Gallin's printed named presentation still needs its own adequacy argument and independent source review.</p></article>
-    <article><h2>Reading and building the research files</h2><p>Every module has searchable Coq source, declaration links, recorded assumption audits and exact-byte downloads. Live execution of this research package is not enabled in the public worker. The existing atlas workspace is unchanged.</p><p>Start with the full proof-translation report below for the derivation-by-derivation account, or the source map for book passages and encoding choices.</p></article></div>
+    <article><h2>Reading and building the research files</h2><p>Every module has searchable Coq source, declaration links, recorded assumption audits and exact-byte downloads. Edit a browser copy of any module. Use the package build instructions for its separate dependencies.</p><p>Start with the full proof-translation report below for the derivation-by-derivation account, or the source map for book passages and encoding choices.</p></article></div>
     <h2>Sources, reports and reproducibility</h2><div class="research-packages">${researchPackage(p,true)}</div>
     <p class="tiny dim">Deployment revision: ${esc(D.revision)}. Browsing makes no model calls and does not run Rocq. The repository workflow reruns the package checks.</p>
   </section></div>`;
@@ -859,7 +870,7 @@ function vResearch(){
     <p>Begin with source-first PTQ. The workbench and legacy bridge are supporting developments with different specifications and assumption boundaries.</p>
     <div class="research-packages">${research.packages.filter(p=>p.id!=='montague_gallin').map(p=>researchPackage(p,p.id==='montague_ptq')).join('')}</div>
     <div class="research-columns"><article><span class="kicker">Gallin</span><h2>Translation into Gallin’s type theory</h2><p>The direct PTQ translation now preserves interpretation, with correspondence over specified target model classes. A separate proof compiler translates every derivation of the implemented untensed source calculus, including derivations from assumptions. The source calculus for the proof translation is untensed.</p><a class="textlink" href="#/research/gallin">Explore Gallin: models and proof translation →</a></article>
-    <article><span class="kicker">Using the code</span><h2>Reading and building the research files</h2><p>All ${Object.keys(research.sources).length} research modules have searchable source, theorem links and exact-byte downloads. Live execution of these new packages is not enabled in the public worker; use their separate build commands locally. The implementation records identify files supported by the online checker.</p><a class="textlink" href="#/experiment">Open the existing atlas workspace →</a></article></div>
+    <article><span class="kicker">Using the code</span><h2>Reading and building the research files</h2><p>All ${Object.keys(research.sources).length} research modules have searchable source, theorem links and exact-byte downloads. Edit a browser copy of any module. The online checker supplies the standard Atlas imports. Use the package build instructions for its separate dependencies.</p><a class="textlink" href="#/experiment">Open the existing atlas workspace →</a></article></div>
     <p class="tiny dim">Deployment revision: ${esc(D.revision)}. Browsing makes no model calls and does not run Rocq. Counts describe the recorded proof inventory, not independently approved source claims.</p>
   </section></div>`;
 }
@@ -930,9 +941,11 @@ function vProof(key,requestedLine,pin={}){
   const github=repoFileURL(source.path)+'#L'+line;
   return `<div class="reader-wrap"><div class="crumb"><a href="#/files">Proof files</a>${research?` / <a href="${researchHome}">${esc(research.title)}</a>`:fileOnly?'':` / <a href="#/theory/${encodeURIComponent(key)}">Proof record</a>`}</div>
     <section class="proof-reader"><div class="reader-heading"><div><span class="kicker">Read the evidence</span>
-      <h1>${esc(source.path.split('/').pop())}</h1><p>Read or download this revision of the file.</p></div>
-      ${research?`<a class="btn ghost" href="${researchHome}">Back to research →</a>`:fileOnly?'':`<a class="btn" href="#/edit/${encodeURIComponent(key)}?line=${line}">Edit and run in Rocq →</a>`}</div>
-    ${research?`<div class="research-notice"><b>Research library: read and download.</b> Live execution of these separately namespaced packages is not enabled in the public worker. ${esc(research.boundary)}</div>`:''}
+      <h1>${esc(source.path.split('/').pop())}</h1><p>Read the published file or edit and check your own browser copy.</p></div>
+      <div class="private-edit-links">${Object.hasOwn(D.proof_sources||{},key)?`<a class="btn" href="#/edit/${encodeURIComponent(key)}?line=${line}">Edit and run in Rocq →</a>
+      <a class="textlink" href="#/edit/${encodeURIComponent(key)}?line=${line}&amp;panel=assistant">Explain code with AI</a>`:`<a class="btn" href="#/draft/${encodeURIComponent(source.path)}?line=${line}">Edit a private copy in ${esc(language)}</a>`}
+      ${research?`<a class="textlink" href="${researchHome}">Back to research</a>`:''}</div></div>
+    ${research?`<div class="research-notice">${esc(research.boundary)} Use the package build instructions for its separate imports.</div>`:''}
     ${relatedGreekKe(key)}
     ${agda?'<p><a class="textlink" href="research/three-assistants/index.html">Rocq, Lean and Agda tutorial and build commands</a></p>':''}
     ${lean?`<p>From the repository’s <code>lean/</code> directory, run <code>lake build</code> and <code>lake env lean Audit.lean</code>. <a class="textlink" href="${greekKeStudyURL}">Greek double <i>ke</i> study</a></p>`:''}
@@ -1252,7 +1265,7 @@ function searchWorkList(query){
   return `<p class="small">${works.length} ${works.length===1?'entry':'entries'}</p><ul>${list}</ul>`;
 }
 function vTutorials(){
-  return `<div class="wrap"><section><h1>Tutorials</h1>
+  return `<div class="wrap"><section><h1>Tutorials</h1>${editorLinks()}
     <h2>In the Atlas (beta)</h2><ul>
     <li><a class="textlink" href="#/result/witnesses">Can two witnesses be joined?</a> Predict the result, inspect the Rocq counterexample and edit a proof.</li>
     <li><a class="textlink" href="#/exhibits">Work through a countermodel</a> Compare a proposed inference with examples from dynamic semantics, pragmatics and Montague’s analysis of intensional verbs.</li>
@@ -1660,6 +1673,10 @@ function route(){
   else if(seg[0]==='theories') html=vTheories();
   else if(seg[0]==='theory') {html=vTheory(seg[1]); tab='theories';}
   else if(seg[0]==='proof') {html=vProof(decodeURIComponent(seg[1]||''),q.line); tab='theories';}
+  else if(seg[0]==='draft') {
+    const source=proofSource(proofKeyByPath.get(decodeURIComponent(seg[1]||'')));
+    html=source&&window.AtlasDraft?window.AtlasDraft.render(source):notFound();
+  }
   else if(seg[0]==='edit') {
     const key=decodeURIComponent(seg[1]||''), source=(D.proof_sources||{})[key];
     html=source&&window.AtlasWorkspace?window.AtlasWorkspace.render(source,key):notFound(); tab='theories';
@@ -1681,13 +1698,18 @@ function route(){
   if(['research','research-proof'].includes(seg[0]))tab='research';
   else if(['reading','sources'].includes(seg[0]))tab='about';
   else if(['comparison','edges','edge'].includes(seg[0]))tab='compare';
-  else if(['experiment','result','exhibits','check','edit'].includes(seg[0]))tab='experiment';
+  else if(seg[0]==='tutorials')tab='tutorials';
+  else if(['experiment','result','exhibits','check','edit','draft'].includes(seg[0]))tab='experiment';
   else if(seg.length)tab='explore';
   $('#app').innerHTML=html;
+  if(seg[0]==='draft'){
+    const source=proofSource(proofKeyByPath.get(decodeURIComponent(seg[1]||'')));
+    if(source)window.AtlasDraft?.mount(source,q.line);
+  }
   if(seg[0]==='check') loadModels();
   if(seg[0]==='edit') {
     const key=decodeURIComponent(seg[1]||''), source=(D.proof_sources||{})[key];
-    if(source)window.AtlasWorkspace?.mount(source,key,D,q.line);
+    if(source)window.AtlasWorkspace?.mount(source,key,D,q.line,q.panel);
   }
   document.querySelectorAll('#nav a[data-r]').forEach(a=>{
     const current=a.dataset.r===tab;a.classList.toggle('on',current);

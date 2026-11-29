@@ -517,5 +517,40 @@
         "label": "Repeating a name leaves the distributive observation unchanged"
       }
     ]
+  },
+  {
+    "id": "variable-vectors",
+    "title": "Argument order in coordinated object raising",
+    "description": "A typed compiler takes Bekki and Kawazoe’s resolved categories and derives their direct- and indirect-object readings in (3) and (4). Reversing the last two arguments changes truth in a finite model. The examples compile. General agreement with pointwise conjunction is stated for review.",
+    "files": [
+      "research/extensions/coordination/BekkiKawazoe.v"
+    ],
+    "works": [
+      "Daisuke Bekki and Ai Kawazoe, Implementing Variable Vectors in a CCG Parser",
+      "Barbara Partee and Mats Rooth, Generalized Conjunction and Type Ambiguity"
+    ],
+    "notes": "coordination/BK_SPEC.md",
+    "results": [
+      {
+        "file": "research/extensions/coordination/BekkiKawazoe.v",
+        "name": "direct_normal_reading",
+        "label": "Direct-object coordination in (3)"
+      },
+      {
+        "file": "research/extensions/coordination/BekkiKawazoe.v",
+        "name": "indirect_normal_reading",
+        "label": "Indirect-object coordination in (4)"
+      },
+      {
+        "file": "research/extensions/coordination/BekkiKawazoe.v",
+        "name": "argument_order_matters",
+        "label": "Exchanging the final arguments changes truth"
+      },
+      {
+        "file": "research/extensions/coordination/BekkiKawazoe.v",
+        "name": "open_predicates",
+        "label": "Adding a binder preserves the two free predicates"
+      }
+    ]
   }
 ]

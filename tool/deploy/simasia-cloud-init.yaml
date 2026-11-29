@@ -1,0 +1,105 @@
+#cloud-config
+package_update: true
+package_upgrade: false
+packages:
+- docker.io
+- git
+- python3
+- curl
+- ca-certificates
+- gnupg
+write_files:
+- path: /etc/systemd/system/atlas-coq.service
+  owner: root:root
+  permissions: '0644'
+  content: |
+    [Unit]
+    Description=Formal Atlas isolated Coq worker
+    Requires=docker.service atlas-metadata-guard.service
+    After=docker.service network-online.target atlas-metadata-guard.service
+    PartOf=docker.service
+    Wants=network-online.target
+    StartLimitIntervalSec=0
+    [Service]
+    Type=simple
+    ExecStart=/usr/bin/docker run --rm --name atlas-coq-worker --env ATLAS_WORKSPACE_ORIGINS=https://salmon-meadow-0d05c8710.5.azurestaticapps.net --cap-drop ALL --security-opt no-new-privileges:true --security-opt seccomp=unconfined --security-opt apparmor=unconfined --read-only --tmpfs /tmp:rw,nosuid,nodev,size=256m --pids-limit 256 --memory 3g --cpus 2 --log-opt max-size=10m --log-opt max-file=3 -p 127.0.0.1:8477:8477 atlas-checker:simasia-3f84b22 uvicorn server:app --app-dir /srv --host 0.0.0.0 --port 8477 --proxy-headers --forwarded-allow-ips 172.17.0.1
+    ExecStop=/usr/bin/docker stop -t 10 atlas-coq-worker
+    Restart=always
+    RestartSec=30
+    TimeoutStartSec=600
+    TimeoutStopSec=30
+    [Install]
+    WantedBy=multi-user.target
+- path: /etc/caddy/Caddyfile
+  owner: root:root
+  permissions: '0644'
+  content: |
+    {
+        log default {
+            format filter {
+                fields {
+                    request>headers delete
+                    resp_headers delete
+                }
+                wrap json
+            }
+        }
+    }
+    formal-atlas-coq-simasia.westus2.cloudapp.azure.com {
+        request_body {
+            max_size 1MB
+        }
+        reverse_proxy 127.0.0.1:8477
+    }
+- path: /etc/systemd/system/atlas-metadata-guard.service
+  owner: root:root
+  permissions: '0644'
+  content: |
+    [Unit]
+    Description=Block container access to Azure instance credentials
+    After=docker.service
+    Requires=docker.service
+    PartOf=docker.service
+    Before=atlas-coq.service
+    [Service]
+    Type=oneshot
+    ExecStart=/usr/sbin/iptables -I DOCKER-USER -d 169.254.169.254/32 -j REJECT
+    RemainAfterExit=yes
+    [Install]
+    WantedBy=multi-user.target
+- path: /usr/local/sbin/atlas-build-worker
+  owner: root:root
+  permissions: '0700'
+  content: |+
+    #!/bin/bash
+    set -euo pipefail
+    export DEBIAN_FRONTEND=noninteractive
+    install -d -m 0755 /var/lib/formal-atlas
+    cd /var/lib/formal-atlas
+    commit=3f84b2282b0d8378a59ab70f410005fee7617183
+    if [ ! -d source/.git ]; then git init -q source; fi
+    git -C source fetch --depth=1 https://github.com/StergiosCha/formal_atlas_of_semantics.git "$commit"
+    git -C source checkout -q --detach "$commit"
+    test "$(git -C source rev-parse HEAD)" = "$commit"
+    systemctl enable --now docker
+    systemctl daemon-reload
+    systemctl enable --now atlas-metadata-guard
+    if ! command -v caddy >/dev/null; then
+      if ! apt-get -y -o Dpkg::Options::=--force-confold install caddy; then
+        curl -fsSL --retry 3 https://dl.cloudsmith.io/public/caddy/stable/gpg.key | gpg --dearmor --yes -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+        curl -fsSL --retry 3 https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt -o /etc/apt/sources.list.d/caddy-stable.list
+        apt-get update -qq
+        apt-get -y -o Dpkg::Options::=--force-confold install caddy
+      fi
+    fi
+    caddy validate --config /etc/caddy/Caddyfile
+    systemctl enable --now caddy
+    systemctl reload caddy
+    cd source
+    if ! docker image inspect atlas-checker:simasia-3f84b22 >/dev/null 2>&1; then
+      docker build -f tool/checker/Dockerfile -t atlas-checker:simasia-3f84b22 .
+    fi
+    systemctl enable --now atlas-coq
+
+runcmd:
+- systemd-run --unit=atlas-bootstrap /bin/bash -c "/usr/local/sbin/atlas-build-worker >> /var/log/atlas-bootstrap.log 2>&1"

@@ -3,6 +3,16 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const crypto=require('node:crypto');
 const workspace=require('./workspace.js');
+const browser={localStorage:{getItem(){return saved;}}};
+let saved=null;
+vm.runInNewContext(fs.readFileSync(__dirname+'/workspace.js','utf8'),{window:browser});
+const currentBackend='https://formal-atlas-coq-simasia.westus2.cloudapp.azure.com';
+assert.equal(browser.AtlasWorkspace.defaultBackend(),currentBackend);
+for (saved of ['https://formal-atlas-coq-crete.westus2.cloudapp.azure.com/','https://atlas-checker.greenrock-e642001f.westus2.azurecontainerapps.io']) {
+  assert.equal(browser.AtlasWorkspace.defaultBackend(),currentBackend);
+}
+saved='https://checker.example.org';
+assert.equal(browser.AtlasWorkspace.defaultBackend(),saved);
 const nested='Check Nat.add. (* . (* . *) *) Check "a. b".';
 assert.deepEqual(workspace.sentenceEnds(nested),[14,nested.length]);
 const quoted='Check "a"".b". Check Nat.add.';

@@ -453,5 +453,34 @@
       "research/extensions/historical-sources/count_mass.v"
     ],
     "works": []
+  },
+  {
+    "id": "coordination-types",
+    "title": "Which types can be coordinated?",
+    "description": "The formation rules in Chatzikyriakidis and Luo’s Figure 1 license the types of VP adverbs and quantifiers. A coordinator with the type in (20) can select its left argument even at the type of propositions. The worked cases compile. Two general claims are stated for review.",
+    "files": [
+      "research/extensions/coordination/CLCoordination.v"
+    ],
+    "works": [
+      "Stergios Chatzikyriakidis and Zhaohui Luo (2013), An Account of Natural Language Coordination in Type Theory with Coercive Subtyping"
+    ],
+    "notes": "coordination/CL_SPEC.md",
+    "results": [
+      {
+        "file": "research/extensions/coordination/CLCoordination.v",
+        "name": "type_alone_allows_left",
+        "label": "The coordinator type permits left projection"
+      },
+      {
+        "file": "research/extensions/coordination/CLCoordination.v",
+        "name": "empty_is_unavailable",
+        "label": "A model that excludes the empty type"
+      },
+      {
+        "file": "research/extensions/coordination/CLCoordination.v",
+        "name": "empty_admitted_in_extension",
+        "label": "A model that admits the empty type"
+      }
+    ]
   }
 ]

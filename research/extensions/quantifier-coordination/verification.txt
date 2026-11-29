@@ -1,0 +1,481 @@
+$ coqc --version
+The Coq Proof Assistant, version 8.20.1
+compiled with OCaml 5.2.1
+db91f9f132d7f5c2e2b5c0781ff0f68181d5ba94651c94db4a2e9c8f5921ba6a  atlas/model_theoretic/GQ_Properties.v
+$ coqc -q -R atlas '' atlas/model_theoretic/GQ_Properties.v
+07344082a8bb7fb8e6c7f1098ad1f2504961ae4329d70aeffa0815e31daab6f2  CLCoordination.v
+$ coqc -q -R atlas '' CLCoordination.v
+828ad911d52ad1b2d23af207734718311dec81b96dec13a7e5673d5fb37dd005  ParteeRooth.v
+$ coqc -q -R atlas '' ParteeRooth.v
+File "./ParteeRooth.v", line 138, characters 0-50:
+Warning: Using Vector.t is known to be technically difficult, see
+<https://github.com/coq/coq/blob/master/theories/Vectors/Vector.v>.
+[warn-library-file-stdlib-vector,stdlib-vector,warn-library-file,user-warn,default]
+2b54bf3e0db9d178da0f3a858012bccd1f6580bb5e7b43ab02fb858fd05f2eed  QuantifierCoordination.v
+$ coqc -q -R atlas '' QuantifierCoordination.v
+d05356630db16f19d131fe03ed15a515473c03744278651831f829bec11627f6  QuantifierCoordinationProofs.v
+$ coqc -q -R atlas '' QuantifierCoordinationProofs.v
+3ddd66f24c338882f7c4cb56846826b3f2273493738482c301af14f0499287e3  CoordinationReading.v
+$ coqc -q -R atlas '' CoordinationReading.v
+bdcf551d801479f214887fce596118050af042f861c0d024a0b9f627e8f7bcae  CoordinationReadingProofs.v
+$ coqc -q -R atlas '' CoordinationReadingProofs.v
+$ coqchk -silent -o -R atlas '' QuantifierCoordination QuantifierCoordinationProofs CoordinationReading CoordinationReadingProofs
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+$ coqc -q -R atlas '' Audit.v
+QuantifierCoordination.classification_statement =
+fun (U : Type) (E : list U) =>
+forall q : QuantifierCoordination.G.quantifier,
+QuantifierCoordination.G.ExtQ E q ->
+QuantifierCoordination.normalized q ->
+QuantifierCoordination.distributes q <->
+(exists B : QuantifierCoordination.G.eset,
+   QuantifierCoordination.nonempty E B /\ QuantifierCoordination.generates E B q)
+     : forall {U : Type}, list U -> Prop
+
+Arguments QuantifierCoordination.classification_statement {U}%type_scope E%list_scope
+QuantifierCoordination.reconstruction_statement =
+fun (U : Type) (E : list U) (dec : forall x y : U, {x = y} + {x <> y}) =>
+forall q : QuantifierCoordination.G.quantifier,
+QuantifierCoordination.G.ExtQ E q ->
+QuantifierCoordination.normalized q ->
+QuantifierCoordination.distributes q ->
+QuantifierCoordination.nonempty E (QuantifierCoordination.kernel dec q) /\
+QuantifierCoordination.generates E (QuantifierCoordination.kernel dec q) q /\
+(forall B : QuantifierCoordination.G.eset,
+ QuantifierCoordination.generates E B q ->
+ QuantifierCoordination.G.eqset E B (QuantifierCoordination.kernel dec q))
+     : forall {U : Type}, list U -> (forall x y : U, {x = y} + {x <> y}) -> Prop
+
+Arguments QuantifierCoordination.reconstruction_statement {U}%type_scope
+  E%list_scope dec%function_scope
+QuantifierCoordination.anonymous_statement =
+fun (U : Type) (E : list U) (dec : forall x y : U, {x = y} + {x <> y}) =>
+forall q : QuantifierCoordination.G.quantifier,
+QuantifierCoordination.G.ExtQ E q ->
+QuantifierCoordination.normalized q ->
+QuantifierCoordination.anonymous E dec q ->
+QuantifierCoordination.distributes q <->
+(forall X : QuantifierCoordination.G.eset,
+ q X = QuantifierCoordination.G.every E QuantifierCoordination.G.full X)
+     : forall {U : Type}, list U -> (forall x y : U, {x = y} + {x <> y}) -> Prop
+
+Arguments QuantifierCoordination.anonymous_statement {U}%type_scope
+  E%list_scope dec%function_scope
+QuantifierCoordination.restricted_universal_statement =
+fun (U : Type) (E : list U) (dec : forall x y : U, {x = y} + {x <> y}) =>
+forall (A : QuantifierCoordination.G.eset) (q : QuantifierCoordination.G.quantifier),
+QuantifierCoordination.G.ExtQ E q ->
+QuantifierCoordination.normalized q ->
+QuantifierCoordination.G.LivesOnQ q A ->
+QuantifierCoordination.anonymous_on E dec A q ->
+QuantifierCoordination.distributes q <->
+(forall X : QuantifierCoordination.G.eset, q X = QuantifierCoordination.G.every E A X)
+     : forall {U : Type}, list U -> (forall x y : U, {x = y} + {x <> y}) -> Prop
+
+Arguments QuantifierCoordination.restricted_universal_statement {U}%type_scope
+  E%list_scope dec%function_scope
+QuantifierCoordination.source_C2_statement =
+fun (U : Type) (E : list U) =>
+forall (q : QuantifierCoordination.G.quantifier) (B A : QuantifierCoordination.G.eset),
+QuantifierCoordination.generates E B q ->
+QuantifierCoordination.G.LivesOnQ q A <-> QuantifierCoordination.G.sub E B A
+     : forall {U : Type}, list U -> Prop
+
+Arguments QuantifierCoordination.source_C2_statement {U}%type_scope E%list_scope
+QuantifierCoordination.source_C3_statement =
+fun (U : Type) (E : list U) =>
+forall d : QuantifierCoordination.partial_D,
+(forall (A : QuantifierCoordination.G.eset) (q : QuantifierCoordination.G.quantifier),
+ d A = Some q -> QuantifierCoordination.G.LivesOnQ q A) ->
+(forall (A : QuantifierCoordination.G.eset) (q : QuantifierCoordination.G.quantifier),
+ d A = Some q ->
+ exists B : QuantifierCoordination.G.eset,
+   QuantifierCoordination.nonempty E B /\ QuantifierCoordination.generates E B q) ->
+forall (A : QuantifierCoordination.G.eset) (q : QuantifierCoordination.G.quantifier),
+d A = Some q -> q A = true
+     : forall {U : Type}, list U -> Prop
+
+Arguments QuantifierCoordination.source_C3_statement {U}%type_scope E%list_scope
+QuantifierCoordination.partial_lifting_statement =
+forall (U : Type) (noun : option QuantifierCoordination.G.quantifier),
+(forall X Y : QuantifierCoordination.G.eset,
+ QuantifierCoordination.shared_reading noun X Y =
+ QuantifierCoordination.separate_reading noun X Y) <->
+(forall q : QuantifierCoordination.G.quantifier,
+ noun = Some q -> QuantifierCoordination.distributes q)
+     : Prop
+QuantifierCoordination.both_outcome_statement =
+forall (U : Type) (E : list U) (A X Y : QuantifierCoordination.G.eset),
+let noun := QuantifierCoordination.both_np E A in
+QuantifierCoordination.shared_reading noun X Y =
+QuantifierCoordination.separate_reading noun X Y /\
+(QuantifierCoordination.shared_reading noun X Y = None <->
+ QuantifierCoordination.G.card E A <> 2) /\
+(QuantifierCoordination.shared_reading noun X Y = Some true <->
+ QuantifierCoordination.G.card E A = 2 /\
+ QuantifierCoordination.G.sub E A X /\ QuantifierCoordination.G.sub E A Y)
+     : Prop
+QuantifierCoordination.both_cardinality_statement =
+forall (U : Type) (E : list U) (A : QuantifierCoordination.G.eset),
+List.NoDup E ->
+QuantifierCoordination.G.card E A = 2 <->
+(exists a b : U, a <> b /\ (forall x : U, List.In x E /\ A x = true <-> x = a \/ x = b))
+     : Prop
+QuantifierCoordination.both_lexical_statement =
+forall (U : Type) (E : list U) (A : QuantifierCoordination.G.eset)
+  (q : QuantifierCoordination.G.quantifier),
+QuantifierCoordination.both_np E A = Some q ->
+QuantifierCoordination.nonempty E A /\
+QuantifierCoordination.generates E A q /\ QuantifierCoordination.G.LivesOnQ q A /\ q A = true
+     : Prop
+QuantifierCoordination.every_hypotheses_statement =
+forall (U : Type) (dec : forall x y : U, {x = y} + {x <> y}) (E : list U)
+  (A : QuantifierCoordination.G.eset),
+QuantifierCoordination.nonempty E A ->
+let q := QuantifierCoordination.G.every E A in
+QuantifierCoordination.G.ExtQ E q /\
+QuantifierCoordination.normalized q /\
+QuantifierCoordination.G.LivesOnQ q A /\
+QuantifierCoordination.anonymous_on E dec A q /\ QuantifierCoordination.distributes q
+     : Prop
+QuantifierCoordination.majority_separation
+     : QuantifierCoordination.shared_reading
+         (Some
+            (QuantifierCoordination.G.more_than_half QuantifierCoordination.fishery
+               QuantifierCoordination.all_fish)) QuantifierCoordination.first_two
+         QuantifierCoordination.last_two = Some false /\
+       QuantifierCoordination.separate_reading
+         (Some
+            (QuantifierCoordination.G.more_than_half QuantifierCoordination.fishery
+               QuantifierCoordination.all_fish)) QuantifierCoordination.first_two
+         QuantifierCoordination.last_two = Some true
+Closed under the global context
+QuantifierCoordination.existential_separation
+     : QuantifierCoordination.shared_reading
+         (Some
+            (QuantifierCoordination.G.some QuantifierCoordination.fishery
+               QuantifierCoordination.all_fish)) (QuantifierCoordination.G.mk (0 :: nil))
+         (QuantifierCoordination.G.mk (1 :: nil)) = Some false /\
+       QuantifierCoordination.separate_reading
+         (Some
+            (QuantifierCoordination.G.some QuantifierCoordination.fishery
+               QuantifierCoordination.all_fish)) (QuantifierCoordination.G.mk (0 :: nil))
+         (QuantifierCoordination.G.mk (1 :: nil)) = Some true
+Closed under the global context
+QuantifierCoordination.both_two_true
+     : QuantifierCoordination.shared_reading
+         (QuantifierCoordination.both_np QuantifierCoordination.fishery
+            QuantifierCoordination.first_two) QuantifierCoordination.first_two
+         QuantifierCoordination.all_fish = Some true /\
+       QuantifierCoordination.separate_reading
+         (QuantifierCoordination.both_np QuantifierCoordination.fishery
+            QuantifierCoordination.first_two) QuantifierCoordination.first_two
+         QuantifierCoordination.all_fish = Some true
+Closed under the global context
+QuantifierCoordination.both_two_false
+     : QuantifierCoordination.shared_reading
+         (QuantifierCoordination.both_np QuantifierCoordination.fishery
+            QuantifierCoordination.first_two) QuantifierCoordination.first_two
+         QuantifierCoordination.last_two = Some false /\
+       QuantifierCoordination.separate_reading
+         (QuantifierCoordination.both_np QuantifierCoordination.fishery
+            QuantifierCoordination.first_two) QuantifierCoordination.first_two
+         QuantifierCoordination.last_two = Some false
+Closed under the global context
+QuantifierCoordination.both_three_undefined
+     : QuantifierCoordination.shared_reading
+         (QuantifierCoordination.both_np QuantifierCoordination.fishery
+            QuantifierCoordination.all_fish) QuantifierCoordination.first_two
+         QuantifierCoordination.last_two = None /\
+       QuantifierCoordination.separate_reading
+         (QuantifierCoordination.both_np QuantifierCoordination.fishery
+            QuantifierCoordination.all_fish) QuantifierCoordination.first_two
+         QuantifierCoordination.last_two = None
+Closed under the global context
+QuantifierCoordination.repeated_entry_overcounts
+     : QuantifierCoordination.shared_reading
+         (QuantifierCoordination.both_np (0 :: 0 :: nil) QuantifierCoordination.all_fish)
+         QuantifierCoordination.all_fish QuantifierCoordination.all_fish =
+       Some true /\
+       QuantifierCoordination.shared_reading
+         (QuantifierCoordination.both_np (0 :: nil) QuantifierCoordination.all_fish)
+         QuantifierCoordination.all_fish QuantifierCoordination.all_fish = None
+Closed under the global context
+QuantifierCoordination.asymmetric_generator_preserves
+     : QuantifierCoordination.normalized QuantifierCoordination.only_trout /\
+       QuantifierCoordination.distributes QuantifierCoordination.only_trout /\
+       ~
+       QuantifierCoordination.anonymous QuantifierCoordination.fishery PeanoNat.Nat.eq_dec
+         QuantifierCoordination.only_trout
+Closed under the global context
+QuantifierCoordination.mixed_kleene_outcome
+     : QuantifierCoordination.kleene_and (Some false) None = Some false
+Closed under the global context
+QuantifierCoordinationProofs.bool_observe
+     : forall a b : bool, a = true <-> b = true -> a = b
+Closed under the global context
+QuantifierCoordinationProofs.expand_at
+     : forall (dec : forall x y : ?U, {x = y} + {x <> y}) (xs : list ?U)
+         (X : QuantifierCoordination.G.eset) (y : ?U),
+       QuantifierCoordinationProofs.expand dec xs X y =
+       (if List.in_dec dec y xs then X y else true)
+where
+?U : [ |- Type]
+Closed under the global context
+QuantifierCoordinationProofs.accepts_expansion
+     : forall (dec : forall x y : ?U, {x = y} + {x <> y})
+         (q : QuantifierCoordination.G.eset -> bool),
+       q QuantifierCoordination.G.full = true ->
+       QuantifierCoordination.distributes q ->
+       forall (xs : list ?U) (X : QuantifierCoordination.G.eset),
+       q (QuantifierCoordinationProofs.expand dec xs X) = true <->
+       (forall a : ?U,
+        List.In a xs -> X a = false -> q (QuantifierCoordination.omit dec a) = true)
+where
+?U : [ |- Type]
+Closed under the global context
+QuantifierCoordinationProofs.recovered_generator
+     : forall (E : list ?U) (dec : forall x y : ?U, {x = y} + {x <> y})
+         (q : QuantifierCoordination.G.quantifier),
+       QuantifierCoordination.G.ExtQ E q ->
+       q QuantifierCoordination.G.full = true ->
+       QuantifierCoordination.distributes q ->
+       QuantifierCoordination.generates E (QuantifierCoordination.kernel dec q) q
+where
+?U : [ |- Type]
+Closed under the global context
+QuantifierCoordinationProofs.generator_unique
+     : forall (E : list ?U) (q : QuantifierCoordination.G.quantifier)
+         (A B : QuantifierCoordination.G.eset),
+       QuantifierCoordination.generates E A q ->
+       QuantifierCoordination.generates E B q -> QuantifierCoordination.G.eqset E A B
+where
+?U : [ |- Type]
+Closed under the global context
+QuantifierCoordinationProofs.generator_exists
+     : forall (E : list ?U) (q : QuantifierCoordination.G.eset -> bool)
+         (B : QuantifierCoordination.G.eset),
+       q QuantifierCoordination.G.empty = false ->
+       QuantifierCoordination.generates E B q -> QuantifierCoordination.nonempty E B
+where
+?U : [ |- Type]
+Closed under the global context
+QuantifierCoordinationProofs.principal_distributes
+     : forall (E : list ?U) (q : QuantifierCoordination.G.quantifier)
+         (B : QuantifierCoordination.G.eset),
+       QuantifierCoordination.generates E B q -> QuantifierCoordination.distributes q
+where
+?U : [ |- Type]
+Closed under the global context
+QuantifierCoordinationProofs.finite_reconstruction
+     : forall (E : list ?U) (dec : forall x y : ?U, {x = y} + {x <> y}),
+       QuantifierCoordination.reconstruction_statement E dec
+where
+?U : [ |- Type]
+Closed under the global context
+QuantifierCoordinationProofs.finite_classification
+     : forall E : list ?U,
+       (forall x y : ?U, {x = y} + {x <> y}) ->
+       QuantifierCoordination.classification_statement E
+where
+?U : [ |- Type]
+Closed under the global context
+QuantifierCoordinationProofs.omit_after_swap
+     : forall (dec : forall x y : ?U, {x = y} + {x <> y}) (a b x : ?U),
+       QuantifierCoordination.omit dec a (QuantifierCoordination.swap dec a b x) =
+       QuantifierCoordination.omit dec b x
+where
+?U : [ |- Type]
+Closed under the global context
+QuantifierCoordinationProofs.uniform_omissions
+     : forall (E : list ?U) (dec : forall x y : ?U, {x = y} + {x <> y})
+         (q : QuantifierCoordination.G.quantifier),
+       QuantifierCoordination.G.ExtQ E q ->
+       QuantifierCoordination.anonymous E dec q ->
+       forall a b : ?U,
+       List.In a E ->
+       List.In b E ->
+       q (QuantifierCoordination.omit dec a) = q (QuantifierCoordination.omit dec b)
+where
+?U : [ |- Type]
+Closed under the global context
+QuantifierCoordinationProofs.anonymous_universal
+     : forall (E : list ?U) (dec : forall x y : ?U, {x = y} + {x <> y}),
+       QuantifierCoordination.anonymous_statement E dec
+where
+?U : [ |- Type]
+Closed under the global context
+QuantifierCoordinationProofs.principal_lives_on
+     : forall E : list ?U, QuantifierCoordination.source_C2_statement E
+where
+?U : [ |- Type]
+Closed under the global context
+QuantifierCoordinationProofs.definite_positive_when_defined
+     : forall E : list ?U, QuantifierCoordination.source_C3_statement E
+where
+?U : [ |- Type]
+Closed under the global context
+QuantifierCoordinationProofs.anonymous_on_restrictor
+     : forall (E : list ?U) (dec : forall x y : ?U, {x = y} + {x <> y}),
+       QuantifierCoordination.restricted_universal_statement E dec
+where
+?U : [ |- Type]
+Closed under the global context
+QuantifierCoordinationProofs.kleene_defined
+     : forall p q : bool,
+       QuantifierCoordination.kleene_and (Some p) (Some q) = Some (p && q)%bool
+Closed under the global context
+QuantifierCoordinationProofs.lift_over_partial_quantifier
+     : QuantifierCoordination.partial_lifting_statement
+Closed under the global context
+QuantifierCoordinationProofs.both_preserves_outcome
+     : QuantifierCoordination.both_outcome_statement
+Closed under the global context
+QuantifierCoordinationProofs.two_distinct_individuals
+     : QuantifierCoordination.both_cardinality_statement
+Closed under the global context
+QuantifierCoordinationProofs.both_denotation
+     : QuantifierCoordination.both_lexical_statement
+Closed under the global context
+QuantifierCoordinationProofs.swap_twice
+     : forall (dec : forall x y : ?U, {x = y} + {x <> y}) (a b x : ?U),
+       QuantifierCoordination.swap dec a b (QuantifierCoordination.swap dec a b x) = x
+where
+?U : [ |- Type]
+Closed under the global context
+QuantifierCoordinationProofs.every_realizes_hypotheses
+     : QuantifierCoordination.every_hypotheses_statement
+Closed under the global context
+CoordinationReading.readings_statement =
+fun (U : Type) (E : list U) =>
+forall q : QuantifierCoordination.G.quantifier,
+QuantifierCoordination.G.ExtQ E q ->
+forall subject : U,
+QuantifierCoordination.distributes q <->
+(forall v w : U -> U -> bool,
+ CoordinationReading.low_reading E q v w subject <->
+ CoordinationReading.high_reading E q v w subject)
+     : forall {U : Type}, list U -> Prop
+
+Arguments CoordinationReading.readings_statement {U}%type_scope E%list_scope
+CoordinationReading.semantic_classification_statement =
+fun (U : Type) (E : list U) =>
+forall q : QuantifierCoordination.G.quantifier,
+QuantifierCoordination.G.ExtQ E q ->
+QuantifierCoordination.normalized q ->
+forall subject : U,
+(forall v w : U -> U -> bool,
+ CoordinationReading.low_reading E q v w subject <->
+ CoordinationReading.high_reading E q v w subject) <->
+(exists B : QuantifierCoordination.G.eset,
+   QuantifierCoordination.nonempty E B /\ QuantifierCoordination.generates E B q)
+     : forall {U : Type}, list U -> Prop
+
+Arguments CoordinationReading.semantic_classification_statement {U}%type_scope E%list_scope
+CoordinationReading.infinite_boundary_statement =
+CoordinationReading.cofinite QuantifierCoordination.G.full /\
+~ CoordinationReading.cofinite QuantifierCoordination.G.empty /\
+(forall X Y : QuantifierCoordination.G.eset,
+ CoordinationReading.cofinite (QuantifierCoordination.G.inter X Y) <->
+ CoordinationReading.cofinite X /\ CoordinationReading.cofinite Y) /\
+(forall (a b : nat) (X : nat -> bool),
+ CoordinationReading.cofinite
+   (fun n : nat => X (QuantifierCoordination.swap PeanoNat.Nat.eq_dec a b n)) <->
+ CoordinationReading.cofinite X) /\
+~
+(exists B : nat -> Prop,
+   forall X : nat -> bool,
+   CoordinationReading.cofinite X <-> (forall n : nat, B n -> X n = true))
+     : Prop
+CoordinationReading.cofinite_renaming_statement =
+forall f inv : nat -> nat,
+(forall x : nat, inv (f x) = x) ->
+(forall x : nat, f (inv x) = x) ->
+forall X : nat -> bool,
+CoordinationReading.cofinite (fun n : nat => X (f n)) <-> CoordinationReading.cofinite X
+     : Prop
+CoordinationReadingProofs.interpret_representative
+     : forall (E : list ?U) (q : QuantifierCoordination.G.quantifier),
+       QuantifierCoordination.G.ExtQ E q ->
+       forall (P : ?U -> Prop) (X : QuantifierCoordination.G.eset),
+       CoordinationReading.represents E P X ->
+       CoordinationReading.interpret_np E q P <-> q X = true
+where
+?U : [ |- Type]
+Closed under the global context
+CoordinationReadingProofs.evaluate_low
+     : forall (E : list ?U) (q : QuantifierCoordination.G.quantifier),
+       QuantifierCoordination.G.ExtQ E q ->
+       forall (v w : ?U -> ?U -> bool) (s : ?U),
+       CoordinationReading.low_reading E q v w s <->
+       q (QuantifierCoordination.G.inter (fun o : ?U => v o s) (fun o : ?U => w o s)) = true
+where
+?U : [ |- Type]
+Closed under the global context
+CoordinationReadingProofs.evaluate_high
+     : forall (E : list ?U) (q : QuantifierCoordination.G.quantifier),
+       QuantifierCoordination.G.ExtQ E q ->
+       forall (v w : ?U -> ?U -> bool) (s : ?U),
+       CoordinationReading.high_reading E q v w s <->
+       (q (fun o : ?U => v o s) && q (fun o : ?U => w o s))%bool = true
+where
+?U : [ |- Type]
+Closed under the global context
+CoordinationReadingProofs.coordination_readings
+     : forall E : list ?U, CoordinationReading.readings_statement E
+where
+?U : [ |- Type]
+Closed under the global context
+CoordinationReadingProofs.classify_coordination_readings
+     : forall E : list ?U,
+       (forall x y : ?U, {x = y} + {x <> y}) ->
+       CoordinationReading.semantic_classification_statement E
+where
+?U : [ |- Type]
+Closed under the global context
+CoordinationReadingProofs.swap_below_cutoff
+     : forall a b n : nat,
+       a < n -> b < n -> QuantifierCoordination.swap PeanoNat.Nat.eq_dec a b n = n
+Closed under the global context
+CoordinationReadingProofs.cofinite_omit
+     : forall a : nat,
+       CoordinationReading.cofinite (QuantifierCoordination.omit PeanoNat.Nat.eq_dec a)
+Closed under the global context
+CoordinationReadingProofs.cofinite_separates
+     : CoordinationReading.infinite_boundary_statement
+Closed under the global context
+CoordinationReadingProofs.below_prefix_bound
+     : forall (f : nat -> nat) (k i : nat),
+       i < k -> f i < CoordinationReadingProofs.prefix_bound f k
+Closed under the global context
+CoordinationReadingProofs.cofinite_pullback
+     : forall f inv : nat -> nat,
+       (forall n : nat, inv (f n) = n) ->
+       forall X : nat -> bool,
+       CoordinationReading.cofinite X -> CoordinationReading.cofinite (fun n : nat => X (f n))
+Closed under the global context
+CoordinationReadingProofs.all_bijections_preserve_cofinite
+     : CoordinationReading.cofinite_renaming_statement
+Closed under the global context
+Checked types and assumptions for 41 declarations.
+$ python3 check_tables.py
+size   normalized   meet-preserving    invariant
+   1            1                  1            1
+   2            4                  3            1
+   3           64                  7            1
+   4        16384                 15            1

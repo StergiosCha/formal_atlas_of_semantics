@@ -131,6 +131,15 @@ def main():
         for path in study["files"]:
             if path not in data["reader_files"]:
                 raise ValueError(f"Missing file in {study['id']}: {path}")
+        if "verification" in study:
+            log_path = extension_dir / study["verification"]
+            audit_lines = log_path.read_text().splitlines()
+            for path in study["files"]:
+                source = data["reader_files"][path]
+                if not any(source["sha256"] in line.split() and Path(path).name in line.split()
+                           for line in audit_lines):
+                    raise ValueError(f"Verification log does not identify the current source: {path}")
+                source["verification_log"] = log_path.relative_to(extension_dir.parent.parent).as_posix()
         for result in study.get("results", []):
             path = result["file"]
             if path not in study["files"]:

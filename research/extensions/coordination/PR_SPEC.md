@@ -36,3 +36,5 @@ The scan supports the chapter's extensional examples here. The development leave
 ## Verification
 
 From the repository root, run `python3 research/extensions/coordination/check.py` with Rocq 8.20.1. The examples and formation definitions compile. The general statements in this file await proof.
+
+[Kernel check and assumption reports](verification.txt)

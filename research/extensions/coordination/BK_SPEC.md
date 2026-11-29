@@ -31,3 +31,5 @@ The paper's variable vectors bind successive arguments, some of which are themse
 ## Verification
 
 From the repository root, run `python3 research/extensions/coordination/check.py` with Rocq 8.20.1. The examples and formation definitions compile. The general statements in this file await proof.
+
+[Kernel check and assumption reports](verification.txt)

@@ -482,5 +482,40 @@
         "label": "A model that admits the empty type"
       }
     ]
+  },
+  {
+    "id": "generalized-conjunction",
+    "title": "Must John have eaten a fish he caught?",
+    "description": "Partee and Rooth’s two type assignments give different readings of “John caught and ate a fish.” Catching a trout and eating a perch satisfies only the reading with separate witnesses. The examples also test where pointwise conjunction agrees with the Chatzikyriakidis–Luo fragment. Five general comparisons are stated for review.",
+    "files": [
+      "research/extensions/coordination/ParteeRooth.v"
+    ],
+    "works": [
+      "Barbara Partee and Mats Rooth, Generalized Conjunction and Type Ambiguity",
+      "Stergios Chatzikyriakidis and Zhaohui Luo (2013), An Account of Natural Language Coordination in Type Theory with Coercive Subtyping"
+    ],
+    "notes": "coordination/PR_SPEC.md",
+    "results": [
+      {
+        "file": "research/extensions/coordination/ParteeRooth.v",
+        "name": "two_fish_separate",
+        "label": "The reading with separate witnesses is true"
+      },
+      {
+        "file": "research/extensions/coordination/ParteeRooth.v",
+        "name": "two_fish_no_shared",
+        "label": "No fish witnesses both verbs in the same model"
+      },
+      {
+        "file": "research/extensions/coordination/ParteeRooth.v",
+        "name": "atomic_law_without_application",
+        "label": "A coordinator can agree at truth and differ on verbs"
+      },
+      {
+        "file": "research/extensions/coordination/ParteeRooth.v",
+        "name": "repeating_a_name_is_invisible",
+        "label": "Repeating a name leaves the distributive observation unchanged"
+      }
+    ]
   }
 ]

@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parent
-SPECS = ["CLCoordination", "ParteeRooth"]
+SPECS = ["CLCoordination", "ParteeRooth", "BekkiKawazoe"]
 
 
 def run(argv, cwd):

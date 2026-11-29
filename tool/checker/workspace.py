@@ -88,7 +88,7 @@ def guard(request, action):
     # budget bounds requests even behind a shared proxy. No prompts are logged.
     origin = request.headers.get("origin", "")
     allowed = os.environ.get("ATLAS_WORKSPACE_ORIGINS", "").split(",") + [
-        "https://orange-beach-0c447e210.5.azurestaticapps.net"]
+        "https://salmon-meadow-0d05c8710.5.azurestaticapps.net"]
     if origin and origin not in allowed and not re.fullmatch(r"http://(localhost|127\.0\.0\.1)(:\d+)?", origin):
         raise HTTPException(403, "This origin is not enabled for the workspace")
     ip = request.client.host if request.client else "unknown"

@@ -4,7 +4,7 @@ import unittest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-DEPLOY = yaml.safe_load((ROOT / ".github/workflows/azure-static-web-apps-orange-beach-0c447e210.yml").read_text())
+DEPLOY = yaml.safe_load((ROOT / ".github/workflows/deploy-simasia.yml").read_text())
 VERIFY = yaml.safe_load((ROOT / ".github/workflows/verify.yml").read_text())
 
 
@@ -16,6 +16,16 @@ class DeploymentWorkflowTests(unittest.TestCase):
         self.assertNotIn("always()", jobs["build_and_deploy_job"]["if"])
         self.assertNotIn("secrets", jobs["verify"])
         self.assertEqual(set(VERIFY.get("on", VERIFY.get(True))), {"workflow_call"})
+
+    def test_upload_and_preview_cleanup_only_target_simasia(self):
+        actions = [step for job in DEPLOY["jobs"].values()
+                   for step in job.get("steps", []) if step.get("uses") == "Azure/static-web-apps-deploy@v1"]
+        self.assertCountEqual([step["with"]["action"] for step in actions], ["upload", "close"])
+        for step in actions:
+            self.assertEqual(step["with"]["azure_static_web_apps_api_token"],
+                             "${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_SIMASIA }}")
+        upload = next(step for step in actions if step["with"]["action"] == "upload")
+        self.assertEqual(upload["with"]["production_branch"], "main")
 
     def test_target_serialization_does_not_cancel_uploads(self):
         group = DEPLOY["concurrency"]

@@ -32,6 +32,7 @@ for(const file of tracked){
   assert.equal(loaded.sha256,crypto.createHash('sha256').update(raw).digest('hex'),file);
   run('location.hash='+JSON.stringify(href)+';route()');
   assert(app.innerHTML.includes('Download '+path.extname(file)),file);
+  if(!Object.hasOwn(data.proof_sources,run('proofKeyByPath.get('+JSON.stringify(file)+')'))) assert(app.innerHTML.includes('href="#/draft/'+encodeURIComponent(file)+'?line=1"'),file);
   if(!file.endsWith('.v')) assert(!app.innerHTML.includes('Full Rocq source'),file);
   assert.equal(app.innerHTML.includes('Edit and run in Rocq'),Object.hasOwn(data.proof_sources,run('proofKeyByPath.get('+JSON.stringify(file)+')')),file);
 }
@@ -62,7 +63,8 @@ assert(declaration);
 const url = `#/proof/${key}?line=${declaration.line}`;
 assert(run(`vTheory('${key}')`).includes(`href="${url}"`));
 run(`location.hash = ${JSON.stringify(url)}; route();`);
-assert(app.innerHTML.includes('Read or download this revision'));
+assert(app.innerHTML.includes('edit and check your own browser copy'));
+assert(app.innerHTML.includes('Explain code with AI'));
 assert(app.innerHTML.includes('Proof.'));
 assert(app.innerHTML.includes('Qed.'));
 assert(app.innerHTML.includes('Recorded Print Assumptions: Closed under the global context'));

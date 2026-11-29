@@ -101,7 +101,7 @@
   function render(source,key) {
     return `<div class="live-workspace">
       <div class="live-heading"><div><a class="live-backlink" href="#/proof/${encodeURIComponent(key)}">← Original proof & audit</a>
-        <h1>${esc(source.path.split('/').pop())} <span>Rocq workspace</span></h1></div>
+        <h1>${esc(source.path.split('/').pop())} <span>Rocq workspace</span></h1><p>Edit your own copy. Your draft is saved in this browser.</p></div>
         <div class="live-heading-actions"><span id="live-badge" class="live-badge">Not connected</span><button id="live-connect" class="live-button">Connect Rocq</button>
         <details class="live-settings" id="live-settings"><summary>Settings & help</summary><div class="live-settings-card">
           <label for="live-api">Checker backend</label><input id="live-api" type="url" value="${esc(defaultBackend())}">
@@ -131,7 +131,7 @@
         <aside class="live-panels"><div class="live-tabs" role="tablist" aria-label="Proof workspace panels">
           <button id="live-tab-goals" role="tab" aria-controls="live-panel-goals" aria-selected="true">Goals <span id="live-goal-count"></span></button>
           <button id="live-tab-diagnostics" role="tab" aria-controls="live-panel-diagnostics" aria-selected="false" tabindex="-1">Diagnostics</button>
-          <button id="live-tab-assistant" role="tab" aria-controls="live-panel-assistant" aria-selected="false" tabindex="-1">Assistant <span class="live-ai-tag">AI</span></button>
+          <button id="live-tab-assistant" role="tab" aria-controls="live-panel-assistant" aria-selected="false" tabindex="-1">Assistant · Explain code <span class="live-ai-tag">AI</span></button>
         </div>
         <div class="live-panel" id="live-panel-goals" role="tabpanel" aria-labelledby="live-tab-goals" tabindex="0">
           <div id="live-goals"><div class="live-empty"><span class="live-empty-symbol">⊢</span><h2>Proof goals</h2><p>Connect to the checker, then step through the proof. Hypotheses and the current goal appear here.</p><kbd>Alt</kbd> + <kbd>↓</kbd><span> next command</span></div></div>
@@ -162,7 +162,7 @@
     if(active){closeRemote(active.session);active.session=null;active.requests.forEach(c=>c.abort());active.events.abort();active.editor?.destroy();active=null;}
     root.document?.body?.classList.remove('atlas-editing');
   }
-  function mount(source,key,data,line) {
+  function mount(source,key,data,line,panel) {
     dispose();const el=id=>root.document.getElementById('live-'+id);
     if(!el('code'))return;
     root.document.body.classList.add('atlas-editing');
@@ -328,6 +328,7 @@
     divider.onpointerup=divider.onpointercancel=()=>{resizing=false;};
     divider.onkeydown=event=>{if(['ArrowLeft','ArrowRight','Home'].includes(event.key)){event.preventDefault();resize(event.key==='Home'?62:Number(divider.getAttribute('aria-valuenow'))+(event.key==='ArrowRight'?2:-2));}};
     root.document.addEventListener('keydown',event=>{if(event.key==='Escape')el('settings').open=false;},{signal:state.events.signal});
+    if(panel==='assistant')selectTab('assistant');
     if(draft!==null)status('copy-status','Restored your browser draft for this source version. Not checked in this session.');
     editor.select(lineOffset(editor.getValue(),Math.max(1,Number(line)||1)),undefined,false);selection();progress();
   }

@@ -40,3 +40,5 @@ Run `python3 check.py` from this folder with Rocq 8.20.1 on the path. The checke
 The [Atlas quantifier development](../../../atlas/model_theoretic/GQ_Properties.v) used for these proofs is pinned to revision `acd182c7c08ad7cff87dcd90e1cb974ca5048377`.
 
 The other imports are the [Chatzikyriakidis–Luo](../coordination/CLCoordination.v) and [Partee–Rooth](../coordination/ParteeRooth.v) modules. Independent source review is pending.
+
+[Kernel check and assumption reports](verification.txt)

@@ -481,7 +481,8 @@
         "name": "empty_admitted_in_extension",
         "label": "A model that admits the empty type"
       }
-    ]
+    ],
+    "verification": "coordination/verification.txt"
   },
   {
     "id": "generalized-conjunction",
@@ -516,7 +517,8 @@
         "name": "repeating_a_name_is_invisible",
         "label": "Repeating a name leaves the distributive observation unchanged"
       }
-    ]
+    ],
+    "verification": "coordination/verification.txt"
   },
   {
     "id": "variable-vectors",
@@ -551,7 +553,8 @@
         "name": "open_predicates",
         "label": "Adding a binder preserves the two free predicates"
       }
-    ]
+    ],
+    "verification": "coordination/verification.txt"
   },
   {
     "id": "quantifier-coordination",
@@ -609,6 +612,7 @@
         "name": "cofinite_separates",
         "label": "On the natural numbers, the cofinite quantifier has no generator"
       }
-    ]
+    ],
+    "verification": "quantifier-coordination/verification.txt"
   }
 ]

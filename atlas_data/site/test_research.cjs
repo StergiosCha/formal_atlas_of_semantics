@@ -126,6 +126,11 @@ for (const extension of data.extension_studies.filter(study => study.results)) {
   const page = run('vExtensions(' + JSON.stringify(extension.id) + ')');
   for (const result of extension.results) {
     const source = data.reader_files[result.file];
+    if (extension.verification) {
+      assert.equal(source.verification_log, 'research/extensions/' + extension.verification);
+      const log = fs.readFileSync(path.join(root, source.verification_log), 'utf8');
+      assert(log.includes(source.sha256) && log.includes('* Axioms: <none>'));
+    }
     const line = source.text.split('\n')[result.line - 1];
     assert(line.includes(result.name.split('.').pop()), result.name);
     assert(page.includes('href="#/file/' + encodeURIComponent(result.file) + '?line=' + result.line + '"'));

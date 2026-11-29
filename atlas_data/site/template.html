@@ -896,6 +896,7 @@ function proofAudit(source,decl){
     return dependencies.length?`<p>Recorded global dependencies:</p><pre class="mono tiny">${dependencies.map(esc).join('\n')}</pre><p>Explicit theorem premises also apply.</p>`:
       `Recorded research checkpoint: no global axiom dependencies for this ${decl.kind==='theorem'?'theorem':'declaration'}. Explicit model and theorem premises still apply.`;
   }
+  if(source.verification_log)return `The <a class="textlink" href="${esc(repoFileURL(source.verification_log))}">kernel and assumptions log</a> gives the types and global dependencies of the audited declarations in this study.`;
   const detail=assumptions?.detail?.[decl.qualified];
   if(detail) return `<pre class="mono tiny">${esc(detail.raw||detail.axioms.join('\n'))}</pre>`;
   if(decl.status==='proved'&&audit?.compile?.ok&&audit.statements?.[decl.qualified]
@@ -950,8 +951,8 @@ function vProof(key,requestedLine,pin={}){
         <h2>${decl?esc(decl.name):'Definitions, statements and proof scripts'}</h2>
         <p class="tiny dim">${decl?esc(decl.qualified):`The index links to declarations. ${language} checks the proofs.`}</p></div>
       <div class="evidence-strip">
-        <details><summary>Compilation <span>${agda?'Agda safe mode':lean?'Lake build':research?'Research checkpoint':source.audit?.compile?source.audit.compile.ok?'Recorded pass':'Recorded failure':'Not recorded'}</span></summary>
-          <p>${agda?'The verification workflow runs the Agda type checker with --safe and the built-in library.':lean?'The pinned Lean toolchain builds the library. The verification workflow rechecks its compiled modules with leanchecker.':research?`Recorded Coq ${esc(research.coq_version)} compilation and kernel checkpoint; source hash matches. CI reruns the package checker.`:source.audit?`Recorded compiler: Coq ${esc(source.audit.coq_version)}; compile ${source.audit.compile?.ok?'passed':'failed'}.`:'No mechanical audit sidecar.'} This page does not rerun the compiler.</p>
+        <details><summary>Compilation <span>${agda?'Agda safe mode':lean?'Lake build':research?'Research checkpoint':source.verification_log?'Recorded study check':source.audit?.compile?source.audit.compile.ok?'Recorded pass':'Recorded failure':'Not recorded'}</span></summary>
+          <p>${agda?'The verification workflow runs the Agda type checker with --safe and the built-in library.':lean?'The pinned Lean toolchain builds the library. The verification workflow rechecks its compiled modules with leanchecker.':source.verification_log?`Rocq compiled this file and the kernel checker rechecked the study. <a class="textlink" href="${esc(repoFileURL(source.verification_log))}">Verification log</a>`:research?`Recorded Coq ${esc(research.coq_version)} compilation and kernel checkpoint; source hash matches. CI reruns the package checker.`:source.audit?`Recorded compiler: Coq ${esc(source.audit.coq_version)}; compile ${source.audit.compile?.ok?'passed':'failed'}.`:'No mechanical audit sidecar.'} This page does not rerun the compiler.</p>
           ${source.audit?.compile?.unsafe_flags?.length?`<p>Unsafe flags: ${source.audit.compile.unsafe_flags.map(esc).join(', ')}</p>`:''}</details>
         <details open><summary>Assumptions <span>${decl?'Selected declaration':'Choose a declaration'}</span></summary><div>${proofAudit(source,decl)}</div></details>
         <details><summary>Source correspondence <span>Separate review required</span></summary><p>Compilation and an assumptions audit do not establish faithfulness to a paper. Consult the source-specific review records; no whole-source approval is inferred here.</p></details>

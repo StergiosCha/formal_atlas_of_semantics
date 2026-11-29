@@ -1,0 +1,320 @@
+$ coqc --version
+The Coq Proof Assistant, version 8.20.1
+compiled with OCaml 5.2.1
+CLCoordination.v  sha256 07344082a8bb7fb8e6c7f1098ad1f2504961ae4329d70aeffa0815e31daab6f2
+$ coqc -q CLCoordination.v
+ParteeRooth.v  sha256 828ad911d52ad1b2d23af207734718311dec81b96dec13a7e5673d5fb37dd005
+$ coqc -q ParteeRooth.v
+File "./ParteeRooth.v", line 138, characters 0-50:
+Warning: Using Vector.t is known to be technically difficult, see
+<https://github.com/coq/coq/blob/master/theories/Vectors/Vector.v>.
+[warn-library-file-stdlib-vector,stdlib-vector,warn-library-file,user-warn,default]
+BekkiKawazoe.v  sha256 2acf4df6b4b21033fab30fc182763d843781ccd190df71c3e7b0a142b70228c1
+$ coqc -q BekkiKawazoe.v
+$ coqchk -silent -o CLCoordination ParteeRooth BekkiKawazoe
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+$ coqc -q Audit.v
+CLCoordination.empty_is_unavailable
+     : CLCoordination.Linguistic CLCoordination.pointed_fragment Empty_set ->
+       False
+Closed under the global context
+CLCoordination.type_alone_allows_left
+     : ~
+       CLCoordination.and_at_truth CLCoordination.pointed_fragment
+         CLCoordination.left_reading
+Closed under the global context
+CLCoordination.empty_admitted_in_extension
+     : CLCoordination.Linguistic CLCoordination.unrestricted_fragment
+         Empty_set
+Closed under the global context
+CLCoordination.open_admission_statement@{u u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10
+u11 u12 u13 u14} =
+(exists F : CLCoordination.Fragment,
+   inhabited (CLCoordination.Linguistic F Empty_set)) /\
+(exists F : CLCoordination.Fragment,
+   CLCoordination.Linguistic F Empty_set -> False)
+     : Prop
+CLCoordination.typing_freedom_statement@{u u0 u1 u2 u3 u4 u5 u6 u7} =
+forall F : CLCoordination.Fragment,
+exists op : CLCoordination.Coordinator F, ~ CLCoordination.and_at_truth F op
+     : Prop
+ParteeRooth.grounded_names
+     : forall p : CLCoordination.HumanD -> Prop,
+       ParteeRooth.meet CLCoordination.HumanD ParteeRooth.gq
+         (ParteeRooth.lift_name CLCoordination.J)
+         (ParteeRooth.lift_name CLCoordination.M) p <->
+       p CLCoordination.J /\ p CLCoordination.M
+Closed under the global context
+ParteeRooth.noun_denotation_outside
+     : ParteeRooth.as_tail ParteeRooth.e = None
+Closed under the global context
+ParteeRooth.two_fish_separate
+     : ParteeRooth.separate ParteeRooth.fish ParteeRooth.caught
+         ParteeRooth.ate ParteeRooth.fisherman
+Closed under the global context
+ParteeRooth.two_fish_no_shared
+     : ~
+       ParteeRooth.shared ParteeRooth.fish ParteeRooth.caught ParteeRooth.ate
+         ParteeRooth.fisherman
+Closed under the global context
+ParteeRooth.one_fish_shared
+     : ParteeRooth.shared
+         (fun x : ParteeRooth.Creature => x = ParteeRooth.trout)
+         ParteeRooth.caught ParteeRooth.caught ParteeRooth.fisherman
+Closed under the global context
+ParteeRooth.no_unary_meeting_analysis
+     : ~
+       (exists p : CLCoordination.HumanD -> Prop,
+          forall x y : CLCoordination.HumanD,
+          ParteeRooth.meets x y <-> p x /\ p y)
+Closed under the global context
+ParteeRooth.truth_law_instance
+     : CLCoordination.and_at_truth ParteeRooth.op_fragment ParteeRooth.use_op
+Closed under the global context
+ParteeRooth.vp_comparison
+     : forall
+         f
+          g : ParteeRooth.meaning CLCoordination.HumanD
+                (ParteeRooth.bind ParteeRooth.e ParteeRooth.done),
+       ParteeRooth.obs CLCoordination.HumanD
+         (ParteeRooth.bind ParteeRooth.e ParteeRooth.done)
+         (ParteeRooth.reading ParteeRooth.op_fragment CLCoordination.HumanD
+            ParteeRooth.use_op
+            (ParteeRooth.bind ParteeRooth.e ParteeRooth.done)
+            ParteeRooth.person_domain f g)
+         (ParteeRooth.meet CLCoordination.HumanD
+            (ParteeRooth.bind ParteeRooth.e ParteeRooth.done) f g)
+Closed under the global context
+ParteeRooth.pair_projects_to_both_names
+     : forall p : CLCoordination.HumanD -> Prop,
+       ParteeRooth.all_slots
+         (Vector.append (ParteeRooth.one CLCoordination.J)
+            (ParteeRooth.one CLCoordination.M)) p <->
+       p CLCoordination.J /\ p CLCoordination.M
+Closed under the global context
+ParteeRooth.repeating_a_name_is_invisible
+     : ParteeRooth.obs CLCoordination.HumanD ParteeRooth.gq
+         (ParteeRooth.all_slots (ParteeRooth.one CLCoordination.J))
+         (ParteeRooth.all_slots
+            (Vector.append (ParteeRooth.one CLCoordination.J)
+               (ParteeRooth.one CLCoordination.J)))
+Closed under the global context
+ParteeRooth.atomic_law_without_application
+     : CLCoordination.and_at_truth ParteeRooth.left_functions
+         ParteeRooth.use_left_functions /\
+       ~
+       ParteeRooth.application_law ParteeRooth.left_functions
+         CLCoordination.HumanD ParteeRooth.use_left_functions
+Closed under the global context
+ParteeRooth.full_law_instance
+     : CLCoordination.and_at_truth ParteeRooth.op_fragment ParteeRooth.use_op /\
+       ParteeRooth.application_law ParteeRooth.op_fragment
+         CLCoordination.HumanD ParteeRooth.use_op
+Closed under the global context
+ParteeRooth.recognition_statement@{} =
+forall (a : ParteeRooth.Ty) (s : ParteeRooth.Tail),
+ParteeRooth.as_tail a = Some s <-> ParteeRooth.erase s = a
+     : Prop
+ParteeRooth.same_fish_entailment_statement@{u u0} =
+forall (E : Type) (fish : E -> Prop)
+  (v w : ParteeRooth.meaning E ParteeRooth.low_tv)
+  (x : E), ParteeRooth.shared fish v w x -> ParteeRooth.separate fish v w x
+     : Prop
+ParteeRooth.singleton_recovery_statement@{u u0} =
+forall (E : Type) (fish : E -> Prop)
+  (v w : ParteeRooth.meaning E ParteeRooth.low_tv)
+  (x : E),
+(forall a b : E, fish a -> fish b -> a = b) ->
+ParteeRooth.separate fish v w x -> ParteeRooth.shared fish v w x
+     : Prop
+ParteeRooth.preservation_statement@{u u0 u1 u2 u3 u4 u5 u6 u7 u8 u9} =
+fun (F : CLCoordination.Fragment) (E : Type)
+  (op : CLCoordination.Coordinator F) =>
+CLCoordination.and_at_truth F op ->
+ParteeRooth.application_law F E op ->
+forall (s : ParteeRooth.Tail) (d : ParteeRooth.Domains F E s)
+  (f g : ParteeRooth.meaning E s),
+ParteeRooth.obs E s (ParteeRooth.reading F E op s d f g)
+  (ParteeRooth.meet E s f g)
+     : forall F : CLCoordination.Fragment,
+       Type -> CLCoordination.Coordinator F -> Prop
+
+Arguments ParteeRooth.preservation_statement F E%type_scope op
+ParteeRooth.participant_projection_statement@{u u0} =
+forall (E : Type) (n m : nat) (xs : Vector.t E n) (ys : Vector.t E m),
+ParteeRooth.obs E ParteeRooth.gq
+  (ParteeRooth.all_slots (Vector.append xs ys))
+  (ParteeRooth.meet E ParteeRooth.gq (ParteeRooth.all_slots xs)
+     (ParteeRooth.all_slots ys))
+     : Prop
+BekkiKawazoe.direct_plan
+     : BekkiKawazoe.plan (BekkiKawazoe.raised_cat BekkiKawazoe.vp_cat) =
+       Some
+         (ParteeRooth.bind
+            (ParteeRooth.arr ParteeRooth.e
+               (ParteeRooth.arr ParteeRooth.e ParteeRooth.t))
+            (ParteeRooth.bind ParteeRooth.e ParteeRooth.done))
+Closed under the global context
+BekkiKawazoe.indirect_plan
+     : BekkiKawazoe.plan (BekkiKawazoe.raised_cat BekkiKawazoe.tv_cat) =
+       Some
+         (ParteeRooth.bind
+            (ParteeRooth.arr ParteeRooth.e
+               (ParteeRooth.arr ParteeRooth.e
+                  (ParteeRooth.arr ParteeRooth.e ParteeRooth.t)))
+            (ParteeRooth.bind ParteeRooth.e
+               (ParteeRooth.bind ParteeRooth.e ParteeRooth.done)))
+Closed under the global context
+BekkiKawazoe.direct_normal_reading
+     : exists
+         u : BekkiKawazoe.Term nil
+               (BekkiKawazoe.semtype
+                  (BekkiKawazoe.raised_cat BekkiKawazoe.vp_cat)),
+         BekkiKawazoe.example_at BekkiKawazoe.vp_cat = Some u /\
+         (forall
+            (p : CLCoordination.HumanD ->
+                 (fix interp (E : Type) (a : ParteeRooth.Ty) {struct a} :
+                      Type :=
+                    match a with
+                    | ParteeRooth.e => E
+                    | ParteeRooth.t => Prop
+                    | ParteeRooth.arr b c => interp E b -> interp E c
+                    end) CLCoordination.HumanD
+                   ((fix semtype (c : BekkiKawazoe.Cat) : ParteeRooth.Ty :=
+                       match c with
+                       | BekkiKawazoe.sentence => ParteeRooth.t
+                       | BekkiKawazoe.np => ParteeRooth.e
+                       | BekkiKawazoe.slash _ r a =>
+                           ParteeRooth.arr (semtype a) (semtype r)
+                       end) BekkiKawazoe.vp_cat))
+            (x : CLCoordination.HumanD),
+          BekkiKawazoe.eval u BekkiKawazoe.closed_env p x <->
+          p CLCoordination.J x /\ p CLCoordination.M x)
+Closed under the global context
+BekkiKawazoe.indirect_normal_reading
+     : exists
+         u : BekkiKawazoe.Term nil
+               (BekkiKawazoe.semtype
+                  (BekkiKawazoe.raised_cat BekkiKawazoe.tv_cat)),
+         BekkiKawazoe.example_at BekkiKawazoe.tv_cat = Some u /\
+         (forall
+            (p : CLCoordination.HumanD ->
+                 (fix interp (E : Type) (a : ParteeRooth.Ty) {struct a} :
+                      Type :=
+                    match a with
+                    | ParteeRooth.e => E
+                    | ParteeRooth.t => Prop
+                    | ParteeRooth.arr b c => interp E b -> interp E c
+                    end) CLCoordination.HumanD
+                   ((fix semtype (c : BekkiKawazoe.Cat) : ParteeRooth.Ty :=
+                       match c with
+                       | BekkiKawazoe.sentence => ParteeRooth.t
+                       | BekkiKawazoe.np => ParteeRooth.e
+                       | BekkiKawazoe.slash _ r a =>
+                           ParteeRooth.arr (semtype a) (semtype r)
+                       end) BekkiKawazoe.tv_cat))
+            (y x : CLCoordination.HumanD),
+          BekkiKawazoe.eval u BekkiKawazoe.closed_env p y x <->
+          p CLCoordination.J y x /\ p CLCoordination.M y x)
+Closed under the global context
+BekkiKawazoe.raw_names_rejected
+     : BekkiKawazoe.compile BekkiKawazoe.np nil
+         (BekkiKawazoe.name CLCoordination.J)
+         (BekkiKawazoe.name CLCoordination.M) = None
+Closed under the global context
+BekkiKawazoe.argument_order_matters
+     : exists
+         u : BekkiKawazoe.Term nil
+               (BekkiKawazoe.semtype
+                  (BekkiKawazoe.raised_cat BekkiKawazoe.tv_cat)),
+         BekkiKawazoe.example_at BekkiKawazoe.tv_cat = Some u /\
+         BekkiKawazoe.eval u BekkiKawazoe.closed_env BekkiKawazoe.role_test
+           CLCoordination.M CLCoordination.J /\
+         ~
+         BekkiKawazoe.eval u BekkiKawazoe.closed_env BekkiKawazoe.role_test
+           CLCoordination.J CLCoordination.M
+Closed under the global context
+BekkiKawazoe.direct_meet_instance
+     : exists
+         u : BekkiKawazoe.Term nil
+               (BekkiKawazoe.semtype
+                  (BekkiKawazoe.raised_cat BekkiKawazoe.vp_cat)),
+         BekkiKawazoe.example_at BekkiKawazoe.vp_cat = Some u /\
+         (forall
+            (p : CLCoordination.HumanD ->
+                 (fix interp (E : Type) (a : ParteeRooth.Ty) {struct a} :
+                      Type :=
+                    match a with
+                    | ParteeRooth.e => E
+                    | ParteeRooth.t => Prop
+                    | ParteeRooth.arr b c => interp E b -> interp E c
+                    end) CLCoordination.HumanD
+                   ((fix semtype (c : BekkiKawazoe.Cat) : ParteeRooth.Ty :=
+                       match c with
+                       | BekkiKawazoe.sentence => ParteeRooth.t
+                       | BekkiKawazoe.np => ParteeRooth.e
+                       | BekkiKawazoe.slash _ r a =>
+                           ParteeRooth.arr (semtype a) (semtype r)
+                       end) BekkiKawazoe.vp_cat))
+            (x : CLCoordination.HumanD),
+          BekkiKawazoe.eval u BekkiKawazoe.closed_env p x <->
+          ParteeRooth.meet CLCoordination.HumanD
+            (ParteeRooth.bind
+               (ParteeRooth.arr ParteeRooth.e
+                  (ParteeRooth.arr ParteeRooth.e ParteeRooth.t))
+               (ParteeRooth.bind ParteeRooth.e ParteeRooth.done))
+            (BekkiKawazoe.eval
+               (BekkiKawazoe.lifted BekkiKawazoe.vp_cat CLCoordination.J)
+               BekkiKawazoe.closed_env)
+            (BekkiKawazoe.eval
+               (BekkiKawazoe.lifted BekkiKawazoe.vp_cat CLCoordination.M)
+               BekkiKawazoe.closed_env) p x)
+Closed under the global context
+BekkiKawazoe.open_predicates
+     : let G :=
+         (ParteeRooth.arr ParteeRooth.e ParteeRooth.t
+          :: ParteeRooth.arr ParteeRooth.e ParteeRooth.t :: nil)%list in
+       let f := BekkiKawazoe.use BekkiKawazoe.first in
+       let g := BekkiKawazoe.use (BekkiKawazoe.older BekkiKawazoe.first) in
+       exists
+         u : BekkiKawazoe.Term G (BekkiKawazoe.semtype BekkiKawazoe.vp_cat),
+         BekkiKawazoe.compile BekkiKawazoe.vp_cat G f g = Some u /\
+         (forall (p q : CLCoordination.HumanD -> Prop)
+            (x : CLCoordination.HumanD),
+          BekkiKawazoe.eval u (p, (q, tt)) x <-> p x /\ q x)
+Closed under the global context
+BekkiKawazoe.plan_statement =
+forall (c : BekkiKawazoe.Cat) (s : ParteeRooth.Tail),
+BekkiKawazoe.plan c = Some s <-> ParteeRooth.erase s = BekkiKawazoe.semtype c
+     : Prop
+BekkiKawazoe.compiler_preservation_statement =
+forall (c : BekkiKawazoe.Cat) (s : ParteeRooth.Tail),
+BekkiKawazoe.plan c = Some s ->
+exists h : BekkiKawazoe.semtype c = ParteeRooth.erase s,
+  forall (G : list ParteeRooth.Ty)
+    (f g : BekkiKawazoe.Term G (BekkiKawazoe.semtype c)),
+  exists u : BekkiKawazoe.Term G (BekkiKawazoe.semtype c),
+    BekkiKawazoe.compile c G f g = Some u /\
+    (forall (E : Type) (names : CLCoordination.HumanD -> E)
+       (rho : BekkiKawazoe.Env E G),
+     ParteeRooth.obs E s
+       (BekkiKawazoe.retype h (BekkiKawazoe.eval_in names u rho))
+       (ParteeRooth.meet E s
+          (BekkiKawazoe.retype h (BekkiKawazoe.eval_in names f rho))
+          (BekkiKawazoe.retype h (BekkiKawazoe.eval_in names g rho))))
+     : Prop

@@ -71,6 +71,9 @@ jobs:
           coqc FirstInference.v
           coqchk -silent FirstInference
 
+      - name: Check the coordination studies and kernel assumptions
+        run: python3 research/extensions/coordination/check.py
+
       - name: Compile the corpus
         run: |
           # The committed Makefile.conf contains local macOS tool paths.

@@ -131,6 +131,17 @@ def main():
         for path in study["files"]:
             if path not in data["reader_files"]:
                 raise ValueError(f"Missing file in {study['id']}: {path}")
+        for result in study.get("results", []):
+            path = result["file"]
+            if path not in study["files"]:
+                raise ValueError(f"Unlisted result file in {study['id']}: {path}")
+            matches = [d for d in data["reader_files"][path]["declarations"]
+                       if d["qualified"] == result["name"]]
+            if len(matches) != 1:
+                raise ValueError(f"Expected one declaration for {path}: {result['name']}")
+            result["line"] = matches[0]["line"]
+        if study.get("notes") and not (extension_dir / study["notes"]).is_file():
+            raise ValueError(f"Missing notes for {study['id']}")
     data["paper_index"] = build_paper_index(data, Path(HERE).parent)
     greek_path = "research/greek-double-ke/DoubleAdditive.v"
     greek_source = data["reader_files"][greek_path]

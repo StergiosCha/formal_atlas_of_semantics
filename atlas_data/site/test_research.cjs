@@ -121,3 +121,19 @@ assert.equal(blob,'<img src=x onerror=alert(1)>');
 assert.equal(download,'Meaning.v');
 assert.equal(run('JSON.stringify([D.files,D.papers,D.edges,D.stats,D.workspace_library_sha256])'),before);
 console.log('Separate Montague/Gallin routes, 79 source hashes, proof/definition audits, downloads and atlas/live-library isolation checked.');
+
+for (const extension of data.extension_studies.filter(study => study.results)) {
+  const page = run('vExtensions(' + JSON.stringify(extension.id) + ')');
+  for (const result of extension.results) {
+    const source = data.reader_files[result.file];
+    const line = source.text.split('\n')[result.line - 1];
+    assert(line.includes(result.name.split('.').pop()), result.name);
+    assert(page.includes('href="#/file/' + encodeURIComponent(result.file) + '?line=' + result.line + '"'));
+  }
+  const note = 'research/extensions/' + extension.notes;
+  assert(fs.existsSync(path.join(root, note)));
+  for (const citation of extension.works) {
+    assert(data.paper_index.some(work => (work.citation === citation || work.aliases.includes(citation))
+      && work.links.some(link => link.href === '#/extensions/' + extension.id)), citation);
+  }
+}

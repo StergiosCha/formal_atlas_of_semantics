@@ -25,7 +25,7 @@ def run():
     site = Path(__file__).resolve().parents[2] / "atlas_data/site"
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(site)))
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    backend = "https://formal-atlas-coq-crete.westus2.cloudapp.azure.com"
+    backend = "https://formal-atlas-coq-simasia.westus2.cloudapp.azure.com"
     calls, tokens, errors = [], [], []
     fixtures = {"expire": False, "fail": False, "stale": False}
     with tempfile.TemporaryDirectory(prefix="atlas-session-browser-") as artifacts, sync_playwright() as playwright:

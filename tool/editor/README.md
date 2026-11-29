@@ -27,7 +27,7 @@ The browser test can serve the checkout against the deployed worker:
 
 ```sh
 python3 tool/checker/smoke_public.py \
-  --backend https://formal-atlas-coq-crete.westus2.cloudapp.azure.com
+  --backend https://formal-atlas-coq-simasia.westus2.cloudapp.azure.com
 ```
 
 Add `--site <url>` to test a published site. The test makes temporary real Coq

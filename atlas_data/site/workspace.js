@@ -2,8 +2,11 @@
 (function(root) {
   'use strict';
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const DEFAULT_API='https://formal-atlas-coq-crete.westus2.cloudapp.azure.com';
-  const LEGACY_API='https://atlas-checker.greenrock-e642001f.westus2.azurecontainerapps.io';
+  const DEFAULT_API='https://formal-atlas-coq-simasia.westus2.cloudapp.azure.com';
+  const retiredBackends=new Set([
+    'https://atlas-checker.greenrock-e642001f.westus2.azurecontainerapps.io',
+    'https://formal-atlas-coq-crete.westus2.cloudapp.azure.com'
+  ]);
   let active=null;
   const storage={get(k){try{return root.localStorage.getItem(k);}catch(_){return null;}},
     set(k,v){try{root.localStorage.setItem(k,v);return true;}catch(_){return false;}}};
@@ -20,7 +23,7 @@
     if(key.length>512||!/^sk-or-[A-Za-z0-9_-]+$/.test(key))throw new Error('Invalid OpenRouter API key format.');
     return {'X-OpenRouter-Key':key};
   }
-  function defaultBackend(){const saved=storage.get('atlas_api');return !saved||saved.replace(/\/$/,'')===LEGACY_API?DEFAULT_API:saved;}
+  function defaultBackend(){const saved=storage.get('atlas_api');return !saved||retiredBackends.has(saved.replace(/\/$/,''))?DEFAULT_API:saved;}
   function sentenceEnds(code) {
     const ends=[];let comment=0,quoted=false;
     for(let i=0;i<code.length;i++) {

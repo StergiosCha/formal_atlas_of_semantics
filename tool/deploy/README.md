@@ -1,6 +1,16 @@
 # Dedicated live Coq worker
 
-Deployment target, approved 2026-10-02:
+## Simasia worker
+
+The public Atlas uses the Simasia Static Web App and a dedicated Rocq VM in the same subscription. The VM is `atlas-coq-worker` in resource group `formal-atlas-simasia`, West US 2. The checker endpoint is https://formal-atlas-coq-simasia.westus2.cloudapp.azure.com. The site is https://salmon-meadow-0d05c8710.5.azurestaticapps.net.
+
+The VM uses a Standard_B2s_v2 size and a 64 GB Standard SSD. Its network security group allows inbound HTTP and HTTPS. Caddy terminates TLS and proxies to the loopback-only checker. Azure Run Command provides administration. To reproduce the VM bootstrap, use [simasia-cloud-init.yaml](simasia-cloud-init.yaml). It builds the pinned public checker source on the VM. The seven coordination files use the static reader. The live library has its own source manifest.
+
+Run `python3 tool/checker/smoke_deployed.py --backend https://formal-atlas-coq-simasia.westus2.cloudapp.azure.com --site https://salmon-meadow-0d05c8710.5.azurestaticapps.net` to check real proofs, the library fingerprint and proof sessions.
+
+## Original worker deployment
+
+The following records describe the previous subscription and its image releases. Deployment target approved 2026-10-02:
 
 - Azure resource group: `formal-atlas`.
 - VM: `atlas-coq-worker`, Ubuntu 22.04, `Standard_B2s_v2`, 64 GB Standard SSD.

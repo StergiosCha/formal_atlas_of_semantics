@@ -9,7 +9,7 @@ authors:
   - family-names: Chatzikyriakidis
     given-names: Stergios
 repository-code: https://github.com/StergiosCha/formal_atlas_of_semantics
-url: https://orange-beach-0c447e210.5.azurestaticapps.net
+url: https://salmon-meadow-0d05c8710.5.azurestaticapps.net
 license: MIT
 abstract: >-
   A 230-source survey connected to explicitly scoped Coq implementations,

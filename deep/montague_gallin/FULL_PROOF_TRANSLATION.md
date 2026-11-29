@@ -201,6 +201,6 @@ claimed. They are not hidden prerequisites in this forward compiler.
 
 The source PTQ checkpoint, atlas assessments and live Coq library remain
 unchanged. This development is published separately from those assessments
-in the [Gallin research section](https://orange-beach-0c447e210.5.azurestaticapps.net/#/research/gallin),
+in the [Gallin research section](https://salmon-meadow-0d05c8710.5.azurestaticapps.net/#/research/gallin),
 with read-only source, declaration audits and exact-byte downloads.
 The production workflow reruns the isolated checker before deployment.

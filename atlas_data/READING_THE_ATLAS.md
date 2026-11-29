@@ -3,7 +3,7 @@
 Formal Atlas investigates what mechanizing a semantic theory requires. It
 connects sources, encodings, proofs and comparisons without treating them as
 interchangeable kinds of evidence. Start with the [selected results](../README.md#selected-checked-results)
-or [browse the site](https://orange-beach-0c447e210.5.azurestaticapps.net).
+or [browse the site](https://salmon-meadow-0d05c8710.5.azurestaticapps.net).
 
 ## Two axes, not a whole-theory verdict
 

@@ -117,7 +117,7 @@ review is not requested.
 
 ## Optional follow-up
 
-Research area: [Montague research](https://orange-beach-0c447e210.5.azurestaticapps.net/#/research).
+Research area: [Montague research](https://salmon-meadow-0d05c8710.5.azurestaticapps.net/#/research).
 Three useful entry
 points in `deep/montague_ptq/` are `Meaning.v` (`translation_interpretation`),
 `PostulateFormulas.v` (`compiled_postulates_exact`) and `Examples.v`

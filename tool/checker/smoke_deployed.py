@@ -42,7 +42,7 @@ def main():
     source=data['proof_sources']['atlas__ptq']
     base={'path':source['path'],'source_sha256':source['sha256'],'library_sha256':cap['library_sha256']}
     def check(code,mode='file'):
-        result=call('/workspace/check',{**base,'code':code,'mode':mode,'cursor':len(code)},origin='https://orange-beach-0c447e210.5.azurestaticapps.net')
+        result=call('/workspace/check',{**base,'code':code,'mode':mode,'cursor':len(code)},origin='https://salmon-meadow-0d05c8710.5.azurestaticapps.net')
         assert result['code_sha256']==hashlib.sha256(code.encode()).hexdigest()
         return result
     prefix='Lemma hosted_demo : forall P : Prop, P -> P. Proof. intros P HP.'

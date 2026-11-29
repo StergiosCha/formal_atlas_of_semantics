@@ -146,7 +146,7 @@ consequences of the definitions, not their fidelity to the book.
 ## Separate research publication
 
 This development is published from `main` in the app's dedicated
-[Gallin research section](https://orange-beach-0c447e210.5.azurestaticapps.net/#/research/gallin),
+[Gallin research section](https://salmon-meadow-0d05c8710.5.azurestaticapps.net/#/research/gallin),
 with exact Coq source, declaration audits and revision-pinned reports.
 No P/F grade, outcome, comparison edge, live-Coq library or published PTQ
 verification record is changed by this publication. Research source is

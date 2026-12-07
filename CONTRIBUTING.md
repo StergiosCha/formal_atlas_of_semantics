@@ -6,6 +6,24 @@ patch; it does not provide a submission inbox or change the published library.
 GitHub provides the
 browser-editing and pull-request workflow for proposing changes to the maintainer.
 
+## Build on the existing formalisation
+
+Maintain a reusable core for each semantic framework. Import that core in a paper
+module and use its definitions and theorems directly. If the paper extends
+an earlier paper, import that development too. Put a missing shared construction
+in a reusable module over the core. Keep the paper’s lexical entries, assumptions
+and predictions in the paper module so later analyses can import them.
+
+For MTT, start with `mtt_ranta.MTT`, which provides quantifiers, coercion-based
+predicate lifting and dependent packages. For work in Cooper’s TTR, build on the
+existing labelled records, paths and model-relative typing judgment. The same
+dependency rule applies to the other frameworks. [MTT](atlas/mtt_ranta/MTT.v) ·
+[TTR](atlas/ttr/TTR.v) · [TTR models](atlas/ttr/TTR_Model.v)
+
+Put cross-theory results in a comparison module that imports both analyses.
+Compile each analysis with its own dependencies first, then compile the comparison.
+In the proposal, name the declarations reused and identify what the paper adds.
+
 ## Browser workflow
 
 1. Sign in to GitHub and open the relevant file in

@@ -1,5 +1,67 @@
 [
   {
+    "id": "sutton",
+    "title": "When do three copies count as three books?",
+    "description": "Sutton’s display example uses three damaged copies of one insightful work. In a neutral context the joint count requires three different works. Once the librarians sort books for display, a physical count can succeed. The two analyses use Cooper’s TTR and Chatzikyriakidis and Luo’s MTT. Their predictions agree given the same stock, salient piles and lexical interpretations.",
+    "files": [
+      "research/extensions/sutton/SuttonTTR.v",
+      "research/extensions/sutton/DisplayMTT.v",
+      "research/extensions/sutton/SuttonTTRComparison.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/ttr/TTR.v",
+        "label": "Cooper’s dependent record types"
+      },
+      {
+        "path": "atlas/ttr/TTR_Model.v",
+        "label": "Cooper’s model-relative typing judgment"
+      },
+      {
+        "path": "atlas/mtt_ranta/MTT.v",
+        "label": "MTT common nouns and adjectival restriction"
+      },
+      {
+        "path": "atlas/mtt_ranta/Numerals_IC.v",
+        "label": "MTT numerals and criteria of individuation"
+      }
+    ],
+    "works": [
+      "Sutton, “Individuation Criteria and Copredication: Modification in Context” (Sinn und Bedeutung 28, 2024, pp. 876–894)",
+      "Robin Cooper (2023), From Perception to Communication: A Theory of Types for Action and Meaning",
+      "Chatzikyriakidis and Luo, Formal Semantics in Modern Type Theories (2020)"
+    ],
+    "notes": "sutton/README.md",
+    "verification": "sutton/verification.txt",
+    "results": [
+      {
+        "file": "research/extensions/sutton/SuttonTTR.v",
+        "name": "DisplayExample.display_count_changes",
+        "label": "Three copies of one work in two contexts"
+      },
+      {
+        "file": "research/extensions/sutton/SuttonTTR.v",
+        "name": "DisplayExample.three_damaged_copies",
+        "label": "Tearing the first page of three copies"
+      },
+      {
+        "file": "research/extensions/sutton/DisplayMTT.v",
+        "name": "insight_from_discourse",
+        "label": "Recover insightfulness from membership in the sorted pile"
+      },
+      {
+        "file": "research/extensions/sutton/DisplayMTT.v",
+        "name": "Exhibitions.pointing_changes_truth",
+        "label": "Pointing to the west or east exhibition changes the count"
+      },
+      {
+        "file": "research/extensions/sutton/SuttonTTRComparison.v",
+        "name": "sutton_and_mtt",
+        "label": "Agreement on reference and counting, including the page continuations"
+      }
+    ]
+  },
+  {
     "id": "castoriadis",
     "title": "Castoriadis on magmas",
     "description": "A model satisfies five interpreted conditions on marking and residual structure. A separate binary operation tests when an observation also preserves an algebraic magma.",
@@ -613,6 +675,20 @@
         "label": "On the natural numbers, the cofinite quantifier has no generator"
       }
     ],
-    "verification": "quantifier-coordination/verification.txt"
+    "verification": "quantifier-coordination/verification.txt",
+    "foundations": [
+      {
+        "path": "atlas/model_theoretic/GQ_Properties.v",
+        "label": "Generalised quantifiers and their properties"
+      },
+      {
+        "path": "research/extensions/coordination/ParteeRooth.v",
+        "label": "Partee and Rooth’s conjunction"
+      },
+      {
+        "path": "research/extensions/coordination/CLCoordination.v",
+        "label": "Chatzikyriakidis and Luo’s coordination fragment"
+      }
+    ]
   }
 ]

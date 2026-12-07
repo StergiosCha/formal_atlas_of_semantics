@@ -76,6 +76,9 @@ jobs:
           python3 research/extensions/coordination/check.py
           python3 research/extensions/quantifier-coordination/check.py
 
+      - name: Build Sutton and the MTT analysis independently, then check their comparison
+        run: python3 research/extensions/sutton/check.py
+
       - name: Compile the corpus
         run: |
           # The committed Makefile.conf contains local macOS tool paths.

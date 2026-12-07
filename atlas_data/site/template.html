@@ -1270,6 +1270,12 @@ function vTutorials(){
     <li><a class="textlink" href="#/result/witnesses">Can two witnesses be joined?</a> Predict the result, inspect the Rocq counterexample and edit a proof.</li>
     <li><a class="textlink" href="#/exhibits">Work through a countermodel</a> Compare a proposed inference with examples from dynamic semantics, pragmatics and Montague’s analysis of intensional verbs.</li>
     <li><a class="textlink" href="research/three-assistants/index.html">Rocq, Lean and Agda side by side</a> Start with “Every student left”, then vary the assumptions for Greek double <i>ke</i>.</li></ul>
+    <h2>Build on an existing theory</h2>
+    <p>A paper imports the foundations it uses. In the <a class="textlink" href="#/extensions/sutton">study of Sutton’s display example</a>, one module loads Cooper’s TTR records and defines what counts as a damaged, insightful book. Another loads the MTT common-noun and numeral libraries. The comparison imports both analyses to prove when their predictions agree.</p>
+    <ul><li><a class="textlink" href="${fileURL('atlas/mtt_ranta/MTT.v')}">MTT common nouns and coercions</a> and <a class="textlink" href="${fileURL('atlas/mtt_ranta/Numerals_IC.v')}">numerals and individuation</a></li>
+    <li><a class="textlink" href="${fileURL('atlas/ttr/TTR.v')}">Cooper’s record types</a> and <a class="textlink" href="${fileURL('atlas/ttr/TTR_Model.v')}">models</a></li>
+    <li><a class="textlink" href="${fileURL('atlas/montague/PTQ_vs_MTT.v')}">Montague and MTT</a> compare quantification over a predicate with quantification over a noun type.</li></ul>
+    <p><a class="textlink" href="${repoFileURL('CONTRIBUTING.md')}">Contributor guide and review of existing imports</a></p>
     <h2>Earlier Coq courses</h2><ul>
     <li><a class="textlink" href="https://github.com/StergiosCha/CoqNL/tree/cb1c929ac45d4b447de66b6a8bc90d5da06c6c9c">Coq for Natural Language Semantics</a>. Stergios Chatzikyriakidis, Centre for Advanced Study, Oslo, 2017. <a class="textlink" href="https://github.com/StergiosCha/CoqNL/tree/cb1c929ac45d4b447de66b6a8bc90d5da06c6c9c/Slides">Slides</a> · <a class="textlink" href="https://github.com/StergiosCha/CoqNL/tree/cb1c929ac45d4b447de66b6a8bc90d5da06c6c9c/Code">Example programs</a> · <a class="textlink" href="https://github.com/StergiosCha/CoqNL/tree/cb1c929ac45d4b447de66b6a8bc90d5da06c6c9c/Exercises">Exercises</a>.</li>
     <li><a class="textlink" href="https://www.cs.rhul.ac.uk/home/zhaohui/ESSLLI14slides.pdf#page=72">Formal Semantics in Modern Type Theories: Theory and Implementation</a>. Stergios Chatzikyriakidis and Zhaohui Luo, ESSLLI 2014. Chatzikyriakidis’s Coq lectures begin on slide 72.</li></ul></section></div>`;
@@ -1283,9 +1289,10 @@ function vExtensions(id){
   const results=(study.results||[]).map(result=>
     '<li><a class="textlink" href="'+fileURL(result.file,result.line)+'">'+esc(result.label)+'</a></li>').join('');
   const findings=results?'<h2>Checked results</h2><ul>'+results+'</ul>':'';
+  const foundations=study.foundations?.length?'<h2>Modules this study builds on</h2><ul>'+study.foundations.map(f=>'<li><a class="textlink" href="'+fileURL(f.path)+'">'+esc(f.label)+'</a></li>').join('')+'</ul>':'';
   const notes=study.notes?'<p><a class="textlink" href="'+esc(repoFileURL('research/extensions/'+study.notes))+'">Study notes and reproduction instructions</a></p>':'';
   const works=study.works.map(c=>'<li>'+esc(c.replace('Ranta, A. (1995). Type-Theoretical Grammar. OUP.','Aarne Ranta (1994), Type-Theoretical Grammar'))+'</li>').join('');
-  return '<div class="wrap"><section><a class="textlink" href="#/extensions">Research extensions</a><h1>'+esc(study.title)+'</h1><p>'+esc(study.description)+'</p>'+findings+notes+'<h2>Rocq files</h2><ul>'+files+'</ul>'+(works?'<h2>Sources</h2><ul>'+works+'</ul>':'')+'</section></div>';
+  return '<div class="wrap"><section><a class="textlink" href="#/extensions">Research extensions</a><h1>'+esc(study.title)+'</h1><p>'+esc(study.description)+'</p>'+findings+foundations+notes+'<h2>Rocq files</h2><ul>'+files+'</ul>'+(works?'<h2>Sources</h2><ul>'+works+'</ul>':'')+'</section></div>';
 }
 function vEdition(digest){
   const item=D.source_editions.find(e=>e.sha256===digest);

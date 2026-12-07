@@ -24,6 +24,33 @@ Put cross-theory results in a comparison module that imports both analyses.
 Compile each analysis with its own dependencies first, then compile the comparison.
 In the proposal, name the declarations reused and identify what the paper adds.
 
+### Where existing developments can share more
+
+An import review on 7 December 2026 used `coqdep -f _CoqProject` on the 103
+modules listed in the main build at revision `138893ed`. The separately built
+research packages have their own dependency graphs.
+
+- **MTT counting.** Use `MTT.inter_cn` for the restricted noun type and
+  `Numerals_IC.three` for the count under a chosen identity criterion. The
+  Sutton comparison now uses both. Two legacy teaching files, `extras/MTTbase.v`
+  and `extras/MTT_base.v`, are byte-identical. Both historical paths can point
+  learners to the same current MTT entry point. [MTT core](atlas/mtt_ranta/MTT.v) ·
+  [Numerals](atlas/mtt_ranta/Numerals_IC.v) · [Worked analysis](research/extensions/sutton/DisplayMTT.v)
+- **Montague.** `extras/Montague.v` and `shallow/MontagueFragment.v` are also
+  byte-identical. Distinguish this teaching fragment from the PTQ development
+  in file descriptions. For a comparison of quantified sentences, the existing
+  bridge already imports `montague.PTQ` and `mtt_ranta.MTT` and applies each
+  theory’s quantifiers. [PTQ–MTT proofs](atlas/montague/PTQ_vs_MTT.v)
+- **Heim.** Five main-build modules import `Heim1982_Examples`. For example,
+  the indexed account uses `donkey_sentence` and `donkey_truth_conditions`
+  to compare the dynamic and indexed readings. Those shared declarations are
+  candidates for a reusable module that the examples and the comparison can
+  both import. [Indexed comparison](atlas/dynamic/Heim1982_Indexed.v)
+- **Bayesian semantics.** Three main-build modules already import `RSA`.
+  `Pragmatic_Anaphora` uses the shared `normalize` function with its own prior.
+  New studies with the same normalization assumptions can follow that example.
+  [RSA](atlas/probabilistic/RSA.v) · [Anaphora](atlas/probabilistic/Pragmatic_Anaphora.v)
+
 ## Browser workflow
 
 1. Sign in to GitHub and open the relevant file in

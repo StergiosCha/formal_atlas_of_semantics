@@ -38,6 +38,7 @@ assert(list('prominence Spathas').includes('PolydefiniteSemantics.v'));
 assert(list('Gallin Ty2').includes('#/research/gallin'));
 assert(list('Retore').includes('Retoré'));
 assert(list('Sutton individuation').includes('research/ttr-mtt-montague/index.html#sources'));
+assert(list('Sutton individuation').includes('#/extensions/sutton'));
 assert(list('xxxxnotaworkxxxx').includes('No matching works'));
 element('#pq').value = 'Spathas';
 vm.runInContext('pFilter()', context);

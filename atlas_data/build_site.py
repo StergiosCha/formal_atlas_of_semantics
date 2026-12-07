@@ -128,6 +128,10 @@ def main():
     data["extension_studies"] = json.loads((extension_dir / "studies.json").read_text())
     data["source_editions"] = json.loads((extension_dir / "source-editions.json").read_text())
     for study in data["extension_studies"]:
+        for foundation in study.get("foundations", []):
+            path = foundation["path"]
+            if path not in indexed_paths and path not in data["reader_files"]:
+                raise ValueError(f"Missing foundation in {study['id']}: {path}")
         for path in study["files"]:
             if path not in data["reader_files"]:
                 raise ValueError(f"Missing file in {study['id']}: {path}")

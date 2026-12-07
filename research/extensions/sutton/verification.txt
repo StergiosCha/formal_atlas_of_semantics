@@ -1,0 +1,204 @@
+$ coqc --version
+The Coq Proof Assistant, version 8.20.1
+compiled with OCaml 5.2.1
+3d3647202929eb3c234e3ee044171e00cb668f6715d95b658d624ed1e82b1830 TTR.v
+$ coqc -q -Q ttr ttr ttr/TTR.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+d1144efd70b6e68c452f1cf25e1bf2e10e81d1843afdf8e522d06a82e5d35072 TTR_Model.v
+$ coqc -q -Q ttr ttr ttr/TTR_Model.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+bb53fb4be6e57c177eeda2aaffcd49ff12163a8725362f1a59a2cde5e75390f6 SuttonTTR.v
+$ coqc -q -Q ttr ttr SuttonTTR.v
+$ coqchk -silent -o -Q ttr ttr SuttonTTR
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+e0d183763e204f851cc719e8bd87649063a0c5f1814d6828eee46168b7b81fc8 MTT.v
+$ coqc -q -Q mtt_ranta mtt_ranta mtt_ranta/MTT.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+d68a416927d13ee1cddfcdd9c3a1f3d1f2550d7dffb10651b8ae07d53082c3ef Numerals_IC.v
+$ coqc -q -Q mtt_ranta mtt_ranta mtt_ranta/Numerals_IC.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+8cc148d169436f48217cc4f2d1ad5427ba131cd1bc2f925ebc3d279f39786b54 DisplayMTT.v
+$ coqc -q -Q mtt_ranta mtt_ranta DisplayMTT.v
+$ coqchk -silent -o -Q mtt_ranta mtt_ranta DisplayMTT
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+6cafe767cf433b811daab8c3f06c0a11a54763f90ca8933c6fdcc34b96a3865d SuttonTTRComparison.v
+$ coqc -q -Q ../sutton '' -Q ../mtt '' SuttonTTRComparison.v
+$ coqchk -silent -o -Q ../sutton '' -Q ../mtt '' SuttonTTRComparison
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+$ coqc -q -Q ../sutton '' -Q ../mtt '' Audit.v
+SuttonTTR.DisplayExample.display_count_changes
+     : SuttonTTR.three SuttonTTR.DisplayExample.shelf
+         (SuttonTTR.Named 0) SuttonTTR.Copies SuttonTTR.Unmodified /\
+       ~
+       SuttonTTR.three SuttonTTR.DisplayExample.shelf SuttonTTR.OpenStock
+         SuttonTTR.Copies SuttonTTR.Unmodified /\
+       ~
+       SuttonTTR.three SuttonTTR.DisplayExample.shelf
+         (SuttonTTR.Named 0) SuttonTTR.Copies SuttonTTR.MemorisedPage
+Closed under the global context
+SuttonTTR.DisplayExample.three_damaged_copies
+     : forall a : SuttonTTR.Continuation,
+       a = SuttonTTR.Unmodified \/ a = SuttonTTR.TorePage ->
+       SuttonTTR.three SuttonTTR.DisplayExample.shelf
+         (SuttonTTR.Named 0) SuttonTTR.Copies a
+Closed under the global context
+SuttonTTR.DisplayExample.one_work_only
+     : forall (s : SuttonTTR.Scope) (a : SuttonTTR.Continuation),
+       ~ SuttonTTR.three SuttonTTR.DisplayExample.shelf s SuttonTTR.Double a
+Closed under the global context
+SuttonTTR.qualified_iff
+     : forall (d : SuttonTTR.Library) (s : SuttonTTR.Scope)
+         (r : SuttonTTR.Reading) (a : SuttonTTR.Continuation)
+         (t : SuttonTTR.Row),
+       SuttonTTR.qualifies d s r a t <->
+       SuttonTTR.meaning d s r t /\ SuttonTTR.action_meaning d r a t
+Closed under the global context
+DisplayMTT.insight_from_discourse
+     : forall (d : DisplayMTT.Library) (p : nat),
+       DisplayMTT.sorted d p ->
+       forall b : DisplayMTT.domain d (DisplayMTT.Named p),
+       DisplayMTT.insightful d
+         (DisplayMTT.work_of d (DisplayMTT.forget d (DisplayMTT.Named p) b)) =
+       true
+Closed under the global context
+DisplayMTT.Exhibitions.pointing_changes_truth
+     : DisplayMTT.reading DisplayMTT.Exhibitions.shelf
+         (DisplayMTT.Named 0) DisplayMTT.Copies DisplayMTT.Unmodified /\
+       ~
+       DisplayMTT.reading DisplayMTT.Exhibitions.shelf
+         (DisplayMTT.Named 1) DisplayMTT.Copies DisplayMTT.Unmodified
+Closed under the global context
+SuttonTTRComparison.discourse_agreement
+     : forall (d : SuttonTTRComparison.M.Library)
+         (q : SuttonTTRComparison.M.Question)
+         (s : SuttonTTRComparison.M.Scope),
+       SuttonTTRComparison.N.cooper_referent
+         (SuttonTTRComparison.interpret d) (SuttonTTRComparison.qud q)
+         (SuttonTTRComparison.scope s) <->
+       SuttonTTRComparison.M.referent d q s
+Closed under the global context
+SuttonTTRComparison.sutton_and_mtt
+     : forall (d : SuttonTTRComparison.M.Library)
+         (q : SuttonTTRComparison.M.Question)
+         (s : SuttonTTRComparison.M.Scope)
+         (r : SuttonTTRComparison.M.Reading)
+         (a : SuttonTTRComparison.M.Action),
+       SuttonTTRComparison.N.cooper_referent
+         (SuttonTTRComparison.interpret d) (SuttonTTRComparison.qud q)
+         (SuttonTTRComparison.scope s) /\
+       SuttonTTRComparison.N.three (SuttonTTRComparison.interpret d)
+         (SuttonTTRComparison.scope s) (SuttonTTRComparison.base r)
+         (SuttonTTRComparison.action a) <->
+       SuttonTTRComparison.M.referent d q s /\
+       SuttonTTRComparison.M.reading d s r a
+Closed under the global context

@@ -124,6 +124,10 @@ console.log('Separate Montague/Gallin routes, 79 source hashes, proof/definition
 
 for (const extension of data.extension_studies.filter(study => study.results)) {
   const page = run('vExtensions(' + JSON.stringify(extension.id) + ')');
+  for (const foundation of extension.foundations || []) {
+    assert(page.includes('href="#/file/' + encodeURIComponent(foundation.path) + '"'));
+    assert(run('proofKeyByPath.has(' + JSON.stringify(foundation.path) + ')'));
+  }
   for (const result of extension.results) {
     const source = data.reader_files[result.file];
     if (extension.verification) {

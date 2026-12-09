@@ -73,6 +73,7 @@ Section CooperClauses.
 
   Variable Obj Typ : Type.
   Variable wit : Typ -> Obj -> Prop.            (* a : T *)
+  Variable is_fun : Obj -> Prop.               (* f is a function *)
   Variable graph : Obj -> Obj -> Obj -> Prop.
   Variable Arrow : Typ -> Typ -> Typ.
   Variable RecT : Typ.
@@ -81,6 +82,7 @@ Section CooperClauses.
 
   (* A4, clause 2. *)
   Definition is_function (f : Obj) (T1 T2 : Typ) : Prop :=
+    is_fun f /\
     (forall a b, graph f a b -> wit T1 a /\ wit T2 b) /\
     (forall a, wit T1 a -> exists b, graph f a b) /\
     (forall a b b', graph f a b -> graph f a b' -> b = b').
@@ -88,26 +90,27 @@ Section CooperClauses.
   Hypothesis A4 : forall T1 T2 f, wit (Arrow T1 T2) f <-> is_function f T1 T2.
 
   (* "Every set-theoretic function": each functional set of pairs from the
-     witnesses of T1 to the witnesses of T2 is an object. *)
+     witnesses of T1 to the witnesses of T2 is the graph of some function
+     object. This is not part of A4. It is the assumption under test. *)
   Hypothesis all_functions : forall T1 T2 (G : Obj -> Obj -> Prop),
     (forall a b, G a b -> wit T1 a /\ wit T2 b) ->
     (forall a, wit T1 a -> exists b, G a b) ->
     (forall a b b', G a b -> G a b' -> b = b') ->
-    exists f, forall a b, graph f a b <-> G a b.
+    exists f, is_fun f /\ forall a b, graph f a b <-> G a b.
 
   Lemma full_from_clauses : forall T1 T2 (G : Obj -> Obj -> Prop),
     (forall a, wit T1 a -> exists b, wit T2 b /\ G a b /\ forall b', G a b' -> b' = b) ->
     exists f, wit (Arrow T1 T2) f /\ forall a b, wit T1 a -> (graph f a b <-> G a b).
   Proof.
     intros T1 T2 G HG.
-    destruct (all_functions T1 T2 (fun a b => wit T1 a /\ G a b)) as [f Hf].
+    destruct (all_functions T1 T2 (fun a b => wit T1 a /\ G a b)) as [f [Ff Hf]].
     - intros a b [Ha Hab]. split; [exact Ha |].
       destruct (HG a Ha) as [b0 [Hb0 [_ U]]]. rewrite (U b Hab). exact Hb0.
     - intros a Ha. destruct (HG a Ha) as [b0 [_ [Hab _]]]. exists b0. split; assumption.
     - intros a b b' [Ha Hab] [_ Hab']. destruct (HG a Ha) as [b0 [_ [_ U]]].
       rewrite (U b Hab), (U b' Hab'). reflexivity.
     - exists f. split.
-      + apply A4. split; [| split].
+      + apply A4. split; [exact Ff | split; [| split]].
         * intros a b H. apply Hf in H. destruct H as [Ha Hab]. split; [exact Ha |].
           destruct (HG a Ha) as [b0 [Hb0 [_ U]]]. rewrite (U b Hab). exact Hb0.
         * intros a Ha. destruct (HG a Ha) as [b0 [_ [Hab _]]]. exists b0. apply Hf. split; assumption.
@@ -118,15 +121,18 @@ Section CooperClauses.
         * apply Hf. split; assumption.
   Qed.
 
-  (* A11.1 for the two shapes used: the empty labelled set, and {<l, v>} for
-     one fixed label l. *)
+  (* A11.1 for the shapes used: the empty labelled set, and {<l, v>} for one
+     fixed ordinary label l, where v is the empty record or a witness of a
+     function type. Nothing is assumed about other values. *)
   Variable record : Obj -> Prop.
   Variable empty : Obj.
   Variable one : Obj -> Obj.
   Hypothesis record_empty : record empty.
-  Hypothesis record_one : forall v T, wit T v -> record (one v).
-  Hypothesis one_injective : forall v w, one v = one w -> v = w.
-  Hypothesis one_not_empty : forall v, one v <> empty.
+  Hypothesis record_one_empty : record (one empty).
+  Hypothesis record_one_function : forall f T1 T2, wit (Arrow T1 T2) f -> record (one f).
+  Hypothesis one_injective : forall f g T1 T2,
+    wit (Arrow T1 T2) f -> wit (Arrow T1 T2) g -> one f = one g -> f = g.
+  Hypothesis one_empty_not_empty : one empty <> empty.
 
   (* A11.2, clause 2. *)
   Hypothesis A11_2_Rec : forall r, wit RecT r <-> record r.
@@ -137,11 +143,11 @@ Section CooperClauses.
     assert (E : wit RecT empty) by (apply A11_2_Rec; exact record_empty).
     apply (no_full_function_space Obj (wit RecT) (wit RecT) (wit (Arrow RecT RecT)) graph one
              classic (full_from_clauses RecT RecT)) with (c0 := empty) (c1 := one empty).
-    - intros f Hf. apply A11_2_Rec. exact (record_one f _ Hf).
-    - intros f g _ _. apply one_injective.
+    - intros f Hf. apply A11_2_Rec. exact (record_one_function f _ _ Hf).
+    - intros f g Hf Hg. exact (one_injective f g _ _ Hf Hg).
     - exact E.
-    - apply A11_2_Rec. exact (record_one empty _ E).
-    - intro H. exact (one_not_empty empty (eq_sym H)).
+    - apply A11_2_Rec. exact record_one_empty.
+    - intro H. exact (one_empty_not_empty (eq_sym H)).
   Qed.
 
   (* 2. Functions as well-founded sets of ordered pairs. No assumption that
@@ -150,7 +156,7 @@ Section CooperClauses.
   Variable inside : Obj -> Obj -> Prop.
   Hypothesis foundation : well_founded inside.
   Hypothesis argument_inside : forall f a b, graph f a b -> inside a f.
-  Hypothesis value_inside : forall v, inside v (one v).
+  Hypothesis value_inside : forall f T1 T2, wit (Arrow T1 T2) f -> inside f (one f).
 
   Lemma no_two_cycle : forall a b, inside a b -> inside b a -> False.
   Proof.
@@ -161,27 +167,30 @@ Section CooperClauses.
   Theorem no_wellfounded_function_on_records : forall T f, ~ wit (Arrow RecT T) f.
   Proof.
     intros T f Hf.
-    assert (Hr : wit RecT (one f)) by (apply A11_2_Rec; exact (record_one f _ Hf)).
-    apply A4 in Hf. destruct Hf as [_ [Total _]].
+    assert (Hr : wit RecT (one f)) by (apply A11_2_Rec; exact (record_one_function f _ _ Hf)).
+    pose proof (value_inside f _ _ Hf) as Hin.
+    apply A4 in Hf. destruct Hf as [_ [_ [Total _]]].
     destruct (Total (one f) Hr) as [b Hb].
-    exact (no_two_cycle (one f) f (argument_inside f _ _ Hb) (value_inside f)).
+    exact (no_two_cycle (one f) f (argument_inside f _ _ Hb) Hin).
   Qed.
 
   (* 3. The type of properties, Ppty = ([x : Ind] -> RecType). *)
   Variables Ind XInd RecTypeT : Typ.            (* Ind, [x : Ind], RecType *)
+  Variable j : Obj.                             (* one individual *)
+  Hypothesis Hj : wit Ind j.
   Variable has_x : Obj -> Obj -> Prop.          (* <x, a> is in r *)
-  Variable two : Obj -> Obj -> Obj.             (* {<x, a>, <l, v>} *)
-  Hypothesis record_two : forall a v T T', wit T a -> wit T' v -> record (two a v).
-  Hypothesis has_x_two : forall a v, has_x (two a v) a.
-  Hypothesis two_injective : forall a v w, two a v = two a w -> v = w.
+  Variable with_j : Obj -> Obj.                 (* {<x, j>, <l, P>}, l an ordinary label other than x *)
+  Notation Ppty := (Arrow XInd RecTypeT).
+  Hypothesis record_with_j : forall P, wit Ppty P -> record (with_j P).
+  Hypothesis has_x_with_j : forall P, wit Ppty P -> has_x (with_j P) j.
+  Hypothesis with_j_injective : forall P Q,
+    wit Ppty P -> wit Ppty Q -> with_j P = with_j Q -> P = Q.
 
   (* A11.2, clause 6. *)
   Hypothesis A11_2_field : forall r,
     wit XInd r <-> wit RecT r /\ exists a, has_x r a /\ wit Ind a.
 
-  (* One individual, and two different record types (for instance Rec and ERec). *)
-  Variable j : Obj.
-  Hypothesis Hj : wit Ind j.
+  (* Two different record types (at a positive order, for instance Rec and ERec). *)
   Variables t0 t1 : Obj.
   Hypothesis Ht0 : wit RecTypeT t0.
   Hypothesis Ht1 : wit RecTypeT t1.
@@ -189,12 +198,12 @@ Section CooperClauses.
 
   Theorem property_type_and_all_functions : False.
   Proof.
-    apply (no_full_function_space Obj (wit XInd) (wit RecTypeT) (wit (Arrow XInd RecTypeT)) graph
-             (two j) classic (full_from_clauses XInd RecTypeT)) with (c0 := t0) (c1 := t1).
-    - intros f Hf. apply A11_2_field. split.
-      + apply A11_2_Rec. exact (record_two j f _ _ Hj Hf).
-      + exists j. split; [apply has_x_two | exact Hj].
-    - intros f g _ _. apply two_injective.
+    apply (no_full_function_space Obj (wit XInd) (wit RecTypeT) (wit Ppty) graph
+             with_j classic (full_from_clauses XInd RecTypeT)) with (c0 := t0) (c1 := t1).
+    - intros P HP. apply A11_2_field. split.
+      + apply A11_2_Rec. exact (record_with_j P HP).
+      + exists j. split; [exact (has_x_with_j P HP) | exact Hj].
+    - exact with_j_injective.
     - exact Ht0.
     - exact Ht1.
     - exact Ht.

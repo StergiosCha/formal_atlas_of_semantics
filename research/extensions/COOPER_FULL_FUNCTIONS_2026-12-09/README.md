@@ -8,7 +8,13 @@ The [joint model](../COOPER_JOINT_MODEL_2026-11-27/CooperJoint.v) satisfies a fr
 
 ## Answer
 
-Not for function types whose domain is `Rec` or a record type such as `[x : Ind]`. The obstacle lies in two clauses of the appendix taken together. It does not involve negation, dependent fields or the orders.
+Not when three conditions hold together for a function type `(T1 → T2)`:
+
+1. the witnesses of `T1` form a set;
+2. every set-theoretic function from that set to the witnesses of `T2` is available as a witness;
+3. each witness of `(T1 → T2)` can be stored, at the same order, in a witness of `T1`.
+
+A4 states the domain and range a witness must have. It does not say that every function is available. Condition 2 is an added assumption and is the one under test. A11 supports condition 3 when `T1` is `Rec` or a record type such as `[x : Ind]`. Negation, dependent fields and the orders play no part.
 
 ## Source
 
@@ -26,10 +32,10 @@ A function type and `Rec` belong to the same system of complex types. A witness 
 
 ## Statements
 
-Each statement is proved from hypotheses that restate the clauses above for one order and one possibility. The hypotheses are a reading of the source and are open to correction.
+Each statement is proved from hypotheses that restate the clauses above for one order and one possibility, plus the added assumption where it is named. The hypotheses are a reading of the source and are open to correction.
 
 1. `no_full_function_space`. Let every function from the witnesses of `T1` to the witnesses of `T2` witness `(T1 → T2)`. Let each such witness be storable, injectively, in a witness of `T1`. Let `T2` have two witnesses. Then a contradiction follows. This is Cantor's diagonal argument.
-2. `records_and_all_functions`. A4, A11.1, A11.2 (1–2) and "every set-theoretic function is an object" are jointly contradictory. The type used is `(Rec → Rec)`; the two records are `∅` and `{⟨ℓ, ∅⟩}`.
+2. `records_and_all_functions`. A4, A11.1 and A11.2 (1–2), together with the added assumption that every set-theoretic function is the graph of a function object, are contradictory. The type used is `(Rec → Rec)`; the two records are `∅` and `{⟨ℓ, ∅⟩}`.
 3. `no_wellfounded_function_on_records`. If functions are sets of ordered pairs and sets are well-founded, then no `(Rec → T)` has a witness. A witness `f` could be stored in the record `{⟨ℓ, f⟩}`, which is then in the domain of `f` and so inside `f`. This statement does not assume that every function is a witness.
 4. `property_type_and_all_functions`. The contradiction of statement 2 for `Ppty`, using one individual `j`, the record `{⟨x, j⟩, ⟨ℓ, P⟩}` and two record types.
 
@@ -51,4 +57,8 @@ Function types over domains that store nothing, such as `(Ind → Ind)`, are not
 - Non-well-founded set theory was not examined beyond the remark that statement 1 does not use foundation.
 - Partial function types, set types, merges and the modal dimension were not considered.
 
-This study is not listed in the Atlas site and has not had an independent review.
+## Review
+
+An independent review of 9 December 2026 rebuilt the file and audited each hypothesis against the source. It found the diagonal proof correct and classed the result as conditional on the three conditions above. Two changes it asked for are made in this version: the A4 hypothesis now requires the object to be a function, and the storage hypotheses now cover only the empty record and witnesses of function types. It also checked that the hypotheses are independent: a model exists when fullness is dropped, and another when the two distinct records are dropped.
+
+This study is not listed in the Atlas site.

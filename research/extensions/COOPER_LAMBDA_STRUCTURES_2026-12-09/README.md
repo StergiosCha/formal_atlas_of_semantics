@@ -34,17 +34,18 @@ This holds for the fragment fixed by the three examples: bodies built from const
 - **A structure is a template with holes.** Application puts the argument into the holes. Nothing is computed from the argument and no cases are distinguished.
 - **Expressible.** The identity, constant functions, and functions that build a labelled set around the argument, such as x ↦ dog(x) or the curried x ↦ y ↦ r(x, y).
 - **Not expressible.** Any function whose value depends on which argument it gets, other than by containing it. For Ind → Ind that leaves only the identity and the constants (statement 6). The successor is excluded (statement 7), and so is a swap of two individuals.
-- **Relation to the joint model** in [COOPER_JOINT_MODEL_2026-11-27](../COOPER_JOINT_MODEL_2026-11-27). By inspection, not proved: each hand-chosen function of the joint model is a template of this kind. The structures add the constant functions, which the joint model lacks. They still fall short of all set-theoretic functions, since there are only countably many finite structures.
+- **Relation to the joint model** in [COOPER_JOINT_MODEL_2026-11-27](../COOPER_JOINT_MODEL_2026-11-27). By inspection, not proved: each hand-chosen function of the joint model agrees with a template of this kind on its intended arguments. The domains differ. A template applies to every input, whereas the joint model's empty function has no arguments and its record identities have a domain fixed by the order. The structures add the constant functions, which the joint model lacks. They still fall short of all set-theoretic functions, since there are only countably many finite structures over a countable stock of atoms.
 
 ## Choices and limits
 
 - A labelled set is a list of fields with first-match lookup. No statement depends on field order. Flavours and indexed fields (p. 398) are not modelled.
 - Application is untyped. It does not check that the argument witnesses the type in the `lambda` field.
-- Closedness checks that a quoted path is a suffix of its position. It does not check that the binder found there is a lambda structure.
+- Closedness checks that a quoted path is a suffix of its position. It does not check that the binder found there is a lambda structure. A structure with a `body` field and no `lambda` field can therefore count as closed. A stricter test, which requires the path to start at a node with both fields, also fits the three printed examples. The examples do not decide between the two.
 - The complication for record arguments announced on p. 402 is not modelled.
 
 ## Not done
 
 - No translation from the λ-notation to structures, and so no general β-theorem. Statements 1 and 3 are the two instances.
-- Bodies with projection or application, as in λr:[x:Ind]. run(r.x) in the main text, are outside the fragment. With them more is expressible. The count of presentations stays countable.
-- This study is not listed in the Atlas site and has not had an independent review.
+- Bodies with projection or application, as in λr:[x:Ind]. run(r.x) in the main text, are outside the fragment. With them more is expressible. The count of presentations stays countable if the atoms are countable.
+- An independent review of 9 December 2026 rebuilt the file and confirmed the three examples under the reconstructed rule. Its qualifications are entered above: the stricter binding test, the difference in domains from the joint model, and the countable stock of atoms.
+- This study is not listed in the Atlas site.

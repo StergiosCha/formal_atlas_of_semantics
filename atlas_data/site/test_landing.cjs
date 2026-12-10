@@ -21,6 +21,7 @@ script.runInContext(context, {timeout: 5000});
 const home = app.innerHTML;
 assert(html.includes('<title>Formal Atlas of Semantics'));
 assert(home.includes('What does formalization require?'));
+assert(home.includes('Created by Stergios Chatzikyriakidis'));
 const paths = require('child_process').execFileSync('git', ['ls-files', '-z', '--', '*.v'], {cwd:root}).toString().split('\0').filter(Boolean);
 const sources = [...Object.values(data.proof_sources), ...Object.values(data.research.sources), ...Object.values(data.reader_files)].filter(s=>s.path.endsWith('.v'));
 assert.deepEqual([...new Set(sources.map(s=>s.path))].sort(), paths.sort());

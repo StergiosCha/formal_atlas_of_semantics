@@ -690,5 +690,242 @@
         "label": "Chatzikyriakidis and Luo’s coordination fragment"
       }
     ]
+  },
+  {
+    "id": "spathas-alexiadou",
+    "title": "Where does a Greek percentage get its denominator?",
+    "description": "A Rocq study of Spathas and Alexiadou’s analysis of proportional nominal measurement. Compare the three readings of “fifty percent more students” and see when the student and hiree totals must be equal.",
+    "works": [
+      "Giorgos Spathas and Artemis Alexiadou (2023), On the source of proportionality in nominal measurement: evidence from Greek. Glossa 8(1), 1–53."
+    ],
+    "doi": "10.16995/glossa.5862",
+    "files": [
+      "research/extensions/spathas-alexiadou/MeasurementScale.v",
+      "research/extensions/spathas-alexiadou/SA_Measurement.v",
+      "research/extensions/spathas-alexiadou/SA_Proofs.v"
+    ],
+    "notes": "spathas-alexiadou/README.md",
+    "verification": "spathas-alexiadou/verification.txt",
+    "foundations": [
+      {
+        "path": "atlas/model_theoretic/GQ_Properties.v",
+        "label": "Finite predicates, intersection and cardinality"
+      },
+      {
+        "path": "atlas/model_theoretic/Scale_Structure.v",
+        "label": "Degree scales and strict comparison"
+      }
+    ],
+    "results": [
+      {
+        "file": "research/extensions/spathas-alexiadou/SA_Measurement.v",
+        "name": "context_A",
+        "label": "Context A, counting students"
+      },
+      {
+        "file": "research/extensions/spathas-alexiadou/SA_Measurement.v",
+        "name": "context_B",
+        "label": "Context B, from 50% to 75%"
+      },
+      {
+        "file": "research/extensions/spathas-alexiadou/SA_Measurement.v",
+        "name": "context_C",
+        "label": "Context C, from 25% to 75%"
+      },
+      {
+        "file": "research/extensions/spathas-alexiadou/SA_Proofs.v",
+        "name": "no_counts_only_absolute",
+        "label": "Proof that the two student counts are insufficient"
+      },
+      {
+        "file": "research/extensions/spathas-alexiadou/SA_Proofs.v",
+        "name": "absolute_entails_relative",
+        "label": "Proof of the entailment for the printed entry"
+      },
+      {
+        "file": "research/extensions/spathas-alexiadou/SA_Proofs.v",
+        "name": "exact_readings_disjoint",
+        "label": "Proof for the exact interpretation"
+      },
+      {
+        "file": "research/extensions/spathas-alexiadou/SA_Measurement.v",
+        "name": "exact_versus_weak",
+        "label": "Both interpretations in the same contexts"
+      },
+      {
+        "file": "research/extensions/spathas-alexiadou/SA_Proofs.v",
+        "name": "restricted_maxima",
+        "label": "Proof of the two maxima"
+      },
+      {
+        "file": "research/extensions/spathas-alexiadou/SA_Proofs.v",
+        "name": "finite_degree_predicate",
+        "label": "Which degrees have witnesses"
+      },
+      {
+        "file": "research/extensions/spathas-alexiadou/SA_Proofs.v",
+        "name": "partitive_cancellation",
+        "label": "Cancellation of the common unit"
+      },
+      {
+        "file": "research/extensions/spathas-alexiadou/SA_Proofs.v",
+        "name": "partitive_truth",
+        "label": "The percentage truth condition"
+      },
+      {
+        "file": "research/extensions/spathas-alexiadou/SA_Proofs.v",
+        "name": "finite_forward",
+        "label": "The result for every finite population with a nonempty student group"
+      },
+      {
+        "file": "research/extensions/spathas-alexiadou/SA_Measurement.v",
+        "name": "forward_reverse_separate",
+        "label": "A model separating forward and reverse readings"
+      },
+      {
+        "file": "research/extensions/spathas-alexiadou/SA_Proofs.v",
+        "name": "half_threshold",
+        "label": "Proof of the weak and exact conditions"
+      },
+      {
+        "file": "research/extensions/spathas-alexiadou/SA_Measurement.v",
+        "name": "unequal_totals_191",
+        "label": "Four students, six hirees, three in both groups"
+      },
+      {
+        "file": "research/extensions/spathas-alexiadou/SA_Proofs.v",
+        "name": "shared_upper_licensing",
+        "label": "When the upper endpoint is available in both constructions"
+      },
+      {
+        "file": "research/extensions/spathas-alexiadou/SA_Proofs.v",
+        "name": "unbounded_juxtaposition",
+        "label": "Why neither endpoint works on the unrestricted scale"
+      },
+      {
+        "file": "research/extensions/spathas-alexiadou/SA_Proofs.v",
+        "name": "density_has_no_maximum",
+        "label": "Proof that possible road-sign densities have no maximum"
+      },
+      {
+        "file": "research/extensions/spathas-alexiadou/SA_Measurement.v",
+        "name": "roads_71",
+        "label": "The road-sign comparison in (71)"
+      },
+      {
+        "file": "research/extensions/spathas-alexiadou/SA_Measurement.v",
+        "name": "density_separation",
+        "label": "Earlier and revised entries on density"
+      },
+      {
+        "file": "research/extensions/spathas-alexiadou/SA_Measurement.v",
+        "name": "boundary_cases",
+        "label": "Undefined denominators and false thresholds"
+      },
+      {
+        "file": "research/extensions/spathas-alexiadou/SA_Measurement.v",
+        "name": "partitive_entries_192",
+        "label": "The two entries in the bare comparative"
+      },
+      {
+        "file": "research/extensions/spathas-alexiadou/SA_Measurement.v",
+        "name": "absolute_MPs",
+        "label": "Absolute measure phrases"
+      },
+      {
+        "file": "research/extensions/spathas-alexiadou/SA_Measurement.v",
+        "name": "juxtaposition_146",
+        "label": "The juxtaposed percentage in (146)"
+      },
+      {
+        "file": "research/extensions/spathas-alexiadou/SA_Measurement.v",
+        "name": "partitive_domain_and_truth",
+        "label": "A degree in the domain above the observed degree"
+      }
+    ],
+    "report": [
+      {
+        "heading": "Three readings of “fifty percent more students”",
+        "paragraphs": [
+          "Giorgos Spathas and Artemis Alexiadou (2023) ask what the percentage measures in Greek. In their comparative, “We hired fifty percent more students yesterday than today,” the speaker can compare student counts or the students’ shares of all hirees on the two days.",
+          "In context A, 50 student hires today and 75 yesterday give a relative increase of (75 − 50)/50 = 1/2. In context B, 100 of 200 hirees today and 75 of 100 yesterday give a rise from 50% to 75%. That is a 50% relative increase and a 25-percentage-point increase. In context C, 100 of 400 today and 75 of 100 yesterday give a rise from 25% to 75%. That is a 200% relative increase and a 50-percentage-point increase.",
+          "Contexts B and C have the same two counts of student hires. The absolute 50-percentage-point claim is false in B and true in C. No function of those two counts alone can recover the absolute reading in every such context."
+        ],
+        "evidence": [
+          "context_A",
+          "context_B",
+          "context_C",
+          "no_counts_only_absolute"
+        ]
+      },
+      {
+        "heading": "“At least” and “exactly” make different predictions",
+        "paragraphs": [
+          "Entry (129), p. 35, divides the increase by a domain endpoint and compares the result with n/100 using ≥. With ordered shares and a positive starting share, a true absolute reading entails the relative reading at the same nonnegative threshold. Context B disproves the converse.",
+          "If the threshold is strengthened to exactly a positive percentage, the two proportional readings cannot both hold for the same change. In context C the printed entry makes both 50% readings true. The exact interpretation makes only the absolute reading true. Whether Greek speakers require exactness in this context remains an empirical question."
+        ],
+        "evidence": [
+          "absolute_entails_relative",
+          "exact_readings_disjoint",
+          "exact_versus_weak"
+        ]
+      },
+      {
+        "heading": "Why “of the students” fixes the denominator",
+        "paragraphs": [
+          "Under (179) and (181)–(191), the partitive restricts the measure to subgroups of the students. All the students form the largest admissible group. The student hires form the largest admissible hired group. The proof quantifies over subgroups and identifies which degrees each group can witness.",
+          "Take four students, six hirees and three people in both groups. In units of six hirees, the observed degree is 3/6 and the largest admissible degree is 4/6. Their ratio is 3/4, the share of the students who were hired. The reverse reading in juxtaposition uses the hirees as its whole and gives 3/6. At a 60% threshold the partitive is true and the reverse reading is false.",
+          "For every nonempty student group, dividing the observation and the maximum by the same positive number leaves the forward proportion unchanged."
+        ],
+        "evidence": [
+          "restricted_maxima",
+          "finite_degree_predicate",
+          "partitive_cancellation",
+          "partitive_truth",
+          "finite_forward",
+          "forward_reverse_separate"
+        ]
+      },
+      {
+        "heading": "What must be equal in example (191)?",
+        "paragraphs": [
+          "The calculation on pp. 46–47 takes three student hires among six hirees. If exactly half the hirees are students, at least half of the students were hired exactly when the student total is at most the hiree total. Exactly half of the students were hired exactly when the totals are equal. Both directions of both statements are proved.",
+          "The four-student example above keeps the authors’ three student hires and six hirees. Its forward proportion is 3/4. It therefore satisfies the printed weak threshold with unequal totals. The authors’ general conclusion that the partitive recovers the forward share holds throughout the finite model."
+        ],
+        "evidence": [
+          "half_threshold",
+          "unequal_totals_191"
+        ]
+      },
+      {
+        "heading": "Juxtaposition, density and the choice of whole",
+        "paragraphs": [
+          "Juxtaposition measures from zero. A restricted proportional scale has a positive upper endpoint, which can supply the denominator both here and in an absolute comparative. An unrestricted density such as road signs per mile has no maximum as the possible number of signs varies at fixed positive mileage. Juxtaposition then has no usable endpoint. A relative comparison can still use its positive starting density.",
+          "The earlier entry with a freely chosen contextual denominator admits an unintended juxtaposed density reading. The revised entry excludes it. The implementation also distinguishes a false percentage from an undefined division by zero. In (114), p. 31, the authors allow the students as a contextual whole for juxtaposition and suggest a pragmatic preference for the partitive."
+        ],
+        "evidence": [
+          "shared_upper_licensing",
+          "unbounded_juxtaposition",
+          "density_has_no_maximum",
+          "roads_71",
+          "density_separation",
+          "boundary_cases"
+        ]
+      },
+      {
+        "heading": "Scope and source choices",
+        "paragraphs": [
+          "The checked fragment uses finite atomic populations, distributive hiring and rational degrees. It covers the two partitive entries in (179) and (180) on the count/share reversal in (192). The distribution of the entries, mass mereology, movement, focus and agreement remain outside the proof.",
+          "For the differential interval the implementation follows (122)–(127) and the arithmetic in (134), (140) and (141). Formula (119) prints the opposite upper inequality, and (133) and (138) transpose the two days. The paper’s (139) uses the numbers of context B. These choices matter for reproducing the examples.",
+          "Rocq 8.20.1 checked 12 general theorems and 13 closed examples. The independent kernel check reported no axioms. Linguistic judgements and the reading of the source remain open to independent review."
+        ],
+        "evidence": [
+          "partitive_entries_192",
+          "absolute_MPs",
+          "juxtaposition_146",
+          "partitive_domain_and_truth"
+        ]
+      }
+    ]
   }
 ]

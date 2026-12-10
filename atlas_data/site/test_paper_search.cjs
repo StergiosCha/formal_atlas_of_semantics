@@ -21,13 +21,14 @@ const context = vm.createContext({
 vm.runInContext(source, context);
 const list = query => vm.runInContext('searchWorkList(' + JSON.stringify(query) + ')', context);
 const links = [
+  ['On the source of proportionality in nominal measurement', '#/extensions/spathas-alexiadou'],
   ['Greek Focus Operators and Their Associates', '#/proof/extras__additive'],
   ['Polydefinites as Markers of Prominence', '#/proof/extras__PolydefiniteSemantics'],
   ['Bisyndetic Distributive Conjunction', '#/research/greek-double-ke'],
 ];
 for (const query of ['Spathas', 'SPÁTHAS', 'giorgos spathas']) {
   const results = list(query);
-  assert.equal((results.match(/<li /g) || []).length, 3);
+  assert.equal((results.match(/<li /g) || []).length, links.length);
   for (const [title, href] of links) {
     assert(results.includes(title));
     assert(results.includes('href="' + href + '"'));

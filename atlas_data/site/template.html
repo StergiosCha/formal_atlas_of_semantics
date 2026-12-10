@@ -1287,13 +1287,17 @@ function vExtensions(id){
   if(id&&!study) return notFound();
   if(!id) return '<div class="wrap"><section><h1>Research extensions</h1><p>Read the source and inspect the examples for each question. The collection includes statement files, finite tests and general proofs.</p><div class="grid g3">'+studies.map(s=>'<a class="card" href="#/extensions/'+esc(s.id)+'"><h2>'+esc(s.title)+'</h2><p>'+esc(s.description)+'</p></a>').join('')+'</div><a class="textlink" href="#/files">All proof files and historical packages</a></section></div>';
   const files=study.files.map(path=>'<li><a class="textlink" href="'+fileURL(path)+'">'+esc(path.slice("research/extensions/".length))+'</a></li>').join('');
-  const results=(study.results||[]).map(result=>
-    '<li><a class="textlink" href="'+fileURL(result.file,result.line)+'">'+esc(result.label)+'</a></li>').join('');
-  const findings=results?'<h2>Checked results</h2><ul>'+results+'</ul>':'';
+  const resultLink=result=>'<li><a class="textlink" href="'+fileURL(result.file,result.line)+'">'+esc(result.label)+'</a></li>';
+  const results=study.results||[];
+  const byName=new Map(results.map(result=>[result.name,result]));
+  const findings=study.report?study.report.map(section=>
+    '<article><h2>'+esc(section.heading)+'</h2>'+section.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+
+    '<ul>'+section.evidence.map(name=>resultLink(byName.get(name))).join('')+'</ul></article>').join(''):
+    results.length?'<h2>Checked results</h2><ul>'+results.map(resultLink).join('')+'</ul>':'';
   const foundations=study.foundations?.length?'<h2>Modules this study builds on</h2><ul>'+study.foundations.map(f=>'<li><a class="textlink" href="'+fileURL(f.path)+'">'+esc(f.label)+'</a></li>').join('')+'</ul>':'';
   const notes=study.notes?'<p><a class="textlink" href="'+esc(repoFileURL('research/extensions/'+study.notes))+'">Study notes and reproduction instructions</a></p>':'';
   const works=study.works.map(c=>'<li>'+esc(c.replace('Ranta, A. (1995). Type-Theoretical Grammar. OUP.','Aarne Ranta (1994), Type-Theoretical Grammar'))+'</li>').join('');
-  return '<div class="wrap"><section><a class="textlink" href="#/extensions">Research extensions</a><h1>'+esc(study.title)+'</h1><p>'+esc(study.description)+'</p>'+findings+foundations+notes+'<h2>Rocq files</h2><ul>'+files+'</ul>'+(works?'<h2>Sources</h2><ul>'+works+'</ul>':'')+'</section></div>';
+  return '<div class="wrap"><section><a class="textlink" href="#/extensions">Research extensions</a><h1>'+esc(study.title)+'</h1><p>'+esc(study.description)+'</p>'+(study.doi?'<p><a class="textlink" href="https://doi.org/'+esc(study.doi)+'">Read the published paper</a></p>':'')+findings+foundations+notes+'<h2>Rocq files</h2><ul>'+files+'</ul>'+(works?'<h2>Sources</h2><ul>'+works+'</ul>':'')+'</section></div>';
 }
 function vEdition(digest){
   const item=D.source_editions.find(e=>e.sha256===digest);

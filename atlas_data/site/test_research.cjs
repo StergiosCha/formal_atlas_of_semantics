@@ -146,3 +146,11 @@ for (const extension of data.extension_studies.filter(study => study.results)) {
       && work.links.some(link => link.href === '#/extensions/' + extension.id)), citation);
   }
 }
+
+const measurement = data.extension_studies.find(s => s.id === 'spathas-alexiadou');
+const measurementPage = run('vExtensions("spathas-alexiadou")');
+assert(measurementPage.includes('href="https://doi.org/10.16995/glossa.5862"'));
+assert(measurementPage.includes('What must be equal in example (191)?'));
+assert.deepEqual(measurement.report.flatMap(s => s.evidence).sort(),
+  measurement.results.map(r => r.name).sort());
+assert.equal(measurement.results.length, 25);

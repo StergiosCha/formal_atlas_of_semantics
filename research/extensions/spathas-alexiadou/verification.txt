@@ -1,0 +1,1108 @@
+db91f9f132d7f5c2e2b5c0781ff0f68181d5ba94651c94db4a2e9c8f5921ba6a GQ_Properties.v
+17302861035612d7c6ddce58c509e1cdf29233205e54b851b264191524509365 Scale_Structure.v
+ca084d441b9a55182a2bdb1587cdedfe5f48bbaf1b192616a779d41ef7c64f16 MeasurementScale.v
+bce0bee93f75c9b7286b55631d15bdddbf2b4348e88700fb7cced2ebb96ef99d SA_Measurement.v
+1ab03386f0b4adc2431a8b25ad9e99cf081a6b1b04fedc279ae1c212aa9f478a SA_Proofs.v
+$ coqc --version
+The Coq Proof Assistant, version 8.20.1
+compiled with OCaml 5.2.1
+$ coqc -q -Q atlas '' -Q study Measurement atlas/model_theoretic/GQ_Properties.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+$ coqc -q -Q atlas '' -Q study Measurement atlas/model_theoretic/Scale_Structure.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+$ coqc -q -Q atlas '' -Q study Measurement study/MeasurementScale.v
+$ coqc -q -Q atlas '' -Q study Measurement study/SA_Measurement.v
+$ coqc -q -Q atlas '' -Q study Measurement study/SA_Proofs.v
+$ coqc -q -Q atlas '' -Q study Measurement study/AssumptionAudit.v
+absolute_entails_relative_statement =
+forall n today yesterday : QArith_base.Q,
+QArith_base.Qle
+  {| QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH |} n ->
+unit_degree today ->
+unit_degree yesterday ->
+QArith_base.Qlt
+  {| QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH |} today ->
+QArith_base.Qle today yesterday ->
+percentage n Top (share_comparison today yesterday) = Some true ->
+percentage n Bottom (share_comparison today yesterday) = Some true
+     : Prop
+unbounded_juxtaposition_statement =
+forall (n d : QArith_base.Q) (side : endpoint),
+percentage n side (juxtaposed d None) = None
+     : Prop
+shared_upper_licensing_statement =
+forall (lower main : QArith_base.Q) (upper : option QArith_base.Q),
+ordered {| lo := lower; observed := main; ceiling := upper |} = true ->
+ordered (juxtaposed main upper) = true ->
+((exists r : QArith_base.Q,
+    endpoint_ratio Top {| lo := lower; observed := main; ceiling := upper |} =
+    Some r) <->
+ (exists r : QArith_base.Q,
+    endpoint_ratio Top (juxtaposed main upper) = Some r)) /\
+((exists r : QArith_base.Q,
+    endpoint_ratio Top {| lo := lower; observed := main; ceiling := upper |} =
+    Some r) <->
+ (exists t : QArith_base.Q,
+    upper = Some t /\
+    QArith_base.Qlt
+      {| QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH |} t))
+     : Prop
+restricted_maxima_statement =
+forall (A : Type) (p : population A) (students hires : GQ_Properties.eset)
+  (k : QArith_base.Q),
+QArith_base.Qlt
+  {| QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH |} k ->
+maximum_on_parts p students
+  (fun x : GQ_Properties.eset => scaled_count p x k)
+  (scaled_count p students k) /\
+(exists x : GQ_Properties.eset,
+   part_of p x students /\
+   part_of p x hires /\
+   QArith_base.Qeq (scaled_count p x k)
+     (scaled_count p (GQ_Properties.inter students hires) k)) /\
+(forall x : GQ_Properties.eset,
+ part_of p x students ->
+ part_of p x hires ->
+ QArith_base.Qle (scaled_count p x k)
+   (scaled_count p (GQ_Properties.inter students hires) k))
+     : Prop
+partitive_cancellation_statement =
+forall h s k : QArith_base.Q,
+QArith_base.Qlt
+  {| QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH |} s ->
+QArith_base.Qlt
+  {| QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH |} k ->
+QArith_base.Qeq
+  (QArith_base.Qdiv (QArith_base.Qdiv h k) (QArith_base.Qdiv s k))
+  (QArith_base.Qdiv h s)
+     : Prop
+partitive_truth_statement =
+forall n h s k : QArith_base.Q,
+QArith_base.Qle
+  {| QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH |} h ->
+QArith_base.Qle h s ->
+QArith_base.Qlt
+  {| QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH |} s ->
+QArith_base.Qlt
+  {| QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH |} k ->
+partitive_percentage n h s k =
+Some
+  (QArith_base.Qle_bool
+     (QArith_base.Qdiv n
+        {|
+          QArith_base.Qnum :=
+            BinNums.Zpos
+              (BinNums.xO
+                 (BinNums.xO
+                    (BinNums.xI
+                       (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH))))));
+          QArith_base.Qden := BinNums.xH
+        |}) (QArith_base.Qdiv h s))
+     : Prop
+finite_forward_statement =
+forall (A : Type) (p : population A) (students hires : GQ_Properties.eset)
+  (n k : QArith_base.Q),
+QArith_base.Qlt
+  {| QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH |}
+  (count p students) ->
+QArith_base.Qlt
+  {| QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH |} k ->
+in_partitive p students hires n k =
+Some
+  (QArith_base.Qle_bool
+     (QArith_base.Qdiv n
+        {|
+          QArith_base.Qnum :=
+            BinNums.Zpos
+              (BinNums.xO
+                 (BinNums.xO
+                    (BinNums.xI
+                       (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH))))));
+          QArith_base.Qden := BinNums.xH
+        |})
+     (QArith_base.Qdiv (count p (GQ_Properties.inter students hires))
+        (count p students)))
+     : Prop
+half_threshold_statement =
+forall h s k : QArith_base.Q,
+QArith_base.Qlt
+  {| QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH |} s ->
+QArith_base.Qlt
+  {| QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH |} k ->
+QArith_base.Qle
+  {| QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH |} h ->
+QArith_base.Qle h s ->
+QArith_base.Qeq
+  (QArith_base.Qmult
+     {|
+       QArith_base.Qnum := BinNums.Zpos (BinNums.xO BinNums.xH);
+       QArith_base.Qden := BinNums.xH
+     |} h) k ->
+(partitive_percentage
+   {|
+     QArith_base.Qnum :=
+       BinNums.Zpos
+         (BinNums.xO
+            (BinNums.xI (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))));
+     QArith_base.Qden := BinNums.xH
+   |} h s k = Some true <-> QArith_base.Qle s k) /\
+(QArith_base.Qeq (QArith_base.Qdiv h s)
+   {|
+     QArith_base.Qnum := BinNums.Zpos BinNums.xH;
+     QArith_base.Qden := BinNums.xO BinNums.xH
+   |} <-> QArith_base.Qeq s k)
+     : Prop
+finite_degree_predicate_statement =
+forall (A : Type) (p : population A) (s h : GQ_Properties.eset)
+  (k d : QArith_base.Q),
+QArith_base.Qlt
+  {| QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH |} k ->
+(domain_contains (measure_interval p s h k) d <-> nominal_degree p s k d) /\
+(true_at (measure_interval p s h k) d <-> hired_degree p s h k d)
+     : Prop
+no_counts_only_absolute_statement =
+~
+(exists f : nat -> nat -> option bool,
+   forall hT tT hY tY : nat,
+   hT <= tT ->
+   hY <= tY -> 0 < tT -> 0 < tY -> f hT hY = day_comparison Top hT tT hY tY)
+     : Prop
+density_has_no_maximum_statement =
+forall miles : QArith_base.Q,
+QArith_base.Qlt
+  {| QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH |} miles ->
+~
+(exists n : nat,
+   forall m : nat,
+   QArith_base.Qle (signs_per_mile m miles) (signs_per_mile n miles))
+     : Prop
+exact_readings_disjoint_statement =
+forall n b y : QArith_base.Q,
+QArith_base.Qlt
+  {| QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH |} n ->
+unit_degree b ->
+unit_degree y ->
+QArith_base.Qlt
+  {| QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH |} b ->
+QArith_base.Qle b y ->
+~
+(exact_percentage n Top (share_comparison b y) = Some true /\
+ exact_percentage n Bottom (share_comparison b y) = Some true)
+     : Prop
+absolute_entails_relative
+     : absolute_entails_relative_statement
+Closed under the global context
+unbounded_juxtaposition
+     : unbounded_juxtaposition_statement
+Closed under the global context
+shared_upper_licensing
+     : shared_upper_licensing_statement
+Closed under the global context
+restricted_maxima
+     : restricted_maxima_statement
+Closed under the global context
+partitive_cancellation
+     : partitive_cancellation_statement
+Closed under the global context
+partitive_truth
+     : partitive_truth_statement
+Closed under the global context
+finite_forward
+     : finite_forward_statement
+Closed under the global context
+half_threshold
+     : half_threshold_statement
+Closed under the global context
+finite_degree_predicate
+     : finite_degree_predicate_statement
+Closed under the global context
+no_counts_only_absolute
+     : no_counts_only_absolute_statement
+Closed under the global context
+density_has_no_maximum
+     : density_has_no_maximum_statement
+Closed under the global context
+exact_readings_disjoint
+     : exact_readings_disjoint_statement
+Closed under the global context
+context_A
+     : let i := cardinal_comparison (day_count 50 50) (day_count 75 75) in
+       gives (endpoint_ratio Bottom i)
+         {|
+           QArith_base.Qnum := BinNums.Zpos BinNums.xH;
+           QArith_base.Qden := BinNums.xO BinNums.xH
+         |} /\
+       percentage
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xI
+                     (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))));
+           QArith_base.Qden := BinNums.xH
+         |} Bottom i = Some true /\
+       percentage
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xI
+                     (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))));
+           QArith_base.Qden := BinNums.xH
+         |} Top i = None
+Closed under the global context
+context_B
+     : day_comparison Bottom 100 200 75 100 = Some true /\
+       day_comparison Top 100 200 75 100 = Some false /\
+       gives
+         (endpoint_ratio Bottom
+            (share_comparison
+               {|
+                 QArith_base.Qnum := BinNums.Zpos BinNums.xH;
+                 QArith_base.Qden := BinNums.xO BinNums.xH
+               |}
+               {|
+                 QArith_base.Qnum := BinNums.Zpos (BinNums.xI BinNums.xH);
+                 QArith_base.Qden := BinNums.xO (BinNums.xO BinNums.xH)
+               |}))
+         {|
+           QArith_base.Qnum := BinNums.Zpos BinNums.xH;
+           QArith_base.Qden := BinNums.xO BinNums.xH
+         |} /\
+       gives
+         (endpoint_ratio Top
+            (share_comparison
+               {|
+                 QArith_base.Qnum := BinNums.Zpos BinNums.xH;
+                 QArith_base.Qden := BinNums.xO BinNums.xH
+               |}
+               {|
+                 QArith_base.Qnum := BinNums.Zpos (BinNums.xI BinNums.xH);
+                 QArith_base.Qden := BinNums.xO (BinNums.xO BinNums.xH)
+               |}))
+         {|
+           QArith_base.Qnum := BinNums.Zpos BinNums.xH;
+           QArith_base.Qden := BinNums.xO (BinNums.xO BinNums.xH)
+         |}
+Closed under the global context
+context_C
+     : day_comparison Bottom 100 400 75 100 = Some true /\
+       day_comparison Top 100 400 75 100 = Some true /\
+       gives
+         (endpoint_ratio Bottom
+            (share_comparison
+               {|
+                 QArith_base.Qnum := BinNums.Zpos BinNums.xH;
+                 QArith_base.Qden := BinNums.xO (BinNums.xO BinNums.xH)
+               |}
+               {|
+                 QArith_base.Qnum := BinNums.Zpos (BinNums.xI BinNums.xH);
+                 QArith_base.Qden := BinNums.xO (BinNums.xO BinNums.xH)
+               |}))
+         {|
+           QArith_base.Qnum := BinNums.Zpos (BinNums.xO BinNums.xH);
+           QArith_base.Qden := BinNums.xH
+         |} /\
+       gives
+         (endpoint_ratio Top
+            (share_comparison
+               {|
+                 QArith_base.Qnum := BinNums.Zpos BinNums.xH;
+                 QArith_base.Qden := BinNums.xO (BinNums.xO BinNums.xH)
+               |}
+               {|
+                 QArith_base.Qnum := BinNums.Zpos (BinNums.xI BinNums.xH);
+                 QArith_base.Qden := BinNums.xO (BinNums.xO BinNums.xH)
+               |}))
+         {|
+           QArith_base.Qnum := BinNums.Zpos BinNums.xH;
+           QArith_base.Qden := BinNums.xO BinNums.xH
+         |}
+Closed under the global context
+juxtaposition_146
+     : in_juxtaposition (numbered 100) GQ_Properties.full
+         (first 50)
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xI
+                     (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))));
+           QArith_base.Qden := BinNums.xH
+         |} = Some true /\
+       percentage
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xI
+                     (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))));
+           QArith_base.Qden := BinNums.xH
+         |} Bottom
+         (juxtaposed
+            {|
+              QArith_base.Qnum := BinNums.Zpos BinNums.xH;
+              QArith_base.Qden := BinNums.xO BinNums.xH
+            |}
+            (Some
+               {|
+                 QArith_base.Qnum := BinNums.Zpos BinNums.xH;
+                 QArith_base.Qden := BinNums.xH
+               |})) = None
+Closed under the global context
+density_separation
+     : contextual_percentage
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xI
+                     (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))));
+           QArith_base.Qden := BinNums.xH
+         |}
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos (BinNums.xI (BinNums.xO BinNums.xH));
+           QArith_base.Qden := BinNums.xH
+         |}
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos (BinNums.xO (BinNums.xI (BinNums.xO BinNums.xH)));
+           QArith_base.Qden := BinNums.xH
+         |} = Some true /\
+       percentage
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xI
+                     (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))));
+           QArith_base.Qden := BinNums.xH
+         |} Top
+         (juxtaposed
+            (QArith_base.Qdiv
+               {|
+                 QArith_base.Qnum :=
+                   BinNums.Zpos (BinNums.xI (BinNums.xO BinNums.xH));
+                 QArith_base.Qden := BinNums.xH
+               |}
+               {|
+                 QArith_base.Qnum :=
+                   BinNums.Zpos
+                     (BinNums.xO (BinNums.xI (BinNums.xO BinNums.xH)));
+                 QArith_base.Qden := BinNums.xH
+               |}) None) = None /\
+       percentage
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xI
+                     (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))));
+           QArith_base.Qden := BinNums.xH
+         |} Bottom
+         (juxtaposed
+            (QArith_base.Qdiv
+               {|
+                 QArith_base.Qnum :=
+                   BinNums.Zpos (BinNums.xI (BinNums.xO BinNums.xH));
+                 QArith_base.Qden := BinNums.xH
+               |}
+               {|
+                 QArith_base.Qnum :=
+                   BinNums.Zpos
+                     (BinNums.xO (BinNums.xI (BinNums.xO BinNums.xH)));
+                 QArith_base.Qden := BinNums.xH
+               |}) None) = None /\
+       percentage
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xI
+                     (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))));
+           QArith_base.Qden := BinNums.xH
+         |} Bottom
+         {|
+           lo :=
+             QArith_base.Qdiv
+               {|
+                 QArith_base.Qnum :=
+                   BinNums.Zpos (BinNums.xO (BinNums.xO BinNums.xH));
+                 QArith_base.Qden := BinNums.xH
+               |}
+               {|
+                 QArith_base.Qnum :=
+                   BinNums.Zpos
+                     (BinNums.xO (BinNums.xI (BinNums.xO BinNums.xH)));
+                 QArith_base.Qden := BinNums.xH
+               |};
+           observed :=
+             QArith_base.Qdiv
+               {|
+                 QArith_base.Qnum :=
+                   BinNums.Zpos (BinNums.xO (BinNums.xI BinNums.xH));
+                 QArith_base.Qden := BinNums.xH
+               |}
+               {|
+                 QArith_base.Qnum :=
+                   BinNums.Zpos
+                     (BinNums.xO (BinNums.xI (BinNums.xO BinNums.xH)));
+                 QArith_base.Qden := BinNums.xH
+               |};
+           ceiling := None
+         |} = Some true
+Closed under the global context
+boundary_cases
+     : percentage
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xI
+                     (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))));
+           QArith_base.Qden := BinNums.xH
+         |} Bottom
+         (share_comparison
+            {|
+              QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH
+            |}
+            {|
+              QArith_base.Qnum := BinNums.Zpos BinNums.xH;
+              QArith_base.Qden := BinNums.xO BinNums.xH
+            |}) = None /\
+       percentage
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xI
+                     (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))));
+           QArith_base.Qden := BinNums.xH
+         |} Top
+         (share_comparison
+            {|
+              QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH
+            |}
+            {|
+              QArith_base.Qnum := BinNums.Zpos BinNums.xH;
+              QArith_base.Qden := BinNums.xO BinNums.xH
+            |}) = Some true /\
+       percentage
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xI
+                     (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))));
+           QArith_base.Qden := BinNums.xH
+         |} Top
+         (share_comparison
+            {|
+              QArith_base.Qnum := BinNums.Zpos (BinNums.xI BinNums.xH);
+              QArith_base.Qden := BinNums.xO (BinNums.xO BinNums.xH)
+            |}
+            {|
+              QArith_base.Qnum := BinNums.Zpos BinNums.xH;
+              QArith_base.Qden := BinNums.xO (BinNums.xO BinNums.xH)
+            |}) = None /\
+       percentage
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xI
+                     (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))));
+           QArith_base.Qden := BinNums.xH
+         |} Top
+         (share_comparison
+            {|
+              QArith_base.Qnum := BinNums.Zpos BinNums.xH;
+              QArith_base.Qden := BinNums.xO BinNums.xH
+            |}
+            {|
+              QArith_base.Qnum := BinNums.Zpos BinNums.xH;
+              QArith_base.Qden := BinNums.xO BinNums.xH
+            |}) = Some false /\
+       percentage
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xI
+                     (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))));
+           QArith_base.Qden := BinNums.xH
+         |} Top
+         (share_comparison
+            {|
+              QArith_base.Qnum := BinNums.Zpos BinNums.xH;
+              QArith_base.Qden := BinNums.xO BinNums.xH
+            |}
+            {|
+              QArith_base.Qnum :=
+                BinNums.Zpos (BinNums.xI (BinNums.xO BinNums.xH));
+              QArith_base.Qden := BinNums.xO (BinNums.xO BinNums.xH)
+            |}) = None /\
+       partitive_percentage
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xI
+                     (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))));
+           QArith_base.Qden := BinNums.xH
+         |}
+         {| QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH |}
+         {| QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH |}
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos (BinNums.xO (BinNums.xI BinNums.xH));
+           QArith_base.Qden := BinNums.xH
+         |} = None /\
+       partitive_percentage
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xI
+                     (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))));
+           QArith_base.Qden := BinNums.xH
+         |}
+         {|
+           QArith_base.Qnum := BinNums.Zpos (BinNums.xI BinNums.xH);
+           QArith_base.Qden := BinNums.xH
+         |}
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos (BinNums.xO (BinNums.xO BinNums.xH));
+           QArith_base.Qden := BinNums.xH
+         |}
+         {| QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH |} =
+       None /\ day_comparison Bottom 0 0 75 100 = None
+Closed under the global context
+forward_reverse_separate
+     : let p := numbered 9 in
+       in_partitive p eight_students four_hirees
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xI
+                     (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))));
+           QArith_base.Qden := BinNums.xH
+         |} (count p four_hirees) = Some false /\
+       in_juxtaposition p four_hirees eight_students
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xI
+                     (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))));
+           QArith_base.Qden := BinNums.xH
+         |} = Some true /\
+       in_juxtaposition p eight_students four_hirees
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xI
+                     (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))));
+           QArith_base.Qden := BinNums.xH
+         |} = Some false
+Closed under the global context
+unequal_totals_191
+     : let p := numbered 7 in
+       QArith_base.Qeq (count p four_students)
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos (BinNums.xO (BinNums.xO BinNums.xH));
+           QArith_base.Qden := BinNums.xH
+         |} /\
+       QArith_base.Qeq (count p six_hirees)
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos (BinNums.xO (BinNums.xI BinNums.xH));
+           QArith_base.Qden := BinNums.xH
+         |} /\
+       QArith_base.Qeq
+         (count p (GQ_Properties.inter four_students six_hirees))
+         {|
+           QArith_base.Qnum := BinNums.Zpos (BinNums.xI BinNums.xH);
+           QArith_base.Qden := BinNums.xH
+         |} /\
+       in_partitive p four_students six_hirees
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xI
+                     (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))));
+           QArith_base.Qden := BinNums.xH
+         |} (count p six_hirees) = Some true /\
+       gives
+         (endpoint_ratio Top
+            (juxtaposed
+               (QArith_base.Qdiv
+                  {|
+                    QArith_base.Qnum := BinNums.Zpos (BinNums.xI BinNums.xH);
+                    QArith_base.Qden := BinNums.xH
+                  |}
+                  {|
+                    QArith_base.Qnum :=
+                      BinNums.Zpos (BinNums.xO (BinNums.xI BinNums.xH));
+                    QArith_base.Qden := BinNums.xH
+                  |})
+               (Some
+                  (QArith_base.Qdiv
+                     {|
+                       QArith_base.Qnum :=
+                         BinNums.Zpos (BinNums.xO (BinNums.xO BinNums.xH));
+                       QArith_base.Qden := BinNums.xH
+                     |}
+                     {|
+                       QArith_base.Qnum :=
+                         BinNums.Zpos (BinNums.xO (BinNums.xI BinNums.xH));
+                       QArith_base.Qden := BinNums.xH
+                     |}))))
+         {|
+           QArith_base.Qnum := BinNums.Zpos (BinNums.xI BinNums.xH);
+           QArith_base.Qden := BinNums.xO (BinNums.xO BinNums.xH)
+         |} /\
+       in_partitive p four_students six_hirees
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xO
+                     (BinNums.xI (BinNums.xI (BinNums.xI BinNums.xH)))));
+           QArith_base.Qden := BinNums.xH
+         |}
+         {|
+           QArith_base.Qnum := BinNums.Zpos BinNums.xH;
+           QArith_base.Qden := BinNums.xH
+         |} = Some true /\
+       in_juxtaposition p six_hirees four_students
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xO
+                     (BinNums.xI (BinNums.xI (BinNums.xI BinNums.xH)))));
+           QArith_base.Qden := BinNums.xH
+         |} = Some false
+Closed under the global context
+roads_71
+     : gives
+         (endpoint_ratio Bottom
+            {|
+              lo :=
+                {|
+                  QArith_base.Qnum :=
+                    BinNums.Zpos
+                      (BinNums.xO
+                         (BinNums.xI
+                            (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))));
+                  QArith_base.Qden := BinNums.xH
+                |};
+              observed :=
+                {|
+                  QArith_base.Qnum :=
+                    BinNums.Zpos
+                      (BinNums.xI
+                         (BinNums.xI
+                            (BinNums.xO
+                               (BinNums.xI
+                                  (BinNums.xO (BinNums.xO BinNums.xH))))));
+                  QArith_base.Qden := BinNums.xH
+                |};
+              ceiling := None
+            |})
+         {|
+           QArith_base.Qnum := BinNums.Zpos BinNums.xH;
+           QArith_base.Qden := BinNums.xO BinNums.xH
+         |} /\
+       gives
+         (endpoint_ratio Bottom
+            {|
+              lo :=
+                {|
+                  QArith_base.Qnum :=
+                    BinNums.Zpos
+                      (BinNums.xI
+                         (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH))));
+                  QArith_base.Qden := BinNums.xH
+                |};
+              observed :=
+                {|
+                  QArith_base.Qnum :=
+                    BinNums.Zpos
+                      (BinNums.xI
+                         (BinNums.xI
+                            (BinNums.xO
+                               (BinNums.xI
+                                  (BinNums.xO (BinNums.xO BinNums.xH))))));
+                  QArith_base.Qden := BinNums.xH
+                |};
+              ceiling := None
+            |})
+         {|
+           QArith_base.Qnum := BinNums.Zpos (BinNums.xO BinNums.xH);
+           QArith_base.Qden := BinNums.xH
+         |} /\
+       percentage
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xI
+                     (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))));
+           QArith_base.Qden := BinNums.xH
+         |} Top
+         {|
+           lo :=
+             {|
+               QArith_base.Qnum :=
+                 BinNums.Zpos
+                   (BinNums.xI
+                      (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH))));
+               QArith_base.Qden := BinNums.xH
+             |};
+           observed :=
+             {|
+               QArith_base.Qnum :=
+                 BinNums.Zpos
+                   (BinNums.xI
+                      (BinNums.xI
+                         (BinNums.xO
+                            (BinNums.xI (BinNums.xO (BinNums.xO BinNums.xH))))));
+               QArith_base.Qden := BinNums.xH
+             |};
+           ceiling := None
+         |} = None /\
+       percentage
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xI
+                     (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))));
+           QArith_base.Qden := BinNums.xH
+         |} Bottom
+         {|
+           lo :=
+             {|
+               QArith_base.Qnum :=
+                 BinNums.Zpos
+                   (BinNums.xI
+                      (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH))));
+               QArith_base.Qden := BinNums.xH
+             |};
+           observed :=
+             {|
+               QArith_base.Qnum :=
+                 BinNums.Zpos
+                   (BinNums.xI
+                      (BinNums.xI
+                         (BinNums.xO
+                            (BinNums.xI (BinNums.xO (BinNums.xO BinNums.xH))))));
+               QArith_base.Qden := BinNums.xH
+             |};
+           ceiling := None
+         |} = Some true
+Closed under the global context
+partitive_entries_192
+     : let comparatively :=
+         fun entry : partitive_entry =>
+         bare_more
+           (partitive_degree entry
+              {|
+                QArith_base.Qnum :=
+                  BinNums.Zpos
+                    (BinNums.xO (BinNums.xI (BinNums.xO BinNums.xH)));
+                QArith_base.Qden := BinNums.xH
+              |}
+              {|
+                QArith_base.Qnum :=
+                  BinNums.Zpos
+                    (BinNums.xO
+                       (BinNums.xO (BinNums.xI (BinNums.xO BinNums.xH))));
+                QArith_base.Qden := BinNums.xH
+              |})
+           (partitive_degree entry
+              {|
+                QArith_base.Qnum :=
+                  BinNums.Zpos
+                    (BinNums.xO (BinNums.xO (BinNums.xO BinNums.xH)));
+                QArith_base.Qden := BinNums.xH
+              |}
+              {|
+                QArith_base.Qnum :=
+                  BinNums.Zpos
+                    (BinNums.xO (BinNums.xI (BinNums.xO BinNums.xH)));
+                QArith_base.Qden := BinNums.xH
+              |}) in
+       comparatively RestrictedMeasure /\
+       ~ comparatively (DivideByLimit Top) /\
+       partitive_degree (DivideByLimit Bottom)
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos (BinNums.xO (BinNums.xI (BinNums.xO BinNums.xH)));
+           QArith_base.Qden := BinNums.xH
+         |}
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos
+               (BinNums.xO (BinNums.xO (BinNums.xI (BinNums.xO BinNums.xH))));
+           QArith_base.Qden := BinNums.xH
+         |} = None /\
+       bare_more
+         (partitive_degree (DivideByLimit Top)
+            {|
+              QArith_base.Qnum :=
+                BinNums.Zpos
+                  (BinNums.xO (BinNums.xI (BinNums.xO BinNums.xH)));
+              QArith_base.Qden := BinNums.xH
+            |}
+            {|
+              QArith_base.Qnum :=
+                BinNums.Zpos
+                  (BinNums.xO
+                     (BinNums.xI (BinNums.xI (BinNums.xI BinNums.xH))));
+              QArith_base.Qden := BinNums.xH
+            |})
+         (partitive_degree (DivideByLimit Top)
+            {|
+              QArith_base.Qnum :=
+                BinNums.Zpos
+                  (BinNums.xO (BinNums.xO (BinNums.xO BinNums.xH)));
+              QArith_base.Qden := BinNums.xH
+            |}
+            {|
+              QArith_base.Qnum :=
+                BinNums.Zpos
+                  (BinNums.xO
+                     (BinNums.xI (BinNums.xI (BinNums.xI BinNums.xH))));
+              QArith_base.Qden := BinNums.xH
+            |})
+Closed under the global context
+absolute_MPs
+     : absolute_MP
+         {|
+           QArith_base.Qnum := BinNums.Zpos (BinNums.xI BinNums.xH);
+           QArith_base.Qden := BinNums.xH
+         |}
+         (cardinal_comparison
+            {|
+              QArith_base.Qnum :=
+                BinNums.Zpos (BinNums.xI (BinNums.xI BinNums.xH));
+              QArith_base.Qden := BinNums.xH
+            |}
+            {|
+              QArith_base.Qnum :=
+                BinNums.Zpos
+                  (BinNums.xO (BinNums.xI (BinNums.xO BinNums.xH)));
+              QArith_base.Qden := BinNums.xH
+            |}) = Some true /\
+       absolute_MP
+         {|
+           QArith_base.Qnum := BinNums.Zpos (BinNums.xI BinNums.xH);
+           QArith_base.Qden := BinNums.xH
+         |}
+         (juxtaposed
+            {|
+              QArith_base.Qnum := BinNums.Zpos (BinNums.xI BinNums.xH);
+              QArith_base.Qden := BinNums.xH
+            |} None) = Some true /\
+       absolute_MP
+         {|
+           QArith_base.Qnum := BinNums.Zpos (BinNums.xI BinNums.xH);
+           QArith_base.Qden := BinNums.xH
+         |}
+         (juxtaposed
+            {|
+              QArith_base.Qnum :=
+                BinNums.Zpos (BinNums.xO (BinNums.xO BinNums.xH));
+              QArith_base.Qden := BinNums.xH
+            |} None) = Some false /\
+       absolute_partitive
+         {|
+           QArith_base.Qnum := BinNums.Zpos (BinNums.xI BinNums.xH);
+           QArith_base.Qden := BinNums.xH
+         |} RestrictedMeasure
+         {|
+           QArith_base.Qnum := BinNums.Zpos (BinNums.xI BinNums.xH);
+           QArith_base.Qden := BinNums.xH
+         |}
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos (BinNums.xO (BinNums.xI BinNums.xH));
+           QArith_base.Qden := BinNums.xH
+         |} = Some true /\
+       absolute_partitive
+         {|
+           QArith_base.Qnum := BinNums.Zpos (BinNums.xI BinNums.xH);
+           QArith_base.Qden := BinNums.xH
+         |} (DivideByLimit Top)
+         {|
+           QArith_base.Qnum := BinNums.Zpos (BinNums.xI BinNums.xH);
+           QArith_base.Qden := BinNums.xH
+         |}
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos (BinNums.xO (BinNums.xI BinNums.xH));
+           QArith_base.Qden := BinNums.xH
+         |} = Some false
+Closed under the global context
+partitive_domain_and_truth
+     : let i :=
+         measure_interval (numbered 7) four_students six_hirees
+           {|
+             QArith_base.Qnum :=
+               BinNums.Zpos (BinNums.xO (BinNums.xI BinNums.xH));
+             QArith_base.Qden := BinNums.xH
+           |} in
+       domain_contains i
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos (BinNums.xO (BinNums.xO BinNums.xH));
+           QArith_base.Qden := BinNums.xO (BinNums.xI BinNums.xH)
+         |} /\
+       ~
+       true_at i
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos (BinNums.xO (BinNums.xO BinNums.xH));
+           QArith_base.Qden := BinNums.xO (BinNums.xI BinNums.xH)
+         |} /\
+       true_at i
+         {|
+           QArith_base.Qnum := BinNums.Zpos (BinNums.xI BinNums.xH);
+           QArith_base.Qden := BinNums.xO (BinNums.xI BinNums.xH)
+         |}
+Closed under the global context
+exact_versus_weak
+     : let b :=
+         share_comparison
+           {|
+             QArith_base.Qnum := BinNums.Zpos BinNums.xH;
+             QArith_base.Qden := BinNums.xO BinNums.xH
+           |}
+           {|
+             QArith_base.Qnum := BinNums.Zpos (BinNums.xI BinNums.xH);
+             QArith_base.Qden := BinNums.xO (BinNums.xO BinNums.xH)
+           |} in
+       let c :=
+         share_comparison
+           {|
+             QArith_base.Qnum := BinNums.Zpos BinNums.xH;
+             QArith_base.Qden := BinNums.xO (BinNums.xO BinNums.xH)
+           |}
+           {|
+             QArith_base.Qnum := BinNums.Zpos (BinNums.xI BinNums.xH);
+             QArith_base.Qden := BinNums.xO (BinNums.xO BinNums.xH)
+           |} in
+       exact_percentage
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xI
+                     (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))));
+           QArith_base.Qden := BinNums.xH
+         |} Bottom b = Some true /\
+       exact_percentage
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xI
+                     (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))));
+           QArith_base.Qden := BinNums.xH
+         |} Top b = Some false /\
+       exact_percentage
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xI
+                     (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))));
+           QArith_base.Qden := BinNums.xH
+         |} Bottom c = Some false /\
+       exact_percentage
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xI
+                     (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))));
+           QArith_base.Qden := BinNums.xH
+         |} Top c = Some true /\
+       percentage
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xI
+                     (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))));
+           QArith_base.Qden := BinNums.xH
+         |} Bottom c = Some true /\
+       percentage
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos
+               (BinNums.xO
+                  (BinNums.xI
+                     (BinNums.xO (BinNums.xO (BinNums.xI BinNums.xH)))));
+           QArith_base.Qden := BinNums.xH
+         |} Top c = Some true
+Closed under the global context
+$ coqchk -silent -o -Q atlas '' -Q study Measurement Measurement.SA_Proofs
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+Verified 12 general theorems and 13 closed examples.

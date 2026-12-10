@@ -79,6 +79,9 @@ jobs:
       - name: Build Sutton and the MTT analysis independently, then check their comparison
         run: python3 research/extensions/sutton/check.py
 
+      - name: Verify Spathas and Alexiadou on proportional measurement
+        run: python3 research/extensions/spathas-alexiadou/check.py --check
+
       - name: Compile the corpus
         run: |
           # The committed Makefile.conf contains local macOS tool paths.

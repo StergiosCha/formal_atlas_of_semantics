@@ -1,0 +1,2167 @@
+$ coqc --version
+The Coq Proof Assistant, version 8.20.1
+compiled with OCaml 5.2.1
+3d3647202929eb3c234e3ee044171e00cb668f6715d95b658d624ed1e82b1830 TTR.v ttr.TTR
+d1144efd70b6e68c452f1cf25e1bf2e10e81d1843afdf8e522d06a82e5d35072 TTR_Model.v ttr.TTR_Model
+eda462ffa0d54ef46e57ba6504496a4c634fee97d922c5f286322fa5f049a59f CooperJoint.v November.CooperJoint
+a922741949aba62a5363ae423d63b08b7b6a1549a4274e088834a5384ea4b87c BaselineObstruction.v Baseline.BaselineObstruction
+17fe8c43ec25ad6526b018890b4ea52241a7311b9e95e294d61186896f6cf2a3 CooperFullFunctionSpace.v Checkpoint.CooperFullFunctionSpace
+5295aa0d5753e189d97b4e57004acf49e0e7470b538bf1a232364dc3ff442c8c CooperLambdaStructures.v Checkpoint.CooperLambdaStructures
+1f7499ad407b62471f385183d62c138f4c41730978d680b5cd76f101ca1ed285 OwnerStatements.v Checkpoint.OwnerStatements
+fd5723c2d81de1050dbb908f8c39f33c7964303878988a12c8e1222fd018c7ab OwnerProofs.v Checkpoint.OwnerProofs
+f5f3d0a48d61ac9483db116da38cfed46317ffa1560165aa8ec4df40f0c74d68 OwnerExtensionStatements.v Checkpoint.OwnerExtensionStatements
+10165a5cadef267f5768c20969216fefffa0124e497f1c32cc2ab62c11190efe OwnerExtensionProofs.v Checkpoint.OwnerExtensionProofs
+11e4ff3365a1e14275f1a1086eb221e65d888988da9136407f0a4a73a80bfe6e OwnerGraphStatements.v Checkpoint.OwnerGraphStatements
+f8b023a1ccb67e14816ffdb26c276599b8270749ea4e3a9a29c3860aeec60fc8 OwnerGraphProofs.v Checkpoint.OwnerGraphProofs
+581448b3c86ff535c3a217e3a398a92c8ff43e86f44251b5514155de3b951465 MachineStatements.v Checkpoint.MachineStatements
+bd88b0413bda60d8fb5ebb36520b5e562e4412528f212d5c8cbd0d95df6c6d01 MachineProofs.v Checkpoint.MachineProofs
+d5c1a0f4d1e7fa1bc3b2b45a235fac071035605b860787626a289ed97e5603fb ExtensionalStatements.v Checkpoint.ExtensionalStatements
+925dcdf59809ffb5bce6dcf8a1e9bd38a8c76d38a1e28f6c8da3e26b98b89be8 ExtensionalProofs.v Checkpoint.ExtensionalProofs
+cfd2b2b6639163c71d117fde0e750b0f3a432d9f01bdfa720a90a1837b274634 Classifiers.v Programmable.Classifiers
+ec37bce9222268e18b8819c251a0166bb09ecbf33bb485ebb7f13a162125fdd9 CooperJoint.v Programmable.CooperJoint
+0a78554e51232a2d0165fe349ecb546c7d65d9893d0b239c9706676e895c018a CooperExistence.v Programmable.CooperExistence
+2f8b62f005bb252edb02349aa8be18cb94676dc844193e2ce9a92b8b6ed9ebd8 CooperProperty.v Programmable.CooperProperty
+7bad9d01a58a2590b469d484416bbcf03371f5692960b78ab09fd160dcda3e50 PropertySpaceStatements.v Programmable.PropertySpaceStatements
+87cde871b18160660fcbfc307b3b2989214a38ff484611e3953ec30e88fa34bb ComputableProperty.v Programmable.ComputableProperty
+e734e099e7b5d60af4c246b22f2ecc4df2a8b7732fa4f395f39bc07c8d13f7ac CooperCalculus.v Programmable.CooperCalculus
+644e8a70131c701b98203bfb3ae34d9993af48be9d223b508fb757488be9ffe2 Trees.v General.Trees
+b703532ad6d3bf2639f809c98ffa9d98614e25355b745ca365155f643e72f52d TreeMachine.v General.TreeMachine
+2bb313f4b2f2a062ddad03b0cba8d2e7a998df1ecc8e6aca9df412deff346ee6 TreeSimulation.v General.TreeSimulation
+efefe6ca09131c3cfc6e5ae3614a555cafbdb7f7ce35d0ca7201f2cf31db37a4 TreeNumbering.v General.TreeNumbering
+7e5982a03d41d24d3f5924b488bda4de7e9e754221f81b7c23beb9ed0749dd1b TreeLink.v General.TreeLink
+737bbfbd3d067c2b895e82213734a9dffaea2c3d3d0e0f95d92ae04b48b19b52 Wire.v General.Wire
+27e5a7205b33a585cc6dede0805f60cecd2fec0baeac305a266cf8cebb11af7f NaturalAdequacy.v General.NaturalAdequacy
+afffb9381d87b763a935373b9b877514ebfc8f2227004c638087bdc9c718b2d7 JointCodec.v General.JointCodec
+d7f5264278969440733aa03e19ee2254e3fbea27524cf1b87fc1ccc2bb3f2d2e CodecProofs.v General.CodecProofs
+2f92ffdde9d94cada03dfe2b523e013bf9af7a41fd013a27f79aec2160c51179 RepresentationStatements.v General.RepresentationStatements
+e9fd8c2c352a0be120821cfa03a358e3f814a20efd08f035629fcb2fc04df835 RepresentationProofs.v General.RepresentationProofs
+a6e08d515ccb2d52cc453bcbb09c06304a9ba90a40e27ec6471c8b7f24f5cc3e WitnessPrograms.v General.WitnessPrograms
+a342e3b5b6de1178881d9c9fe6758bcfc7619ab5b280e72ccc9124d2d27047c9 WitnessProgramProofs.v General.WitnessProgramProofs
+2e0ddade44fee174612dafbded13aaac3ce2cb5979665ffd70f3d830eeee4170 EnlargedArrow.v General.EnlargedArrow
+4198416f6c32f2275c05b1b377adc07f315248dd5732800221b797b03a9e5f48 EnlargedArrowProofs.v General.EnlargedArrowProofs
+8db74b683cdd8416d02531a4f0793111886edf1097b4e325389b53ea6c7e4055 FixedCalculus.v General.FixedCalculus
+57e720dc5cfaf2abe8e079cf7feb816d2983847235c1c526130ca4f13672308b CalculusProofs.v General.CalculusProofs
+294eaaaaf4f6b7ebb70996f9391cf45960613110adcfa440229879322ac7bc4a CounterStatements.v General.CounterStatements
+ba61556578e42bb594d33673651dcf9988b3f2d9c8d17ba2584d55e79fb41aed CounterProofs.v General.CounterProofs
+b7166f3c80e9b400b824e4c54b39bfa10210b53b2c622c0629b5ed4e01aa51ec IntensionalIdentity.v General.IntensionalIdentity
+f4092edd51126f66f00f4e8e98a5eec8c2f51ed7c1272e8231200819b8e7a850 CodeInspection.v General.CodeInspection
+b6cfe5ee33dfd8e485c92056824040af3c9dcdf9c975df21330f4d205958c5ef StoredExecution.v General.StoredExecution
+56dec1c5d9efb05654437f3e9ac8d2f2370b62c4cfb5adaa88f7488935ad7789 StoredExecutionProofs.v General.StoredExecutionProofs
+561f629b36aa9e60099ec93f6263118d2084fe23211a3d4940b1febec3db7d64 FragmentAt.v TreeCompat.FragmentAt
+dc80f389ce870209609bd975ca8ba9a95f75449b11bc7bc077e4c8649c6f9bc1 PayloadObstruction.v TreeCompat.PayloadObstruction
+856ad1e5053f4cd2fd71d8b78c79045b06f64c8d43573b00d9bee129b0fb6d46 MachineObstruction.v TreeCompat.MachineObstruction
+83d1e87ba46bf0ebc7afd2342214d85bb6daa60374cda525b150d6fde9a14f68 FamilyUse.v Family.FamilyUse
+a73e919de5cce2d5432041e87f9938f36dd9a243f2186724d8647d33b4a9a773 FamilyUseProofs.v Family.FamilyUseProofs
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family ttr/TTR.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family ttr/TTR_Model.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family november/CooperJoint.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family baseline/BaselineObstruction.v
+Closed under the global context
+Closed under the global context
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family prior/CooperFullFunctionSpace.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family prior/CooperLambdaStructures.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family prior/OwnerStatements.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family prior/OwnerProofs.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family prior/OwnerExtensionStatements.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family prior/OwnerExtensionProofs.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family prior/OwnerGraphStatements.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family prior/OwnerGraphProofs.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family prior/MachineStatements.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family prior/MachineProofs.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family prior/ExtensionalStatements.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family prior/ExtensionalProofs.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family joint/Classifiers.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family joint/CooperJoint.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family joint/CooperExistence.v
+Closed under the global context
+Closed under the global context
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family joint/CooperProperty.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family joint/PropertySpaceStatements.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family joint/ComputableProperty.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family joint/CooperCalculus.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family general/Trees.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family general/TreeMachine.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family general/TreeSimulation.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family general/TreeNumbering.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family general/TreeLink.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family general/Wire.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family general/NaturalAdequacy.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family general/JointCodec.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family general/CodecProofs.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family general/RepresentationStatements.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family general/RepresentationProofs.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family general/WitnessPrograms.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family general/WitnessProgramProofs.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family general/EnlargedArrow.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family general/EnlargedArrowProofs.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family general/FixedCalculus.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family general/CalculusProofs.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family general/CounterStatements.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family general/CounterProofs.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family general/IntensionalIdentity.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family general/CodeInspection.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family general/StoredExecution.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family general/StoredExecutionProofs.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family compat/FragmentAt.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family compat/PayloadObstruction.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family compat/MachineObstruction.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+     = (55, 75)
+     : nat * nat
+Closed under the global context
+Closed under the global context
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family family/FamilyUse.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family family/FamilyUseProofs.v
+$ coqc -q -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family Audit.v
+BaselineObstruction.original_property_type_empty
+     : forall (k : nat) (w : CooperJoint.world) (a : CooperJoint.obj),
+       ~ CooperJoint.W (S k) w (BaselineObstruction.OriginalPropTy k) a
+Closed under the global context
+BaselineObstruction.original_empty_graph_present
+     : forall (k : nat) (w : CooperJoint.world),
+       CooperJoint.W (S k) w
+         (CooperJoint.arr (BaselineObstruction.OriginalPropTy k)
+            CooperJoint.void) (CooperJoint.named CooperJoint.empty_fn)
+Closed under the global context
+CooperFullFunctionSpace.no_full_function_space
+     : forall (Obj : Type) (Dom Cod Arr : Obj -> Prop)
+         (graph : Obj -> Obj -> Obj -> Prop) (store : Obj -> Obj),
+       (forall P : Prop, P \/ ~ P) ->
+       (forall G : Obj -> Obj -> Prop,
+        CooperFullFunctionSpace.function_on Obj Dom Cod G ->
+        exists f : Obj,
+          Arr f /\ (forall a b : Obj, Dom a -> graph f a b <-> G a b)) ->
+       (forall f : Obj, Arr f -> Dom (store f)) ->
+       (forall f g : Obj, Arr f -> Arr g -> store f = store g -> f = g) ->
+       forall c0 c1 : Obj, Cod c0 -> Cod c1 -> c0 <> c1 -> False
+Closed under the global context
+CooperFullFunctionSpace.property_type_and_all_functions
+     : forall (Obj Typ : Type) (wit : Typ -> Obj -> Prop)
+         (is_fun : Obj -> Prop) (graph : Obj -> Obj -> Obj -> Prop)
+         (Arrow : Typ -> Typ -> Typ) (RecT : Typ),
+       (forall P : Prop, P \/ ~ P) ->
+       (forall (T1 T2 : Typ) (f : Obj),
+        wit (Arrow T1 T2) f <->
+        CooperFullFunctionSpace.is_function Obj Typ wit is_fun graph f T1 T2) ->
+       (forall (T1 T2 : Typ) (G : Obj -> Obj -> Prop),
+        (forall a b : Obj, G a b -> wit T1 a /\ wit T2 b) ->
+        (forall a : Obj, wit T1 a -> exists b : Obj, G a b) ->
+        (forall a b b' : Obj, G a b -> G a b' -> b = b') ->
+        exists f : Obj, is_fun f /\ (forall a b : Obj, graph f a b <-> G a b)) ->
+       forall record : Obj -> Prop,
+       (forall r : Obj, wit RecT r <-> record r) ->
+       forall (Ind XInd RecTypeT : Typ) (j : Obj),
+       wit Ind j ->
+       forall (has_x : Obj -> Obj -> Prop) (with_j : Obj -> Obj),
+       (forall P : Obj, wit (Arrow XInd RecTypeT) P -> record (with_j P)) ->
+       (forall P : Obj, wit (Arrow XInd RecTypeT) P -> has_x (with_j P) j) ->
+       (forall P Q : Obj,
+        wit (Arrow XInd RecTypeT) P ->
+        wit (Arrow XInd RecTypeT) Q -> with_j P = with_j Q -> P = Q) ->
+       (forall r : Obj,
+        wit XInd r <-> wit RecT r /\ (exists a : Obj, has_x r a /\ wit Ind a)) ->
+       forall t0 t1 : Obj,
+       wit RecTypeT t0 -> wit RecTypeT t1 -> t0 <> t1 -> False
+Closed under the global context
+CooperLambdaStructures.atom_to_atom_presented
+     : forall (C : Type) (b : CooperLambdaStructures.st C) (g : C -> C),
+       (forall c : C,
+        CooperLambdaStructures.fill C (CooperLambdaStructures.Atom C c)
+          (CooperLambdaStructures.Body :: nil)%list b =
+        CooperLambdaStructures.Atom C (g c)) ->
+       (forall c : C, g c = c) \/ (exists d : C, forall c : C, g c = d)
+Closed under the global context
+CooperLambdaStructures.successor_not_presented
+     : ~
+       (exists b : CooperLambdaStructures.st nat,
+          forall n : nat,
+          CooperLambdaStructures.fill nat (CooperLambdaStructures.Atom nat n)
+            (CooperLambdaStructures.Body :: nil)%list b =
+          CooperLambdaStructures.Atom nat (S n))
+Closed under the global context
+OwnerProofs.owner_characterization
+     : OwnerStatements.owner_characterization_statement
+Closed under the global context
+OwnerProofs.proposed_witness_examples
+     : OwnerStatements.proposed_witness_examples_statement
+Closed under the global context
+OwnerProofs.richer_records_agree
+     : OwnerStatements.richer_records_agree_statement
+Closed under the global context
+OwnerExtensionProofs.old_dog_owner_impossible
+     : OwnerExtensionStatements.old_dog_owner_impossible_statement
+Closed under the global context
+OwnerExtensionProofs.finite_witness
+     : OwnerExtensionStatements.finite_witness_statement
+Closed under the global context
+OwnerGraphProofs.graph_execution
+     : OwnerGraphStatements.graph_execution_statement
+Closed under the global context
+ComputableProperty.strict_limit
+     : PropertySpaceStatements.strict_limit_statement
+Closed under the global context
+TreeMachine.round_trip_statement =
+forall p : TreeMachine.program,
+TreeMachine.unquote (TreeMachine.quote p) = Some p
+     : Prop
+TreeMachine.deterministic_statement =
+forall (p : TreeMachine.program) (x y z : Trees.tree),
+TreeMachine.halts p x y -> TreeMachine.halts p x z -> y = z
+     : Prop
+TreeMachine.increasing_fuel_statement =
+forall (f g : nat) (p : TreeMachine.program) (pc : nat)
+  (s : TreeMachine.registers) (x : Trees.tree),
+f <= g ->
+TreeMachine.run f p pc s = Some x -> TreeMachine.run g p pc s = Some x
+     : Prop
+TreeMachine.read_own_source
+     : TreeMachine.execute 2 TreeMachine.inspect_source
+         (TreeMachine.self_store TreeMachine.inspect_source) =
+       Some (TreeMachine.quote TreeMachine.inspect_source)
+Closed under the global context
+TreeMachine.inspect_third
+     : TreeMachine.execute 3 TreeMachine.select_third
+         (Trees.node (Trees.leaf 8)
+            (Trees.node (Trees.leaf 9) (Trees.leaf 10))) =
+       Some (Trees.leaf 10)
+Closed under the global context
+TreeMachine.wrap_second
+     : TreeMachine.execute 4 TreeMachine.wrap_field
+         (Trees.node (Trees.leaf 7) (Trees.leaf 8)) =
+       Some (Trees.node (Trees.leaf 11) (Trees.leaf 8))
+Closed under the global context
+TreeMachine.constant_tree
+     : forall t : Trees.tree,
+       TreeMachine.execute 1 (TreeMachine.Return t :: nil)%list
+         (Trees.leaf 0) = Some t
+Closed under the global context
+TreeMachine.quote_roundtrip
+     : TreeMachine.round_trip_statement
+Closed under the global context
+TreeMachine.quote_injective
+     : forall p q : TreeMachine.program,
+       TreeMachine.quote p = TreeMachine.quote q -> p = q
+Closed under the global context
+TreeMachine.increasing_fuel
+     : TreeMachine.increasing_fuel_statement
+Closed under the global context
+TreeMachine.deterministic
+     : TreeMachine.deterministic_statement
+Closed under the global context
+TreeSimulation.counter_simulation_statement =
+forall (fuel : nat) (p : TreeSimulation.counter_program) (i j : nat),
+TreeMachine.execute (S fuel) (TreeSimulation.compile p)
+  (TreeSimulation.input2 i j) =
+option_map Trees.leaf
+  (TreeSimulation.counter_run fuel p 0 (TreeSimulation.counters i j))
+     : Prop
+TreeSimulation.old_machine_statement =
+forall (fuel : nat) (p : list TreeSimulation.K.instruction)
+  (x : TreeSimulation.K.input),
+TreeMachine.execute (S fuel) (TreeSimulation.compile_old p)
+  (TreeSimulation.old_input x) =
+option_map (fun b : bool => Trees.leaf (TreeSimulation.bool_number b))
+  (TreeSimulation.K.run fuel p 0 (TreeSimulation.K.initial x))
+     : Prop
+TreeSimulation.natural_output_adequacy_statement =
+forall (p : TreeSimulation.counter_program) (i j n : nat),
+TreeSimulation.counter_halts p i j n <->
+TreeMachine.halts (TreeSimulation.compile p) (TreeSimulation.input2 i j)
+  (Trees.leaf n)
+     : Prop
+TreeSimulation.arbitrary_natural_result
+     : TreeMachine.execute 9
+         (TreeSimulation.compile TreeSimulation.add_program)
+         (TreeSimulation.input2 40 3) = Some (Trees.leaf 43)
+Closed under the global context
+TreeSimulation.arbitrary_old_loop
+     : TreeMachine.execute 9
+         (TreeSimulation.compile_old TreeSimulation.K.diverge)
+         (TreeSimulation.old_input (TreeSimulation.K.bare 3)) = None
+Closed under the global context
+TreeSimulation.updates_repr
+     : forall (s : TreeSimulation.K.registers)
+         (t : TreeSimulation.TM.registers) (r n : nat),
+       (forall k : nat, t k = Trees.leaf (s k)) ->
+       forall k : nat,
+       TreeSimulation.TM.update t r (Trees.leaf n) k =
+       Trees.leaf (TreeSimulation.K.update s r n k)
+Closed under the global context
+TreeSimulation.simulate_steps
+     : forall (fuel : nat) (p : TreeSimulation.counter_program)
+         (pc : nat) (s : nat -> nat) (t : nat -> Trees.tree),
+       (forall k : nat, t k = Trees.leaf (s k)) ->
+       TreeSimulation.TM.run fuel (TreeSimulation.compile p) (S pc) t =
+       option_map Trees.leaf (TreeSimulation.counter_run fuel p pc s)
+Closed under the global context
+TreeSimulation.counter_simulation
+     : TreeSimulation.counter_simulation_statement
+Closed under the global context
+TreeSimulation.old_steps
+     : forall (fuel : nat) (p : list TreeSimulation.K.instruction)
+         (pc : nat) (s : TreeSimulation.K.registers),
+       TreeSimulation.counter_run fuel
+         (List.map TreeSimulation.translate_old p) pc s =
+       option_map TreeSimulation.bool_number
+         (TreeSimulation.K.run fuel p pc s)
+Closed under the global context
+TreeSimulation.old_machine
+     : TreeSimulation.old_machine_statement
+Closed under the global context
+TreeSimulation.natural_output_adequacy
+     : TreeSimulation.natural_output_adequacy_statement
+Closed under the global context
+TreeNumbering.number_round_trip_statement =
+forall t : Trees.tree,
+TreeNumbering.read_number (TreeNumbering.tree_number t) = Some t
+     : Prop
+TreeNumbering.source_number_statement =
+forall p : TreeMachine.program,
+TreeNumbering.read_source (TreeNumbering.source_number p) = Some p
+     : Prop
+TreeNumbering.finite_tree_code
+     : TreeNumbering.tree_number (Trees.node (Trees.leaf 0) (Trees.leaf 0)) =
+       1
+Closed under the global context
+TreeNumbering.decode_example
+     : TreeNumbering.read_number 1 =
+       Some (Trees.node (Trees.leaf 0) (Trees.leaf 0))
+Closed under the global context
+TreeNumbering.even_twice
+     : forall n : nat, PeanoNat.Nat.even (2 * n) = true
+Closed under the global context
+TreeNumbering.even_twice_plus_one
+     : forall n : nat, PeanoNat.Nat.even (S (2 * n)) = false
+Closed under the global context
+TreeNumbering.div2_twice_plus_one
+     : forall n : nat, PeanoNat.Nat.div2 (S (2 * n)) = n
+Closed under the global context
+TreeNumbering.number_bound
+     : forall (t : Trees.tree) (fuel : nat),
+       TreeNumbering.tree_number t < fuel ->
+       TreeNumbering.read_number_fuel fuel (TreeNumbering.tree_number t) =
+       Some t
+Closed under the global context
+TreeNumbering.number_round_trip
+     : TreeNumbering.number_round_trip_statement
+Closed under the global context
+TreeNumbering.source_number_round_trip
+     : TreeNumbering.source_number_statement
+Closed under the global context
+TreeNumbering.numbering_injective
+     : forall a b : Trees.tree,
+       TreeNumbering.tree_number a = TreeNumbering.tree_number b -> a = b
+Closed under the global context
+TreeLink.link_statement =
+forall (p q : TreeMachine.program) (x y z : Trees.tree),
+TreeMachine.halts p x y ->
+TreeMachine.halts q y z -> TreeMachine.halts (TreeLink.then_program p q) x z
+     : Prop
+TreeLink.pipeline
+     : TreeMachine.execute 8
+         (TreeLink.then_program
+            (TreeMachine.Return (Trees.leaf 8) :: nil)%list
+            (TreeMachine.Inc 0 1 :: TreeMachine.Stop 0 :: nil)%list)
+         (Trees.leaf 29) = Some (Trees.leaf 9)
+Closed under the global context
+TreeLink.fetch
+     : forall (p : list TreeMachine.instruction) (pc : nat)
+         (i : TreeMachine.instruction) (s : TreeMachine.registers),
+       List.nth_error p pc = Some i ->
+       TreeMachine.step p pc s = TreeLink.transition_of i s
+Closed under the global context
+TreeLink.one_more
+     : forall (p : TreeMachine.program) (pc : nat)
+         (s : TreeMachine.registers) (j : nat) (u : TreeMachine.registers)
+         (y : Trees.tree),
+       TreeMachine.step p pc s = TreeMachine.next j u ->
+       TreeLink.runs p j u y -> TreeLink.runs p pc s y
+Closed under the global context
+TreeLink.one_last
+     : forall (p : TreeMachine.program) (pc : nat)
+         (s : TreeMachine.registers) (y : Trees.tree),
+       TreeMachine.step p pc s = TreeMachine.finished y ->
+       TreeLink.runs p pc s y
+Closed under the global context
+TreeLink.rename_write
+     : forall (m : nat -> nat) (s t : TreeMachine.registers)
+         (r : nat) (x : Trees.tree),
+       (forall a b : nat, m a = m b -> a = b) ->
+       TreeLink.agreement m s t ->
+       TreeLink.agreement m (TreeMachine.update s r x)
+         (TreeMachine.update t (m r) x)
+Closed under the global context
+TreeLink.transport_next
+     : forall (m j : nat -> nat) (inv : TreeMachine.registers -> Prop),
+       (forall a b : nat, m a = m b -> a = b) ->
+       (forall (t : TreeMachine.registers) (r : nat) (x : Trees.tree),
+        inv t -> inv (TreeMachine.update t (m r) x)) ->
+       forall (i : TreeMachine.instruction) (s t : TreeMachine.registers)
+         (pc : nat) (u : TreeMachine.registers),
+       TreeLink.agreement m s t ->
+       inv t ->
+       TreeLink.transition_of i s = TreeMachine.next pc u ->
+       exists v : TreeMachine.registers,
+         TreeLink.transition_of (TreeLink.rename m j i) t =
+         TreeMachine.next (j pc) v /\ TreeLink.agreement m u v /\ inv v
+Closed under the global context
+TreeLink.transport_finish
+     : forall (m j : nat -> nat) (i : TreeMachine.instruction)
+         (s t : TreeMachine.registers) (x : Trees.tree),
+       TreeLink.agreement m s t ->
+       TreeLink.transition_of i s = TreeMachine.finished x ->
+       TreeLink.transition_of (TreeLink.rename m j i) t =
+       TreeMachine.finished x
+Closed under the global context
+TreeLink.even_inj
+     : forall a b : nat, TreeLink.even_bank a = TreeLink.even_bank b -> a = b
+Closed under the global context
+TreeLink.odd_inj
+     : forall a b : nat, TreeLink.odd_bank a = TreeLink.odd_bank b -> a = b
+Closed under the global context
+TreeLink.keep_unused
+     : forall (s : nat -> Trees.tree) (r : nat) (x : Trees.tree),
+       TreeLink.unused s ->
+       TreeLink.unused (TreeMachine.update s (TreeLink.even_bank r) x)
+Closed under the global context
+TreeLink.first_fetch
+     : forall (p : list TreeMachine.instruction) (q : TreeMachine.program)
+         (pc : nat) (i : TreeMachine.instruction),
+       List.nth_error p pc = Some i ->
+       List.nth_error (TreeLink.then_program p q)
+         (TreeLink.first_pc (length p)
+            (TreeLink.entry2 (length p) + length q) pc) =
+       Some
+         (TreeLink.first_op (length p)
+            (TreeLink.entry2 (length p) + length q) i)
+Closed under the global context
+TreeLink.exit_fetch
+     : forall p q : TreeMachine.program,
+       List.nth_error (TreeLink.then_program p q) (TreeLink.exit1 (length p)) =
+       Some
+         (TreeMachine.Split 0 0 1 (TreeLink.entry2 (length p))
+            (TreeLink.entry2 (length p)))
+Closed under the global context
+TreeLink.second_fetch
+     : forall (p : TreeMachine.program) (q : list TreeMachine.instruction)
+         (pc : nat) (i : TreeMachine.instruction),
+       List.nth_error q pc = Some i ->
+       List.nth_error (TreeLink.then_program p q)
+         (TreeLink.entry2 (length p) + pc) =
+       Some (TreeLink.second_op (length p) i)
+Closed under the global context
+TreeLink.second_run
+     : forall (p q : TreeMachine.program) (fuel pc : nat)
+         (s : TreeMachine.registers) (z : Trees.tree),
+       TreeMachine.run fuel q pc s = Some z ->
+       forall t : TreeMachine.registers,
+       TreeLink.agreement TreeLink.odd_bank s t ->
+       TreeLink.runs (TreeLink.then_program p q)
+         (TreeLink.entry2 (length p) + pc) t z
+Closed under the global context
+TreeLink.first_next
+     : forall (n trap : nat) (i : TreeMachine.instruction)
+         (s t : TreeMachine.registers) (j : nat) (u : TreeMachine.registers),
+       TreeLink.agreement TreeLink.even_bank s t ->
+       TreeLink.unused t ->
+       TreeLink.transition_of i s = TreeMachine.next j u ->
+       exists v : TreeMachine.registers,
+         TreeLink.transition_of (TreeLink.first_op n trap i) t =
+         TreeMachine.next (TreeLink.first_pc n trap j) v /\
+         TreeLink.agreement TreeLink.even_bank u v /\ TreeLink.unused v
+Closed under the global context
+TreeLink.second_initial
+     : forall (t : nat -> Trees.tree) (x : Trees.tree),
+       TreeLink.unused t ->
+       t 0 = x ->
+       TreeLink.agreement TreeLink.odd_bank (TreeMachine.initial x) t
+Closed under the global context
+TreeLink.first_run
+     : forall (p q : TreeMachine.program) (fuel pc : nat)
+         (s : TreeMachine.registers) (x : Trees.tree),
+       TreeMachine.run fuel p pc s = Some x ->
+       forall (t : TreeMachine.registers) (z : Trees.tree),
+       TreeLink.agreement TreeLink.even_bank s t ->
+       TreeLink.unused t ->
+       TreeMachine.halts q x z ->
+       TreeLink.runs (TreeLink.then_program p q)
+         (TreeLink.first_pc (length p)
+            (TreeLink.entry2 (length p) + length q) pc) t z
+Closed under the global context
+TreeLink.link
+     : TreeLink.link_statement
+Closed under the global context
+Wire.reach_trans
+     : forall (p : TreeMachine.program) (a : nat)
+         (s : TreeMachine.registers) (b : nat) (t : TreeMachine.registers)
+         (c : nat) (u : TreeMachine.registers),
+       Wire.reaches p a s b t ->
+       Wire.reaches p b t c u -> Wire.reaches p a s c u
+Closed under the global context
+Wire.reach_finish
+     : forall (p : TreeMachine.program) (a : nat)
+         (s : TreeMachine.registers) (b : nat) (t : TreeMachine.registers)
+         (x : Trees.tree),
+       Wire.reaches p a s b t ->
+       TreeMachine.step p b t = TreeMachine.finished x ->
+       exists f : nat, TreeMachine.run f p a s = Some x
+Closed under the global context
+Wire.encoder_statement =
+forall x : Trees.tree,
+TreeMachine.halts Wire.encoder x (Trees.leaf (Wire.wire_number x))
+     : Prop
+Wire.native_encoder_example
+     : TreeMachine.execute 1500 Wire.encoder
+         (Trees.node (Trees.leaf 0) (Trees.leaf 0)) =
+       Some
+         (Trees.leaf
+            (Wire.wire_number (Trees.node (Trees.leaf 0) (Trees.leaf 0))))
+Closed under the global context
+Wire.reg_same
+     : forall (s : TreeMachine.registers) (r : nat) (x : Trees.tree),
+       TreeMachine.update s r x r = x
+Closed under the global context
+Wire.reg_other
+     : forall (s : TreeMachine.registers) (r : nat)
+         (x : Trees.tree) (k : nat),
+       k <> r -> TreeMachine.update s r x k = s k
+Closed under the global context
+Wire.digit_loop
+     : forall (p : list TreeMachine.instruction) (a d ret : nat),
+       Wire.at_block p a d ret ->
+       forall (n v : nat) (s : nat -> Trees.tree),
+       s 1 = Trees.leaf n ->
+       s 5 = Trees.leaf v ->
+       exists t : TreeMachine.registers,
+         Wire.reaches p (S a) s ret t /\
+         t 1 = Trees.leaf (3 * n + v) /\
+         (forall k : nat, k <> 1 -> k <> 5 -> t k = s k)
+Closed under the global context
+Wire.digit_native
+     : forall (p : list TreeMachine.instruction) (a d ret : nat),
+       Wire.at_block p a d ret ->
+       forall (s : nat -> Trees.tree) (n : nat),
+       s 1 = Trees.leaf n ->
+       exists t : TreeMachine.registers,
+         Wire.reaches p a s ret t /\
+         t 1 = Trees.leaf (Wire.digit d n) /\
+         (forall k : nat, k <> 1 -> k <> 5 -> t k = s k)
+Closed under the global context
+Wire.digit_one
+     : Wire.at_block Wire.encoder 7 1 1
+Closed under the global context
+Wire.digit_two
+     : Wire.at_block Wire.encoder 14 2 4
+Closed under the global context
+Wire.digit_three
+     : Wire.at_block Wire.encoder 21 3 1
+Closed under the global context
+Wire.emit_leaf_native
+     : forall (n : nat) (s : nat -> Trees.tree) (a : nat) (tail : Trees.tree),
+       s 2 = Trees.leaf n ->
+       s 1 = Trees.leaf a ->
+       s 0 = tail ->
+       exists t : TreeMachine.registers,
+         Wire.reaches Wire.encoder 4 s 1 t /\
+         t 0 = tail /\ t 1 = Trees.leaf (Wire.digit 1 (Wire.successors n a))
+Closed under the global context
+Wire.emit_native
+     : forall (x : Trees.tree) (s : nat -> Trees.tree)
+         (a : nat) (tail : Trees.tree),
+       s 0 = Trees.node x tail ->
+       s 1 = Trees.leaf a ->
+       exists t : TreeMachine.registers,
+         Wire.reaches Wire.encoder 1 s 1 t /\
+         t 0 = tail /\ t 1 = Trees.leaf (Wire.emit x a)
+Closed under the global context
+Wire.native_encoder
+     : Wire.encoder_statement
+Closed under the global context
+Wire.decoder_statement =
+forall t : Trees.tree,
+TreeMachine.halts Wire.decoder (Trees.leaf (Wire.wire_number t)) t
+     : Prop
+Wire.native_decoder_example
+     : TreeMachine.execute 1500 Wire.decoder
+         (Trees.leaf
+            (Wire.wire_number (Trees.node (Trees.leaf 0) (Trees.leaf 0)))) =
+       Some (Trees.node (Trees.leaf 0) (Trees.leaf 0))
+Closed under the global context
+Wire.quotient_loop
+     : forall (a : nat) (op : Wire.op) (s : nat -> Trees.tree) (q : nat),
+       s 0 = Trees.leaf (3 * a + PeanoNat.Nat.pred (Wire.tag op)) ->
+       s 2 = Trees.leaf q ->
+       exists t : TreeMachine.registers,
+         Wire.reaches Wire.decoder 4 s (Wire.branch op) t /\
+         t 0 = Trees.leaf 0 /\ t 2 = Trees.leaf (q + a) /\ t 1 = s 1
+Closed under the global context
+Wire.read_op
+     : forall (op : Wire.op) (a : nat) (s : nat -> Trees.tree),
+       s 0 = Trees.leaf (Wire.digit (Wire.tag op) a) ->
+       exists t : TreeMachine.registers,
+         Wire.reaches Wire.decoder 0 s (Wire.branch op) t /\
+         t 0 = Trees.leaf 0 /\ t 2 = Trees.leaf a /\ t 1 = s 1
+Closed under the global context
+Wire.read_tail
+     : forall (s : nat -> Trees.tree) (a : nat),
+       s 2 = Trees.leaf a ->
+       exists t : TreeMachine.registers,
+         Wire.reaches Wire.decoder 9 s 0 t /\ t 0 = Trees.leaf a /\ t 1 = s 1
+Closed under the global context
+Wire.read_zero
+     : forall (s : nat -> Trees.tree) (a : nat) (v : Trees.tree),
+       s 0 = Trees.leaf (Wire.digit 1 a) ->
+       s 1 = v ->
+       exists t : TreeMachine.registers,
+         Wire.reaches Wire.decoder 0 s 0 t /\
+         t 0 = Trees.leaf a /\ t 1 = Trees.node (Trees.leaf 0) v
+Closed under the global context
+Wire.read_succ
+     : forall (s : nat -> Trees.tree) (a n : nat) (v : Trees.tree),
+       s 0 = Trees.leaf (Wire.digit 2 a) ->
+       s 1 = Trees.node (Trees.leaf n) v ->
+       exists t : TreeMachine.registers,
+         Wire.reaches Wire.decoder 0 s 0 t /\
+         t 0 = Trees.leaf a /\ t 1 = Trees.node (Trees.leaf (S n)) v
+Closed under the global context
+Wire.read_pair
+     : forall (s : nat -> Trees.tree) (a : nat) (l r v : Trees.tree),
+       s 0 = Trees.leaf (Wire.digit 3 a) ->
+       s 1 = Trees.node r (Trees.node l v) ->
+       exists t : TreeMachine.registers,
+         Wire.reaches Wire.decoder 0 s 0 t /\
+         t 0 = Trees.leaf a /\ t 1 = Trees.node (Trees.node l r) v
+Closed under the global context
+Wire.read_successors
+     : forall (n : nat) (s : nat -> Trees.tree) (a m : nat)
+         (tail : Trees.tree),
+       s 0 = Trees.leaf (Wire.successors n a) ->
+       s 1 = Trees.node (Trees.leaf m) tail ->
+       exists t : TreeMachine.registers,
+         Wire.reaches Wire.decoder 0 s 0 t /\
+         t 0 = Trees.leaf a /\ t 1 = Trees.node (Trees.leaf (n + m)) tail
+Closed under the global context
+Wire.decode_emit
+     : forall (x : Trees.tree) (s : nat -> Trees.tree)
+         (a : nat) (tail : Trees.tree),
+       s 0 = Trees.leaf (Wire.emit x a) ->
+       s 1 = tail ->
+       exists t : TreeMachine.registers,
+         Wire.reaches Wire.decoder 0 s 0 t /\
+         t 0 = Trees.leaf a /\ t 1 = Trees.node x tail
+Closed under the global context
+Wire.native_decoder
+     : Wire.decoder_statement
+Closed under the global context
+Wire.wire_injective
+     : forall x y : Trees.tree,
+       Wire.wire_number x = Wire.wire_number y -> x = y
+Closed under the global context
+NaturalAdequacy.compiled_native_statement =
+forall (p : TreeSimulation.counter_program) (x y : Trees.tree),
+TreeSimulation.counter_halts p (Wire.wire_number x) 0 (Wire.wire_number y) ->
+TreeMachine.halts (NaturalAdequacy.compile_tree_function p) x y
+     : Prop
+NaturalAdequacy.encoded_coverage_statement =
+forall (domain : Trees.tree -> Prop) (f : Trees.tree -> Trees.tree)
+  (p : TreeSimulation.counter_program),
+NaturalAdequacy.encoded_counter_function p domain f ->
+forall x : Trees.tree,
+domain x ->
+forall y : Trees.tree,
+TreeMachine.halts (NaturalAdequacy.compile_tree_function p) x y <-> y = f x
+     : Prop
+NaturalAdequacy.run_compiled_identity
+     : TreeMachine.execute 200 NaturalAdequacy.native_identity (Trees.leaf 0) =
+       Some (Trees.leaf 0)
+Closed under the global context
+NaturalAdequacy.compiled_native
+     : NaturalAdequacy.compiled_native_statement
+Closed under the global context
+NaturalAdequacy.encoded_coverage
+     : NaturalAdequacy.encoded_coverage_statement
+Closed under the global context
+NaturalAdequacy.native_identity_all
+     : forall x : Trees.tree,
+       TreeMachine.halts NaturalAdequacy.native_identity x x
+Closed under the global context
+JointCodec.codec_faithful_statement =
+JointCodec.C.X.classical_cases ->
+(forall t u : JointCodec.J.ty,
+ JointCodec.encode_ty t = JointCodec.encode_ty u -> t = u) /\
+(forall a b : JointCodec.J.obj,
+ JointCodec.encode_obj a = JointCodec.encode_obj b -> a = b) /\
+(forall fs gs : JointCodec.J.fields,
+ JointCodec.encode_fields fs = JointCodec.encode_fields gs -> fs = gs) /\
+(forall ss zs : JointCodec.J.specs,
+ JointCodec.encode_specs ss = JointCodec.encode_specs zs -> ss = zs)
+     : Prop
+JointCodec.different_field_layouts
+     : JointCodec.encode_obj
+         (JointCodec.J.record
+            (JointCodec.J.slot 0 (JointCodec.J.ind 1) JointCodec.J.no_fields)) <>
+       JointCodec.encode_obj
+         (JointCodec.J.record
+            (JointCodec.J.slot 1 (JointCodec.J.ind 1) JointCodec.J.no_fields))
+Closed under the global context
+CodecProofs.list_encoding_inj
+     : forall f : ?A -> Trees.tree,
+       (forall a b : ?A, f a = f b -> a = b) ->
+       forall xs ys : list ?A,
+       JointCodec.encode_list f xs = JointCodec.encode_list f ys -> xs = ys
+where
+?A : [ |- Type]
+Closed under the global context
+CodecProofs.paths_inj
+     : forall ps qs : list (list nat),
+       JointCodec.encode_paths ps = JointCodec.encode_paths qs -> ps = qs
+Closed under the global context
+CodecProofs.fn_inj
+     : JointCodec.C.X.classical_cases ->
+       forall f g : JointCodec.J.fn,
+       JointCodec.encode_fn f = JointCodec.encode_fn g -> f = g
+Closed under the global context
+CodecProofs.base_inj
+     : forall b c : JointCodec.J.base,
+       JointCodec.encode_base b = JointCodec.encode_base c -> b = c
+Closed under the global context
+CodecProofs.world_inj
+     : forall b c : JointCodec.J.world,
+       JointCodec.encode_world b = JointCodec.encode_world c -> b = c
+Closed under the global context
+CodecProofs.codec_faithful
+     : JointCodec.codec_faithful_statement
+Closed under the global context
+RepresentationStatements.input_alignment_statement =
+forall (k : nat) (w : JointCodec.J.world) (r : JointCodec.J.obj),
+RepresentationStatements.input_at k r <->
+JointCodec.J.W (S k) w JointCodec.J.Arg r
+     : Prop
+RepresentationStatements.output_alignment_statement =
+forall (k : nat) (w : JointCodec.J.world) (t : JointCodec.J.ty),
+RepresentationStatements.available k t <->
+JointCodec.J.W (S k) w (JointCodec.J.rec_univ k) (JointCodec.J.code t)
+     : Prop
+RepresentationStatements.readback_statement =
+forall (k : nat) (p : TreeMachine.program),
+RepresentationStatements.read_value k
+  (RepresentationStatements.program_value k p) = Some p
+     : Prop
+RepresentationStatements.fixed_order_representation_statement =
+forall (k : nat) (p : RepresentationStatements.TM.program),
+RepresentationStatements.domain_total k p /\
+RepresentationStatements.output_safe k p <->
+RepresentationStatements.property k
+  (RepresentationStatements.program_value k p) /\
+(forall (r : JointCodec.J.obj) (t : JointCodec.J.ty),
+ RepresentationStatements.application k
+   (RepresentationStatements.program_value k p) r
+   (JointCodec.J.code t) <-> RepresentationStatements.typed_result k p r t)
+     : Prop
+RepresentationStatements.self_input_statement =
+forall (k : nat) (w : JointCodec.J.world) (i : nat)
+  (p : RepresentationStatements.TM.program),
+RepresentationStatements.sound_program k p ->
+let f := RepresentationStatements.program_value k p in
+let r := RepresentationStatements.bearing k i p in
+JointCodec.J.W (S k) w JointCodec.J.Arg r /\
+JointCodec.J.projection (S k) r 2 = Some f /\
+RepresentationStatements.property k f /\
+(exists t : JointCodec.J.ty,
+   RepresentationStatements.application k f r (JointCodec.J.code t) /\
+   JointCodec.J.W (S k) w (JointCodec.J.rec_univ k) (JointCodec.J.code t))
+     : Prop
+RepresentationStatements.graph_domain_statement =
+forall (k : nat) (f : JointCodec.J.obj),
+RepresentationStatements.property k f ->
+forall r : JointCodec.J.obj,
+RepresentationStatements.input_at k r <->
+(exists y : JointCodec.J.obj, RepresentationStatements.application k f r y)
+     : Prop
+RepresentationStatements.graph_unique_statement =
+JointCodec.C.X.classical_cases ->
+forall (k : nat) (f r y z : JointCodec.J.obj),
+RepresentationStatements.application k f r y ->
+RepresentationStatements.application k f r z -> y = z
+     : Prop
+RepresentationStatements.exact_represented_graphs_statement =
+forall (k : nat) (G : JointCodec.J.obj -> JointCodec.J.obj -> Prop),
+RepresentationStatements.extensional_graph k G <->
+(exists f : JointCodec.J.obj,
+   RepresentationStatements.property k f /\
+   (forall r y : JointCodec.J.obj,
+    G r y <-> RepresentationStatements.application k f r y))
+     : Prop
+RepresentationStatements.constant_arg_u
+     : RepresentationStatements.available 0 JointCodec.J.Arg
+Closed under the global context
+RepresentationStatements.constant_arg_run
+     : RepresentationStatements.TM.execute 1
+         (RepresentationStatements.TM.Return
+            (JointCodec.encode_ty JointCodec.J.Arg) :: nil)%list
+         (JointCodec.encode_obj (RepresentationStatements.P.argument 0)) =
+       Some (JointCodec.encode_ty JointCodec.J.Arg)
+Closed under the global context
+RepresentationProofs.input_alignment
+     : RepresentationStatements.input_alignment_statement
+Closed under the global context
+RepresentationProofs.output_alignment
+     : RepresentationStatements.output_alignment_statement
+Closed under the global context
+RepresentationProofs.readback
+     : RepresentationStatements.readback_statement
+Closed under the global context
+RepresentationProofs.program_value_injective
+     : forall (k : nat) (p q : TreeMachine.program),
+       RepresentationStatements.program_value k p =
+       RepresentationStatements.program_value k q ->
+       p = q
+Closed under the global context
+RepresentationProofs.program_adequate
+     : forall (k : nat) (p : RepresentationStatements.TM.program),
+       RepresentationStatements.sound_program k p <->
+       RepresentationStatements.domain_total k p /\
+       RepresentationStatements.output_safe k p
+Closed under the global context
+RepresentationProofs.stored_application
+     : forall (k : nat) (p : TreeMachine.program) (r y : JointCodec.J.obj),
+       RepresentationStatements.application k
+         (RepresentationStatements.program_value k p) r y <->
+       (exists t : JointCodec.J.ty,
+          y = JointCodec.J.code t /\
+          RepresentationStatements.typed_result k p r t)
+Closed under the global context
+RepresentationProofs.stored_property
+     : forall (k : nat) (p : TreeMachine.program),
+       RepresentationStatements.property k
+         (RepresentationStatements.program_value k p) <->
+       RepresentationStatements.sound_program k p
+Closed under the global context
+RepresentationProofs.fixed_order_representation
+     : RepresentationStatements.fixed_order_representation_statement
+Closed under the global context
+RepresentationProofs.self_input
+     : RepresentationStatements.self_input_statement
+Closed under the global context
+RepresentationProofs.graph_domain
+     : RepresentationStatements.graph_domain_statement
+Closed under the global context
+RepresentationProofs.graph_unique
+     : RepresentationStatements.graph_unique_statement
+Closed under the global context
+RepresentationProofs.exact_represented_graphs
+     : RepresentationStatements.exact_represented_graphs_statement
+Closed under the global context
+WitnessPrograms.examples_claim =
+forall k : nat,
+RepresentationStatements.sound_program k
+  (WitnessPrograms.constant_type JointCodec.J.Arg) /\
+RepresentationStatements.sound_program k WitnessPrograms.dog_program /\
+RepresentationStatements.sound_program k WitnessPrograms.third_program /\
+(forall (r : JointCodec.J.obj) (i : nat),
+ JointCodec.J.projection (S k) r 0 = Some (JointCodec.J.ind i) ->
+ TreeMachine.halts WitnessPrograms.dog_program (JointCodec.encode_obj r)
+   (JointCodec.encode_ty (JointCodec.J.Res i))) /\
+(forall i : nat,
+ let c :=
+   RepresentationStatements.program_value k WitnessPrograms.third_program in
+ JointCodec.J.projection (S k) (WitnessPrograms.triple i c 1) 0 =
+ JointCodec.J.projection (S k) (WitnessPrograms.triple i c 2) 0 /\
+ JointCodec.J.projection (S k) (WitnessPrograms.triple i c 1) 2 =
+ JointCodec.J.projection (S k) (WitnessPrograms.triple i c 2) 2 /\
+ RepresentationStatements.typed_result k WitnessPrograms.third_program
+   (WitnessPrograms.triple i c 1) JointCodec.J.Arg /\
+ RepresentationStatements.typed_result k WitnessPrograms.third_program
+   (WitnessPrograms.triple i c 2) JointCodec.J.Rec)
+     : Prop
+WitnessPrograms.dog_instance
+     : TreeMachine.execute 13 WitnessPrograms.dog_program
+         (JointCodec.encode_obj (RepresentationStatements.P.argument 4)) =
+       Some (JointCodec.encode_ty (JointCodec.J.Res 4))
+Closed under the global context
+WitnessPrograms.third_instances
+     : TreeMachine.execute 45 WitnessPrograms.third_program
+         (JointCodec.encode_obj
+            (WitnessPrograms.triple 2 (JointCodec.J.ind 9) 1)) =
+       Some (JointCodec.encode_ty JointCodec.J.Arg) /\
+       TreeMachine.execute 45 WitnessPrograms.third_program
+         (JointCodec.encode_obj
+            (WitnessPrograms.triple 2 (JointCodec.J.ind 9) 2)) =
+       Some (JointCodec.encode_ty JointCodec.J.Rec)
+Closed under the global context
+WitnessProgramProofs.arg_shape
+     : forall (n : nat) (r : JointCodec.J.obj) (i : nat),
+       JointCodec.J.projection n r 0 = Some (JointCodec.J.ind i) ->
+       exists fs : JointCodec.J.fields,
+         r =
+         JointCodec.J.record (JointCodec.J.slot 0 (JointCodec.J.ind i) fs)
+Closed under the global context
+WitnessProgramProofs.dog_ok
+     : forall (n : nat) (r : JointCodec.J.obj) (i : nat),
+       JointCodec.J.projection n r 0 = Some (JointCodec.J.ind i) ->
+       TreeMachine.halts WitnessPrograms.dog_program
+         (JointCodec.encode_obj r)
+         (JointCodec.encode_ty (JointCodec.J.Res i))
+Closed under the global context
+WitnessProgramProofs.constant_ok
+     : forall (k : nat) (t : JointCodec.J.ty),
+       RepresentationStatements.available k t ->
+       RepresentationStatements.sound_program k
+         (WitnessPrograms.constant_type t)
+Closed under the global context
+WitnessProgramProofs.value_branch
+     : forall (v : JointCodec.J.obj) (s : nat -> Trees.tree),
+       s 5 = JointCodec.encode_obj v ->
+       exists (fuel : nat) (out : Trees.tree),
+         TreeMachine.run fuel WitnessPrograms.third_program 7 s = Some out /\
+         WitnessProgramProofs.valid_return out
+Closed under the global context
+WitnessProgramProofs.step_then
+     : forall (p : TreeMachine.program) (pc : nat)
+         (s : TreeMachine.registers) (j : nat) (t : TreeMachine.registers)
+         (y : Trees.tree),
+       TreeMachine.step p pc s = TreeMachine.next j t ->
+       (exists fuel : nat, TreeMachine.run fuel p j t = Some y) ->
+       exists fuel : nat, TreeMachine.run fuel p pc s = Some y
+Closed under the global context
+WitnessProgramProofs.scan_gap
+     : forall (g k : nat) (s : TreeMachine.registers)
+         (v : JointCodec.J.obj) (tail : JointCodec.J.fields)
+         (out : Trees.tree),
+       s 3 = Trees.leaf g ->
+       s 2 = Trees.leaf k ->
+       s 5 = JointCodec.encode_obj v ->
+       s 1 = JointCodec.encode_fields tail ->
+       (forall s' : nat -> Trees.tree,
+        s' 1 = JointCodec.encode_fields tail ->
+        s' 2 = Trees.leaf (k - S g) ->
+        exists (f : nat) (y : Trees.tree),
+          TreeMachine.run f WitnessPrograms.third_program 2 s' = Some y /\
+          WitnessProgramProofs.valid_return y) ->
+       out = JointCodec.encode_ty JointCodec.J.Rec ->
+       exists (f : nat) (y : Trees.tree),
+         TreeMachine.run f WitnessPrograms.third_program 4 s = Some y /\
+         WitnessProgramProofs.valid_return y
+Closed under the global context
+WitnessProgramProofs.scan_total
+     : forall (fs : JointCodec.J.fields) (k : nat)
+         (s : TreeMachine.registers),
+       s 1 = JointCodec.encode_fields fs ->
+       s 2 = Trees.leaf k ->
+       exists (fuel : nat) (y : Trees.tree),
+         TreeMachine.run fuel WitnessPrograms.third_program 2 s = Some y /\
+         WitnessProgramProofs.valid_return y
+Closed under the global context
+WitnessProgramProofs.third_total
+     : forall k : nat,
+       RepresentationStatements.sound_program k WitnessPrograms.third_program
+Closed under the global context
+WitnessProgramProofs.witness_programs
+     : WitnessPrograms.examples_claim
+Closed under the global context
+EnlargedArrow.arrow_characterization_statement =
+JointCodec.C.X.classical_cases ->
+forall (k : nat) (w : JointCodec.J.world) (f : JointCodec.J.obj),
+EnlargedArrow.admitted k w f <-> EnlargedArrow.exact_arrow k w f
+     : Prop
+EnlargedArrow.legacy_inclusion_statement =
+forall (k : nat) (w : JointCodec.J.world) (f : JointCodec.J.obj),
+JointCodec.J.W (S k) w (JointCodec.J.PropTy k) f ->
+EnlargedArrow.admitted k w f
+     : Prop
+EnlargedArrow.legacy_boundary_statement =
+forall (k : nat) (w : JointCodec.J.world) (p : TreeMachine.program),
+~
+JointCodec.J.W (S k) w (JointCodec.J.PropTy k)
+  (RepresentationStatements.program_value k p)
+     : Prop
+EnlargedArrow.sound_application_statement =
+forall (k : nat) (w : JointCodec.J.world) (f r : JointCodec.J.obj),
+EnlargedArrow.admitted k w f ->
+JointCodec.J.W (S k) w JointCodec.J.Arg r ->
+exists y : JointCodec.J.obj,
+  EnlargedArrow.raw_call k f r y /\
+  JointCodec.J.W (S k) w (JointCodec.J.rec_univ k) y
+     : Prop
+EnlargedArrow.no_wrong_results_statement =
+JointCodec.C.X.classical_cases ->
+forall (k : nat) (w : JointCodec.J.world) (f r y : JointCodec.J.obj),
+EnlargedArrow.admitted k w f ->
+JointCodec.J.W (S k) w JointCodec.J.Arg r ->
+EnlargedArrow.raw_call k f r y ->
+JointCodec.J.W (S k) w (JointCodec.J.rec_univ k) y
+     : Prop
+EnlargedArrow.typed_graph_is_restriction
+     : EnlargedArrow.raw_call 0
+         (RepresentationStatements.program_value 0
+            (RepresentationStatements.TM.Return
+               (JointCodec.encode_ty JointCodec.J.Arg) :: nil)%list)
+         JointCodec.J.junk (JointCodec.J.code JointCodec.J.Arg) /\
+       ~
+       EnlargedArrow.arrow_graph 0
+         (RepresentationStatements.program_value 0
+            (RepresentationStatements.TM.Return
+               (JointCodec.encode_ty JointCodec.J.Arg) :: nil)%list)
+         JointCodec.J.junk (JointCodec.J.code JointCodec.J.Arg)
+Closed under the global context
+EnlargedArrowProofs.legacy_graph
+     : forall (k : nat) (w : JointCodec.J.world) (g : JointCodec.J.fn),
+       JointCodec.J.W (S k) w (JointCodec.J.PropTy k) (JointCodec.J.named g) <->
+       (forall r : JointCodec.J.obj,
+        RepresentationStatements.input_at k r <->
+        JointCodec.J.apply_name g r <> None) /\
+       (forall r y : JointCodec.J.obj,
+        JointCodec.J.apply_name g r = Some y ->
+        JointCodec.J.W (S k) w (JointCodec.J.rec_univ k) y)
+Closed under the global context
+EnlargedArrowProofs.raw_stored
+     : forall (k : nat) (p : TreeMachine.program) (r y : JointCodec.J.obj),
+       EnlargedArrow.raw_call k (RepresentationStatements.program_value k p)
+         r y <->
+       (exists t : JointCodec.J.ty,
+          y = JointCodec.J.code t /\
+          RepresentationStatements.TM.halts p (JointCodec.encode_obj r)
+            (JointCodec.encode_ty t))
+Closed under the global context
+EnlargedArrowProofs.legacy_inclusion
+     : EnlargedArrow.legacy_inclusion_statement
+Closed under the global context
+EnlargedArrowProofs.legacy_boundary
+     : EnlargedArrow.legacy_boundary_statement
+Closed under the global context
+EnlargedArrowProofs.sound_application
+     : EnlargedArrow.sound_application_statement
+Closed under the global context
+EnlargedArrowProofs.no_wrong_results
+     : EnlargedArrow.no_wrong_results_statement
+Closed under the global context
+EnlargedArrowProofs.arrow_characterization
+     : EnlargedArrow.arrow_characterization_statement
+Closed under the global context
+FixedCalculus.total_soundness_statement =
+forall (k : nat) (G : list FixedCalculus.sort) (e : FixedCalculus.term)
+  (t : FixedCalculus.sort),
+FixedCalculus.derives k G e t ->
+forall (w : JointCodec.J.world) (rho : list JointCodec.J.obj),
+FixedCalculus.env k w G rho ->
+exists a : JointCodec.J.obj,
+  FixedCalculus.evaluates k rho e a /\ FixedCalculus.denotes k w t a
+     : Prop
+FixedCalculus.all_runs_sound_statement =
+JointCodec.C.X.classical_cases ->
+forall (k : nat) (G : list FixedCalculus.sort) (e : FixedCalculus.term)
+  (t : FixedCalculus.sort),
+FixedCalculus.derives k G e t ->
+forall (w : JointCodec.J.world) (rho : list JointCodec.J.obj)
+  (a : JointCodec.J.obj),
+FixedCalculus.env k w G rho ->
+FixedCalculus.evaluates k rho e a -> FixedCalculus.denotes k w t a
+     : Prop
+FixedCalculus.closed_consistency_statement =
+forall (k : nat) (e : FixedCalculus.term),
+~ FixedCalculus.derives k nil e (FixedCalculus.Old JointCodec.J.void)
+     : Prop
+FixedCalculus.semantic_consistency_statement =
+CooperExistence.Fragment JointCodec.J.formed JointCodec.J.W /\
+(forall (k : nat) (w : JointCodec.J.world) (i : nat),
+ JointCodec.J.W (S k) w (JointCodec.J.basic JointCodec.J.Ind)
+   (JointCodec.J.ind i) /\
+ (forall a : JointCodec.J.obj, ~ JointCodec.J.W (S k) w JointCodec.J.void a)) /\
+FixedCalculus.total_soundness_statement /\
+FixedCalculus.closed_consistency_statement
+     : Prop
+FixedCalculus.self_term_statement =
+forall (k : nat) (w : JointCodec.J.world)
+  (p : RepresentationStatements.TM.program) (i : nat),
+RepresentationStatements.domain_total k p ->
+RepresentationStatements.output_safe k p ->
+FixedCalculus.derives k nil (FixedCalculus.self_term p i)
+  (FixedCalculus.Old (JointCodec.J.rec_univ k)) /\
+(forall t : JointCodec.J.ty,
+ RepresentationStatements.typed_result k p
+   (RepresentationStatements.bearing k i p) t ->
+ FixedCalculus.evaluates k nil (FixedCalculus.self_term p i)
+   (JointCodec.J.code t)) /\
+(exists y : JointCodec.J.obj,
+   FixedCalculus.evaluates k nil (FixedCalculus.self_term p i) y /\
+   JointCodec.J.W (S k) w (JointCodec.J.rec_univ k) y)
+     : Prop
+FixedCalculus.public_literal
+     : FixedCalculus.evaluates 0 nil (FixedCalculus.Program nil)
+         (RepresentationStatements.program_value 0 nil)
+Closed under the global context
+CalculusProofs.denotes_eligible
+     : forall (k : nat) (w : JointCodec.J.world) (s : FixedCalculus.sort)
+         (a : JointCodec.J.obj),
+       FixedCalculus.denotes k w s a -> JointCodec.J.eligible a (S k) = true
+Closed under the global context
+CalculusProofs.arg_field
+     : forall (k : nat) (w : JointCodec.J.world) (r : JointCodec.J.obj),
+       FixedCalculus.denotes k w
+         (FixedCalculus.Has 0
+            (FixedCalculus.Old (JointCodec.J.basic JointCodec.J.Ind))) r ->
+       JointCodec.J.W (S k) w JointCodec.J.Arg r
+Closed under the global context
+CalculusProofs.typed_pair
+     : forall (k : nat) (w : JointCodec.J.world) (l j : nat)
+         (x y : JointCodec.J.obj) (u v : FixedCalculus.sort),
+       l <> j ->
+       FixedCalculus.denotes k w u x ->
+       FixedCalculus.denotes k w v y ->
+       FixedCalculus.denotes k w
+         (FixedCalculus.Both (FixedCalculus.Has l u) (FixedCalculus.Has j v))
+         (JointCodec.J.record
+            (JointCodec.J.put_value j y
+               (JointCodec.J.slot l x JointCodec.J.no_fields)))
+Closed under the global context
+CalculusProofs.lookup_env
+     : forall (k : nat) (w : JointCodec.J.world)
+         (G : list FixedCalculus.sort) (rho : list JointCodec.J.obj),
+       FixedCalculus.env k w G rho ->
+       forall (i : nat) (t : FixedCalculus.sort),
+       List.nth_error G i = Some t ->
+       exists a : JointCodec.J.obj,
+         List.nth_error rho i = Some a /\ FixedCalculus.denotes k w t a
+Closed under the global context
+CalculusProofs.env_old
+     : forall (k : nat) (w : JointCodec.J.world) (G : list JointCodec.J.ty)
+         (rho : list JointCodec.J.obj),
+       FixedCalculus.env k w (List.map FixedCalculus.Old G) rho ->
+       FixedCalculus.L.realizes (S k) w G rho
+Closed under the global context
+CalculusProofs.total_soundness
+     : FixedCalculus.total_soundness_statement
+Closed under the global context
+CalculusProofs.raw_deterministic
+     : JointCodec.C.X.classical_cases ->
+       forall (k : nat) (f r x y : JointCodec.J.obj),
+       EnlargedArrow.raw_call k f r x ->
+       EnlargedArrow.raw_call k f r y -> x = y
+Closed under the global context
+CalculusProofs.eval_unique
+     : JointCodec.C.X.classical_cases ->
+       forall (k : nat) (rho : list JointCodec.J.obj)
+         (e : FixedCalculus.term) (x : JointCodec.J.obj),
+       FixedCalculus.evaluates k rho e x ->
+       forall y : JointCodec.J.obj,
+       FixedCalculus.evaluates k rho e y -> x = y
+Closed under the global context
+CalculusProofs.all_runs_sound
+     : FixedCalculus.all_runs_sound_statement
+Closed under the global context
+CalculusProofs.closed_consistency
+     : FixedCalculus.closed_consistency_statement
+Closed under the global context
+CalculusProofs.semantic_consistency
+     : FixedCalculus.semantic_consistency_statement
+Closed under the global context
+CalculusProofs.self_term_correct
+     : FixedCalculus.self_term_statement
+Closed under the global context
+CounterStatements.counter_representation_statement =
+forall (k : nat) (p : TreeSimulation.counter_program)
+  (g : JointCodec.J.obj -> JointCodec.J.ty),
+CounterStatements.computes_property k p g ->
+(forall r : JointCodec.J.obj,
+ RepresentationStatements.input_at k r ->
+ RepresentationStatements.available k (g r)) ->
+let q := NaturalAdequacy.compile_tree_function p in
+let f := RepresentationStatements.program_value k q in
+(RepresentationStatements.domain_total k q /\
+ RepresentationStatements.output_safe k q) /\
+(forall w : JointCodec.J.world, EnlargedArrow.admitted k w f) /\
+(forall r : JointCodec.J.obj,
+ RepresentationStatements.input_at k r ->
+ forall y : Trees.tree,
+ TreeSimulation.TM.halts q (JointCodec.encode_obj r) y <->
+ y = JointCodec.encode_ty (g r)) /\
+(forall (w : JointCodec.J.world) (i : nat),
+ let r := RepresentationStatements.bearing k i q in
+ JointCodec.J.W (S k) w JointCodec.J.Arg r /\
+ JointCodec.J.projection (S k) r 2 = Some f /\
+ RepresentationStatements.application k f r (JointCodec.J.code (g r)) /\
+ JointCodec.J.W (S k) w (JointCodec.J.rec_univ k) (JointCodec.J.code (g r)) /\
+ FixedCalculus.evaluates k nil (FixedCalculus.self_term q i)
+   (JointCodec.J.code (g r)))
+     : Prop
+CounterStatements.counter_graph_statement =
+JointCodec.C.X.classical_cases ->
+forall (k : nat) (p : TreeSimulation.counter_program)
+  (g : JointCodec.J.obj -> JointCodec.J.ty),
+CounterStatements.computes_property k p g ->
+(forall r : JointCodec.J.obj,
+ RepresentationStatements.input_at k r ->
+ RepresentationStatements.available k (g r)) ->
+let f :=
+  RepresentationStatements.program_value k
+    (NaturalAdequacy.compile_tree_function p) in
+forall r y : JointCodec.J.obj,
+RepresentationStatements.application k f r y <->
+RepresentationStatements.input_at k r /\ y = JointCodec.J.code (g r)
+     : Prop
+CounterStatements.counter_constant
+     : forall r : JointCodec.J.obj,
+       TreeSimulation.counter_halts
+         (TreeSimulation.OutNat
+            (Wire.wire_number (JointCodec.encode_ty JointCodec.J.Arg)) :: nil)%list
+         (Wire.wire_number (JointCodec.encode_obj r)) 0
+         (Wire.wire_number (JointCodec.encode_ty JointCodec.J.Arg))
+Closed under the global context
+CounterProofs.counter_representation
+     : CounterStatements.counter_representation_statement
+Closed under the global context
+CounterProofs.counter_graph
+     : CounterStatements.counter_graph_statement
+Closed under the global context
+IntensionalIdentity.program_identity_statement =
+forall k : nat,
+RepresentationStatements.property k
+  (RepresentationStatements.program_value k
+     IntensionalIdentity.first_constant) /\
+RepresentationStatements.property k
+  (RepresentationStatements.program_value k
+     IntensionalIdentity.second_constant) /\
+(forall r y : JointCodec.J.obj,
+ RepresentationStatements.application k
+   (RepresentationStatements.program_value k
+      IntensionalIdentity.first_constant) r y <->
+ RepresentationStatements.application k
+   (RepresentationStatements.program_value k
+      IntensionalIdentity.second_constant) r y) /\
+RepresentationStatements.program_value k IntensionalIdentity.first_constant <>
+RepresentationStatements.program_value k IntensionalIdentity.second_constant /\
+RepresentationStatements.read_value k
+  (RepresentationStatements.program_value k
+     IntensionalIdentity.first_constant) =
+Some IntensionalIdentity.first_constant /\
+RepresentationStatements.read_value k
+  (RepresentationStatements.program_value k
+     IntensionalIdentity.second_constant) =
+Some IntensionalIdentity.second_constant
+     : Prop
+IntensionalIdentity.second_returns
+     : TreeMachine.execute 1 IntensionalIdentity.second_constant
+         (Trees.leaf 0) = Some (JointCodec.encode_ty JointCodec.J.Arg)
+Closed under the global context
+IntensionalIdentity.constant_graph
+     : forall p : RepresentationStatements.TM.program,
+       (forall r : JointCodec.J.obj,
+        RepresentationStatements.TM.halts p (JointCodec.encode_obj r)
+          (JointCodec.encode_ty JointCodec.J.Arg)) ->
+       forall (k : nat) (r y : JointCodec.J.obj),
+       RepresentationStatements.application k
+         (RepresentationStatements.program_value k p) r y <->
+       (exists t : JointCodec.J.ty,
+          y = JointCodec.J.code t /\
+          RepresentationStatements.input_at k r /\
+          RepresentationStatements.available k t /\
+          JointCodec.encode_ty JointCodec.J.Arg = JointCodec.encode_ty t)
+Closed under the global context
+IntensionalIdentity.program_identity
+     : IntensionalIdentity.program_identity_statement
+Closed under the global context
+CodeInspection.probe_statement =
+forall k : nat,
+RepresentationStatements.property k
+  (RepresentationStatements.program_value k CodeInspection.read_source_probe) /\
+(forall i : nat,
+ RepresentationStatements.application k
+   (RepresentationStatements.program_value k CodeInspection.read_source_probe)
+   (RepresentationStatements.bearing k i IntensionalIdentity.first_constant)
+   (JointCodec.J.code JointCodec.J.Arg)) /\
+(forall i : nat,
+ RepresentationStatements.application k
+   (RepresentationStatements.program_value k CodeInspection.read_source_probe)
+   (RepresentationStatements.bearing k i IntensionalIdentity.second_constant)
+   (JointCodec.J.code JointCodec.J.Rec))
+     : Prop
+CodeInspection.different_probe_outputs
+     : JointCodec.J.Arg <> JointCodec.J.Rec
+Closed under the global context
+CodeInspection.compare_run
+     : forall (a b : nat) (s : nat -> Trees.tree),
+       s 4 = Trees.leaf a ->
+       s 5 = Trees.leaf b ->
+       exists fuel : nat,
+         TreeMachine.run fuel CodeInspection.read_source_probe 13 s =
+         Some (CodeInspection.compare_number a b)
+Closed under the global context
+CodeInspection.probe_runs
+     : forall x : Trees.tree,
+       exists fuel : nat,
+         TreeMachine.execute fuel CodeInspection.read_source_probe x =
+         Some (CodeInspection.probe_answer x)
+Closed under the global context
+CodeInspection.probe_total
+     : forall k : nat,
+       RepresentationStatements.sound_program k
+         CodeInspection.read_source_probe
+Closed under the global context
+CodeInspection.probe_bearing
+     : forall (k i : nat) (p : TreeMachine.program),
+       CodeInspection.probe_answer
+         (JointCodec.encode_obj (RepresentationStatements.bearing k i p)) =
+       CodeInspection.compare_number (CodeInspection.number_for_probe p)
+         (CodeInspection.number_for_probe IntensionalIdentity.first_constant)
+Closed under the global context
+CodeInspection.program_numbers_differ
+     : PeanoNat.Nat.eqb
+         (CodeInspection.number_for_probe IntensionalIdentity.second_constant)
+         (CodeInspection.number_for_probe IntensionalIdentity.first_constant) =
+       false
+Closed under the global context
+CodeInspection.program_text_observable
+     : CodeInspection.probe_statement
+Closed under the global context
+StoredExecution.stored_run_statement =
+forall (k : nat) (p : TreeMachine.program) (r : JointCodec.J.obj)
+  (out : Trees.tree),
+StoredExecution.returns k (RepresentationStatements.program_value k p) r out <->
+RepresentationStatements.input_at k r /\
+TreeSimulation.TM.halts p (JointCodec.encode_obj r) out
+     : Prop
+StoredExecution.executable_domain_statement =
+forall (k : nat) (w : JointCodec.J.world)
+  (p : RepresentationStatements.TM.program),
+RepresentationStatements.sound_program k p ->
+forall r : JointCodec.J.obj,
+JointCodec.J.W (S k) w JointCodec.J.Arg r <->
+(exists out : Trees.tree,
+   StoredExecution.returns k (RepresentationStatements.program_value k p) r
+     out)
+     : Prop
+StoredExecution.application_execution_statement =
+forall (k : nat) (p : TreeMachine.program) (r : JointCodec.J.obj)
+  (t : JointCodec.J.ty),
+RepresentationStatements.application k
+  (RepresentationStatements.program_value k p) r (JointCodec.J.code t) <->
+RepresentationStatements.available k t /\
+StoredExecution.returns k (RepresentationStatements.program_value k p) r
+  (JointCodec.encode_ty t)
+     : Prop
+StoredExecution.executable_counter_graph_statement =
+forall (k : nat) (p : TreeSimulation.counter_program)
+  (g : JointCodec.J.obj -> JointCodec.J.ty),
+CounterStatements.computes_property k p g ->
+forall (r : JointCodec.J.obj) (out : Trees.tree),
+StoredExecution.returns k
+  (RepresentationStatements.program_value k
+     (NaturalAdequacy.compile_tree_function p)) r out <->
+RepresentationStatements.input_at k r /\ out = JointCodec.encode_ty (g r)
+     : Prop
+StoredExecution.rejects_junk_before_execution
+     : forall k fuel : nat,
+       let p := WitnessPrograms.constant_type JointCodec.J.Arg in
+       TreeSimulation.TM.execute 1 p
+         (JointCodec.encode_obj JointCodec.J.junk) =
+       Some (JointCodec.encode_ty JointCodec.J.Arg) /\
+       StoredExecution.run_stored k
+         (RepresentationStatements.program_value k p) JointCodec.J.junk fuel =
+       None
+Closed under the global context
+StoredExecutionProofs.invalid_input_no_run
+     : forall (k : nat) (r : JointCodec.J.obj),
+       ~ RepresentationStatements.input_at k r ->
+       forall (f : JointCodec.J.obj) (fuel : nat),
+       StoredExecution.run_stored k f r fuel = None
+Closed under the global context
+StoredExecutionProofs.stored_run
+     : StoredExecution.stored_run_statement
+Closed under the global context
+StoredExecutionProofs.executable_domain
+     : StoredExecution.executable_domain_statement
+Closed under the global context
+StoredExecutionProofs.application_execution
+     : StoredExecution.application_execution_statement
+Closed under the global context
+StoredExecutionProofs.executable_counter_graph
+     : StoredExecution.executable_counter_graph_statement
+Closed under the global context
+FragmentAt.Signature.recovers_november
+     : forall (F : CooperJoint.ty -> nat -> bool)
+         (J : nat ->
+              CooperJoint.world -> CooperJoint.ty -> CooperJoint.obj -> Prop),
+       CooperExistence.Fragment F J <->
+       FragmentAt.Signature.FragmentAt CooperJoint.apply_name
+         CooperJoint.apply_many F J
+Closed under the global context
+PayloadObstruction.fires_on_own_input
+     : forall (mode : PayloadObstruction.presentation) (h : CooperJoint.fn),
+       PayloadObstruction.read_payload mode
+         (PayloadObstruction.payload mode h) = Some h ->
+       PayloadObstruction.inspect_program mode 2
+         (PayloadObstruction.self_input mode h) =
+       Some (CooperJoint.code (PayloadObstruction.answer_type mode h))
+Closed under the global context
+PayloadObstruction.target_formed
+     : forall (mode : PayloadObstruction.presentation) (h : CooperJoint.fn),
+       CooperJoint.formed (PayloadObstruction.answer_type mode h) 1 = true /\
+       CooperJoint.rectype (PayloadObstruction.answer_type mode h)
+Closed under the global context
+PayloadObstruction.target_not_rank_zero
+     : forall (mode : PayloadObstruction.presentation) (h : CooperJoint.fn),
+       CooperJoint.formed (PayloadObstruction.answer_type mode h) 0 = false
+Closed under the global context
+PayloadObstruction.inspect_returns_rank_one
+     : forall (mode : PayloadObstruction.presentation)
+         (r z : CooperJoint.obj),
+       PayloadObstruction.inspect_program mode 2 r = Some z ->
+       exists t : CooperJoint.ty,
+         z = CooperJoint.code t /\
+         CooperJoint.formed t 1 = true /\ CooperJoint.rectype t
+Closed under the global context
+PayloadObstruction.bad_void
+     : forall
+         (ap : CooperJoint.fn -> CooperJoint.obj -> option CooperJoint.obj)
+         (aps : CooperJoint.obj ->
+                list CooperJoint.obj -> option CooperJoint.obj)
+         (J : nat ->
+              CooperJoint.world -> CooperJoint.ty -> CooperJoint.obj -> Prop),
+       FragmentAt.Signature.FragmentAt ap aps CooperJoint.formed J ->
+       forall a : CooperJoint.obj,
+       ~ J 2 CooperJoint.open_case CooperJoint.void a
+Closed under the global context
+PayloadObstruction.known_name
+     : forall
+         (ap : CooperJoint.fn -> CooperJoint.obj -> option CooperJoint.obj)
+         (aps : CooperJoint.obj ->
+                list CooperJoint.obj -> option CooperJoint.obj)
+         (J : nat ->
+              CooperJoint.world -> CooperJoint.ty -> CooperJoint.obj -> Prop),
+       FragmentAt.Signature.FragmentAt ap aps CooperJoint.formed J ->
+       forall h : CooperJoint.fn,
+       J 2 CooperJoint.open_case
+         (CooperJoint.basic CooperJoint.FunctionNames)
+         (CooperJoint.named h)
+Closed under the global context
+PayloadObstruction.known_ind
+     : forall
+         (ap : CooperJoint.fn -> CooperJoint.obj -> option CooperJoint.obj)
+         (aps : CooperJoint.obj ->
+                list CooperJoint.obj -> option CooperJoint.obj)
+         (J : nat ->
+              CooperJoint.world -> CooperJoint.ty -> CooperJoint.obj -> Prop),
+       FragmentAt.Signature.FragmentAt ap aps CooperJoint.formed J ->
+       forall i : nat,
+       J 2 CooperJoint.open_case (CooperJoint.basic CooperJoint.Ind)
+         (CooperJoint.ind i)
+Closed under the global context
+PayloadObstruction.record_one
+     : forall
+         (ap : CooperJoint.fn -> CooperJoint.obj -> option CooperJoint.obj)
+         (aps : CooperJoint.obj ->
+                list CooperJoint.obj -> option CooperJoint.obj)
+         (J : nat ->
+              CooperJoint.world -> CooperJoint.ty -> CooperJoint.obj -> Prop),
+       FragmentAt.Signature.FragmentAt ap aps CooperJoint.formed J ->
+       forall (l : nat) (x : CooperJoint.obj) (t : CooperJoint.ty),
+       J 2 CooperJoint.open_case t x ->
+       J 2 CooperJoint.open_case CooperJoint.Rec
+         (CooperJoint.record (CooperJoint.slot l x CooperJoint.no_fields))
+Closed under the global context
+PayloadObstruction.record_two
+     : forall
+         (ap : CooperJoint.fn -> CooperJoint.obj -> option CooperJoint.obj)
+         (aps : CooperJoint.obj ->
+                list CooperJoint.obj -> option CooperJoint.obj)
+         (J : nat ->
+              CooperJoint.world -> CooperJoint.ty -> CooperJoint.obj -> Prop),
+       FragmentAt.Signature.FragmentAt ap aps CooperJoint.formed J ->
+       forall (g : nat) (x : CooperJoint.obj) (t : CooperJoint.ty)
+         (d : nat) (y : CooperJoint.obj) (u : CooperJoint.ty),
+       J 2 CooperJoint.open_case t x ->
+       J 2 CooperJoint.open_case u y ->
+       J 2 CooperJoint.open_case CooperJoint.Rec
+         (CooperJoint.record
+            (CooperJoint.slot g x
+               (CooperJoint.slot d y CooperJoint.no_fields)))
+Closed under the global context
+PayloadObstruction.simple_schema
+     : forall
+         (ap : CooperJoint.fn -> CooperJoint.obj -> option CooperJoint.obj)
+         (aps : CooperJoint.obj ->
+                list CooperJoint.obj -> option CooperJoint.obj)
+         (J : nat ->
+              CooperJoint.world -> CooperJoint.ty -> CooperJoint.obj -> Prop),
+       FragmentAt.Signature.FragmentAt ap aps CooperJoint.formed J ->
+       forall (l : nat) (t : CooperJoint.ty) (r : CooperJoint.obj),
+       CooperJoint.formed t 2 = true ->
+       J 2 CooperJoint.open_case
+         (CooperJoint.schema
+            (CooperJoint.extend l (CooperJoint.fixed t) CooperJoint.no_specs))
+         r <->
+       J 2 CooperJoint.open_case CooperJoint.Rec r /\
+       (exists x : CooperJoint.obj,
+          CooperJoint.projection 2 r l = Some x /\
+          J 2 CooperJoint.open_case t x)
+Closed under the global context
+PayloadObstruction.self_is_arg
+     : forall (mode : PayloadObstruction.presentation)
+         (ap : CooperJoint.fn -> CooperJoint.obj -> option CooperJoint.obj)
+         (aps : CooperJoint.obj ->
+                list CooperJoint.obj -> option CooperJoint.obj)
+         (J : nat ->
+              CooperJoint.world -> CooperJoint.ty -> CooperJoint.obj -> Prop),
+       FragmentAt.Signature.FragmentAt ap aps CooperJoint.formed J ->
+       forall h : CooperJoint.fn,
+       J 2 CooperJoint.open_case CooperJoint.Arg
+         (PayloadObstruction.self_input mode h)
+Closed under the global context
+PayloadObstruction.base_has
+     : forall (mode : PayloadObstruction.presentation)
+         (ap : CooperJoint.fn -> CooperJoint.obj -> option CooperJoint.obj)
+         (aps : CooperJoint.obj ->
+                list CooperJoint.obj -> option CooperJoint.obj)
+         (J : nat ->
+              CooperJoint.world -> CooperJoint.ty -> CooperJoint.obj -> Prop),
+       FragmentAt.Signature.FragmentAt ap aps CooperJoint.formed J ->
+       forall (h : CooperJoint.fn) (r : CooperJoint.obj),
+       J 2 CooperJoint.open_case
+         (CooperJoint.schema (PayloadObstruction.base_fields mode h)) r <->
+       J 2 CooperJoint.open_case CooperJoint.Rec r /\
+       CooperJoint.projection 2 r 0 =
+       Some (PayloadObstruction.self_input mode h)
+Closed under the global context
+PayloadObstruction.arrow_bottom
+     : forall
+         (ap : CooperJoint.fn -> CooperJoint.obj -> option CooperJoint.obj)
+         (aps : CooperJoint.obj ->
+                list CooperJoint.obj -> option CooperJoint.obj)
+         (J : nat ->
+              CooperJoint.world -> CooperJoint.ty -> CooperJoint.obj -> Prop),
+       FragmentAt.Signature.FragmentAt ap aps CooperJoint.formed J ->
+       (forall x : CooperJoint.obj, ap CooperJoint.empty_fn x = None) ->
+       forall t : CooperJoint.ty,
+       CooperJoint.formed t 2 = true ->
+       PayloadObstruction.occupied J (CooperJoint.arr t CooperJoint.void) <->
+       ~ PayloadObstruction.occupied J t
+Closed under the global context
+PayloadObstruction.dependent_iff
+     : forall (mode : PayloadObstruction.presentation)
+         (ap : CooperJoint.fn -> CooperJoint.obj -> option CooperJoint.obj)
+         (aps : CooperJoint.obj ->
+                list CooperJoint.obj -> option CooperJoint.obj)
+         (J : nat ->
+              CooperJoint.world -> CooperJoint.ty -> CooperJoint.obj -> Prop),
+       FragmentAt.Signature.FragmentAt ap aps CooperJoint.formed J ->
+       (forall (h : CooperJoint.fn) (x : CooperJoint.obj),
+        aps (CooperJoint.named h) (x :: nil)%list = ap h x) ->
+       forall f : CooperJoint.fn,
+       J 2 CooperJoint.open_case
+         (CooperJoint.arr CooperJoint.Arg (CooperJoint.univ 1))
+         (CooperJoint.named f) ->
+       ap f (PayloadObstruction.self_input mode f) =
+       Some (CooperJoint.code (PayloadObstruction.answer_type mode f)) ->
+       forall r : CooperJoint.obj,
+       J 2 CooperJoint.open_case (PayloadObstruction.test_type mode f) r <->
+       J 2 CooperJoint.open_case
+         (CooperJoint.schema (PayloadObstruction.base_fields mode f)) r /\
+       (exists y : CooperJoint.obj,
+          CooperJoint.projection 2 r 1 = Some y /\
+          J 2 CooperJoint.open_case (PayloadObstruction.answer_type mode f) y)
+Closed under the global context
+PayloadObstruction.diagonal_impossible
+     : forall (mode : PayloadObstruction.presentation)
+         (ap : CooperJoint.fn -> CooperJoint.obj -> option CooperJoint.obj)
+         (aps : CooperJoint.obj ->
+                list CooperJoint.obj -> option CooperJoint.obj)
+         (J : nat ->
+              CooperJoint.world -> CooperJoint.ty -> CooperJoint.obj -> Prop),
+       FragmentAt.Signature.FragmentAt ap aps CooperJoint.formed J ->
+       (forall (h : CooperJoint.fn) (x : CooperJoint.obj),
+        aps (CooperJoint.named h) (x :: nil)%list = ap h x) ->
+       (forall x : CooperJoint.obj, ap CooperJoint.empty_fn x = None) ->
+       forall f : CooperJoint.fn,
+       J 2 CooperJoint.open_case
+         (CooperJoint.arr CooperJoint.Arg (CooperJoint.univ 1))
+         (CooperJoint.named f) ->
+       ap f (PayloadObstruction.self_input mode f) =
+       Some (CooperJoint.code (PayloadObstruction.answer_type mode f)) ->
+       False
+Closed under the global context
+PayloadObstruction.checked_fields_have_types
+     : forall
+         (ap : CooperJoint.fn -> CooperJoint.obj -> option CooperJoint.obj)
+         (aps : CooperJoint.obj ->
+                list CooperJoint.obj -> option CooperJoint.obj)
+         (J : nat ->
+              CooperJoint.world -> CooperJoint.ty -> CooperJoint.obj -> Prop),
+       FragmentAt.Signature.FragmentAt ap aps CooperJoint.formed J ->
+       forall a : CooperJoint.obj,
+       CooperJoint.eligible a 2 = true ->
+       exists t : CooperJoint.ty, J 2 CooperJoint.open_case t a
+Closed under the global context
+PayloadObstruction.argument_exact
+     : forall
+         (ap : CooperJoint.fn -> CooperJoint.obj -> option CooperJoint.obj)
+         (aps : CooperJoint.obj ->
+                list CooperJoint.obj -> option CooperJoint.obj)
+         (J : nat ->
+              CooperJoint.world -> CooperJoint.ty -> CooperJoint.obj -> Prop),
+       FragmentAt.Signature.FragmentAt ap aps CooperJoint.formed J ->
+       forall r : CooperJoint.obj,
+       J 2 CooperJoint.open_case CooperJoint.Arg r <->
+       (exists i : nat,
+          CooperJoint.projection 2 r 0 = Some (CooperJoint.ind i))
+Closed under the global context
+PayloadObstruction.inspecting_family_typed
+     : forall (mode : PayloadObstruction.presentation)
+         (ap : CooperJoint.fn -> CooperJoint.obj -> option CooperJoint.obj)
+         (aps : CooperJoint.obj ->
+                list CooperJoint.obj -> option CooperJoint.obj)
+         (J : nat ->
+              CooperJoint.world -> CooperJoint.ty -> CooperJoint.obj -> Prop),
+       FragmentAt.Signature.FragmentAt ap aps CooperJoint.formed J ->
+       forall f : CooperJoint.fn,
+       (forall r : CooperJoint.obj,
+        ap f r = PayloadObstruction.inspect_program mode 2 r) ->
+       J 2 CooperJoint.open_case
+         (CooperJoint.arr CooperJoint.Arg (CooperJoint.univ 1))
+         (CooperJoint.named f)
+Closed under the global context
+PayloadObstruction.no_inspecting_name
+     : forall (mode : PayloadObstruction.presentation)
+         (ap : CooperJoint.fn -> CooperJoint.obj -> option CooperJoint.obj)
+         (aps : CooperJoint.obj ->
+                list CooperJoint.obj -> option CooperJoint.obj)
+         (J : nat ->
+              CooperJoint.world -> CooperJoint.ty -> CooperJoint.obj -> Prop),
+       FragmentAt.Signature.FragmentAt ap aps CooperJoint.formed J ->
+       (forall (h : CooperJoint.fn) (x : CooperJoint.obj),
+        aps (CooperJoint.named h) (x :: nil)%list = ap h x) ->
+       (forall x : CooperJoint.obj, ap CooperJoint.empty_fn x = None) ->
+       ~
+       (exists f : CooperJoint.fn,
+          PayloadObstruction.read_payload mode
+            (PayloadObstruction.payload mode f) =
+          Some f /\
+          (forall r : CooperJoint.obj,
+           ap f r = PayloadObstruction.inspect_program mode 2 r))
+Closed under the global context
+PayloadObstruction.lower_order_readback_fails
+     : forall w : CooperJoint.world,
+       CooperJoint.formed CooperJoint.Rec 0 = true /\
+       CooperJoint.W 1 w CooperJoint.Rec CooperJoint.type_valued /\
+       ~ CooperJoint.W 0 w CooperJoint.Rec CooperJoint.type_valued
+Closed under the global context
+PayloadObstruction.direct_reads
+     : forall h : CooperJoint.fn,
+       PayloadObstruction.read_payload PayloadObstruction.Direct
+         (PayloadObstruction.payload PayloadObstruction.Direct h) =
+       Some h
+Closed under the global context
+PayloadObstruction.type_reads
+     : forall h : CooperJoint.fn,
+       PayloadObstruction.read_payload PayloadObstruction.ViaType
+         (PayloadObstruction.payload PayloadObstruction.ViaType h) =
+       Some h
+Closed under the global context
+PayloadObstruction.numeric_reads
+     : forall (tag : nat) (index : CooperJoint.fn -> nat)
+         (read : nat -> option CooperJoint.fn) (h : CooperJoint.fn),
+       PayloadObstruction.read_payload
+         (PayloadObstruction.ViaNumber tag index read)
+         (PayloadObstruction.payload
+            (PayloadObstruction.ViaNumber tag index read) h) =
+       read (index h)
+Closed under the global context
+PayloadObstruction.no_direct_graph
+     : forall
+         (ap : CooperJoint.fn -> CooperJoint.obj -> option CooperJoint.obj)
+         (aps : CooperJoint.obj ->
+                list CooperJoint.obj -> option CooperJoint.obj)
+         (J : nat ->
+              CooperJoint.world -> CooperJoint.ty -> CooperJoint.obj -> Prop),
+       FragmentAt.Signature.FragmentAt ap aps CooperJoint.formed J ->
+       (forall (h : CooperJoint.fn) (x : CooperJoint.obj),
+        aps (CooperJoint.named h) (x :: nil)%list = ap h x) ->
+       (forall x : CooperJoint.obj, ap CooperJoint.empty_fn x = None) ->
+       ~
+       (exists f : CooperJoint.fn,
+          forall r : CooperJoint.obj,
+          ap f r =
+          PayloadObstruction.inspect_program PayloadObstruction.Direct 2 r)
+Closed under the global context
+PayloadObstruction.no_type_code_graph
+     : forall
+         (ap : CooperJoint.fn -> CooperJoint.obj -> option CooperJoint.obj)
+         (aps : CooperJoint.obj ->
+                list CooperJoint.obj -> option CooperJoint.obj)
+         (J : nat ->
+              CooperJoint.world -> CooperJoint.ty -> CooperJoint.obj -> Prop),
+       FragmentAt.Signature.FragmentAt ap aps CooperJoint.formed J ->
+       (forall (h : CooperJoint.fn) (x : CooperJoint.obj),
+        aps (CooperJoint.named h) (x :: nil)%list = ap h x) ->
+       (forall x : CooperJoint.obj, ap CooperJoint.empty_fn x = None) ->
+       ~
+       (exists f : CooperJoint.fn,
+          forall r : CooperJoint.obj,
+          ap f r =
+          PayloadObstruction.inspect_program PayloadObstruction.ViaType 2 r)
+Closed under the global context
+PayloadObstruction.no_numeric_graph
+     : forall (tag : nat) (index : CooperJoint.fn -> nat)
+         (read : nat -> option CooperJoint.fn)
+         (ap : CooperJoint.fn -> CooperJoint.obj -> option CooperJoint.obj)
+         (aps : CooperJoint.obj ->
+                list CooperJoint.obj -> option CooperJoint.obj)
+         (J : nat ->
+              CooperJoint.world -> CooperJoint.ty -> CooperJoint.obj -> Prop),
+       FragmentAt.Signature.FragmentAt ap aps CooperJoint.formed J ->
+       (forall (h : CooperJoint.fn) (x : CooperJoint.obj),
+        aps (CooperJoint.named h) (x :: nil)%list = ap h x) ->
+       (forall x : CooperJoint.obj, ap CooperJoint.empty_fn x = None) ->
+       ~
+       (exists f : CooperJoint.fn,
+          read (index f) = Some f /\
+          (forall r : CooperJoint.obj,
+           ap f r =
+           PayloadObstruction.inspect_program
+             (PayloadObstruction.ViaNumber tag index read) 2 r))
+Closed under the global context
+PayloadObstruction.higher_order_domain_differs
+     : forall
+         (ap : CooperJoint.fn -> CooperJoint.obj -> option CooperJoint.obj)
+         (aps : CooperJoint.obj ->
+                list CooperJoint.obj -> option CooperJoint.obj)
+         (J : nat ->
+              CooperJoint.world -> CooperJoint.ty -> CooperJoint.obj -> Prop),
+       FragmentAt.Signature.FragmentAt ap aps CooperJoint.formed J ->
+       forall (mode : PayloadObstruction.presentation) (f : CooperJoint.fn),
+       (forall r : CooperJoint.obj,
+        ap f r = PayloadObstruction.inspect_program mode 2 r) ->
+       forall (w : CooperJoint.world) (t : CooperJoint.ty),
+       CooperJoint.formed t 1 = true ->
+       ~ J 1 w (CooperJoint.arr CooperJoint.Arg t) (CooperJoint.named f)
+Closed under the global context
+PayloadObstruction.own_return_fails_unary_introduction
+     : forall
+         (ap : CooperJoint.fn -> CooperJoint.obj -> option CooperJoint.obj)
+         (aps : CooperJoint.obj ->
+                list CooperJoint.obj -> option CooperJoint.obj)
+         (J : nat ->
+              CooperJoint.world -> CooperJoint.ty -> CooperJoint.obj -> Prop),
+       FragmentAt.Signature.FragmentAt ap aps CooperJoint.formed J ->
+       forall (mode : PayloadObstruction.presentation) (f : CooperJoint.fn),
+       ap f (PayloadObstruction.self_input mode f) =
+       Some (CooperJoint.code (PayloadObstruction.answer_type mode f)) ->
+       forall (w : CooperJoint.world) (s : CooperJoint.ty),
+       CooperJoint.formed s 1 = true ->
+       ~ J 1 w (CooperJoint.arr s (CooperJoint.univ 0)) (CooperJoint.named f)
+Closed under the global context
+PayloadObstruction.own_dependent_field_unlicensed
+     : forall
+         (ap : CooperJoint.fn -> CooperJoint.obj -> option CooperJoint.obj)
+         (aps : CooperJoint.obj ->
+                list CooperJoint.obj -> option CooperJoint.obj)
+         (J : nat ->
+              CooperJoint.world -> CooperJoint.ty -> CooperJoint.obj -> Prop),
+       FragmentAt.Signature.FragmentAt ap aps CooperJoint.formed J ->
+       forall (mode : PayloadObstruction.presentation) (f : CooperJoint.fn),
+       ap f (PayloadObstruction.self_input mode f) =
+       Some (CooperJoint.code (PayloadObstruction.answer_type mode f)) ->
+       forall (w : CooperJoint.world) (ts : list CooperJoint.ty),
+       ~
+       PayloadObstruction.licensed J 0 w 1
+         (PayloadObstruction.base_fields mode f) f
+         ((0 :: nil)%list :: nil) ts
+Closed under the global context
+PayloadObstruction.licensed_specializes
+     : forall (k : nat) (w : CooperJoint.world) (l : nat)
+         (s : CooperJoint.specs) (f : CooperJoint.fn)
+         (ps : list (list nat)) (ts : list CooperJoint.ty),
+       PayloadObstruction.licensed CooperJoint.W k w l s f ps ts <->
+       CooperJoint.introduction k w l s f ps ts
+Closed under the global context
+PayloadObstruction.lower_order_negation_disagrees
+     : forall w : CooperJoint.world,
+       CooperJoint.formed
+         (CooperJoint.neg (CooperJoint.arr CooperJoint.Rec CooperJoint.Rec))
+         0 = true /\
+       ~
+       CooperJoint.W 1 w
+         (CooperJoint.neg (CooperJoint.arr CooperJoint.Rec CooperJoint.Rec))
+         (CooperJoint.named (CooperJoint.id_records 1)) /\
+       CooperJoint.W 2 w
+         (CooperJoint.neg (CooperJoint.arr CooperJoint.Rec CooperJoint.Rec))
+         (CooperJoint.named (CooperJoint.id_records 1))
+Closed under the global context
+MachineObstruction.direct_template
+     : forall f : JointCodec.J.fn,
+       MachineObstruction.fill
+         (MachineObstruction.output_template PayloadObstruction.Direct)
+         (JointCodec.encode_fn f) =
+       JointCodec.encode_ty
+         (MachineObstruction.O.answer_type PayloadObstruction.Direct f)
+Closed under the global context
+MachineObstruction.type_template
+     : forall f : JointCodec.J.fn,
+       MachineObstruction.fill
+         (MachineObstruction.output_template PayloadObstruction.ViaType)
+         (JointCodec.encode_fn f) =
+       JointCodec.encode_ty
+         (MachineObstruction.O.answer_type PayloadObstruction.ViaType f)
+Closed under the global context
+MachineObstruction.direct_record_run
+     : forall fs : MachineObstruction.J.fields,
+       MachineObstruction.TM.execute
+         (length MachineObstruction.direct_machine)
+         MachineObstruction.direct_machine
+         (JointCodec.encode_obj (MachineObstruction.J.record fs)) =
+       Some
+         (JointCodec.encode_ty
+            (MachineObstruction.output_on MachineObstruction.direct_output fs))
+Closed under the global context
+MachineObstruction.type_record_run
+     : forall fs : MachineObstruction.J.fields,
+       MachineObstruction.TM.execute (length MachineObstruction.type_machine)
+         MachineObstruction.type_machine
+         (JointCodec.encode_obj (MachineObstruction.J.record fs)) =
+       Some
+         (JointCodec.encode_ty
+            (MachineObstruction.output_on MachineObstruction.type_output fs))
+Closed under the global context
+MachineObstruction.direct_output_formed
+     : forall a : MachineObstruction.J.obj,
+       MachineObstruction.R.available 1 (MachineObstruction.direct_output a)
+Closed under the global context
+MachineObstruction.type_output_formed
+     : forall a : MachineObstruction.J.obj,
+       MachineObstruction.R.available 1 (MachineObstruction.type_output a)
+Closed under the global context
+MachineObstruction.on_record_formed
+     : forall select : MachineObstruction.J.obj -> JointCodec.J.ty,
+       (forall a : MachineObstruction.J.obj,
+        MachineObstruction.R.available 1 (select a)) ->
+       forall fs : MachineObstruction.J.fields,
+       MachineObstruction.R.available 1
+         (MachineObstruction.output_on select fs)
+Closed under the global context
+MachineObstruction.sound_from_record_run
+     : forall (machine : list MachineObstruction.TM.instruction)
+         (select : MachineObstruction.J.obj -> JointCodec.J.ty),
+       (forall a : MachineObstruction.J.obj,
+        MachineObstruction.R.available 1 (select a)) ->
+       (forall fs : MachineObstruction.J.fields,
+        MachineObstruction.TM.execute (length machine) machine
+          (JointCodec.encode_obj (MachineObstruction.J.record fs)) =
+        Some (JointCodec.encode_ty (MachineObstruction.output_on select fs))) ->
+       MachineObstruction.R.sound_program 1 machine
+Closed under the global context
+MachineObstruction.direct_machine_sound
+     : MachineObstruction.R.sound_program 1 MachineObstruction.direct_machine
+Closed under the global context
+MachineObstruction.type_machine_sound
+     : MachineObstruction.R.sound_program 1 MachineObstruction.type_machine
+Closed under the global context
+MachineObstruction.direct_self_result
+     : forall f : CooperJoint.fn,
+       MachineObstruction.R.typed_result 1 MachineObstruction.direct_machine
+         (MachineObstruction.O.self_input PayloadObstruction.Direct f)
+         (MachineObstruction.O.answer_type PayloadObstruction.Direct f)
+Closed under the global context
+MachineObstruction.type_self_result
+     : forall f : CooperJoint.fn,
+       MachineObstruction.R.typed_result 1 MachineObstruction.type_machine
+         (MachineObstruction.O.self_input PayloadObstruction.ViaType f)
+         (MachineObstruction.O.answer_type PayloadObstruction.ViaType f)
+Closed under the global context
+MachineObstruction.represented_machine_typed
+     : forall
+         (ap : MachineObstruction.J.fn ->
+               MachineObstruction.J.obj -> option MachineObstruction.J.obj)
+         (aps : MachineObstruction.J.obj ->
+                list MachineObstruction.J.obj ->
+                option MachineObstruction.J.obj)
+         (judge : nat ->
+                  MachineObstruction.J.world ->
+                  MachineObstruction.J.ty -> MachineObstruction.J.obj -> Prop),
+       FragmentAt.Signature.FragmentAt ap aps MachineObstruction.J.formed
+         judge ->
+       forall (p : MachineObstruction.R.TM.program)
+         (f : MachineObstruction.J.fn),
+       MachineObstruction.R.sound_program 1 p ->
+       MachineObstruction.graph_represents ap f p ->
+       judge 2 MachineObstruction.J.open_case
+         (MachineObstruction.J.arr MachineObstruction.J.Arg
+            (MachineObstruction.J.univ 1)) (MachineObstruction.J.named f)
+Closed under the global context
+MachineObstruction.represented_diagonal_machine_impossible
+     : forall
+         (ap : MachineObstruction.J.fn ->
+               MachineObstruction.J.obj -> option MachineObstruction.J.obj)
+         (aps : MachineObstruction.J.obj ->
+                list MachineObstruction.J.obj ->
+                option MachineObstruction.J.obj)
+         (judge : nat ->
+                  MachineObstruction.J.world ->
+                  MachineObstruction.J.ty -> MachineObstruction.J.obj -> Prop),
+       FragmentAt.Signature.FragmentAt ap aps MachineObstruction.J.formed
+         judge ->
+       (forall (h : MachineObstruction.J.fn) (x : MachineObstruction.J.obj),
+        aps (MachineObstruction.J.named h) (x :: nil)%list = ap h x) ->
+       (forall x : MachineObstruction.J.obj,
+        ap MachineObstruction.J.empty_fn x = None) ->
+       forall (mode : MachineObstruction.O.presentation)
+         (p : MachineObstruction.R.TM.program),
+       MachineObstruction.R.sound_program 1 p ->
+       (forall f : CooperJoint.fn,
+        MachineObstruction.R.typed_result 1 p
+          (MachineObstruction.O.self_input mode f)
+          (MachineObstruction.O.answer_type mode f)) ->
+       ~
+       (exists f : MachineObstruction.J.fn,
+          MachineObstruction.graph_represents ap f p)
+Closed under the global context
+MachineObstruction.no_internal_direct_machine
+     : forall
+         (ap : MachineObstruction.J.fn ->
+               MachineObstruction.J.obj -> option MachineObstruction.J.obj)
+         (aps : MachineObstruction.J.obj ->
+                list MachineObstruction.J.obj ->
+                option MachineObstruction.J.obj)
+         (judge : nat ->
+                  MachineObstruction.J.world ->
+                  MachineObstruction.J.ty -> MachineObstruction.J.obj -> Prop),
+       FragmentAt.Signature.FragmentAt ap aps MachineObstruction.J.formed
+         judge ->
+       (forall (h : MachineObstruction.J.fn) (x : MachineObstruction.J.obj),
+        aps (MachineObstruction.J.named h) (x :: nil)%list = ap h x) ->
+       (forall x : MachineObstruction.J.obj,
+        ap MachineObstruction.J.empty_fn x = None) ->
+       ~
+       (exists f : MachineObstruction.J.fn,
+          MachineObstruction.graph_represents ap f
+            MachineObstruction.direct_machine)
+Closed under the global context
+MachineObstruction.no_internal_type_code_machine
+     : forall
+         (ap : MachineObstruction.J.fn ->
+               MachineObstruction.J.obj -> option MachineObstruction.J.obj)
+         (aps : MachineObstruction.J.obj ->
+                list MachineObstruction.J.obj ->
+                option MachineObstruction.J.obj)
+         (judge : nat ->
+                  MachineObstruction.J.world ->
+                  MachineObstruction.J.ty -> MachineObstruction.J.obj -> Prop),
+       FragmentAt.Signature.FragmentAt ap aps MachineObstruction.J.formed
+         judge ->
+       (forall (h : MachineObstruction.J.fn) (x : MachineObstruction.J.obj),
+        aps (MachineObstruction.J.named h) (x :: nil)%list = ap h x) ->
+       (forall x : MachineObstruction.J.obj,
+        ap MachineObstruction.J.empty_fn x = None) ->
+       ~
+       (exists f : MachineObstruction.J.fn,
+          MachineObstruction.graph_represents ap f
+            MachineObstruction.type_machine)
+Closed under the global context
+MachineObstruction.machines_are_fixed_order_properties
+     : MachineObstruction.R.property 1
+         (MachineObstruction.R.program_value 1
+            MachineObstruction.direct_machine) /\
+       MachineObstruction.R.property 1
+         (MachineObstruction.R.program_value 1
+            MachineObstruction.type_machine)
+Closed under the global context
+MachineObstruction.numeric_self_uses_fallback
+     : MachineObstruction.R.application 1
+         (MachineObstruction.R.program_value 1
+            MachineObstruction.direct_machine)
+         (MachineObstruction.R.bearing 1 0 MachineObstruction.direct_machine)
+         (MachineObstruction.J.code MachineObstruction.J.Rec) /\
+       MachineObstruction.R.application 1
+         (MachineObstruction.R.program_value 1
+            MachineObstruction.type_machine)
+         (MachineObstruction.R.bearing 1 0 MachineObstruction.type_machine)
+         (MachineObstruction.J.code MachineObstruction.J.Rec)
+Closed under the global context
+FamilyUse.named_field_statement =
+forall (k : nat) (w : FamilyUse.J.world)
+  (p : RepresentationStatements.TM.program) (f : FamilyUse.J.fn)
+  (l : nat) (path : list nat) (base : FamilyUse.J.specs),
+RepresentationStatements.sound_program k p ->
+FamilyUse.named_graph_at k f p ->
+FamilyUse.J.fresh l base ->
+FamilyUse.J.formed (FamilyUse.J.schema base) (S k) = true ->
+(forall r : FamilyUse.J.obj,
+ FamilyUse.J.W (S k) w (FamilyUse.J.schema base) r ->
+ FamilyUse.J.resolve (S k) r path <> None) ->
+FamilyUse.J.introduction k w l base f (path :: nil) (FamilyUse.J.Arg :: nil) /\
+(forall r : FamilyUse.J.obj,
+ FamilyUse.J.W (S k) w (FamilyUse.field_schema l f path base) r <->
+ FamilyUse.J.W (S k) w (FamilyUse.J.schema base) r /\
+ (exists (y x : FamilyUse.J.obj) (t : FamilyUse.J.ty),
+    FamilyUse.J.projection (S k) r l = Some y /\
+    FamilyUse.J.resolve (S k) r path = Some x /\
+    FamilyUse.J.W (S k) w FamilyUse.J.Arg x /\
+    RepresentationStatements.application k
+      (RepresentationStatements.program_value k p) x
+      (FamilyUse.J.code t) /\ FamilyUse.J.W (S k) w t y))
+     : Prop
+FamilyUse.dog_field_statement =
+forall (k : nat) (w : FamilyUse.J.world),
+FamilyUse.named_graph_at k (FamilyUse.J.record_dog (S k))
+  WitnessPrograms.dog_program /\
+FamilyUse.J.introduction k w 1 FamilyUse.argument_field
+  (FamilyUse.J.record_dog (S k)) ((0 :: nil)%list :: nil)
+  (FamilyUse.J.Arg :: nil) /\
+(forall (i : nat) (e : FamilyUse.J.obj),
+ FamilyUse.J.W (S k) w (FamilyUse.dog_evidence_type k)
+   (FamilyUse.with_evidence i e) <->
+ FamilyUse.J.W (S k) w (FamilyUse.J.Res i) e)
+     : Prop
+FamilyUse.returning_dependent_type_statement =
+forall (k : nat) (w : FamilyUse.J.world),
+let t := FamilyUse.dog_evidence_type k in
+let p := WitnessPrograms.constant_type t in
+RepresentationStatements.property (S k)
+  (RepresentationStatements.program_value (S k) p) /\
+(forall r : JointCodec.J.obj,
+ RepresentationStatements.input_at (S k) r ->
+ RepresentationStatements.application (S k)
+   (RepresentationStatements.program_value (S k) p) r
+   (FamilyUse.J.code t)) /\
+FamilyUse.J.W (S k) w t
+  (FamilyUse.with_evidence 0 (FamilyUse.P.evidence (FamilyUse.J.ind 0))) /\
+(forall e : FamilyUse.J.obj,
+ ~ FamilyUse.J.W (S k) w t (FamilyUse.with_evidence 1 e))
+     : Prop
+FamilyUse.actual_unlicensed_outputs_statement =
+FamilyUse.rank_only_instance FamilyUse.O.Direct FamilyUse.I.direct_machine /\
+FamilyUse.rank_only_instance FamilyUse.O.ViaType FamilyUse.I.type_machine
+     : Prop
+FamilyUse.licensed_output_rank
+     : forall k : nat,
+       FamilyUse.J.formed (FamilyUse.dog_evidence_type k) (S k) = true
+Closed under the global context
+FamilyUseProofs.named_family_typed
+     : forall (k : nat) (w : FamilyUse.J.world)
+         (p : RepresentationStatements.TM.program)
+         (f : FamilyUse.J.fn),
+       RepresentationStatements.sound_program k p ->
+       FamilyUse.named_graph_at k f p ->
+       FamilyUse.J.W (S k) w
+         (FamilyUse.J.arr FamilyUse.J.Arg (FamilyUse.J.univ k))
+         (FamilyUse.J.named f)
+Closed under the global context
+FamilyUseProofs.named_field
+     : FamilyUse.named_field_statement
+Closed under the global context
+FamilyUseProofs.dog_code_unique
+     : forall (t : JointCodec.J.ty) (i : nat),
+       JointCodec.encode_ty t = JointCodec.encode_ty (FamilyUse.J.Res i) ->
+       t = FamilyUse.J.Res i
+Closed under the global context
+FamilyUseProofs.dog_named_graph
+     : forall k : nat,
+       FamilyUse.named_graph_at k (FamilyUse.J.record_dog (S k))
+         WitnessPrograms.dog_program
+Closed under the global context
+FamilyUseProofs.resolves_argument
+     : forall (k : nat) (w : FamilyUse.J.world) (r : FamilyUse.J.obj),
+       FamilyUse.J.W (S k) w (FamilyUse.J.schema FamilyUse.argument_field) r ->
+       FamilyUse.J.resolve (S k) r (0 :: nil) <> None
+Closed under the global context
+FamilyUseProofs.dog_field
+     : FamilyUse.dog_field_statement
+Closed under the global context
+FamilyUseProofs.returning_dependent_type
+     : FamilyUse.returning_dependent_type_statement
+Closed under the global context
+FamilyUseProofs.identity_cannot_type_field
+     : forall (mode : FamilyUse.O.presentation) (w : FamilyUse.J.world)
+         (ts : list FamilyUse.J.ty),
+       ~
+       FamilyUse.J.introduction 0 w 1
+         (FamilyUse.O.base_fields mode FamilyUse.J.id_ind) FamilyUse.J.id_ind
+         ((0 :: nil)%list :: nil) ts
+Closed under the global context
+FamilyUseProofs.actual_unlicensed_outputs
+     : FamilyUse.actual_unlicensed_outputs_statement
+Closed under the global context
+$ coqchk -silent -o -Q ttr ttr -Q november November -Q baseline Baseline -Q prior Checkpoint -Q joint Programmable -Q general General -Q compat TreeCompat -Q family Family ttr.TTR ttr.TTR_Model November.CooperJoint Baseline.BaselineObstruction Checkpoint.CooperFullFunctionSpace Checkpoint.CooperLambdaStructures Checkpoint.OwnerStatements Checkpoint.OwnerProofs Checkpoint.OwnerExtensionStatements Checkpoint.OwnerExtensionProofs Checkpoint.OwnerGraphStatements Checkpoint.OwnerGraphProofs Checkpoint.MachineStatements Checkpoint.MachineProofs Checkpoint.ExtensionalStatements Checkpoint.ExtensionalProofs Programmable.Classifiers Programmable.CooperJoint Programmable.CooperExistence Programmable.CooperProperty Programmable.PropertySpaceStatements Programmable.ComputableProperty Programmable.CooperCalculus General.Trees General.TreeMachine General.TreeSimulation General.TreeNumbering General.TreeLink General.Wire General.NaturalAdequacy General.JointCodec General.CodecProofs General.RepresentationStatements General.RepresentationProofs General.WitnessPrograms General.WitnessProgramProofs General.EnlargedArrow General.EnlargedArrowProofs General.FixedCalculus General.CalculusProofs General.CounterStatements General.CounterProofs General.IntensionalIdentity General.CodeInspection General.StoredExecution General.StoredExecutionProofs TreeCompat.FragmentAt TreeCompat.PayloadObstruction TreeCompat.MachineObstruction Family.FamilyUse Family.FamilyUseProofs
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+Independent kernel check passed on every module.

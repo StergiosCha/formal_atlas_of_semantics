@@ -82,6 +82,9 @@ jobs:
       - name: Verify Spathas and Alexiadou on proportional measurement
         run: python3 research/extensions/spathas-alexiadou/check.py --check
 
+      - name: Verify computable record properties and dependent fields
+        run: python3 research/extensions/cooper-computable-properties/check.py --check
+
       - name: Compile the corpus
         run: |
           # The committed Makefile.conf contains local macOS tool paths.

@@ -112,6 +112,249 @@
     ]
   },
   {
+    "id": "cooper-computable-properties",
+    "title": "Which functions can a TTR record store?",
+    "description": "From Cooper’s dog-owner example to programs that read whole records. Follow the constructions, the proof for dependent fields, and the lower-order rule that the counterexample tests.",
+    "works": [
+      "Robin Cooper (2023), From Perception to Communication: A Theory of Types for Action and Meaning"
+    ],
+    "files": [
+      "research/extensions/cooper-computable-properties/baseline/BaselineObstruction.v",
+      "research/extensions/cooper-computable-properties/compat/FragmentAt.v",
+      "research/extensions/cooper-computable-properties/compat/MachineObstruction.v",
+      "research/extensions/cooper-computable-properties/compat/PayloadObstruction.v",
+      "research/extensions/cooper-computable-properties/family/FamilyUse.v",
+      "research/extensions/cooper-computable-properties/family/FamilyUseProofs.v",
+      "research/extensions/cooper-computable-properties/general/CalculusProofs.v",
+      "research/extensions/cooper-computable-properties/general/CodeInspection.v",
+      "research/extensions/cooper-computable-properties/general/CodecProofs.v",
+      "research/extensions/cooper-computable-properties/general/CounterProofs.v",
+      "research/extensions/cooper-computable-properties/general/CounterStatements.v",
+      "research/extensions/cooper-computable-properties/general/EnlargedArrow.v",
+      "research/extensions/cooper-computable-properties/general/EnlargedArrowProofs.v",
+      "research/extensions/cooper-computable-properties/general/FixedCalculus.v",
+      "research/extensions/cooper-computable-properties/general/IntensionalIdentity.v",
+      "research/extensions/cooper-computable-properties/general/JointCodec.v",
+      "research/extensions/cooper-computable-properties/general/NaturalAdequacy.v",
+      "research/extensions/cooper-computable-properties/general/RepresentationProofs.v",
+      "research/extensions/cooper-computable-properties/general/RepresentationStatements.v",
+      "research/extensions/cooper-computable-properties/general/StoredExecution.v",
+      "research/extensions/cooper-computable-properties/general/StoredExecutionProofs.v",
+      "research/extensions/cooper-computable-properties/general/TreeLink.v",
+      "research/extensions/cooper-computable-properties/general/TreeMachine.v",
+      "research/extensions/cooper-computable-properties/general/TreeNumbering.v",
+      "research/extensions/cooper-computable-properties/general/TreeSimulation.v",
+      "research/extensions/cooper-computable-properties/general/Trees.v",
+      "research/extensions/cooper-computable-properties/general/Wire.v",
+      "research/extensions/cooper-computable-properties/general/WitnessProgramProofs.v",
+      "research/extensions/cooper-computable-properties/general/WitnessPrograms.v",
+      "research/extensions/cooper-computable-properties/joint/Classifiers.v",
+      "research/extensions/cooper-computable-properties/joint/ComputableProperty.v",
+      "research/extensions/cooper-computable-properties/joint/CooperCalculus.v",
+      "research/extensions/cooper-computable-properties/joint/CooperExistence.v",
+      "research/extensions/cooper-computable-properties/joint/CooperJoint.v",
+      "research/extensions/cooper-computable-properties/joint/CooperProperty.v",
+      "research/extensions/cooper-computable-properties/joint/PropertySpaceStatements.v",
+      "research/extensions/cooper-computable-properties/prior/CooperFullFunctionSpace.v",
+      "research/extensions/cooper-computable-properties/prior/CooperLambdaStructures.v",
+      "research/extensions/cooper-computable-properties/prior/ExtensionalProofs.v",
+      "research/extensions/cooper-computable-properties/prior/ExtensionalStatements.v",
+      "research/extensions/cooper-computable-properties/prior/MachineProofs.v",
+      "research/extensions/cooper-computable-properties/prior/MachineStatements.v",
+      "research/extensions/cooper-computable-properties/prior/OwnerExtensionProofs.v",
+      "research/extensions/cooper-computable-properties/prior/OwnerExtensionStatements.v",
+      "research/extensions/cooper-computable-properties/prior/OwnerGraphProofs.v",
+      "research/extensions/cooper-computable-properties/prior/OwnerGraphStatements.v",
+      "research/extensions/cooper-computable-properties/prior/OwnerProofs.v",
+      "research/extensions/cooper-computable-properties/prior/OwnerStatements.v"
+    ],
+    "notes": "cooper-computable-properties/README.md",
+    "verification": "cooper-computable-properties/verification.txt",
+    "foundations": [
+      {
+        "path": "atlas/ttr/TTR.v",
+        "label": "Cooper’s TTR records and paths"
+      },
+      {
+        "path": "atlas/ttr/TTR_Model.v",
+        "label": "Model-relative typing for the owner example"
+      }
+    ],
+    "results": [
+      {
+        "file": "research/extensions/cooper-computable-properties/baseline/BaselineObstruction.v",
+        "name": "original_property_type_empty",
+        "label": "The property type in the original model"
+      },
+      {
+        "file": "research/extensions/cooper-computable-properties/prior/CooperLambdaStructures.v",
+        "name": "atom_to_atom_presented",
+        "label": "What the reconstructed atomic templates express"
+      },
+      {
+        "file": "research/extensions/cooper-computable-properties/prior/CooperFullFunctionSpace.v",
+        "name": "no_full_function_space",
+        "label": "All set-theoretic functions and injective same-order storage"
+      },
+      {
+        "file": "research/extensions/cooper-computable-properties/prior/OwnerProofs.v",
+        "name": "proposed_witness_examples",
+        "label": "Fido, Rex and the ownership evidence"
+      },
+      {
+        "file": "research/extensions/cooper-computable-properties/prior/OwnerProofs.v",
+        "name": "owner_characterization",
+        "label": "When a table witnesses the universal claim"
+      },
+      {
+        "file": "research/extensions/cooper-computable-properties/prior/OwnerExtensionProofs.v",
+        "name": "finite_witness",
+        "label": "Building a witness for a finite dog population"
+      },
+      {
+        "file": "research/extensions/cooper-computable-properties/joint/ComputableProperty.v",
+        "name": "strict_limit",
+        "label": "A constant property missing from the two-output model"
+      },
+      {
+        "file": "research/extensions/cooper-computable-properties/general/CounterProofs.v",
+        "name": "counter_representation",
+        "label": "Representing a program and applying it to its own record"
+      },
+      {
+        "file": "research/extensions/cooper-computable-properties/general/StoredExecutionProofs.v",
+        "name": "executable_counter_graph",
+        "label": "Exactly which inputs and encoded outputs the evaluator accepts"
+      },
+      {
+        "file": "research/extensions/cooper-computable-properties/general/WitnessProgramProofs.v",
+        "name": "witness_programs",
+        "label": "Three programs, including one that reads a third field"
+      },
+      {
+        "file": "research/extensions/cooper-computable-properties/general/CalculusProofs.v",
+        "name": "closed_consistency",
+        "label": "Consistency of the applicative fragment"
+      },
+      {
+        "file": "research/extensions/cooper-computable-properties/family/FamilyUseProofs.v",
+        "name": "dog_named_graph",
+        "label": "Agreement between the program and the named function"
+      },
+      {
+        "file": "research/extensions/cooper-computable-properties/family/FamilyUseProofs.v",
+        "name": "dog_field",
+        "label": "What the dependent evidence field requires"
+      },
+      {
+        "file": "research/extensions/cooper-computable-properties/family/FamilyUseProofs.v",
+        "name": "returning_dependent_type",
+        "label": "An inhabited case and an empty case"
+      },
+      {
+        "file": "research/extensions/cooper-computable-properties/compat/MachineObstruction.v",
+        "name": "no_internal_direct_machine",
+        "label": "The finite program that cannot have an internal family name"
+      },
+      {
+        "file": "research/extensions/cooper-computable-properties/compat/PayloadObstruction.v",
+        "name": "own_dependent_field_unlicensed",
+        "label": "The lower-order typing premise that fails"
+      },
+      {
+        "file": "research/extensions/cooper-computable-properties/family/FamilyUseProofs.v",
+        "name": "actual_unlicensed_outputs",
+        "label": "Two concrete outputs that fail field introduction"
+      },
+      {
+        "file": "research/extensions/cooper-computable-properties/general/IntensionalIdentity.v",
+        "name": "program_identity",
+        "label": "Different stored programs with the same results"
+      },
+      {
+        "file": "research/extensions/cooper-computable-properties/general/CodeInspection.v",
+        "name": "program_text_observable",
+        "label": "A program that distinguishes the two representations"
+      }
+    ],
+    "report": [
+      {
+        "heading": "Which functions did we start with?",
+        "paragraphs": [
+          "The first joint model had a short list of named functions, including identity on individuals and identity on records of a given order. We checked its property type: none of those functions takes every record with an individual in x and returns a record type.",
+          "We tried both suggestions in Cooper’s account. For the labelled structures illustrated in Appendix A4, we reconstructed how a stored path can mark a position to fill. On atomic inputs with atomic outputs, our reconstruction gives identity and constant functions. We also tested the opposite assumption. If every set-theoretic function into a range with two distinguishable outputs has a representative, and every representative can be stored injectively in a record in its own domain, a classical diagonal argument gives a contradiction. That result depends on both assumptions."
+        ],
+        "evidence": [
+          "original_property_type_empty",
+          "atom_to_atom_presented",
+          "no_full_function_space"
+        ]
+      },
+      {
+        "heading": "Every dog has an owner",
+        "paragraphs": [
+          "We gave a function two operations: read a field and look up its value in a table. Fido selects Mary and evidence that Mary owns Fido. Rex selects John and evidence that John owns Rex. Adding fields to a dog’s record preserves the answer when its identifying field stays the same.",
+          "A table witnesses “Every dog has an owner” exactly when each dog with valid evidence has a selected row with valid ownership evidence in the situation. A finite dog population with an owner and evidence for each dog admits such a table. The owner example returns an owner with evidence. The common-noun example below returns a type."
+        ],
+        "evidence": [
+          "proposed_witness_examples",
+          "owner_characterization",
+          "finite_witness"
+        ]
+      },
+      {
+        "heading": "From a table to programs on whole records",
+        "paragraphs": [
+          "Our first programmable model could inspect x and limited information in cont, and its classifiers could choose between two record types. It still missed a simple function: always return [x : Ind].",
+          "We then allowed finite programs to read the whole record. Fix a positive order. A program must halt on every admissible record with an individual in x and return a record-type code that passes the model’s formation test one order below. We proved a representation theorem for functions computed by ordinary counter programs on these encodings. Their compiled programs can be stored in cont and applied to the very record containing them. The evaluator checks the argument before running the program.",
+          "One checked program distinguishes two records that agree on x and cont by inspecting a third field. The accompanying applicative calculus has no closed derivation of Nothing."
+        ],
+        "evidence": [
+          "strict_limit",
+          "counter_representation",
+          "executable_counter_graph",
+          "witness_programs",
+          "closed_consistency"
+        ]
+      },
+      {
+        "heading": "Can a field depend on the result?",
+        "paragraphs": [
+          "On p. 104 Cooper’s common-noun construction takes a record r and returns a record type. With dog as the predicate and Fido in r.x, the result is [e : dog(Fido)]. Application returns this type even in a situation where it has no witness.",
+          "We proved that our dog program gives exactly the same answers as the named dog function on every input in the model’s typed application relation. It can therefore determine the type of another field. A record with fields arg and ev meets the resulting description exactly when ev witnesses [e : dog(arg.x)]. Rocq checks both an inhabited example and one for which every proposed evidence record fails."
+        ],
+        "evidence": [
+          "dog_named_graph",
+          "dog_field",
+          "returning_dependent_type"
+        ]
+      },
+      {
+        "heading": "Why the lower-order condition matters",
+        "paragraphs": [
+          "We asked whether every program admitted by our formation test could also have a function name usable inside a dependent field. A finite program can copy a function name from a record into the type it returns. If this program itself had such a name, applying it to a record carrying that name would construct a type inhabited exactly when it has no inhabitant. Rocq derives the contradiction under the joint model’s clauses.",
+          "The proposed output passes the Atlas rank test. To introduce one of its fields by A11.2, p. 410, the family would have to return types available at order 0. Its critical result already contains a dependent field and fails the order-0 test. Cooper gives sufficient premises for introducing a field. Whether one model can name every computable family restricted to outputs built under those premises remains open."
+        ],
+        "evidence": [
+          "no_internal_direct_machine",
+          "own_dependent_field_unlicensed",
+          "actual_unlicensed_outputs"
+        ]
+      },
+      {
+        "heading": "When are two stored programs the same property?",
+        "paragraphs": [
+          "We chose to store program text. Two programs can return exactly the same result on every admissible input and still have different stored representations. A third program can read that difference. Identifying properties by the answers they give would therefore require a restriction on what other programs can observe.",
+          "This study belongs to Stergios Chatzikyriakidis’s Formal Atlas of Semantics. Claude assisted with the labelled-structure reconstruction and the set-theoretic argument. Astra assisted with the subsequent constructions and proofs. Rocq 8.20.1 checks the formal statements. The general proof of uniqueness for decoded type codes uses excluded middle as an explicit premise. The encoded representation, dog-field example, closed-bottom result and finite-program obstruction are constructive. The interpretation of the source remains open to independent review."
+        ],
+        "evidence": [
+          "program_identity",
+          "program_text_observable"
+        ]
+      }
+    ]
+  },
+  {
     "id": "hug",
     "title": "Dependent records and the two arguments of hug",
     "description": "Compare path-dependent fields in TTR, constructive record selection and the interpretation of a binary relation in a Montague model.",

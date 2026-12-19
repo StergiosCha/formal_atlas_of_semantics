@@ -1,0 +1,2069 @@
+$ coqc --version
+The Coq Proof Assistant, version 8.20.1
+compiled with OCaml 5.2.1
+090b27e65a7fbab5d20b6db3bd3b63e5fec95fc757e04c1a0f531246dae8f3a7 DVE_Selection.v
+$ coqc -q DVE_Selection.v
+File "./DVE_Selection.v", line 4, characters 0-69:
+Warning: Using Vector.t is known to be technically difficult, see
+<https://github.com/coq/coq/blob/master/theories/Vectors/Vector.v>.
+[warn-library-file-stdlib-vector,stdlib-vector,warn-library-file,user-warn,default]
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+04fbb1eab4ad9989472c595a4df6e42bd04b2016a54ce68d5e8d10a10013de34 DVE_Unification.v
+$ coqc -q DVE_Unification.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+336bca42fcd9edb866c4002611993e0bd6322b94048366991810dc6cdd9cf487 Mereology.v
+$ coqc -q Mereology.v
+0f2cb993e9ed4a78a1e728380b37b988b3185bd40546deaa4cc8df97706ea2f2 Hovda.v
+$ coqc -q Hovda.v
+8ff8a2773ef3c3039097b298be1e97795aeefded9e9bdd16b004269915be6097 Infinite_spec.v
+$ coqc -q Infinite_spec.v
+bf3aad32103f16d04de1304b5f214566176e188b0a3d06ad3fdae9929bed5e01 Infinite.v
+$ coqc -q Infinite.v
+1a6955db7db0b7eb3343259ebf2334bd718f3a26e5739b36a8b3d12d7a579534 Inclusion_spec.v
+$ coqc -q Inclusion_spec.v
+2b0ff26f06513ad2db4fd1a557f2e396b47341f819b107e9f353368f9ec6717a Inclusion.v
+$ coqc -q Inclusion.v
+b27ee148aa14e91f14b47f3226c8fa8cecc783e17b540fcda79aff9b0a385524 Regions_spec.v
+$ coqc -q Regions_spec.v
+60cf5bf4af600c7244c3adbc971d01b2b3a7cac3dbd195a8982d68cfea0ca130 Regions.v
+$ coqc -q Regions.v
+19cfa2f8d3e7bd1baba768b09b1fbd4ea5f3ef68bb84e8f915a983b74353eba5 CLM_spec.v
+$ coqc -q CLM_spec.v
+ba9830f9e06192a53fd6e6b2db3a7a9476a8da5dff73e191debc5ced59398895 Link_spec.v
+$ coqc -q Link_spec.v
+26bfb9b50dc302470fe11ed4094cddb09d56baa8fe58331cdc6aab030073051f AtomicSums.v
+$ coqc -q AtomicSums.v
+a368bdb740d08bdd7b018d9b0847555c658962d6d399ed1cb1ec8c841e585fed SumExamples.v
+$ coqc -q SumExamples.v
+8bfeee8fd7b4018f1609c526c10e7ec2e7f5c3477eedc59160aa1a14e414978a CLMProofs.v
+$ coqc -q CLMProofs.v
+b422d228d63aa2973db8c88721652a4201cb1a6d65cfecb3d37eb81864fe05c0 Krifka_spec.v
+$ coqc -q Krifka_spec.v
+fe66535c36fff4e91e402763e98bc324517d8c97fa087477e3fa2b5972f8914c Krifka.v
+$ coqc -q Krifka.v
+4384157cd9383c60af1240b620dca4f1630498cceacaf4a4f9470ad11580967a KrifkaExamples.v
+$ coqc -q KrifkaExamples.v
+19cd2318db12416162fad00c11592f215771273ac67f6430f36ada2c6a9348a4 Rival_spec.v
+$ coqc -q Rival_spec.v
+3026e103fd1f4888fa688e13d257601bdee31ab613f481c629d533a12994cbc2 Rival.v
+$ coqc -q Rival.v
+480b60cfb71e8bc59496e08a9490adf6db3374f5bb7e319558daf20966c1df71 Vectors_spec.v
+$ coqc -q Vectors_spec.v
+File "./Vectors_spec.v", line 5, characters 0-64:
+Warning: Using Vector.t is known to be technically difficult, see
+<https://github.com/coq/coq/blob/master/theories/Vectors/Vector.v>.
+[warn-library-file-stdlib-vector,stdlib-vector,warn-library-file,user-warn,default]
+daaa072dc77f8aa09e40de2a26e9dc9e2821290c6ea37d38ea4821eb57fd451b VectorSums.v
+$ coqc -q VectorSums.v
+File "./VectorSums.v", line 3, characters 0-75:
+Warning: Using Vector.t is known to be technically difficult, see
+<https://github.com/coq/coq/blob/master/theories/Vectors/Vector.v>.
+[warn-library-file-stdlib-vector,stdlib-vector,warn-library-file,user-warn,default]
+7296b6f07d10a7289d5cb05b736f76a32a03d45ada7cd1c3f366be1a603108e5 CountTransfer.v
+$ coqc -q CountTransfer.v
+4ef01cf9e8ed8e81b6f63a3582e35c67241d557be7524aa67ebb7ca11d9e47d5 Piano_spec.v
+$ coqc -q Piano_spec.v
+File "./Piano_spec.v", line 4, characters 0-51:
+Warning: Using Vector.t is known to be technically difficult, see
+<https://github.com/coq/coq/blob/master/theories/Vectors/Vector.v>.
+[warn-library-file-stdlib-vector,stdlib-vector,warn-library-file,user-warn,default]
+ad816eaa8ed1a30658c04beb23f1ad95a476647db2efe3402ff6cf802885f568 Piano.v
+$ coqc -q Piano.v
+File "./Piano.v", line 3, characters 0-44:
+Warning: Using Vector.t is known to be technically difficult, see
+<https://github.com/coq/coq/blob/master/theories/Vectors/Vector.v>.
+[warn-library-file-stdlib-vector,stdlib-vector,warn-library-file,user-warn,default]
+$ coqc -q Audit.v
+Mereology.Trans =
+fun (A : Type) (R : A -> A -> Prop) => forall x y z : A, R x y -> R y z -> R x z
+     : forall {A : Type}, (A -> A -> Prop) -> Prop
+
+Arguments Mereology.Trans {A}%type_scope R%function_scope
+Mereology.Order =
+fun (A : Type) (R : A -> A -> Prop) =>
+(forall x : A, R x x) /\ Mereology.Trans R /\ (forall x y : A, R x y -> R y x -> x = y)
+     : forall {A : Type}, (A -> A -> Prop) -> Prop
+
+Arguments Mereology.Order {A}%type_scope R%function_scope
+Mereology.Proper =
+fun (A : Type) (R : A -> A -> Prop) (x y : A) => R x y /\ x <> y
+     : forall {A : Type}, (A -> A -> Prop) -> A -> A -> Prop
+
+Arguments Mereology.Proper {A}%type_scope R%function_scope x y
+Mereology.Over =
+fun (A : Type) (R : A -> A -> Prop) (x y : A) => exists u : A, R u x /\ R u y
+     : forall {A : Type}, (A -> A -> Prop) -> A -> A -> Prop
+
+Arguments Mereology.Over {A}%type_scope R%function_scope x y
+Mereology.Atomic =
+fun (A : Type) (R : A -> A -> Prop) (x : A) => forall u : A, R u x -> u = x
+     : forall {A : Type}, (A -> A -> Prop) -> A -> Prop
+
+Arguments Mereology.Atomic {A}%type_scope R%function_scope x
+Mereology.HasAtoms =
+fun (A : Type) (R : A -> A -> Prop) => forall x : A, exists a : A, Mereology.Atomic R a /\ R a x
+     : forall {A : Type}, (A -> A -> Prop) -> Prop
+
+Arguments Mereology.HasAtoms {A}%type_scope R%function_scope
+Mereology.Strong =
+fun (A : Type) (R : A -> A -> Prop) => forall y z : A, (forall x : A, R x y -> Mereology.Over R x z) -> R y z
+     : forall {A : Type}, (A -> A -> Prop) -> Prop
+
+Arguments Mereology.Strong {A}%type_scope R%function_scope
+Mereology.Upper =
+fun (A : Type) (R : A -> A -> Prop) (P : A -> Prop) (z : A) => forall x : A, P x -> R x z
+     : forall {A : Type}, (A -> A -> Prop) -> (A -> Prop) -> A -> Prop
+
+Arguments Mereology.Upper {A}%type_scope (R P)%function_scope z
+Mereology.LUB =
+fun (A : Type) (R : A -> A -> Prop) (P : A -> Prop) (z : A) =>
+Mereology.Upper R P z /\ (forall y : A, Mereology.Upper R P y -> R z y)
+     : forall {A : Type}, (A -> A -> Prop) -> (A -> Prop) -> A -> Prop
+
+Arguments Mereology.LUB {A}%type_scope (R P)%function_scope z
+Mereology.Fu1 =
+fun (A : Type) (R : A -> A -> Prop) (P : A -> Prop) (t : A) =>
+forall y : A, Mereology.Over R y t <-> (exists x : A, P x /\ Mereology.Over R y x)
+     : forall {A : Type}, (A -> A -> Prop) -> (A -> Prop) -> A -> Prop
+
+Arguments Mereology.Fu1 {A}%type_scope (R P)%function_scope t
+Mereology.Fu2 =
+fun (A : Type) (R : A -> A -> Prop) (P : A -> Prop) (t : A) =>
+Mereology.Upper R P t /\ (forall y : A, R y t -> exists x : A, P x /\ Mereology.Over R y x)
+     : forall {A : Type}, (A -> A -> Prop) -> (A -> Prop) -> A -> Prop
+
+Arguments Mereology.Fu2 {A}%type_scope (R P)%function_scope t
+Mereology.Filtration =
+fun (A : Type) (R : A -> A -> Prop) =>
+forall (P : A -> Prop) (z : A),
+(exists x : A, P x) ->
+Mereology.LUB R P z -> forall y : A, R y z -> exists x : A, P x /\ Mereology.Over R y x
+     : forall {A : Type}, (A -> A -> Prop) -> Prop
+
+Arguments Mereology.Filtration {A}%type_scope R%function_scope
+Mereology.Pair = fun (A : Type) (x y u : A) => u = x \/ u = y
+     : forall {A : Type}, A -> A -> A -> Prop
+
+Arguments Mereology.Pair {A}%type_scope x y u
+Mereology.Joins =
+fun (A : Type) (R : A -> A -> Prop) (j : A -> A -> A) =>
+forall x y : A, Mereology.LUB R (Mereology.Pair x y) (j x y)
+     : forall {A : Type}, (A -> A -> Prop) -> (A -> A -> A) -> Prop
+
+Arguments Mereology.Joins {A}%type_scope (R j)%function_scope
+Mereology.BinaryFusion =
+fun (A : Type) (R : A -> A -> Prop) (j : A -> A -> A) =>
+forall x y : A, Mereology.Fu2 R (Mereology.Pair x y) (j x y)
+     : forall {A : Type}, (A -> A -> Prop) -> (A -> A -> A) -> Prop
+
+Arguments Mereology.BinaryFusion {A}%type_scope (R j)%function_scope
+Mereology.HasSums =
+fun (A : Type) (F : (A -> Prop) -> A -> Prop) =>
+forall P : A -> Prop, (exists x : A, P x) -> exists z : A, F P z
+     : forall {A : Type}, ((A -> Prop) -> A -> Prop) -> Prop
+
+Arguments Mereology.HasSums {A}%type_scope F%function_scope
+Mereology.Tarski =
+fun (A : Type) (R : A -> A -> Prop) =>
+Mereology.Trans R /\ (forall P : A -> Prop, (exists x : A, P x) -> exists ! z : A, Mereology.Fu2 R P z)
+     : forall {A : Type}, (A -> A -> Prop) -> Prop
+
+Arguments Mereology.Tarski {A}%type_scope R%function_scope
+Mereology.hovda_statement =
+forall (A : Type) (R : A -> A -> Prop),
+(Mereology.Tarski R <-> Mereology.Order R /\ Mereology.Strong R /\ Mereology.HasSums (Mereology.Fu1 R)) /\
+(Mereology.Tarski R <->
+ Mereology.Order R /\ Mereology.Strong R /\ Mereology.Filtration R /\ Mereology.HasSums (Mereology.LUB R))
+     : Prop
+Mereology.three_statement =
+forall (A : Type) (R : A -> A -> Prop),
+Mereology.Tarski R ->
+forall (P : A -> Prop) (z : A),
+(exists x : A, P x) ->
+(Mereology.Fu1 R P z <-> Mereology.Fu2 R P z) /\ (Mereology.Fu2 R P z <-> Mereology.LUB R P z)
+     : Prop
+Mereology.chain = fun a b : bool => a = false \/ b = true
+     : bool -> bool -> Prop
+
+Arguments Mereology.chain (a b)%bool_scope
+Mereology.overlap_too_weak
+     : Mereology.Fu1 Mereology.chain (fun b : bool => b = true) false /\
+       ~ Mereology.Fu2 Mereology.chain (fun b : bool => b = true) false
+Closed under the global context
+@Hovda.fusion_to_overlap
+     : forall (A : Type) (R : A -> A -> Prop),
+       Mereology.Trans R -> forall (P : A -> Prop) (t : A), Mereology.Fu2 R P t -> Mereology.Fu1 R P t
+Closed under the global context
+@Hovda.overlap_to_fusion
+     : forall (A : Type) (R : A -> A -> Prop),
+       Mereology.Order R ->
+       Mereology.Strong R -> forall (P : A -> Prop) (t : A), Mereology.Fu1 R P t -> Mereology.Fu2 R P t
+Closed under the global context
+@Hovda.fusion_to_lub
+     : forall (A : Type) (R : A -> A -> Prop),
+       Mereology.Trans R ->
+       Mereology.Strong R -> forall (P : A -> Prop) (t : A), Mereology.Fu2 R P t -> Mereology.LUB R P t
+Closed under the global context
+@Hovda.unique_two
+     : forall (A : Type) (R : A -> A -> Prop),
+       Mereology.Tarski R ->
+       forall (P : A -> Prop) (x y : A), Mereology.Fu2 R P x -> Mereology.Fu2 R P y -> x = y
+Closed under the global context
+@Hovda.tarski_order
+     : forall (A : Type) (R : A -> A -> Prop), Mereology.Tarski R -> Mereology.Order R
+Closed under the global context
+@Hovda.tarski_strong
+     : forall (A : Type) (R : A -> A -> Prop), Mereology.Tarski R -> Mereology.Strong R
+Closed under the global context
+@Hovda.upper_unique
+     : forall (A : Type) (R : A -> A -> Prop),
+       Mereology.Order R ->
+       forall (P : A -> Prop) (x y : A), Mereology.LUB R P x -> Mereology.LUB R P y -> x = y
+Closed under the global context
+@Hovda.tarski_lub
+     : forall (A : Type) (R : A -> A -> Prop),
+       Mereology.Tarski R ->
+       forall (P : A -> Prop) (z : A), (exists x : A, P x) -> Mereology.Fu2 R P z <-> Mereology.LUB R P z
+Closed under the global context
+@Hovda.build_tarski
+     : forall (A : Type) (R : A -> A -> Prop),
+       Mereology.Order R -> Mereology.Strong R -> Mereology.HasSums (Mereology.Fu2 R) -> Mereology.Tarski R
+Closed under the global context
+Hovda.three_fusions
+     : Mereology.three_statement
+Closed under the global context
+Hovda.hovda_equivalences
+     : Mereology.hovda_statement
+Closed under the global context
+Hovda.empty_family_boundary
+     : Mereology.Tarski (fun _ _ : unit => True) /\
+       Mereology.LUB (fun _ _ : unit => True) (fun _ : unit => False) tt /\
+       ~ Mereology.Fu2 (fun _ _ : unit => True) (fun _ : unit => False) tt
+Closed under the global context
+Infinite_spec.mem =
+fun x i : BinNums.N => x = BinNums.N0 \/ BinNat.N.testbit x i = true
+     : BinNums.N -> BinNums.N -> Prop
+
+Arguments Infinite_spec.mem (x i)%N_scope
+Infinite_spec.inc =
+fun x y : BinNums.N => forall i : BinNums.N, Infinite_spec.mem x i -> Infinite_spec.mem y i
+     : BinNums.N -> BinNums.N -> Prop
+
+Arguments Infinite_spec.inc (x y)%N_scope
+Infinite_spec.single =
+fun i : BinNums.N => BinNat.N.pow (BinNums.Npos (BinNums.xO BinNums.xH)) i
+     : BinNums.N -> BinNums.N
+
+Arguments Infinite_spec.single i%N_scope
+Infinite_spec.plus =
+fun x y : BinNums.N =>
+if (BinNat.N.eqb x BinNums.N0 || BinNat.N.eqb y BinNums.N0)%bool then BinNums.N0 else BinNat.N.lor x y
+     : BinNums.N -> BinNums.N -> BinNums.N
+
+Arguments Infinite_spec.plus (x y)%N_scope
+Infinite_spec.family =
+fun x : BinNums.N => exists i : BinNums.N, BinNat.N.lt BinNums.N0 i /\ x = Infinite_spec.single i
+     : BinNums.N -> Prop
+
+Arguments Infinite_spec.family x%N_scope
+Infinite_spec.dist =
+forall x y z : BinNums.N,
+Infinite_spec.inc x (Infinite_spec.plus y z) ->
+Infinite_spec.inc x y \/
+Infinite_spec.inc x z \/
+(exists a b : BinNums.N, Infinite_spec.inc a y /\ Infinite_spec.inc b z /\ x = Infinite_spec.plus a b)
+     : Prop
+Infinite_spec.infinite_statement =
+Mereology.Order Infinite_spec.inc /\
+Mereology.Strong Infinite_spec.inc /\
+Mereology.BinaryFusion Infinite_spec.inc Infinite_spec.plus /\
+Infinite_spec.dist /\
+Mereology.LUB Infinite_spec.inc Infinite_spec.family BinNums.N0 /\ ~ Mereology.Filtration Infinite_spec.inc
+     : Prop
+Infinite_spec.complete_statement =
+(forall P : Prop, P \/ ~ P) -> Mereology.HasSums (Mereology.LUB Infinite_spec.inc)
+     : Prop
+Infinite_spec.fresh_part
+     : Infinite_spec.mem BinNums.N0 BinNums.N0 /\
+       ~ Infinite_spec.mem (Infinite_spec.single (BinNums.Npos BinNums.xH)) BinNums.N0
+Closed under the global context
+Infinite.one
+     : forall i j : BinNums.N, Infinite_spec.mem (Infinite_spec.single i) j <-> i = j
+Closed under the global context
+Infinite.some_bit
+     : forall x : BinNums.N, Infinite_spec.mem x (BinNat.N.log2 x)
+Closed under the global context
+Infinite.from_top
+     : forall x : BinNums.N, Infinite_spec.inc BinNums.N0 x -> x = BinNums.N0
+Closed under the global context
+Infinite.order_inc
+     : Mereology.Order Infinite_spec.inc
+Closed under the global context
+Infinite.inc_bit
+     : forall i x : BinNums.N, Infinite_spec.inc (Infinite_spec.single i) x <-> Infinite_spec.mem x i
+Closed under the global context
+Infinite.common
+     : forall x y : BinNums.N,
+       Mereology.Over Infinite_spec.inc x y <->
+       (exists i : BinNums.N, Infinite_spec.mem x i /\ Infinite_spec.mem y i)
+Closed under the global context
+Infinite.strong_inc
+     : Mereology.Strong Infinite_spec.inc
+Closed under the global context
+Infinite.plus_mem
+     : forall x y i : BinNums.N,
+       Infinite_spec.mem (Infinite_spec.plus x y) i <-> Infinite_spec.mem x i \/ Infinite_spec.mem y i
+Closed under the global context
+Infinite.binary
+     : Mereology.BinaryFusion Infinite_spec.inc Infinite_spec.plus
+Closed under the global context
+Infinite.lub_infinite
+     : Mereology.LUB Infinite_spec.inc Infinite_spec.family BinNums.N0
+Closed under the global context
+Infinite.missed
+     : ~ Mereology.Filtration Infinite_spec.inc
+Closed under the global context
+Infinite.cut
+     : forall x y : BinNums.N,
+       x <> BinNums.N0 ->
+       y <> BinNums.N0 ->
+       BinNat.N.land x y <> BinNums.N0 ->
+       forall i : BinNums.N,
+       Infinite_spec.mem (BinNat.N.land x y) i <-> Infinite_spec.mem x i /\ Infinite_spec.mem y i
+Closed under the global context
+Infinite.disjoint_bits
+     : forall x y : BinNums.N,
+       x <> BinNums.N0 ->
+       y <> BinNums.N0 ->
+       BinNat.N.land x y = BinNums.N0 ->
+       forall i : BinNums.N, Infinite_spec.mem x i -> Infinite_spec.mem y i -> False
+Closed under the global context
+Infinite.binary_dist
+     : Infinite_spec.dist
+Closed under the global context
+Infinite.infinite_countermodel
+     : Infinite_spec.infinite_statement
+Closed under the global context
+Infinite.strict_code
+     : forall x y : BinNums.N, y <> BinNums.N0 -> Infinite_spec.inc x y -> x <> y -> BinNat.N.lt x y
+Closed under the global context
+Infinite.complete_if_classical
+     : Infinite_spec.complete_statement
+Closed under the global context
+Inclusion_spec.member =
+fun x y : BinNums.N => BinNat.N.testbit y x = true
+     : BinNums.N -> BinNums.N -> Prop
+
+Arguments Inclusion_spec.member (x y)%N_scope
+Inclusion_spec.subset =
+fun x y : BinNums.N => forall a : BinNums.N, Inclusion_spec.member a x -> Inclusion_spec.member a y
+     : BinNums.N -> BinNums.N -> Prop
+
+Arguments Inclusion_spec.subset (x y)%N_scope
+Inclusion_spec.singleton =
+fun x : BinNums.N => BinNat.N.pow (BinNums.Npos (BinNums.xO BinNums.xH)) x
+     : BinNums.N -> BinNums.N
+
+Arguments Inclusion_spec.singleton x%N_scope
+Inductive Formula : Set :=
+    Eq : nat -> nat -> Inclusion_spec.Formula
+  | Sub : nat -> nat -> Inclusion_spec.Formula
+  | Bottom : Inclusion_spec.Formula
+  | Conj : Inclusion_spec.Formula -> Inclusion_spec.Formula -> Inclusion_spec.Formula
+  | Disj : Inclusion_spec.Formula -> Inclusion_spec.Formula -> Inclusion_spec.Formula
+  | Imp : Inclusion_spec.Formula -> Inclusion_spec.Formula -> Inclusion_spec.Formula
+  | All : nat -> Inclusion_spec.Formula -> Inclusion_spec.Formula
+  | SomeV : nat -> Inclusion_spec.Formula -> Inclusion_spec.Formula.
+
+Arguments Inclusion_spec.Eq (i j)%nat_scope
+Arguments Inclusion_spec.Sub (i j)%nat_scope
+Arguments Inclusion_spec.Conj p q
+Arguments Inclusion_spec.Disj p q
+Arguments Inclusion_spec.Imp p q
+Arguments Inclusion_spec.All i%nat_scope p
+Arguments Inclusion_spec.SomeV i%nat_scope p
+Inclusion_spec.env = nat -> BinNums.N
+     : Set
+Inclusion_spec.put =
+fun (s : Inclusion_spec.env) (i : nat) (x : BinNums.N) (j : nat) => if Nat.eqb i j then x else s j
+     : Inclusion_spec.env -> nat -> BinNums.N -> Inclusion_spec.env
+
+Arguments Inclusion_spec.put s i%nat_scope x%N_scope _
+Inclusion_spec.sat =
+fix sat (p : Inclusion_spec.Formula) (s : Inclusion_spec.env) {struct p} : Prop :=
+  match p with
+  | Inclusion_spec.Eq i j => s i = s j
+  | Inclusion_spec.Sub i j => Inclusion_spec.subset (s i) (s j)
+  | Inclusion_spec.Bottom => False
+  | Inclusion_spec.Conj a b => sat a s /\ sat b s
+  | Inclusion_spec.Disj a b => sat a s \/ sat b s
+  | Inclusion_spec.Imp a b => sat a s -> sat b s
+  | Inclusion_spec.All i a => forall x : BinNums.N, sat a (Inclusion_spec.put s i x)
+  | Inclusion_spec.SomeV i a => exists x : BinNums.N, sat a (Inclusion_spec.put s i x)
+  end
+     : Inclusion_spec.Formula -> Inclusion_spec.env -> Prop
+
+Arguments Inclusion_spec.sat p s
+Inclusion_spec.inclusion_statement =
+Mereology.Order Inclusion_spec.subset /\
+(forall x y : BinNums.N, Inclusion_spec.member x y <-> Inclusion_spec.subset (Inclusion_spec.singleton x) y) /\
+~
+(exists p : Inclusion_spec.Formula,
+   forall s : Inclusion_spec.env, Inclusion_spec.sat p s <-> Inclusion_spec.member (s 0) (s 1))
+     : Prop
+Inclusion_spec.membership_intransitive
+     : Inclusion_spec.member BinNums.N0 (BinNums.Npos BinNums.xH) /\
+       Inclusion_spec.member (BinNums.Npos BinNums.xH) (BinNums.Npos (BinNums.xO BinNums.xH)) /\
+       ~ Inclusion_spec.member BinNums.N0 (BinNums.Npos (BinNums.xO BinNums.xH))
+Closed under the global context
+Inclusion.index =
+fun i : BinNums.N =>
+if BinNat.N.eqb i BinNums.N0
+then BinNums.Npos BinNums.xH
+else if BinNat.N.eqb i (BinNums.Npos BinNums.xH) then BinNums.N0 else i
+     : BinNums.N -> BinNums.N
+
+Arguments Inclusion.index i%N_scope
+Inclusion.swap =
+fun x : BinNums.N =>
+if Bool.eqb (BinNat.N.testbit x BinNums.N0) (BinNat.N.testbit x (BinNums.Npos BinNums.xH))
+then x
+else BinNat.N.lxor x (BinNums.Npos (BinNums.xI BinNums.xH))
+     : BinNums.N -> BinNums.N
+
+Arguments Inclusion.swap x%N_scope
+Inclusion.high
+     : forall i : BinNums.N,
+       i <> BinNums.N0 ->
+       i <> BinNums.Npos BinNums.xH -> BinNat.N.testbit (BinNums.Npos (BinNums.xI BinNums.xH)) i = false
+Closed under the global context
+Inclusion.swap_spec
+     : forall x i : BinNums.N, BinNat.N.testbit (Inclusion.swap x) i = BinNat.N.testbit x (Inclusion.index i)
+Closed under the global context
+Inclusion.index_twice
+     : forall i : BinNums.N, Inclusion.index (Inclusion.index i) = i
+Closed under the global context
+Inclusion.swap_twice
+     : forall x : BinNums.N, Inclusion.swap (Inclusion.swap x) = x
+Closed under the global context
+Inclusion.swap_preserves
+     : forall x y : BinNums.N,
+       Inclusion_spec.subset (Inclusion.swap x) (Inclusion.swap y) <-> Inclusion_spec.subset x y
+Closed under the global context
+Inclusion.update
+     : forall s t : nat -> BinNums.N,
+       (forall i : nat, t i = Inclusion.swap (s i)) ->
+       forall (i : nat) (x : BinNums.N) (j : nat),
+       Inclusion_spec.put t i (Inclusion.swap x) j = Inclusion.swap (Inclusion_spec.put s i x j)
+Closed under the global context
+Inclusion.invariant
+     : forall (p : Inclusion_spec.Formula) (s t : nat -> BinNums.N),
+       (forall i : nat, t i = Inclusion.swap (s i)) -> Inclusion_spec.sat p s <-> Inclusion_spec.sat p t
+Closed under the global context
+Inclusion.inclusion_vs_membership
+     : Inclusion_spec.inclusion_statement
+Closed under the global context
+Regions_spec.node = list bool
+     : Set
+Regions_spec.refines =
+fun v w : Regions_spec.node => exists l : list bool, v = (l ++ w)%list
+     : Regions_spec.node -> Regions_spec.node -> Prop
+
+Arguments Regions_spec.refines v w
+Regions_spec.dense =
+fun (P : Regions_spec.node -> Prop) (w : Regions_spec.node) =>
+forall u : Regions_spec.node,
+Regions_spec.refines u w -> exists v : Regions_spec.node, Regions_spec.refines v u /\ P v
+     : (Regions_spec.node -> Prop) -> Regions_spec.node -> Prop
+
+Arguments Regions_spec.dense P%function_scope w
+Record Region : Type := region
+  { holds : Regions_spec.node -> Prop;
+    inhabited : exists w : Regions_spec.node, holds w;
+    regular : forall w : Regions_spec.node, holds w <-> Regions_spec.dense holds w }.
+
+Arguments Regions_spec.region holds%function_scope inhabited regular%function_scope
+Arguments Regions_spec.holds r _
+Arguments Regions_spec.inhabited r
+Arguments Regions_spec.regular r w
+Regions_spec.inside =
+fun x y : Regions_spec.Region =>
+forall w : Regions_spec.node, Regions_spec.holds x w -> Regions_spec.holds y w
+     : Regions_spec.Region -> Regions_spec.Region -> Prop
+
+Arguments Regions_spec.inside x y
+Regions_spec.equal_region =
+fun x y : Regions_spec.Region => Regions_spec.inside x y /\ Regions_spec.inside y x
+     : Regions_spec.Region -> Regions_spec.Region -> Prop
+
+Arguments Regions_spec.equal_region x y
+Regions_spec.atomless_statement =
+(exists _ : Regions_spec.Region, True) /\
+(forall x : Regions_spec.Region, Regions_spec.inside x x) /\
+Mereology.Trans Regions_spec.inside /\
+Mereology.Strong Regions_spec.inside /\
+(forall x : Regions_spec.Region,
+ exists y z : Regions_spec.Region,
+   Regions_spec.inside y x /\
+   Regions_spec.inside z x /\ ~ Mereology.Over Regions_spec.inside y z /\ ~ Regions_spec.inside x y) /\
+(forall F : Regions_spec.Region -> Prop,
+ (exists x : Regions_spec.Region, F x) ->
+ exists z : Regions_spec.Region,
+   Mereology.Fu2 Regions_spec.inside F z /\
+   Mereology.LUB Regions_spec.inside F z /\
+   (forall y : Regions_spec.Region, Mereology.Fu2 Regions_spec.inside F y -> Regions_spec.equal_region y z))
+     : Prop
+Regions_spec.branches_separate
+     : forall (w : list bool) (u : Regions_spec.node),
+       Regions_spec.refines u (true :: w)%list -> ~ Regions_spec.refines u (false :: w)%list
+Closed under the global context
+Regions.self
+     : forall w : Regions_spec.node, Regions_spec.refines w w
+Closed under the global context
+Regions.extend
+     : forall u v w : Regions_spec.node,
+       Regions_spec.refines u v -> Regions_spec.refines v w -> Regions_spec.refines u w
+Closed under the global context
+Regions.lower =
+fun P : Regions_spec.node -> Prop =>
+forall w : Regions_spec.node, P w -> forall u : Regions_spec.node, Regions_spec.refines u w -> P u
+     : (Regions_spec.node -> Prop) -> Prop
+
+Arguments Regions.lower P%function_scope
+Regions.dense_lower
+     : forall P : Regions_spec.node -> Prop, Regions.lower (Regions_spec.dense P)
+Closed under the global context
+Regions.include_dense
+     : forall P : Regions_spec.node -> Prop,
+       Regions.lower P -> forall w : Regions_spec.node, P w -> Regions_spec.dense P w
+Closed under the global context
+Regions.region_lower
+     : forall x : Regions_spec.Region, Regions.lower (Regions_spec.holds x)
+Closed under the global context
+Regions.complete =
+fun (P : Regions_spec.node -> Prop) (lo : Regions.lower P) (ne : exists w : Regions_spec.node, P w) =>
+{|
+  Regions_spec.holds := Regions_spec.dense P;
+  Regions_spec.inhabited :=
+    match ne with
+    | ex_intro _ x x0 =>
+        (fun (w : Regions_spec.node) (h : P w) =>
+         ex_intro (fun w0 : Regions_spec.node => Regions_spec.dense P w0) w (Regions.include_dense P lo w h))
+          x x0
+    end;
+  Regions_spec.regular :=
+    fun w : Regions_spec.node =>
+    conj (Regions.include_dense (Regions_spec.dense P) (Regions.dense_lower P) w)
+      (fun dd : Regions_spec.dense (Regions_spec.dense P) w =>
+       (fun (u : Regions_spec.node) (uw : Regions_spec.refines u w) =>
+        let e : exists v : Regions_spec.node, Regions_spec.refines v u /\ Regions_spec.dense P v :=
+          dd u uw in
+        match e with
+        | ex_intro _ x x0 =>
+            (fun (v : Regions_spec.node) (H : Regions_spec.refines v u /\ Regions_spec.dense P v) =>
+             match H with
+             | conj x1 x2 =>
+                 (fun (vu : Regions_spec.refines v u) (d : Regions_spec.dense P v) =>
+                  let e0 : exists v0 : Regions_spec.node, Regions_spec.refines v0 v /\ P v0 :=
+                    d v (Regions.self v) in
+                  match e0 with
+                  | ex_intro _ x3 x4 =>
+                      (fun (t : Regions_spec.node) (H0 : Regions_spec.refines t v /\ P t) =>
+                       match H0 with
+                       | conj x5 x6 =>
+                           (fun (tv : Regions_spec.refines t v) (pt : P t) =>
+                            ex_intro (fun v0 : Regions_spec.node => Regions_spec.refines v0 u /\ P v0) t
+                              (conj (Regions.extend t v u tv vu) pt)) x5 x6
+                       end) x3 x4
+                  end) x1 x2
+             end) x x0
+        end)
+       :
+       Regions_spec.dense P w)
+|}
+     : forall P : Regions_spec.node -> Prop,
+       Regions.lower P -> (exists w : Regions_spec.node, P w) -> Regions_spec.Region
+
+Arguments Regions.complete P%function_scope lo ne
+Regions.least
+     : forall (P : Regions_spec.node -> Prop) (lo : Regions.lower P) (ne : exists w : Regions_spec.node, P w)
+         (x : Regions_spec.Region),
+       (forall w : Regions_spec.node, P w -> Regions_spec.holds x w) ->
+       Regions_spec.inside (Regions.complete P lo ne) x
+Closed under the global context
+Regions.cone_lower
+     : forall w : Regions_spec.node, Regions.lower (fun u : Regions_spec.node => Regions_spec.refines u w)
+Closed under the global context
+Regions.cone =
+fun w : Regions_spec.node =>
+Regions.complete (fun u : Regions_spec.node => Regions_spec.refines u w) (Regions.cone_lower w)
+  (ex_intro (fun u : Regions_spec.node => Regions_spec.refines u w) w (Regions.self w))
+     : Regions_spec.node -> Regions_spec.Region
+
+Arguments Regions.cone w
+Regions.at_node
+     : forall w : Regions_spec.node, Regions_spec.holds (Regions.cone w) w
+Closed under the global context
+Regions.cone_inside
+     : forall (x : Regions_spec.Region) (w : Regions_spec.node),
+       Regions_spec.holds x w -> Regions_spec.inside (Regions.cone w) x
+Closed under the global context
+Regions.cone_intersection
+     : forall (w : Regions_spec.node) (x : Regions_spec.Region),
+       Mereology.Over Regions_spec.inside (Regions.cone w) x ->
+       exists v : Regions_spec.node, Regions_spec.refines v w /\ Regions_spec.holds x v
+Closed under the global context
+Regions.separated
+     : forall w : list bool,
+       ~ Mereology.Over Regions_spec.inside (Regions.cone (true :: w)%list) (Regions.cone (false :: w)%list)
+Closed under the global context
+Regions.divisible
+     : forall x : Regions_spec.Region,
+       exists y z : Regions_spec.Region,
+         Regions_spec.inside y x /\
+         Regions_spec.inside z x /\ ~ Mereology.Over Regions_spec.inside y z /\ ~ Regions_spec.inside x y
+Closed under the global context
+Regions.region_trans
+     : Mereology.Trans Regions_spec.inside
+Closed under the global context
+Regions.region_strong
+     : Mereology.Strong Regions_spec.inside
+Closed under the global context
+Regions.region_fusion
+     : Mereology.HasSums (Mereology.Fu2 Regions_spec.inside)
+Closed under the global context
+Regions.atomless_regions
+     : Regions_spec.atomless_statement
+Closed under the global context
+CLM_spec.Weak =
+fun (A : Type) (R : A -> A -> Prop) =>
+forall x y : A, Mereology.Proper R x y -> exists z : A, R z y /\ ~ Mereology.Over R x z
+     : forall {A : Type}, (A -> A -> Prop) -> Prop
+
+Arguments CLM_spec.Weak {A}%type_scope R%function_scope
+CLM_spec.CLM =
+fun (A : Type) (R : A -> A -> Prop) =>
+Mereology.Order R /\ CLM_spec.Weak R /\ Mereology.HasSums (Mereology.Fu2 R)
+     : forall {A : Type}, (A -> A -> Prop) -> Prop
+
+Arguments CLM_spec.CLM {A}%type_scope R%function_scope
+CLM_spec.Stable = fun A : Type => forall x y : A, ~ x <> y -> x = y
+     : Type -> Prop
+
+Arguments CLM_spec.Stable {A}%type_scope
+CLM_spec.clm_statement =
+(forall (A : Type) (R : A -> A -> Prop), CLM_spec.Stable -> CLM_spec.CLM R -> Mereology.Tarski R) /\
+((forall p : Prop, p \/ ~ p) -> forall (A : Type) (R : A -> A -> Prop), Mereology.Tarski R -> CLM_spec.CLM R)
+     : Prop
+CLM_spec.singleton_clm
+     : CLM_spec.CLM (fun _ _ : unit => True)
+Closed under the global context
+Link_spec.atoms =
+fun (A : Type) (R : A -> A -> Prop) (x a : A) => Mereology.Atomic R a /\ R a x
+     : forall {A : Type}, (A -> A -> Prop) -> A -> A -> Prop
+
+Arguments Link_spec.atoms {A}%type_scope R%function_scope x a
+Link_spec.Below =
+fun (A : Type) (R : A -> A -> Prop) (x y : A) => forall a : A, Link_spec.atoms R x a -> Link_spec.atoms R y a
+     : forall {A : Type}, (A -> A -> Prop) -> A -> A -> Prop
+
+Arguments Link_spec.Below {A}%type_scope R%function_scope x y
+Link_spec.AllAtoms =
+fun (A : Type) (R : A -> A -> Prop) (P : A -> Prop) => forall a : A, P a -> Mereology.Atomic R a
+     : forall {A : Type}, (A -> A -> Prop) -> (A -> Prop) -> Prop
+
+Arguments Link_spec.AllAtoms {A}%type_scope (R P)%function_scope
+Link_spec.CompleteStar =
+fun (A : Type) (R : A -> A -> Prop) (P : A -> Prop) (x : A) =>
+exists Q : A -> Prop, (exists y : A, Q y) /\ (forall y : A, Q y -> P y) /\ Mereology.Fu2 R Q x
+     : forall {A : Type}, (A -> A -> Prop) -> (A -> Prop) -> A -> Prop
+
+Arguments Link_spec.CompleteStar {A}%type_scope (R P)%function_scope x
+Inductive FinStar (A : Type) (j : A -> A -> A) (P : A -> Prop) : A -> Prop :=
+    base : forall x : A, P x -> Link_spec.FinStar j P x
+  | step : forall x y : A,
+           Link_spec.FinStar j P x -> Link_spec.FinStar j P y -> Link_spec.FinStar j P (j x y).
+
+Arguments Link_spec.FinStar {A}%type_scope (j P)%function_scope _
+Arguments Link_spec.base {A}%type_scope (j P)%function_scope x _
+Arguments Link_spec.step {A}%type_scope (j P)%function_scope x y _ _
+Link_spec.Prime =
+fun (A : Type) (R : A -> A -> Prop) (j : A -> A -> A) =>
+forall a x y : A, Mereology.Atomic R a -> R a (j x y) -> R a x \/ R a y
+     : forall {A : Type}, (A -> A -> Prop) -> (A -> A -> A) -> Prop
+
+Arguments Link_spec.Prime {A}%type_scope (R j)%function_scope
+Link_spec.Distributes =
+fun (A : Type) (R : A -> A -> Prop) (P : A -> Prop) (x : A) => forall a : A, Link_spec.atoms R x a -> P a
+     : forall {A : Type}, (A -> A -> Prop) -> (A -> Prop) -> A -> Prop
+
+Arguments Link_spec.Distributes {A}%type_scope (R P)%function_scope x
+Link_spec.representation_statement =
+forall (A : Type) (R : A -> A -> Prop),
+Mereology.HasAtoms R ->
+Mereology.Tarski R ->
+(forall x y : A, R x y <-> Link_spec.Below R x y) /\
+(forall P : A -> Prop,
+ Link_spec.AllAtoms R P -> (exists x : A, P x) -> exists ! z : A, forall a : A, Link_spec.atoms R z a <-> P a)
+     : Prop
+Link_spec.prime_statement =
+forall (A : Type) (R : A -> A -> Prop) (j : A -> A -> A),
+Mereology.Order R ->
+Mereology.HasAtoms R -> Mereology.Joins R j -> Link_spec.Prime R j <-> Mereology.BinaryFusion R j
+     : Prop
+Link_spec.star_statement =
+forall (A : Type) (R : A -> A -> Prop) (j : A -> A -> A),
+Mereology.Order R ->
+Mereology.HasAtoms R ->
+Mereology.BinaryFusion R j ->
+forall P : A -> Prop,
+Link_spec.AllAtoms R P ->
+forall z : A,
+Link_spec.FinStar j (Mereology.Atomic R) z -> Link_spec.FinStar j P z <-> Link_spec.Distributes R P z
+     : Prop
+Link_spec.complete_star_statement =
+forall (A : Type) (R : A -> A -> Prop),
+Mereology.Order R ->
+Mereology.HasAtoms R ->
+forall P : A -> Prop,
+Link_spec.AllAtoms R P -> forall z : A, Link_spec.CompleteStar R P z <-> Link_spec.Distributes R P z
+     : Prop
+Inductive PairSum : Set :=  Left : Link_spec.PairSum | Right : Link_spec.PairSum | Both : Link_spec.PairSum.
+Link_spec.sub =
+fun x y : Link_spec.PairSum => x = y \/ y = Link_spec.Both
+     : Link_spec.PairSum -> Link_spec.PairSum -> Prop
+
+Arguments Link_spec.sub x y
+Link_spec.combine =
+fun x y : Link_spec.PairSum =>
+match x with
+| Link_spec.Left => match y with
+                    | Link_spec.Left => Link_spec.Left
+                    | _ => Link_spec.Both
+                    end
+| Link_spec.Right => match y with
+                     | Link_spec.Right => Link_spec.Right
+                     | _ => Link_spec.Both
+                     end
+| Link_spec.Both => Link_spec.Both
+end
+     : Link_spec.PairSum -> Link_spec.PairSum -> Link_spec.PairSum
+
+Arguments Link_spec.combine x y
+Link_spec.left_in_sum
+     : Link_spec.atoms Link_spec.sub (Link_spec.combine Link_spec.Left Link_spec.Right) Link_spec.Left
+Closed under the global context
+Link_spec.genuinely_plural
+     : ~ Mereology.Atomic Link_spec.sub Link_spec.Both
+Closed under the global context
+@AtomicSums.support_test
+     : forall (A : Type) (R : A -> A -> Prop),
+       Mereology.Order R ->
+       Mereology.HasAtoms R -> Mereology.Strong R <-> (forall x y : A, R x y <-> Link_spec.Below R x y)
+Closed under the global context
+@AtomicSums.atom_overlap
+     : forall (A : Type) (R : A -> A -> Prop) (a x : A),
+       Mereology.Atomic R a -> Mereology.Over R a x -> R a x
+Closed under the global context
+@AtomicSums.union_support
+     : forall (A : Type) (R : A -> A -> Prop),
+       Mereology.Trans R ->
+       forall (P : A -> Prop) (z : A),
+       Mereology.Fu2 R P z ->
+       forall a : A, Link_spec.atoms R z a <-> (exists x : A, P x /\ Link_spec.atoms R x a)
+Closed under the global context
+@AtomicSums.rebuild
+     : forall (A : Type) (R : A -> A -> Prop),
+       Mereology.Order R -> Mereology.HasAtoms R -> forall x : A, Mereology.Fu2 R (Link_spec.atoms R x) x
+Closed under the global context
+@AtomicSums.atoms_of_atoms
+     : forall (A : Type) (R : A -> A -> Prop),
+       Mereology.Order R ->
+       forall P : A -> Prop,
+       Link_spec.AllAtoms R P ->
+       forall z : A, Mereology.Fu2 R P z -> forall a : A, Link_spec.atoms R z a <-> P a
+Closed under the global context
+@AtomicSums.same_parts
+     : forall (A : Type) (R : A -> A -> Prop),
+       Mereology.Order R ->
+       Mereology.HasAtoms R ->
+       Mereology.Strong R ->
+       forall x y : A, x = y <-> (forall a : A, Link_spec.atoms R x a <-> Link_spec.atoms R y a)
+Closed under the global context
+AtomicSums.atomic_representation
+     : Link_spec.representation_statement
+Closed under the global context
+AtomicSums.binary_criterion
+     : Link_spec.prime_statement
+Closed under the global context
+AtomicSums.arbitrary_star
+     : Link_spec.complete_star_statement
+Closed under the global context
+AtomicSums.finite_star
+     : Link_spec.star_statement
+Closed under the global context
+SumExamples.pair_order
+     : Mereology.Order Link_spec.sub
+Closed under the global context
+SumExamples.pair_atoms
+     : Mereology.HasAtoms Link_spec.sub
+Closed under the global context
+SumExamples.pair_strong
+     : Mereology.Strong Link_spec.sub
+Closed under the global context
+SumExamples.pair_binary
+     : Mereology.BinaryFusion Link_spec.sub Link_spec.combine
+Closed under the global context
+SumExamples.pair_joins
+     : Mereology.Joins Link_spec.sub Link_spec.combine
+Closed under the global context
+SumExamples.all_people
+     : Link_spec.FinStar Link_spec.combine (Mereology.Atomic Link_spec.sub) Link_spec.Both
+Closed under the global context
+SumExamples.infinite_star_gap
+     : Link_spec.CompleteStar Infinite_spec.inc (Mereology.Atomic Infinite_spec.inc) BinNums.N0 /\
+       ~ Link_spec.FinStar Infinite_spec.plus (Mereology.Atomic Infinite_spec.inc) BinNums.N0
+Closed under the global context
+Inductive Token : Set :=  Deck : bool -> SumExamples.Token | Card : bool -> nat -> SumExamples.Token.
+
+Arguments SumExamples.Deck d%bool_scope
+Arguments SumExamples.Card d%bool_scope n%nat_scope
+SumExamples.stock = List.seq 0 52
+     : list nat
+SumExamples.decks =
+(SumExamples.Deck true :: SumExamples.Deck false :: nil)%list
+     : list SumExamples.Token
+SumExamples.cards =
+(List.map (SumExamples.Card true) SumExamples.stock ++ List.map (SumExamples.Card false) SumExamples.stock)%list
+     : list SumExamples.Token
+SumExamples.realizes =
+fun (t : SumExamples.Token) (d : bool) (n : nat) =>
+n < 52 /\ (t = SumExamples.Deck d \/ t = SumExamples.Card d n)
+     : SumExamples.Token -> bool -> nat -> Prop
+
+Arguments SumExamples.realizes t d%bool_scope n%nat_scope
+SumExamples.matter =
+fun (ts : list SumExamples.Token) (d : bool) (n : nat) =>
+exists t : SumExamples.Token, List.In t ts /\ SumExamples.realizes t d n
+     : list SumExamples.Token -> bool -> nat -> Prop
+
+Arguments SumExamples.matter ts%list_scope d%bool_scope n%nat_scope
+SumExamples.disjoint_tokens
+     : List.NoDup SumExamples.cards /\ List.NoDup SumExamples.decks
+Closed under the global context
+SumExamples.two_decks
+     : length SumExamples.decks = 2 /\
+       length SumExamples.cards = 104 /\
+       List.NoDup SumExamples.cards /\
+       List.NoDup SumExamples.decks /\
+       (forall (d : bool) (n : nat),
+        SumExamples.matter SumExamples.decks d n <-> SumExamples.matter SumExamples.cards d n)
+Closed under the global context
+CLMProofs.weak_to_strong
+     : forall (A : Type) (R : A -> A -> Prop), CLM_spec.Stable -> CLM_spec.CLM R -> Mereology.Strong R
+Closed under the global context
+CLMProofs.strong_to_weak
+     : (forall p : Prop, p \/ ~ p) ->
+       forall (A : Type) (R : A -> A -> Prop), Mereology.Order R -> Mereology.Strong R -> CLM_spec.Weak R
+Closed under the global context
+CLMProofs.clm_equivalence
+     : CLM_spec.clm_statement
+Closed under the global context
+CLMProofs.infinite_part_structure
+     : (forall p : Prop, p \/ ~ p) ->
+       Mereology.Order Infinite_spec.inc /\
+       CLM_spec.Weak Infinite_spec.inc /\
+       Mereology.HasSums (Mereology.LUB Infinite_spec.inc) /\
+       Infinite_spec.dist /\ ~ CLM_spec.CLM Infinite_spec.inc
+Closed under the global context
+CLMProofs.two_atom_model
+     : (forall p : Prop, p \/ ~ p) -> Mereology.Tarski Link_spec.sub
+Closed under the global context
+Krifka_spec.Remainder =
+fun (A : Type) (R : A -> A -> Prop) (j : A -> A -> A) =>
+forall x y : A, Mereology.Proper R x y -> exists ! z : A, ~ Mereology.Over R z x /\ j x z = y
+     : forall {A : Type}, (A -> A -> Prop) -> (A -> A -> A) -> Prop
+
+Arguments Krifka_spec.Remainder {A}%type_scope (R j)%function_scope
+Krifka_spec.Parts =
+fun (A : Type) (R : A -> A -> Prop) (j : A -> A -> A) =>
+(forall x : A, j x x = x) /\
+(forall x y : A, j x y = j y x) /\
+(forall x y z : A, j x (j y z) = j (j x y) z) /\
+(forall x y : A, R x y <-> j x y = y) /\ Krifka_spec.Remainder R j
+     : forall {A : Type}, (A -> A -> Prop) -> (A -> A -> A) -> Prop
+
+Arguments Krifka_spec.Parts {A}%type_scope (R j)%function_scope
+Krifka_spec.Two =
+fun (A : Type) (P : A -> Prop) => exists x y : A, P x /\ P y /\ x <> y
+     : forall {A : Type}, (A -> Prop) -> Prop
+
+Arguments Krifka_spec.Two {A}%type_scope P%function_scope
+Krifka_spec.ClosedSum =
+fun (A : Type) (j : A -> A -> A) (P : A -> Prop) => forall x y : A, P x -> P y -> P (j x y)
+     : forall {A : Type}, (A -> A -> A) -> (A -> Prop) -> Prop
+
+Arguments Krifka_spec.ClosedSum {A}%type_scope (j P)%function_scope
+Krifka_spec.Cum =
+fun (A : Type) (j : A -> A -> A) (P : A -> Prop) => Krifka_spec.Two P /\ Krifka_spec.ClosedSum j P
+     : forall {A : Type}, (A -> A -> A) -> (A -> Prop) -> Prop
+
+Arguments Krifka_spec.Cum {A}%type_scope (j P)%function_scope
+Krifka_spec.Qua =
+fun (A : Type) (R : A -> A -> Prop) (P : A -> Prop) => forall x y : A, P x -> P y -> ~ Mereology.Proper R y x
+     : forall {A : Type}, (A -> A -> Prop) -> (A -> Prop) -> Prop
+
+Arguments Krifka_spec.Qua {A}%type_scope (R P)%function_scope
+Krifka_spec.Initial =
+fun (A : Type) (R before : A -> A -> Prop) (f e : A) => R f e /\ ~ (exists u : A, R u e /\ before u f)
+     : forall {A : Type}, (A -> A -> Prop) -> (A -> A -> Prop) -> A -> A -> Prop
+
+Arguments Krifka_spec.Initial {A}%type_scope (R before)%function_scope f e
+Krifka_spec.Final =
+fun (A : Type) (R before : A -> A -> Prop) (f e : A) => R f e /\ ~ (exists u : A, R u e /\ before f u)
+     : forall {A : Type}, (A -> A -> Prop) -> (A -> A -> Prop) -> A -> A -> Prop
+
+Arguments Krifka_spec.Final {A}%type_scope (R before)%function_scope f e
+Krifka_spec.Telic =
+fun (A : Type) (R before : A -> A -> Prop) (P : A -> Prop) =>
+forall e f : A, P e -> P f -> R f e -> Krifka_spec.Initial R before f e /\ Krifka_spec.Final R before f e
+     : forall {A : Type}, (A -> A -> Prop) -> (A -> A -> Prop) -> (A -> Prop) -> Prop
+
+Arguments Krifka_spec.Telic {A}%type_scope (R before P)%function_scope
+Krifka_spec.UP =
+fun (A E : Type) (t : A -> E -> Prop) => forall (x y : A) (e : E), t x e -> t y e -> x = y
+     : forall {A E : Type}, (A -> E -> Prop) -> Prop
+
+Arguments Krifka_spec.UP {A E}%type_scope t%function_scope
+Krifka_spec.CUM =
+fun (A E : Type) (j : A -> A -> A) (k : E -> E -> E) (t : A -> E -> Prop) =>
+forall (x y : A) (e f : E), t x e -> t y f -> t (j x y) (k e f)
+     : forall {A E : Type}, (A -> A -> A) -> (E -> E -> E) -> (A -> E -> Prop) -> Prop
+
+Arguments Krifka_spec.CUM {A E}%type_scope (j k t)%function_scope
+Krifka_spec.MSE =
+fun (A E : Type) (R : A -> A -> Prop) (S : E -> E -> Prop) (t : A -> E -> Prop) =>
+forall (x y : A) (e : E), t x e -> Mereology.Proper R y x -> exists f : E, Mereology.Proper S f e /\ t y f
+     : forall {A E : Type}, (A -> A -> Prop) -> (E -> E -> Prop) -> (A -> E -> Prop) -> Prop
+
+Arguments Krifka_spec.MSE {A E}%type_scope (R S t)%function_scope
+Krifka_spec.UE =
+fun (A E : Type) (R : A -> A -> Prop) (S : E -> E -> Prop) (t : A -> E -> Prop) =>
+forall (x y : A) (e : E), t x e -> R y x -> exists ! f : E, S f e /\ t y f
+     : forall {A E : Type}, (A -> A -> Prop) -> (E -> E -> Prop) -> (A -> E -> Prop) -> Prop
+
+Arguments Krifka_spec.UE {A E}%type_scope (R S t)%function_scope
+Krifka_spec.MSO =
+fun (A E : Type) (R : A -> A -> Prop) (S : E -> E -> Prop) (t : A -> E -> Prop) =>
+forall (x : A) (e f : E), t x e -> Mereology.Proper S f e -> exists y : A, Mereology.Proper R y x /\ t y f
+     : forall {A E : Type}, (A -> A -> Prop) -> (E -> E -> Prop) -> (A -> E -> Prop) -> Prop
+
+Arguments Krifka_spec.MSO {A E}%type_scope (R S t)%function_scope
+Krifka_spec.UO =
+fun (A E : Type) (R : A -> A -> Prop) (S : E -> E -> Prop) (t : A -> E -> Prop) =>
+forall (x : A) (e f : E), t x e -> S f e -> exists ! y : A, R y x /\ t y f
+     : forall {A E : Type}, (A -> A -> Prop) -> (E -> E -> Prop) -> (A -> E -> Prop) -> Prop
+
+Arguments Krifka_spec.UO {A E}%type_scope (R S t)%function_scope
+Krifka_spec.SINC =
+fun (A E : Type) (R : A -> A -> Prop) (S : E -> E -> Prop) (t : A -> E -> Prop) =>
+Krifka_spec.MSO R S t /\
+Krifka_spec.UO R S t /\
+Krifka_spec.MSE R S t /\
+Krifka_spec.UE R S t /\
+(exists (x y : A) (e f : E), Mereology.Proper R y x /\ Mereology.Proper S f e /\ t x e /\ t y f)
+     : forall {A E : Type}, (A -> A -> Prop) -> (E -> E -> Prop) -> (A -> E -> Prop) -> Prop
+
+Arguments Krifka_spec.SINC {A E}%type_scope (R S t)%function_scope
+Krifka_spec.GUE =
+fun (A E : Type) (t : A -> E -> Prop) => forall (x : A) (e f : E), t x e -> t x f -> e = f
+     : forall {A E : Type}, (A -> E -> Prop) -> Prop
+
+Arguments Krifka_spec.GUE {A E}%type_scope t%function_scope
+Krifka_spec.projects =
+fun (A E : Type) (t : A -> E -> Prop) (P : A -> Prop) (e : E) => exists x : A, P x /\ t x e
+     : forall {A E : Type}, (A -> E -> Prop) -> (A -> Prop) -> E -> Prop
+
+Arguments Krifka_spec.projects {A E}%type_scope (t P)%function_scope e
+Krifka_spec.Transfers =
+fun (A E : Type) (R : A -> A -> Prop) (S : E -> E -> Prop) (t : A -> E -> Prop) =>
+forall P : A -> Prop, Krifka_spec.Qua R P -> Krifka_spec.Qua S (Krifka_spec.projects t P)
+     : forall {A E : Type}, (A -> A -> Prop) -> (E -> E -> Prop) -> (A -> E -> Prop) -> Prop
+
+Arguments Krifka_spec.Transfers {A E}%type_scope (R S t)%function_scope
+Krifka_spec.NoAntichain =
+fun (A E : Type) (R : A -> A -> Prop) (S : E -> E -> Prop) (t : A -> E -> Prop) =>
+forall (x y : A) (e f : E),
+t x e -> t y f -> Mereology.Proper S f e -> ~ (~ Mereology.Proper R y x /\ ~ Mereology.Proper R x y)
+     : forall {A E : Type}, (A -> A -> Prop) -> (E -> E -> Prop) -> (A -> E -> Prop) -> Prop
+
+Arguments Krifka_spec.NoAntichain {A E}%type_scope (R S t)%function_scope
+Krifka_spec.krifka_statement =
+forall (A E : Type) (R : A -> A -> Prop) (S : E -> E -> Prop) (j : A -> A -> A) (k : E -> E -> E)
+  (t : A -> E -> Prop),
+Mereology.Order R ->
+Mereology.Order S ->
+Mereology.Joins R j ->
+Mereology.Joins S k ->
+Krifka_spec.SINC R S t ->
+Krifka_spec.CUM j k t -> Krifka_spec.UP t /\ Krifka_spec.GUE t /\ Krifka_spec.Transfers R S t
+     : Prop
+Krifka_spec.transfer_statement =
+forall (A E : Type) (R : A -> A -> Prop) (S : E -> E -> Prop) (t : A -> E -> Prop),
+Krifka_spec.Transfers R S t <-> Krifka_spec.NoAntichain R S t
+     : Prop
+Krifka_spec.telic_statement =
+forall (E : Type) (S before : E -> E -> Prop),
+Mereology.Order S ->
+(forall x y : E, Mereology.Over S x y -> ~ before x y) ->
+forall P : E -> Prop, Krifka_spec.Qua S P -> Krifka_spec.Telic S before P
+     : Prop
+Krifka_spec.alone_statement =
+exists
+  (A E : Type) (R : A -> A -> Prop) (S : E -> E -> Prop) (j : A -> A -> A) (k : E -> E -> E)
+(t : A -> E -> Prop),
+  Krifka_spec.Parts R j /\
+  Krifka_spec.Parts S k /\ Krifka_spec.SINC R S t /\ ~ Krifka_spec.CUM j k t /\ ~ Krifka_spec.Transfers R S t
+     : Prop
+Krifka_spec.simultaneous
+     : Krifka_spec.Telic Link_spec.sub (fun _ _ : Link_spec.PairSum => False)
+         (fun _ : Link_spec.PairSum => True) /\
+       ~ Krifka_spec.Qua Link_spec.sub (fun _ : Link_spec.PairSum => True)
+Closed under the global context
+Krifka_spec.push =
+fun x _ : Link_spec.PairSum => x = Link_spec.Both
+     : Link_spec.PairSum -> Link_spec.PairSum -> Prop
+
+Arguments Krifka_spec.push x _
+Krifka_spec.same_cart
+     : Krifka_spec.UO Link_spec.sub Link_spec.sub Krifka_spec.push /\
+       ~ Krifka_spec.MSO Link_spec.sub Link_spec.sub Krifka_spec.push /\
+       ~
+       Krifka_spec.Qua Link_spec.sub
+         (Krifka_spec.projects Krifka_spec.push (fun x : Link_spec.PairSum => x = Link_spec.Both))
+Closed under the global context
+@Krifka.part_laws
+     : forall (A : Type) (R : A -> A -> Prop) (j : A -> A -> A),
+       Krifka_spec.Parts R j -> Mereology.Order R /\ Mereology.Joins R j
+Closed under the global context
+@Krifka.bounds
+     : forall (A : Type) (R : A -> A -> Prop) (j : A -> A -> A),
+       Mereology.Joins R j -> forall x y : A, R x (j x y) /\ R y (j x y)
+Closed under the global context
+@Krifka.idempotent
+     : forall (A : Type) (R : A -> A -> Prop) (j : A -> A -> A),
+       Mereology.Order R -> Mereology.Joins R j -> forall x : A, j x x = x
+Closed under the global context
+@Krifka.participant_unique
+     : forall (A E : Type) (R : A -> A -> Prop) (S : E -> E -> Prop) (j : A -> A -> A)
+         (k : E -> E -> E) (t : A -> E -> Prop),
+       Mereology.Order S ->
+       Mereology.Joins R j ->
+       Mereology.Joins S k -> Krifka_spec.UO R S t -> Krifka_spec.CUM j k t -> Krifka_spec.UP t
+Closed under the global context
+@Krifka.event_unique
+     : forall (A E : Type) (R : A -> A -> Prop) (S : E -> E -> Prop) (j : A -> A -> A)
+         (k : E -> E -> E) (t : A -> E -> Prop),
+       Mereology.Order R ->
+       Mereology.Joins R j ->
+       Mereology.Joins S k -> Krifka_spec.UE R S t -> Krifka_spec.CUM j k t -> Krifka_spec.GUE t
+Closed under the global context
+@Krifka.transfer_from_UP
+     : forall (A E : Type) (R : A -> A -> Prop) (S : E -> E -> Prop) (t : A -> E -> Prop),
+       Krifka_spec.MSO R S t -> Krifka_spec.UP t -> Krifka_spec.Transfers R S t
+Closed under the global context
+@Krifka.closure
+     : forall (A E : Type) (j : A -> A -> A) (k : E -> E -> E) (t : A -> E -> Prop) (P : A -> Prop),
+       Krifka_spec.ClosedSum j P ->
+       Krifka_spec.CUM j k t -> Krifka_spec.ClosedSum k (Krifka_spec.projects t P)
+Closed under the global context
+@Krifka.cumulative_projection
+     : forall (A E : Type) (j : A -> A -> A) (k : E -> E -> E) (t : A -> E -> Prop) (P : A -> Prop),
+       Krifka_spec.Cum j P ->
+       Krifka_spec.CUM j k t ->
+       Krifka_spec.Cum k (Krifka_spec.projects t P) <-> Krifka_spec.Two (Krifka_spec.projects t P)
+Closed under the global context
+@Krifka.two_from_realization
+     : forall (A E : Type) (t : A -> E -> Prop) (P : A -> Prop),
+       Krifka_spec.Two P ->
+       Krifka_spec.UP t ->
+       (forall x : A, P x -> exists e : E, t x e) -> Krifka_spec.Two (Krifka_spec.projects t P)
+Closed under the global context
+Krifka.krifka_54
+     : Krifka_spec.krifka_statement
+Closed under the global context
+Krifka.all_quantized
+     : Krifka_spec.transfer_statement
+Closed under the global context
+Krifka.quantized_telic
+     : Krifka_spec.telic_statement
+Closed under the global context
+Inductive Fruit : Set :=
+    a : KrifkaExamples.Fruit
+  | b : KrifkaExamples.Fruit
+  | ab : KrifkaExamples.Fruit
+  | c : KrifkaExamples.Fruit
+  | ac : KrifkaExamples.Fruit
+  | bc : KrifkaExamples.Fruit
+  | abc : KrifkaExamples.Fruit.
+KrifkaExamples.union3 =
+fun x y : KrifkaExamples.Fruit =>
+match x with
+| KrifkaExamples.a =>
+    match y with
+    | KrifkaExamples.a => KrifkaExamples.a
+    | KrifkaExamples.b | KrifkaExamples.ab => KrifkaExamples.ab
+    | KrifkaExamples.c | KrifkaExamples.ac => KrifkaExamples.ac
+    | _ => KrifkaExamples.abc
+    end
+| KrifkaExamples.b =>
+    match y with
+    | KrifkaExamples.b => KrifkaExamples.b
+    | KrifkaExamples.a | KrifkaExamples.ab => KrifkaExamples.ab
+    | KrifkaExamples.c | KrifkaExamples.bc => KrifkaExamples.bc
+    | _ => KrifkaExamples.abc
+    end
+| KrifkaExamples.ab =>
+    match y with
+    | KrifkaExamples.a | KrifkaExamples.b | KrifkaExamples.ab => KrifkaExamples.ab
+    | _ => KrifkaExamples.abc
+    end
+| KrifkaExamples.c =>
+    match y with
+    | KrifkaExamples.c => KrifkaExamples.c
+    | KrifkaExamples.a | KrifkaExamples.ac => KrifkaExamples.ac
+    | KrifkaExamples.b | KrifkaExamples.bc => KrifkaExamples.bc
+    | _ => KrifkaExamples.abc
+    end
+| KrifkaExamples.ac =>
+    match y with
+    | KrifkaExamples.a | KrifkaExamples.c | KrifkaExamples.ac => KrifkaExamples.ac
+    | _ => KrifkaExamples.abc
+    end
+| KrifkaExamples.bc =>
+    match y with
+    | KrifkaExamples.b | KrifkaExamples.c | KrifkaExamples.bc => KrifkaExamples.bc
+    | _ => KrifkaExamples.abc
+    end
+| KrifkaExamples.abc => match y with
+                        | KrifkaExamples.a | _ => KrifkaExamples.abc
+                        end
+end
+     : KrifkaExamples.Fruit -> KrifkaExamples.Fruit -> KrifkaExamples.Fruit
+
+Arguments KrifkaExamples.union3 x y
+KrifkaExamples.rest3 =
+fun x y : KrifkaExamples.Fruit =>
+match x with
+| KrifkaExamples.a =>
+    match y with
+    | KrifkaExamples.a => KrifkaExamples.a
+    | KrifkaExamples.b | KrifkaExamples.ab => KrifkaExamples.b
+    | KrifkaExamples.c | KrifkaExamples.ac => KrifkaExamples.c
+    | _ => KrifkaExamples.bc
+    end
+| KrifkaExamples.b =>
+    match y with
+    | KrifkaExamples.b => KrifkaExamples.b
+    | KrifkaExamples.a | KrifkaExamples.ab => KrifkaExamples.a
+    | KrifkaExamples.c | KrifkaExamples.bc => KrifkaExamples.c
+    | _ => KrifkaExamples.ac
+    end
+| KrifkaExamples.ab =>
+    match y with
+    | KrifkaExamples.a | KrifkaExamples.b | KrifkaExamples.ab => KrifkaExamples.ab
+    | _ => KrifkaExamples.c
+    end
+| KrifkaExamples.c =>
+    match y with
+    | KrifkaExamples.c => KrifkaExamples.c
+    | KrifkaExamples.a | KrifkaExamples.ac => KrifkaExamples.a
+    | KrifkaExamples.b | KrifkaExamples.bc => KrifkaExamples.b
+    | _ => KrifkaExamples.ab
+    end
+| KrifkaExamples.ac =>
+    match y with
+    | KrifkaExamples.a | KrifkaExamples.c | KrifkaExamples.ac => KrifkaExamples.ac
+    | _ => KrifkaExamples.b
+    end
+| KrifkaExamples.bc =>
+    match y with
+    | KrifkaExamples.b | KrifkaExamples.c | KrifkaExamples.bc => KrifkaExamples.bc
+    | _ => KrifkaExamples.a
+    end
+| KrifkaExamples.abc => match y with
+                        | KrifkaExamples.a | _ => KrifkaExamples.abc
+                        end
+end
+     : KrifkaExamples.Fruit -> KrifkaExamples.Fruit -> KrifkaExamples.Fruit
+
+Arguments KrifkaExamples.rest3 x y
+KrifkaExamples.in3 =
+fun x y : KrifkaExamples.Fruit => KrifkaExamples.union3 x y = y
+     : KrifkaExamples.Fruit -> KrifkaExamples.Fruit -> Prop
+
+Arguments KrifkaExamples.in3 x y
+KrifkaExamples.rest2 =
+fun x _ : Link_spec.PairSum => match x with
+                               | Link_spec.Left => Link_spec.Right
+                               | _ => Link_spec.Left
+                               end
+     : Link_spec.PairSum -> Link_spec.PairSum -> Link_spec.PairSum
+
+Arguments KrifkaExamples.rest2 x _
+KrifkaExamples.fruit_parts
+     : Krifka_spec.Parts KrifkaExamples.in3 KrifkaExamples.union3
+Closed under the global context
+KrifkaExamples.event_parts
+     : Krifka_spec.Parts Link_spec.sub Link_spec.combine
+Closed under the global context
+Inductive rival : KrifkaExamples.Fruit -> Link_spec.PairSum -> Prop :=
+    from_a : KrifkaExamples.rival KrifkaExamples.a Link_spec.Left
+  | from_b : KrifkaExamples.rival KrifkaExamples.b Link_spec.Right
+  | from_ab : KrifkaExamples.rival KrifkaExamples.ab Link_spec.Both
+  | from_c : KrifkaExamples.rival KrifkaExamples.c Link_spec.Left.
+KrifkaExamples.noun =
+fun x : KrifkaExamples.Fruit => x = KrifkaExamples.ab \/ x = KrifkaExamples.c
+     : KrifkaExamples.Fruit -> Prop
+
+Arguments KrifkaExamples.noun x
+KrifkaExamples.strictly_incremental
+     : Krifka_spec.SINC KrifkaExamples.in3 Link_spec.sub KrifkaExamples.rival
+Closed under the global context
+KrifkaExamples.no_global
+     : ~ Krifka_spec.UP KrifkaExamples.rival /\
+       ~ Krifka_spec.CUM KrifkaExamples.union3 Link_spec.combine KrifkaExamples.rival
+Closed under the global context
+KrifkaExamples.loses_quantization
+     : Krifka_spec.Qua KrifkaExamples.in3 KrifkaExamples.noun /\
+       ~ Krifka_spec.Qua Link_spec.sub (Krifka_spec.projects KrifkaExamples.rival KrifkaExamples.noun)
+Closed under the global context
+KrifkaExamples.strict_alone_fails
+     : Krifka_spec.alone_statement
+Closed under the global context
+KrifkaExamples.eating
+     : Krifka_spec.SINC Link_spec.sub Link_spec.sub eq /\
+       Krifka_spec.CUM Link_spec.combine Link_spec.combine eq
+Closed under the global context
+KrifkaExamples.one_available
+     : Krifka_spec.Cum Link_spec.combine (fun _ : Link_spec.PairSum => True) /\
+       Krifka_spec.CUM Link_spec.combine Link_spec.combine
+         (fun x e : Link_spec.PairSum => x = Link_spec.Left /\ e = Link_spec.Left) /\
+       ~
+       Krifka_spec.Cum Link_spec.combine
+         (Krifka_spec.projects (fun x e : Link_spec.PairSum => x = Link_spec.Left /\ e = Link_spec.Left)
+            (fun _ : Link_spec.PairSum => True))
+Closed under the global context
+Rival_spec.nested =
+fun P : KrifkaExamples.Fruit -> Prop =>
+exists e f : Link_spec.PairSum,
+  Krifka_spec.projects KrifkaExamples.rival P e /\
+  Krifka_spec.projects KrifkaExamples.rival P f /\ Mereology.Proper Link_spec.sub f e
+     : (KrifkaExamples.Fruit -> Prop) -> Prop
+
+Arguments Rival_spec.nested P%function_scope
+Rival_spec.only_failure_statement =
+forall P : KrifkaExamples.Fruit -> Prop,
+Krifka_spec.Qua KrifkaExamples.in3 P /\ Rival_spec.nested P <->
+(forall x : KrifkaExamples.Fruit, P x <-> KrifkaExamples.noun x)
+     : Prop
+Rival_spec.displayed
+     : Rival_spec.nested KrifkaExamples.noun
+Closed under the global context
+Rival.forced_themes
+     : forall P : KrifkaExamples.Fruit -> Prop,
+       Krifka_spec.Qua KrifkaExamples.in3 P ->
+       Rival_spec.nested P -> P KrifkaExamples.ab /\ P KrifkaExamples.c
+Closed under the global context
+Rival.unique_failure
+     : Rival_spec.only_failure_statement
+Closed under the global context
+Vectors_spec.fuses =
+fun (A : Type) (R : A -> A -> Prop) (n : nat) (v : Vector.t A n) (x : A) =>
+Link_spec.AllAtoms R (DVE_Selection.support v) /\ Mereology.Fu2 R (DVE_Selection.support v) x
+     : forall {A : Type}, (A -> A -> Prop) -> forall {n : nat}, Vector.t A n -> A -> Prop
+
+Arguments Vectors_spec.fuses {A}%type_scope R%function_scope {n}%nat_scope v x
+Vectors_spec.distinct =
+fun (A : Type) (n : nat) (v : Vector.t A n) => List.NoDup (Vector.to_list v)
+     : forall {A : Type} {n : nat}, Vector.t A n -> Prop
+
+Arguments Vectors_spec.distinct {A}%type_scope {n}%nat_scope v
+Vectors_spec.Count =
+fun (A : Type) (R : A -> A -> Prop) (n : nat) (x : A) =>
+exists l : list A, DVE_Selection.enumerates (Link_spec.atoms R x) l /\ length l = n
+     : forall {A : Type}, (A -> A -> Prop) -> nat -> A -> Prop
+
+Arguments Vectors_spec.Count {A}%type_scope R%function_scope n%nat_scope x
+Vectors_spec.Numeral =
+fun (A : Type) (R : A -> A -> Prop) (P : A -> Prop) (n : nat) (x : A) =>
+exists v : Vector.t A n,
+  Vectors_spec.distinct v /\ Vectors_spec.fuses R v x /\ DVE_Selection.included (DVE_Selection.support v) P
+     : forall {A : Type}, (A -> A -> Prop) -> (A -> Prop) -> nat -> A -> Prop
+
+Arguments Vectors_spec.Numeral {A}%type_scope (R P)%function_scope n%nat_scope x
+Record Presentation (A : Type) (R : A -> A -> Prop) : Type := present
+  { size : nat;  data : Vector.t A size;  total : A;  cert : Vectors_spec.fuses R data total }.
+
+Arguments Vectors_spec.Presentation {A}%type_scope R%function_scope
+Arguments Vectors_spec.present {A}%type_scope R%function_scope size%nat_scope data total cert
+Arguments Vectors_spec.size {A}%type_scope R%function_scope p
+Arguments Vectors_spec.data {A}%type_scope {R}%function_scope p
+Arguments Vectors_spec.total {A}%type_scope {R}%function_scope p
+Arguments Vectors_spec.cert {A}%type_scope {R}%function_scope p
+Vectors_spec.same_members =
+fun (A : Type) (R : A -> A -> Prop) (v w : Vectors_spec.Presentation R) =>
+DVE_Selection.same_extension (DVE_Selection.support (Vectors_spec.data v))
+  (DVE_Selection.support (Vectors_spec.data w))
+     : forall {A : Type} (R : A -> A -> Prop),
+       Vectors_spec.Presentation R -> Vectors_spec.Presentation R -> Prop
+
+Arguments Vectors_spec.same_members {A}%type_scope R%function_scope v w
+Vectors_spec.vector_statement =
+forall (A : Type) (R : A -> A -> Prop),
+Mereology.Order R ->
+Mereology.HasAtoms R ->
+Mereology.Strong R ->
+forall (n m : nat) (v : Vector.t A n) (w : Vector.t A m) (x y : A),
+Vectors_spec.fuses R v x ->
+Vectors_spec.fuses R w y ->
+(x = y <-> DVE_Selection.same_extension (DVE_Selection.support v) (DVE_Selection.support w)) /\
+(Vectors_spec.distinct v ->
+ Vectors_spec.distinct w -> x = y <-> Permutation.Permutation (Vector.to_list v) (Vector.to_list w))
+     : Prop
+Vectors_spec.count_statement =
+forall (A : Type) (R : A -> A -> Prop),
+Mereology.Order R ->
+forall (n : nat) (v : Vector.t A n) (x : A),
+Vectors_spec.fuses R v x -> Vectors_spec.Count R n x <-> Vectors_spec.distinct v
+     : Prop
+Vectors_spec.observation_statement =
+forall (A : Type) (R : A -> A -> Prop),
+Mereology.Order R ->
+Mereology.HasAtoms R ->
+Mereology.Strong R ->
+forall (O : Type) (q : Vectors_spec.Presentation R -> O),
+DVE_Unification.search_is_test (Vectors_spec.Presentation R) A O Vectors_spec.total q <->
+(forall v w : Vectors_spec.Presentation R, Vectors_spec.same_members R v w -> q v = q w)
+     : Prop
+Vectors_spec.numeral_statement =
+forall (A E : Type) (R : A -> A -> Prop) (S : E -> E -> Prop) (t : A -> E -> Prop),
+Mereology.Order R ->
+Mereology.Order S ->
+Mereology.HasAtoms S ->
+Mereology.Strong S ->
+Krifka_spec.UE R S t ->
+Krifka_spec.UO R S t ->
+forall (P : A -> Prop) (n : nat), Krifka_spec.Qua S (Krifka_spec.projects t (Vectors_spec.Numeral R P n))
+     : Prop
+Vectors_spec.abvec =
+Vector.of_list (Link_spec.Left :: Link_spec.Right :: nil)
+     : Vector.t Link_spec.PairSum (length (Link_spec.Left :: Link_spec.Right :: nil))
+Vectors_spec.bavec =
+Vector.of_list (Link_spec.Right :: Link_spec.Left :: nil)
+     : Vector.t Link_spec.PairSum (length (Link_spec.Right :: Link_spec.Left :: nil))
+Vectors_spec.aabvec =
+Vector.of_list (Link_spec.Left :: Link_spec.Left :: Link_spec.Right :: nil)
+     : Vector.t Link_spec.PairSum (length (Link_spec.Left :: Link_spec.Left :: Link_spec.Right :: nil))
+Vectors_spec.same_but_longer
+     : DVE_Selection.same_extension (DVE_Selection.support Vectors_spec.abvec)
+         (DVE_Selection.support Vectors_spec.aabvec) /\ ~ Vectors_spec.distinct Vectors_spec.aabvec
+Closed under the global context
+@VectorSums.vector_atoms
+     : forall (A : Type) (R : A -> A -> Prop),
+       Mereology.Order R ->
+       forall (n : nat) (v : Vector.t A n) (x : A),
+       Vectors_spec.fuses R v x ->
+       DVE_Selection.same_extension (Link_spec.atoms R x) (DVE_Selection.support v)
+Closed under the global context
+@VectorSums.realize
+     : forall (A : Type) (R : A -> A -> Prop),
+       Mereology.Order R ->
+       Mereology.HasAtoms R ->
+       forall (n : nat) (v : Vector.t A n) (x : A),
+       DVE_Selection.same_extension (Link_spec.atoms R x) (DVE_Selection.support v) ->
+       Vectors_spec.fuses R v x
+Closed under the global context
+@VectorSums.list_sum
+     : forall (A : Type) (R : A -> A -> Prop),
+       Mereology.Order R ->
+       forall j : A -> A -> A,
+       Mereology.BinaryFusion R j ->
+       forall l : list A, l <> nil -> exists x : A, Mereology.Fu2 R (fun a : A => List.In a l) x
+Closed under the global context
+@VectorSums.vector_exists
+     : forall (A : Type) (R : A -> A -> Prop),
+       Mereology.Order R ->
+       forall j : A -> A -> A,
+       Mereology.BinaryFusion R j ->
+       forall (n : nat) (v : Vector.t A n),
+       Link_spec.AllAtoms R (DVE_Selection.support v) -> n > 0 <-> (exists x : A, Vectors_spec.fuses R v x)
+Closed under the global context
+@VectorSums.count_quantized
+     : forall (A : Type) (R : A -> A -> Prop),
+       Mereology.Order R ->
+       Mereology.HasAtoms R ->
+       Mereology.Strong R -> forall n : nat, Krifka_spec.Qua R (Vectors_spec.Count R n)
+Closed under the global context
+@VectorSums.numeral_count
+     : forall (A : Type) (R : A -> A -> Prop),
+       Mereology.Order R ->
+       Mereology.HasAtoms R ->
+       forall (P : A -> Prop) (n : nat) (x : A),
+       Vectors_spec.Numeral R P n x <-> Vectors_spec.Count R n x /\ Link_spec.Distributes R P x
+Closed under the global context
+@VectorSums.numeral_quantized
+     : forall (A : Type) (R : A -> A -> Prop),
+       Mereology.Order R ->
+       Mereology.HasAtoms R ->
+       Mereology.Strong R -> forall (P : A -> Prop) (n : nat), Krifka_spec.Qua R (Vectors_spec.Numeral R P n)
+Closed under the global context
+VectorSums.fusion_kernel
+     : Vectors_spec.vector_statement
+Closed under the global context
+VectorSums.distinct_count
+     : Vectors_spec.count_statement
+Closed under the global context
+VectorSums.observed_after_fusion
+     : Vectors_spec.observation_statement
+Closed under the global context
+VectorSums.number_unique
+     : forall (A : Type) (R : A -> A -> Prop) (n m : nat) (x : A),
+       Vectors_spec.Count R n x -> Vectors_spec.Count R m x -> n = m
+Closed under the global context
+VectorSums.reordering_and_repetition
+     : Vectors_spec.fuses Link_spec.sub Vectors_spec.abvec Link_spec.Both /\
+       Vectors_spec.fuses Link_spec.sub Vectors_spec.bavec Link_spec.Both /\
+       Vectors_spec.fuses Link_spec.sub Vectors_spec.aabvec Link_spec.Both /\
+       Vectors_spec.Count Link_spec.sub 2 Link_spec.Both /\
+       ~ Vectors_spec.Count Link_spec.sub 3 Link_spec.Both /\
+       Vector.hd Vectors_spec.abvec <> Vector.hd Vectors_spec.bavec
+Closed under the global context
+CountTransfer.image =
+fun (A B : Type) (t : A -> B -> Prop) (l : list A) (b : B) => exists a : A, List.In a l /\ t a b
+     : forall {A B : Type}, (A -> B -> Prop) -> list A -> B -> Prop
+
+Arguments CountTransfer.image {A B}%type_scope t%function_scope l%list_scope b
+@CountTransfer.list_image
+     : forall (A B : Type) (t : A -> B -> Prop) (l : list A),
+       List.NoDup l ->
+       (forall a : A, List.In a l -> exists b : B, t a b) ->
+       (forall (a : A) (b c : B), List.In a l -> t a b -> t a c -> b = c) ->
+       (forall (a d : A) (b : B), List.In a l -> List.In d l -> t a b -> t d b -> a = d) ->
+       exists m : list B, DVE_Selection.enumerates (CountTransfer.image t l) m /\ length m = length l
+Closed under the global context
+@CountTransfer.corresponding_atoms
+     : forall (A E : Type) (R : A -> A -> Prop) (S : E -> E -> Prop) (t : A -> E -> Prop),
+       Mereology.Order R ->
+       Mereology.Order S ->
+       Krifka_spec.UE R S t ->
+       Krifka_spec.UO R S t -> forall (x : A) (e : E), t x e -> Mereology.Atomic R x <-> Mereology.Atomic S e
+Closed under the global context
+@CountTransfer.count_forward
+     : forall (A E : Type) (R : A -> A -> Prop) (S : E -> E -> Prop) (t : A -> E -> Prop),
+       Mereology.Order R ->
+       Mereology.Order S ->
+       Krifka_spec.UE R S t ->
+       Krifka_spec.UO R S t ->
+       forall (x : A) (e : E), t x e -> forall n : nat, Vectors_spec.Count R n x -> Vectors_spec.Count S n e
+Closed under the global context
+CountTransfer.local_equinumerosity
+     : forall (A E : Type) (R : A -> A -> Prop) (S : E -> E -> Prop) (t : A -> E -> Prop),
+       Mereology.Order R ->
+       Mereology.Order S ->
+       Krifka_spec.UE R S t ->
+       Krifka_spec.UO R S t ->
+       forall (x : A) (e : E), t x e -> forall n : nat, Vectors_spec.Count R n x <-> Vectors_spec.Count S n e
+Closed under the global context
+CountTransfer.numeral_without_cum
+     : Vectors_spec.numeral_statement
+Closed under the global context
+CountTransfer.two_apples
+     : Krifka_spec.projects eq (Vectors_spec.Numeral Link_spec.sub (fun _ : Link_spec.PairSum => True) 2)
+         Link_spec.Both /\
+       Krifka_spec.Qua Link_spec.sub
+         (Krifka_spec.projects eq (Vectors_spec.Numeral Link_spec.sub (fun _ : Link_spec.PairSum => True) 2))
+Closed under the global context
+CountTransfer.rival_still_preserves_numerals
+     : ~ Krifka_spec.Transfers KrifkaExamples.in3 Link_spec.sub KrifkaExamples.rival /\
+       (forall (P : KrifkaExamples.Fruit -> Prop) (n : nat),
+        Krifka_spec.Qua Link_spec.sub
+          (Krifka_spec.projects KrifkaExamples.rival (Vectors_spec.Numeral KrifkaExamples.in3 P n)))
+Closed under the global context
+Piano_spec.role =
+fun (A E : Type) (agent : E -> A -> Prop) (x : A) => {e : E | agent e x}
+     : forall {A E : Type}, (E -> A -> Prop) -> A -> Type
+
+Arguments Piano_spec.role {A E}%type_scope agent%function_scope x
+Piano_spec.hits =
+fun (A E : Type) (agent : E -> A -> Prop) (good : E -> Prop) =>
+DVE_Unification.hit A (Piano_spec.role agent)
+  (fun p : DVE_Unification.pairs A (Piano_spec.role agent) => good (proj1_sig (projT2 p)))
+     : forall {A E : Type}, (E -> A -> Prop) -> (E -> Prop) -> A -> Prop
+
+Arguments Piano_spec.hits {A E}%type_scope (agent good)%function_scope _
+Piano_spec.Each =
+fun (A E : Type) (agent : E -> A -> Prop) (good : E -> Prop) (p : A -> Prop) =>
+forall x : A, p x -> Piano_spec.hits agent good x
+     : forall {A E : Type}, (E -> A -> Prop) -> (E -> Prop) -> (A -> Prop) -> Prop
+
+Arguments Piano_spec.Each {A E}%type_scope (agent good p)%function_scope
+Piano_spec.Together =
+fun (A E : Type) (agent : E -> A -> Prop) (good : E -> Prop) (p : A -> Prop) =>
+exists e : E, good e /\ DVE_Selection.same_extension (agent e) p
+     : forall {A E : Type}, (E -> A -> Prop) -> (E -> Prop) -> (A -> Prop) -> Prop
+
+Arguments Piano_spec.Together {A E}%type_scope (agent good p)%function_scope
+Piano_spec.EachWitness =
+fun (A E : Type) (agent : E -> A -> Prop) (good : E -> Prop) (p : A -> Prop) =>
+forall x : A, p x -> {e : Piano_spec.role agent x | good (proj1_sig e)}
+     : forall {A E : Type}, (E -> A -> Prop) -> (E -> Prop) -> (A -> Prop) -> Type
+
+Arguments Piano_spec.EachWitness {A E}%type_scope (agent good p)%function_scope
+Piano_spec.JointWitness =
+fun (A E : Type) (agent : E -> A -> Prop) (good : E -> Prop) (p : A -> Prop) =>
+{e : E | good e /\ DVE_Selection.same_extension (agent e) p}
+     : forall {A E : Type}, (E -> A -> Prop) -> (E -> Prop) -> (A -> Prop) -> Type
+
+Arguments Piano_spec.JointWitness {A E}%type_scope (agent good p)%function_scope
+Piano_spec.piano_statement =
+forall (A E : Type) (R : A -> A -> Prop) (agent : E -> A -> Prop) (good : E -> Prop),
+Mereology.Order R ->
+forall (n : nat) (v : Vector.t A n) (x : A),
+Vectors_spec.fuses R v x ->
+(Piano_spec.Each agent good (DVE_Selection.support v) <-> Piano_spec.Each agent good (Link_spec.atoms R x)) /\
+(Piano_spec.Together agent good (DVE_Selection.support v) <->
+ Piano_spec.Together agent good (Link_spec.atoms R x)) /\
+(Piano_spec.Together agent good (DVE_Selection.support v) ->
+ Piano_spec.Each agent good (DVE_Selection.support v))
+     : Prop
+Inductive Patient : Set :=  Piano : Piano_spec.Patient | Other : Piano_spec.Patient.
+Record Move : Type := move
+  { patient : Piano_spec.Patient;  start : DVE_Unification.Plane.V;  finish : DVE_Unification.Plane.V }.
+
+Arguments Piano_spec.move patient start finish
+Arguments Piano_spec.patient m
+Arguments Piano_spec.start m
+Arguments Piano_spec.finish m
+Piano_spec.east =
+fun e : Piano_spec.Move =>
+Piano_spec.patient e = Piano_spec.Piano /\
+DVE_Unification.Plane.sub (Piano_spec.finish e) (Piano_spec.start e) =
+(BinNums.Zpos (BinNums.xO (BinNums.xI (BinNums.xO BinNums.xH))), BinNums.Z0)
+     : Piano_spec.Move -> Prop
+
+Arguments Piano_spec.east e
+Piano_spec.solo1 =
+{|
+  Piano_spec.patient := Piano_spec.Piano;
+  Piano_spec.start := (BinNums.Z0, BinNums.Z0);
+  Piano_spec.finish := (BinNums.Zpos (BinNums.xO (BinNums.xI (BinNums.xO BinNums.xH))), BinNums.Z0)
+|}
+     : Piano_spec.Move
+Piano_spec.solo2 =
+{|
+  Piano_spec.patient := Piano_spec.Piano;
+  Piano_spec.start := (BinNums.Zpos (BinNums.xO (BinNums.xI (BinNums.xO BinNums.xH))), BinNums.Z0);
+  Piano_spec.finish :=
+    (BinNums.Zpos (BinNums.xO (BinNums.xO (BinNums.xI (BinNums.xO BinNums.xH)))), BinNums.Z0)
+|}
+     : Piano_spec.Move
+Piano_spec.solo3 =
+{|
+  Piano_spec.patient := Piano_spec.Piano;
+  Piano_spec.start :=
+    (BinNums.Zpos (BinNums.xO (BinNums.xO (BinNums.xI (BinNums.xO BinNums.xH)))), BinNums.Z0);
+  Piano_spec.finish :=
+    (BinNums.Zpos (BinNums.xO (BinNums.xI (BinNums.xI (BinNums.xI BinNums.xH)))), BinNums.Z0)
+|}
+     : Piano_spec.Move
+Piano_spec.west =
+{|
+  Piano_spec.patient := Piano_spec.Piano;
+  Piano_spec.start := (BinNums.Z0, BinNums.Z0);
+  Piano_spec.finish := (BinNums.Zneg (BinNums.xO (BinNums.xI (BinNums.xO BinNums.xH))), BinNums.Z0)
+|}
+     : Piano_spec.Move
+Piano_spec.distances
+     : Piano_spec.east Piano_spec.solo1 /\
+       Piano_spec.east Piano_spec.solo2 /\
+       Piano_spec.east Piano_spec.solo3 /\ ~ Piano_spec.east Piano_spec.west
+Closed under the global context
+Piano.distribute_witness =
+fun (A E : Type) (agent : E -> A -> Prop) (good : E -> Prop) (p : A -> Prop)
+  (joint : Piano_spec.JointWitness agent good p) =>
+let (x, a) := joint in
+(fun (e : E) (a0 : good e /\ DVE_Selection.same_extension (agent e) p) =>
+ match a0 with
+ | conj x0 x1 =>
+     (fun (ok : good e) (eq : DVE_Selection.same_extension (agent e) p) =>
+      (fun (x2 : A) (px : p x2) =>
+       exist (fun e0 : Piano_spec.role agent x2 => good (proj1_sig e0))
+         (exist (fun e0 : E => agent e0 x2) e (proj2 (eq x2) px)) ok)
+      :
+      Piano_spec.EachWitness agent good p) x0 x1
+ end) x a
+     : forall {A E : Type} (agent : E -> A -> Prop) (good : E -> Prop) (p : A -> Prop),
+       Piano_spec.JointWitness agent good p -> Piano_spec.EachWitness agent good p
+
+Arguments Piano.distribute_witness {A E}%type_scope (agent good p)%function_scope joint x _
+@Piano.joint_to_each
+     : forall (A E : Type) (agent : E -> A -> Prop) (good : E -> Prop) (p : A -> Prop),
+       Piano_spec.Together agent good p -> Piano_spec.Each agent good p
+Closed under the global context
+@Piano.reading_transfer
+     : forall (A E : Type) (agent : E -> A -> Prop) (good : E -> Prop) (p q : A -> Prop),
+       DVE_Selection.same_extension p q ->
+       (Piano_spec.Each agent good p -> Piano_spec.Each agent good q) /\
+       (Piano_spec.Together agent good p -> Piano_spec.Together agent good q)
+Closed under the global context
+Piano.piano
+     : Piano_spec.piano_statement
+Closed under the global context
+Piano.Ada = KrifkaExamples.a
+     : KrifkaExamples.Fruit
+Piano.Ben = KrifkaExamples.b
+     : KrifkaExamples.Fruit
+Piano.Cy = KrifkaExamples.c
+     : KrifkaExamples.Fruit
+Piano.porters =
+Vector.of_list (Piano.Ada :: Piano.Ben :: Piano.Cy :: nil)
+     : Vector.t KrifkaExamples.Fruit (length (Piano.Ada :: Piano.Ben :: Piano.Cy :: nil))
+Piano.crew = DVE_Selection.support Piano.porters
+     : KrifkaExamples.Fruit -> Prop
+Piano.crew_sum
+     : Vectors_spec.fuses KrifkaExamples.in3 Piano.porters KrifkaExamples.abc
+Closed under the global context
+Inductive Solo : Set :=  first : Piano.Solo | second : Piano.Solo | third : Piano.Solo.
+Piano.mover =
+fun e : Piano.Solo =>
+match e with
+| Piano.first => Piano.Ada
+| Piano.second => Piano.Ben
+| Piano.third => Piano.Cy
+end
+     : Piano.Solo -> KrifkaExamples.Fruit
+
+Arguments Piano.mover e
+Piano.journey =
+fun e : Piano.Solo =>
+match e with
+| Piano.first => Piano_spec.solo1
+| Piano.second => Piano_spec.solo2
+| Piano.third => Piano_spec.solo3
+end
+     : Piano.Solo -> Piano_spec.Move
+
+Arguments Piano.journey e
+Piano.solo_agent =
+fun (e : Piano.Solo) (x : KrifkaExamples.Fruit) => Piano.mover e = x
+     : Piano.Solo -> KrifkaExamples.Fruit -> Prop
+
+Arguments Piano.solo_agent e x
+Piano.qualifies = fun e : Piano.Solo => Piano_spec.east (Piano.journey e)
+     : Piano.Solo -> Prop
+
+Arguments Piano.qualifies e
+Piano.group_agent = fun _ : unit => Piano.crew
+     : unit -> KrifkaExamples.Fruit -> Prop
+Piano.group_east = fun _ : unit => Piano_spec.east Piano_spec.solo1
+     : unit -> Prop
+Piano.group_west = fun _ : unit => Piano_spec.east Piano_spec.west
+     : unit -> Prop
+Piano.handovers =
+(fun (x : KrifkaExamples.Fruit) (member : Piano.crew x) =>
+ let m :
+   Piano.mover
+     match x with
+     | KrifkaExamples.a => Piano.first
+     | KrifkaExamples.b => Piano.second
+     | _ => Piano.third
+     end = x :=
+   match member with
+   | or_introl x0 =>
+       (fun H : Piano.Ada = x =>
+        eq_ind Piano.Ada
+          (fun x1 : KrifkaExamples.Fruit =>
+           Piano.mover
+             match x1 with
+             | KrifkaExamples.a => Piano.first
+             | KrifkaExamples.b => Piano.second
+             | _ => Piano.third
+             end = x1) eq_refl x H) x0
+   | or_intror x0 =>
+       (fun
+          H : List.In x
+                ((fix fold_right_fix
+                    (n : nat) (v : Vector.t KrifkaExamples.Fruit n) (b : list KrifkaExamples.Fruit) {struct
+                     v} : list KrifkaExamples.Fruit :=
+                    match v with
+                    | Vector.nil _ => b
+                    | Vector.cons _ a n0 w => (a :: fold_right_fix n0 w b)%list
+                    end) (length (Piano.Ben :: Piano.Cy :: nil))
+                   (Vector.of_list (Piano.Ben :: Piano.Cy :: nil)) nil) =>
+        match H with
+        | or_introl x1 =>
+            (fun H0 : Piano.Ben = x =>
+             eq_ind Piano.Ben
+               (fun x2 : KrifkaExamples.Fruit =>
+                Piano.mover
+                  match x2 with
+                  | KrifkaExamples.a => Piano.first
+                  | KrifkaExamples.b => Piano.second
+                  | _ => Piano.third
+                  end = x2) eq_refl x H0) x1
+        | or_intror x1 =>
+            (fun
+               H0 : List.In x
+                      ((fix fold_right_fix
+                          (n : nat) (v : Vector.t KrifkaExamples.Fruit n) (b : list KrifkaExamples.Fruit)
+                          {struct v} : list KrifkaExamples.Fruit :=
+                          match v with
+                          | Vector.nil _ => b
+                          | Vector.cons _ a n0 w => (a :: fold_right_fix n0 w b)%list
+                          end) (length (Piano.Cy :: nil)) (Vector.of_list (Piano.Cy :: nil)) nil) =>
+             match H0 with
+             | or_introl x2 =>
+                 (fun H1 : Piano.Cy = x =>
+                  eq_ind Piano.Cy
+                    (fun x3 : KrifkaExamples.Fruit =>
+                     Piano.mover
+                       match x3 with
+                       | KrifkaExamples.a => Piano.first
+                       | KrifkaExamples.b => Piano.second
+                       | _ => Piano.third
+                       end = x3) eq_refl x H1) x2
+             | or_intror x2 =>
+                 (fun
+                    H1 : List.In x
+                           ((fix fold_right_fix
+                               (n : nat) (v : Vector.t KrifkaExamples.Fruit n)
+                               (b : list KrifkaExamples.Fruit) {struct v} : list KrifkaExamples.Fruit :=
+                               match v with
+                               | Vector.nil _ => b
+                               | Vector.cons _ a n0 w => (a :: fold_right_fix n0 w b)%list
+                               end) (length nil) (Vector.of_list nil) nil) =>
+                  match
+                    H1
+                    return
+                      (Piano.mover
+                         match x with
+                         | KrifkaExamples.a => Piano.first
+                         | KrifkaExamples.b => Piano.second
+                         | _ => Piano.third
+                         end = x)
+                  with
+                  end) x2
+             end) x1
+        end) x0
+   end in
+ exist (fun e : Piano_spec.role Piano.solo_agent x => Piano.qualifies (proj1_sig e))
+   (exist (fun e : Piano.Solo => Piano.solo_agent e x)
+      match x with
+      | KrifkaExamples.a => Piano.first
+      | KrifkaExamples.b => Piano.second
+      | _ => Piano.third
+      end m)
+   (match
+      x as f
+      return
+        (Piano.crew f ->
+         forall
+           m0 : Piano.mover
+                  match f with
+                  | KrifkaExamples.a => Piano.first
+                  | KrifkaExamples.b => Piano.second
+                  | _ => Piano.third
+                  end = f,
+         Piano.qualifies
+           (proj1_sig
+              (exist (fun e : Piano.Solo => Piano.solo_agent e f)
+                 match f with
+                 | KrifkaExamples.a => Piano.first
+                 | KrifkaExamples.b => Piano.second
+                 | _ => Piano.third
+                 end m0)))
+    with
+    | KrifkaExamples.a =>
+        fun (_ : Piano.crew KrifkaExamples.a) (m0 : Piano.mover Piano.first = KrifkaExamples.a) =>
+        conj eq_refl eq_refl
+    | KrifkaExamples.b =>
+        fun (_ : Piano.crew KrifkaExamples.b) (m0 : Piano.mover Piano.second = KrifkaExamples.b) =>
+        conj eq_refl eq_refl
+    | KrifkaExamples.ab =>
+        fun (_ : Piano.crew KrifkaExamples.ab) (m0 : Piano.mover Piano.third = KrifkaExamples.ab) =>
+        conj eq_refl eq_refl
+    | KrifkaExamples.c =>
+        fun (_ : Piano.crew KrifkaExamples.c) (m0 : Piano.mover Piano.third = KrifkaExamples.c) =>
+        conj eq_refl eq_refl
+    | KrifkaExamples.ac =>
+        fun (_ : Piano.crew KrifkaExamples.ac) (m0 : Piano.mover Piano.third = KrifkaExamples.ac) =>
+        conj eq_refl eq_refl
+    | KrifkaExamples.bc =>
+        fun (_ : Piano.crew KrifkaExamples.bc) (m0 : Piano.mover Piano.third = KrifkaExamples.bc) =>
+        conj eq_refl eq_refl
+    | KrifkaExamples.abc =>
+        fun (_ : Piano.crew KrifkaExamples.abc) (m0 : Piano.mover Piano.third = KrifkaExamples.abc) =>
+        conj eq_refl eq_refl
+    end member m))
+:
+Piano_spec.EachWitness Piano.solo_agent Piano.qualifies Piano.crew
+     : Piano_spec.EachWitness Piano.solo_agent Piano.qualifies Piano.crew
+
+Arguments Piano.handovers x _
+Piano.shared_move =
+exist (fun e : unit => Piano.group_east e /\ DVE_Selection.same_extension (Piano.group_agent e) Piano.crew)
+  tt
+  (conj (conj eq_refl eq_refl)
+     ((fun x : KrifkaExamples.Fruit => RelationClasses.reflexivity (Piano.crew x))
+      :
+      DVE_Selection.same_extension (Piano.group_agent tt) Piano.crew))
+     : Piano_spec.JointWitness Piano.group_agent Piano.group_east Piano.crew
+Piano.handover_readings
+     : Piano_spec.Each Piano.solo_agent Piano.qualifies Piano.crew /\
+       ~ Piano_spec.Together Piano.solo_agent Piano.qualifies Piano.crew
+Closed under the global context
+Piano.joint_readings
+     : Piano_spec.Each Piano.group_agent Piano.group_east Piano.crew /\
+       Piano_spec.Together Piano.group_agent Piano.group_east Piano.crew
+Closed under the global context
+Piano.wrong_direction
+     : ~ Piano_spec.Each Piano.group_agent Piano.group_west Piano.crew /\
+       ~ Piano_spec.Together Piano.group_agent Piano.group_west Piano.crew
+Closed under the global context
+Piano.displacement =
+fun e : Piano_spec.Move => DVE_Unification.Plane.sub (Piano_spec.finish e) (Piano_spec.start e)
+     : Piano_spec.Move -> DVE_Unification.Plane.V
+
+Arguments Piano.displacement e
+Piano.joint_facts =
+(KrifkaExamples.abc, Piano.displacement Piano_spec.solo1, Piano.displacement Piano_spec.solo1,
+ Piano.displacement Piano_spec.solo1)
+     : KrifkaExamples.Fruit * DVE_Unification.Plane.V * DVE_Unification.Plane.V * DVE_Unification.Plane.V
+Piano.solo_facts =
+(KrifkaExamples.union3 (Piano.mover Piano.first)
+   (KrifkaExamples.union3 (Piano.mover Piano.second) (Piano.mover Piano.third)),
+ Piano.displacement (Piano.journey Piano.first), Piano.displacement (Piano.journey Piano.second),
+ Piano.displacement (Piano.journey Piano.third))
+     : KrifkaExamples.Fruit * DVE_Unification.Plane.V * DVE_Unification.Plane.V * DVE_Unification.Plane.V
+Piano.observed =
+fun history : bool => if history then Piano.joint_facts else Piano.solo_facts
+     : bool ->
+       KrifkaExamples.Fruit * DVE_Unification.Plane.V * DVE_Unification.Plane.V * DVE_Unification.Plane.V
+
+Arguments Piano.observed history%bool_scope
+Piano.observations_match
+     : Piano.observed true = Piano.observed false
+Closed under the global context
+Piano.shared =
+fun history : bool =>
+if history
+then Piano_spec.Together Piano.group_agent Piano.group_east Piano.crew
+else Piano_spec.Together Piano.solo_agent Piano.qualifies Piano.crew
+     : bool -> Prop
+
+Arguments Piano.shared history%bool_scope
+Piano.no_recovery
+     : ~
+       (exists
+          test : KrifkaExamples.Fruit * DVE_Unification.Plane.V * DVE_Unification.Plane.V *
+                 DVE_Unification.Plane.V -> Prop, forall h : bool, Piano.shared h <-> test (Piano.observed h))
+Closed under the global context
+$ coqchk -silent -o Mereology Hovda Infinite_spec Infinite Inclusion_spec Inclusion Regions_spec Regions CLM_spec Link_spec AtomicSums SumExamples CLMProofs Krifka_spec Krifka KrifkaExamples Rival_spec Rival Vectors_spec VectorSums CountTransfer Piano_spec Piano
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+Audit.v {'Example': 29, 'Lemma': 82, 'Theorem': 28} 139 closed under the global context
+609369b7c5ea4babf1331e9325e7c41c331f2321ee30e5dd915e0eec397da81c Link1983.v
+$ coqc -q Link1983.v
+4d36f5d9967ec5578e8826499e8476ce26938dae29e5c16922a47209ccf7d544 AB1_Alternatives_spec.v
+$ coqc -q AB1_Alternatives_spec.v
+structured_image_statement
+     : Prop
+additive_erasure_statement
+     : Type -> Prop
+exclusive_erasure_statement
+     : Type -> Prop
+witness_transport_statement
+     : Type -> Prop
+Closed under the global context
+Closed under the global context
+f7b7b038e90943317303fe09c0528994c44bf8cf573bc24fe0d7cc358cf12b75 KE1_AdditiveKe_spec.v
+$ coqc -q KE1_AdditiveKe_spec.v
+additive_distribution_statement
+     : Prop
+ke_use_statement
+     : Prop
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+c3407ee98575021ffd3cbedd4a29caabc112e85c079304af10f54a0658d40a35 PL_Covers_spec.v
+$ coqc -q PL_Covers_spec.v
+uniform_agreement_statement =
+forall (A G : Type) (denotes : A -> G) (le : G -> G -> Prop)
+  (cover : G -> Prop) (subject : G) (names : list A),
+(forall vp : G -> Prop,
+ part le cover vp subject <->
+ double_ke (fun (a : A) (_ : unit) => vp (denotes a)) names tt) <->
+(forall g : G,
+ cover g /\ le g subject <-> (exists a : A, In a names /\ denotes a = g))
+     : Prop
+link_john_mary_statement =
+(forall g : L.Entity,
+ L.Atom g -> L.part_of g L.john_and_mary -> g = L.john \/ g = L.mary) ->
+forall vp : L.Entity -> Prop,
+part L.part_of L.Atom vp L.john_and_mary <->
+double_ke (fun (g : L.Entity) (_ : unit) => vp g) [L.john; L.mary] tt
+     : Prop
+056b31928b109799ba6dc8acbc834a830b7ccfd7e53a3e1daae9699088c1c55f PL_LinkBoundary.v
+$ coqc -q PL_LinkBoundary.v
+atlas_john_sleeps_under_atomic_part
+     : part L.part_of L.Atom L.sleep L.john_and_mary -> L.sleep L.john
+Axioms:
+Link1983.LinkPlurals.sum_idem :
+  forall x : Link1983.LinkPlurals.Entity, Link1983.LinkPlurals.sum x x = x
+Link1983.LinkPlurals.sum_assoc :
+  forall x y z : Link1983.LinkPlurals.Entity,
+  Link1983.LinkPlurals.sum x (Link1983.LinkPlurals.sum y z) =
+  Link1983.LinkPlurals.sum (Link1983.LinkPlurals.sum x y) z
+Link1983.LinkPlurals.sum :
+  Link1983.LinkPlurals.Entity ->
+  Link1983.LinkPlurals.Entity -> Link1983.LinkPlurals.Entity
+Link1983.LinkPlurals.sleep : Link1983.LinkPlurals.Entity -> Prop
+Link1983.LinkPlurals.part_of_def :
+  forall x y : Link1983.LinkPlurals.Entity,
+  Link1983.LinkPlurals.part_of x y <-> Link1983.LinkPlurals.sum x y = y
+Link1983.LinkPlurals.part_of :
+  Link1983.LinkPlurals.Entity -> Link1983.LinkPlurals.Entity -> Prop
+Link1983.LinkPlurals.mary : Link1983.LinkPlurals.Entity
+Link1983.LinkPlurals.john_atom :
+  Link1983.LinkPlurals.Atom Link1983.LinkPlurals.john
+Link1983.LinkPlurals.john : Link1983.LinkPlurals.Entity
+Link1983.LinkPlurals.Entity : Type
+laws_and_atoms
+     : (forall x y z : entity, join x (join y z) = join (join x y) z) /\
+       (forall x y : entity, join x y = join y x) /\
+       (forall x : entity, join x x = x) /\
+       (forall x y : entity, le x y <-> join x y = y) /\
+       atom john /\ atom mary /\ atom third /\ john <> mary
+Closed under the global context
+two_named_atoms_miss_a_third
+     : le third (join john mary) /\
+       third <> john /\
+       third <> mary /\
+       double_ke (fun (g : entity) (_ : unit) => left g) [john; mary] tt /\
+       ~ part le atom left (join john mary)
+Closed under the global context
+90d4469943cac5ed2087ce5fb822c7eda7f7dd751fb981b0e3bee3f98a8a90f8 LegacyLinkBridge.v
+$ coqc -q LegacyLinkBridge.v
+$ coqc -q LegacyAudit.v
+LegacyLinkBridge.uniform_agreement
+     : PL_Covers_spec.uniform_agreement_statement
+Closed under the global context
+LegacyLinkBridge.link_john_mary
+     : PL_Covers_spec.link_john_mary_statement
+Axioms:
+Link1983.LinkPlurals.sum_idem : forall x : Link1983.LinkPlurals.Entity, Link1983.LinkPlurals.sum x x = x
+Link1983.LinkPlurals.sum_comm :
+  forall x y : Link1983.LinkPlurals.Entity, Link1983.LinkPlurals.sum x y = Link1983.LinkPlurals.sum y x
+Link1983.LinkPlurals.sum_assoc :
+  forall x y z : Link1983.LinkPlurals.Entity,
+  Link1983.LinkPlurals.sum x (Link1983.LinkPlurals.sum y z) =
+  Link1983.LinkPlurals.sum (Link1983.LinkPlurals.sum x y) z
+Link1983.LinkPlurals.sum :
+  Link1983.LinkPlurals.Entity -> Link1983.LinkPlurals.Entity -> Link1983.LinkPlurals.Entity
+Link1983.LinkPlurals.part_of_def :
+  forall x y : Link1983.LinkPlurals.Entity,
+  Link1983.LinkPlurals.part_of x y <-> Link1983.LinkPlurals.sum x y = y
+Link1983.LinkPlurals.part_of : Link1983.LinkPlurals.Entity -> Link1983.LinkPlurals.Entity -> Prop
+Link1983.LinkPlurals.mary_atom : Link1983.LinkPlurals.Atom Link1983.LinkPlurals.mary
+Link1983.LinkPlurals.mary : Link1983.LinkPlurals.Entity
+Link1983.LinkPlurals.john_atom : Link1983.LinkPlurals.Atom Link1983.LinkPlurals.john
+Link1983.LinkPlurals.john : Link1983.LinkPlurals.Entity
+Link1983.LinkPlurals.Entity : Type
+LegacyLinkBridge.legacy_star
+     : forall (P : PL_Covers_spec.L.Entity -> Prop) (x : PL_Covers_spec.L.Entity),
+       PL_Covers_spec.L.Star P x <-> Link_spec.FinStar PL_Covers_spec.L.sum P x
+Axioms:
+Link1983.LinkPlurals.sum :
+  Link1983.LinkPlurals.Entity -> Link1983.LinkPlurals.Entity -> Link1983.LinkPlurals.Entity
+Link1983.LinkPlurals.Entity : Type
+LegacyLinkBridge.third_breaks_fusion
+     : ~ Link_spec.Prime PL_LinkBoundary.le PL_LinkBoundary.join /\
+       ~
+       Mereology.Fu2 PL_LinkBoundary.le (Mereology.Pair PL_LinkBoundary.john PL_LinkBoundary.mary)
+         (PL_LinkBoundary.join PL_LinkBoundary.john PL_LinkBoundary.mary)
+Closed under the global context
+$ coqchk -silent -o LegacyLinkBridge
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms:
+    Link1983.LinkPlurals.sum_assoc
+    Link1983.LinkPlurals.part_of_def
+    Link1983.LinkPlurals.gather
+    Link1983.LinkPlurals.Entity
+    Link1983.LinkPlurals.part_of
+    Link1983.LinkPlurals.sum_idem
+    Link1983.LinkPlurals.sum_comm
+    Link1983.LinkPlurals.mary_atom
+    Link1983.LinkPlurals.sleep
+    Link1983.LinkPlurals.mary
+    Link1983.LinkPlurals.john
+    Link1983.LinkPlurals.sum
+    Link1983.LinkPlurals.Boy
+    Link1983.LinkPlurals.john_atom
+    Link1983.LinkPlurals.distinct_jm
+    Coq.Sets.Ensembles.Extensionality_Ensembles
+    Link1983.LinkPlurals.sleep_dist
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+LegacyAudit.v {'Theorem': 3, 'Example': 1} 2 closed under the global context
+Both kernel checks passed.

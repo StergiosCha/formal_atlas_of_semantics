@@ -154,3 +154,24 @@ assert(measurementPage.includes('What must be equal in example (191)?'));
 assert.deepEqual(measurement.report.flatMap(s => s.evidence).sort(),
   measurement.results.map(r => r.name).sort());
 assert.equal(measurement.results.length, 25);
+
+const sums = data.extension_studies.find(s=>s.id==='mereology-vectors');
+const sumsRoute = '#/extensions/'+sums.id;
+const navigate = hash=>{run('location.hash='+JSON.stringify(hash)+';route()');return app.innerHTML};
+const sumsPage = navigate(sumsRoute);
+assert(sumsPage.includes('href="'+sums.activity.href+'"'));
+assert(run('vTutorials()').includes(sums.activity.href));
+assert(run('vResearch()').includes(sumsRoute));
+assert.deepEqual(sums.report.flatMap(s=>s.evidence).sort(),sums.results.map(r=>r.name).sort());
+const exercise = fs.readFileSync(path.join(__dirname,sums.activity.href),'utf8');
+assert(exercise.includes('../../index.html'+sumsRoute));
+const directLinks = [...exercise.matchAll(/href="\.\.\/\.\.\/index\.html(#\/file\/[^"]+)"/g)].map(m=>m[1]);
+assert.equal(directLinks.length,3);
+for (const result of sums.results) {
+  const hash='#/file/'+encodeURIComponent(result.file)+'?line='+result.line;
+  if(['strict_alone_fails','unique_failure','numeral_without_cum'].includes(result.name))assert(directLinks.includes(hash));
+  const proof=navigate(hash);
+  assert(proof.includes('id="coq-L'+result.line+'" class="proof-line selected"'),result.name);
+  assert(proof.includes('Download .v'));
+}
+console.log('Mereology exercise, catalogue and '+sums.results.length+' proof routes checked.');

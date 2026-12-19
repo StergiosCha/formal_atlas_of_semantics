@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which themes count? · Formal Atlas of Semantics</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:930px;background:#faf8f2;color:#203533;padding:30px 5% 60px;font:17px/1.52 system-ui,sans-serif}
+h1,h2{font-family:Georgia,serif;line-height:1.1;font-weight:400}h1{font-size:2.35rem;font-size:clamp(2.35rem,6vw,4rem);margin:.4em 0}h2{margin:0 0 14px;font-size:1.64rem}
+section{padding:22px 0;border-top:1px solid #becdc6;margin-top:1.35em}a{color:#155755}small,header{font:600 .8rem/1.3 system-ui;letter-spacing:.08em;text-transform:uppercase;color:#446563}
+button,label{color:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:7px;background:#fffefa;border-radius:6px;border:1px solid #9eb6ae;padding:8px 11px;font:inherit;margin:3px 1px}
+input{accent-color:#185f5b;width:18px;height:18px}label:has(:checked){background:#d8ece4;border-color:#267369}
+button{font-size:.87rem;background:none}button:hover{background:#edf2ef}
+table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}th,td{padding:10px 6px;border-bottom:1px solid #d0d9d6}thead{font-size:.9em}td:last-child{font-weight:600}
+output{margin:1em 0 0;display:block;background:#e2efe8;padding:16px;border-left:5px solid #197364}output[data-gap=yes]{background:#fbe6ce;border-color:#a44514}
+p{max-width:72ch}footer{font-size:.9em}#choices label{font-family:Georgia;font-size:1.16em}#choices{margin:12px 0}
+@media(max-width:520px){body{font-size:16px}th,td{padding:8px 2px}section{padding:14px 0}}
+</style>
+<header><a href="../../index.html#/extensions/mereology-vectors">Formal Atlas of Semantics · Back to the study</a><br>Stergios Chatzikyriakidis</header>
+<h1>Which themes count?</h1>
+<p>A noun is <b>quantized</b> if it never describes both a whole and one of its proper parts. Try changing which themes the noun describes. Does the same condition hold for the events?</p>
+<section><h2>1. Choose the noun’s extension</h2>
+<p>There are three atoms, a, b and c. The label ab means the sum of a and b. When all three atoms are apples, “two apples” describes ab, ac and bc.</p>
+<button id="gap">Counterexample</button> <button id="num">Two apples</button> <button id="all">Any number of apples</button> <button id="clear">Clear</button>
+<div id="choices" role="group" aria-label="Themes"></div>
+<label><input type="checkbox" id="extra" checked>Allow c as a second theme of L</label>
+</section>
+<section><h2>2. Read the event prediction</h2>
+<p>L and R are proper parts of LR. An event qualifies if at least one of its assigned themes satisfies the noun.</p>
+<table><thead><tr><th>Event</th><th>Assigned themes</th><th>Qualifying themes</th></tr></thead><tbody id="rows"></tbody></table>
+<output id="answer" aria-live="polite"></output>
+<p id="comment"></p>
+<details><summary>Why does the extra assignment matter?</summary>
+<p>For LR with theme ab, local uniqueness looks only inside ab. Of the themes assigned to L, only a is inside ab. Adding c leaves that local condition intact. Cumulativity would require ac to be a theme of L as well, because L combined with itself is L. The extra assignment therefore violates Krifka’s full premises.</p>
+<p>Under the “two apples” setting, only LR qualifies. Each part of the event corresponds to exactly one part of its theme and conversely, so the number of atomic parts agrees on both sides.</p></details>
+</section>
+<footer>This illustration runs in JavaScript. The Rocq proofs cover the <a href="../../index.html#/file/research%2Fextensions%2Fmereology-vectors%2Fproofs%2FKrifkaExamples.v?line=98">counterexample</a>, its <a href="../../index.html#/file/research%2Fextensions%2Fmereology-vectors%2Fproofs%2FRival.v?line=8">unique failing extension</a> and the <a href="../../index.html#/file/research%2Fextensions%2Fmereology-vectors%2Fproofs%2FCountTransfer.v?line=74">general numeral theorem</a>. <a href="../../index.html#/extensions/mereology-vectors">Full study and proofs</a></footer>
+<script>
+const el=id=>document.getElementById(id)
+const themes=['','a','b','ab','c','ac','bc','abc']
+const events=['','L','R','LR']
+const bits=[1,2,4,3,5,6,7]
+for(const i of bits){
+ const label=document.createElement('label'), c=document.createElement('input')
+ c.type='checkbox';c.id='t'+i
+ label.append(c,themes[i]);el('choices').append(label)
+}
+function witness(xs){
+ for(const x of xs)for(const y of xs)if(x!==y && (x&y)===x)return [x,y]
+}
+function render(){
+ const rival=el('extra').checked, chosen=bits.filter(i=>el('t'+i).checked)
+ const ok=[],listed=[[],rival?[1,4]:[1],[2],[3]]
+ el('rows').textContent=''
+ for(let e=1;e<=3;e++){
+  const row=el('rows').insertRow(), ys=listed[e].filter(i=>chosen.includes(i))
+  if(ys.length)ok.push(e)
+  for(const value of [events[e],listed[e].map(i=>themes[i]).join(', '),ys.map(i=>themes[i]).join(', ')||'None'])row.insertCell().textContent=value
+ }
+ const noun=witness(chosen),vp=witness(ok),gap=!noun&&!!vp
+ const explain=(a,names)=>a?'fails because '+names[a[0]]+' is a proper part of '+names[a[1]]:'passes'
+ el('answer').textContent='Noun '+explain(noun,themes)+'. Event predicate '+explain(vp,events)+'.'
+ el('answer').dataset.gap=gap?'yes':'no'
+ el('comment').textContent=gap?'Quantization is lost. The assignment of c to L is outside the theme ab of LR.':
+ noun?'The noun already fails the premise of the transfer theorem.':
+ !ok.length?'No event qualifies, so the condition holds vacuously.':
+ 'Quantization survives for this selection.'
+}
+function preset(s){for(const i of bits)el('t'+i).checked=s.includes(i);render()}
+el('gap').onclick=()=>{el('extra').checked=true;preset([3,4])}
+el('num').onclick=()=>preset([3,5,6])
+el('all').onclick=()=>preset(bits)
+el('clear').onclick=()=>preset([])
+document.addEventListener('change',render)
+preset([3,4])
+</script>
+</html>

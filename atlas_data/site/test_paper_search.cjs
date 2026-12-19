@@ -102,3 +102,9 @@ for (const work of data.paper_index) {
   }
 }
 console.log('All implementation citations, supplements, proof links, survey paths and Spathas searches checked.');
+
+for(const query of ['Krifka telicity','Hovda','Hamkins Kikuchi','Link logical analysis of plurals','Champollion 2017 Parts of a Whole','Dependent Events and Located Vectors']){
+  const results=list(query);
+  assert(results.includes('href="#/extensions/mereology-vectors"'),query);
+  assert.equal(results.split('#/extensions/mereology-vectors').length,2,query);
+}

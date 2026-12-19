@@ -85,6 +85,9 @@ jobs:
       - name: Verify computable record properties and dependent fields
         run: python3 research/extensions/cooper-computable-properties/check.py --check
 
+      - name: Check mereology, quantization and dependent vectors
+        run: python3 research/extensions/mereology-vectors/check.py
+
       - name: Compile the corpus
         run: |
           # The committed Makefile.conf contains local macOS tool paths.

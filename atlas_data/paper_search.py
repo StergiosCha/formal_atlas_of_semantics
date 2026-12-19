@@ -106,6 +106,7 @@ def build_paper_index(data, root):
 
     citations = {key: [words(c) for c in [w["citation"], *w["aliases"]]] for key, w in works.items()}
     proof_keys = {s["path"]: k for k, s in data["proof_sources"].items()}
+    survey_citations = {}
     for paper in data["papers"]:
         title = words(paper.get("title"))
         first_author = words((paper.get("authors") or "").split(",")[0]).split()
@@ -114,12 +115,16 @@ def build_paper_index(data, root):
             f" {title} " in f" {v} " and v.split()[:1] == first_author[:1] and year in v.split()
             for v in variants)]
         key = matches[0] if len(matches) == 1 else "survey:" + str(paper["id"])
+        survey_citations[paper["citation"]] = key
         href = "#/sources?entry=" + quote(str(paper["id"]), safe="")
         add(paper["citation"], "Source record", href, identity=key, aliases=(paper["topic"],))
         for path in paper.get("coq_present", []):
             add(paper["citation"], Path(path).name, "#/proof/" + proof_keys[path], identity=key)
 
     by_citation = {entry["citation"]: key for key, entry in works.items()}
+    # Studies can cite the short survey title of an already indexed work.
+    for citation, key in survey_citations.items():
+        by_citation.setdefault(citation, key)
     for study in data.get("extension_studies", []):
         for citation in study["works"]:
             key = by_citation.get(citation, citation)

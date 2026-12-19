@@ -1,5 +1,315 @@
 [
   {
+    "id": "mereology-vectors",
+    "title": "Mereology, sets and dependent vectors",
+    "description": "Why does “eat two apples” describe a whole event but no proper part of it? Follow Krifka’s argument, change one assignment in the counterexample, then compare how Link’s sums and dependent vectors count individuals.",
+    "activity": {
+      "href": "research/mereology-vectors/index.html",
+      "label": "Try the counterexample and the two-apple reading"
+    },
+    "works": [
+      "Manfred Krifka (1998), The Origins of Telicity",
+      "Paul Hovda (2009), What Is Classical Mereology?",
+      "Link, G. (1983) - \"The Logical Analysis of Plurals and Mass Terms\"",
+      "Champollion, L. (2017) - \"Parts of a Whole: Distributivity as a Bridge\"",
+      "Joel David Hamkins and Makoto Kikuchi, Set-theoretic Mereology (2016 preprint)",
+      "Stergios Chatzikyriakidis and Zhaohui Luo (2013), An Account of Natural Language Coordination in Type Theory with Coercive Subtyping",
+      "Dependent Events and Located Vectors (Rocq supplement, December 2026)"
+    ],
+    "files": [
+      "research/extensions/mereology-vectors/proofs/AtomicSums.v",
+      "research/extensions/mereology-vectors/proofs/CLMProofs.v",
+      "research/extensions/mereology-vectors/proofs/CLM_spec.v",
+      "research/extensions/mereology-vectors/proofs/CountTransfer.v",
+      "research/extensions/mereology-vectors/proofs/DVE_Selection.v",
+      "research/extensions/mereology-vectors/proofs/Hovda.v",
+      "research/extensions/mereology-vectors/proofs/Inclusion.v",
+      "research/extensions/mereology-vectors/proofs/Inclusion_spec.v",
+      "research/extensions/mereology-vectors/proofs/Infinite.v",
+      "research/extensions/mereology-vectors/proofs/Infinite_spec.v",
+      "research/extensions/mereology-vectors/proofs/Krifka.v",
+      "research/extensions/mereology-vectors/proofs/KrifkaExamples.v",
+      "research/extensions/mereology-vectors/proofs/Krifka_spec.v",
+      "research/extensions/mereology-vectors/proofs/LegacyLinkBridge.v",
+      "research/extensions/mereology-vectors/proofs/Link_spec.v",
+      "research/extensions/mereology-vectors/proofs/Mereology.v",
+      "research/extensions/mereology-vectors/proofs/Piano.v",
+      "research/extensions/mereology-vectors/proofs/Piano_spec.v",
+      "research/extensions/mereology-vectors/proofs/Regions.v",
+      "research/extensions/mereology-vectors/proofs/Regions_spec.v",
+      "research/extensions/mereology-vectors/proofs/Rival.v",
+      "research/extensions/mereology-vectors/proofs/Rival_spec.v",
+      "research/extensions/mereology-vectors/proofs/SumExamples.v",
+      "research/extensions/mereology-vectors/proofs/VectorSums.v",
+      "research/extensions/mereology-vectors/proofs/Vectors_spec.v"
+    ],
+    "notes": "mereology-vectors/README.md",
+    "verification": "mereology-vectors/verification.txt",
+    "foundations": [
+      {
+        "path": "research/extensions/LP_Submission_2026-11-25/supplementary/DVE_Unification.v",
+        "label": "Dependent events, located vectors and the fibre theorem"
+      },
+      {
+        "path": "extras/Link1983.v",
+        "label": "Link’s plural individuals and finite star"
+      },
+      {
+        "path": "research/extensions/appendix/spec_skeletons/AB1_Alternatives_spec.v",
+        "label": "Alternatives for Greek focus"
+      },
+      {
+        "path": "research/extensions/appendix/spec_skeletons/KE1_AdditiveKe_spec.v",
+        "label": "The distributive reading of paired ke"
+      },
+      {
+        "path": "research/extensions/PLURAL_COVERS_2026-11-21/PL_Covers_spec.v",
+        "label": "Plural covers and distribution"
+      },
+      {
+        "path": "research/extensions/PLURAL_COVERS_2026-11-21/PL_LinkBoundary.v",
+        "label": "An extra atom below the sum of John and Mary"
+      }
+    ],
+    "results": [
+      {
+        "name": "krifka_54",
+        "file": "research/extensions/mereology-vectors/proofs/Krifka.v",
+        "label": "Krifka’s argument under (54)"
+      },
+      {
+        "name": "all_quantized",
+        "file": "research/extensions/mereology-vectors/proofs/Krifka.v",
+        "label": "Exactly when every quantized predicate transfers"
+      },
+      {
+        "name": "local_equinumerosity",
+        "file": "research/extensions/mereology-vectors/proofs/CountTransfer.v",
+        "label": "Matching the atomic parts in both directions"
+      },
+      {
+        "name": "numeral_without_cum",
+        "file": "research/extensions/mereology-vectors/proofs/CountTransfer.v",
+        "label": "Fixed counts using the two local uniqueness clauses"
+      },
+      {
+        "name": "two_apples",
+        "file": "research/extensions/mereology-vectors/proofs/CountTransfer.v",
+        "label": "An event with exactly two apples"
+      },
+      {
+        "name": "quantized_telic",
+        "file": "research/extensions/mereology-vectors/proofs/Krifka.v",
+        "label": "From quantization to telicity under (35)"
+      },
+      {
+        "name": "simultaneous",
+        "file": "research/extensions/mereology-vectors/proofs/Krifka_spec.v",
+        "label": "Why telicity alone does not imply quantization"
+      },
+      {
+        "name": "strict_alone_fails",
+        "file": "research/extensions/mereology-vectors/proofs/KrifkaExamples.v",
+        "label": "Strict incrementality alone is insufficient"
+      },
+      {
+        "name": "unique_failure",
+        "file": "research/extensions/mereology-vectors/proofs/Rival.v",
+        "label": "The unique failing extension in the four-assignment model"
+      },
+      {
+        "name": "rival_still_preserves_numerals",
+        "file": "research/extensions/mereology-vectors/proofs/CountTransfer.v",
+        "label": "Why every exhaustive numeral survives in that same model"
+      },
+      {
+        "name": "same_cart",
+        "file": "research/extensions/mereology-vectors/proofs/Krifka_spec.v",
+        "label": "Pushing a cart throughout an event"
+      },
+      {
+        "name": "fusion_kernel",
+        "file": "research/extensions/mereology-vectors/proofs/VectorSums.v",
+        "label": "Equality of sums, membership and permutation"
+      },
+      {
+        "name": "distinct_count",
+        "file": "research/extensions/mereology-vectors/proofs/VectorSums.v",
+        "label": "When vector length counts distinct participants"
+      },
+      {
+        "name": "observed_after_fusion",
+        "file": "research/extensions/mereology-vectors/proofs/VectorSums.v",
+        "label": "Which tests give the same answer on every presentation?"
+      },
+      {
+        "name": "reordering_and_repetition",
+        "file": "research/extensions/mereology-vectors/proofs/VectorSums.v",
+        "label": "Three positions can still count two people"
+      },
+      {
+        "name": "piano",
+        "file": "research/extensions/mereology-vectors/proofs/Piano.v",
+        "label": "Each and together with the event relation retained"
+      },
+      {
+        "name": "handovers",
+        "file": "research/extensions/mereology-vectors/proofs/Piano.v",
+        "label": "A separate move for each porter"
+      },
+      {
+        "name": "no_recovery",
+        "file": "research/extensions/mereology-vectors/proofs/Piano.v",
+        "label": "Why the sum and displacements alone cannot recover together"
+      },
+      {
+        "name": "two_decks",
+        "file": "research/extensions/mereology-vectors/proofs/SumExamples.v",
+        "label": "Compare two decks with 104 cards"
+      },
+      {
+        "name": "atomic_representation",
+        "file": "research/extensions/mereology-vectors/proofs/AtomicSums.v",
+        "label": "Representing individuals by their atomic parts"
+      },
+      {
+        "name": "binary_criterion",
+        "file": "research/extensions/mereology-vectors/proofs/AtomicSums.v",
+        "label": "When the atoms of a binary sum are exactly the union"
+      },
+      {
+        "name": "infinite_star_gap",
+        "file": "research/extensions/mereology-vectors/proofs/SumExamples.v",
+        "label": "Finite and arbitrary sums can come apart"
+      },
+      {
+        "name": "third_breaks_fusion",
+        "file": "research/extensions/mereology-vectors/proofs/LegacyLinkBridge.v",
+        "label": "The third atom in the earlier countermodel"
+      },
+      {
+        "name": "uniform_agreement",
+        "file": "research/extensions/mereology-vectors/proofs/LegacyLinkBridge.v",
+        "label": "When names and cover cells agree for every predicate"
+      },
+      {
+        "name": "link_john_mary",
+        "file": "research/extensions/mereology-vectors/proofs/LegacyLinkBridge.v",
+        "label": "John and Mary with the explicit coverage assumption"
+      },
+      {
+        "name": "three_fusions",
+        "file": "research/extensions/mereology-vectors/proofs/Hovda.v",
+        "label": "Overlap, coverage and least upper bounds"
+      },
+      {
+        "name": "clm_equivalence",
+        "file": "research/extensions/mereology-vectors/proofs/CLMProofs.v",
+        "label": "Where the proof uses a logical premise"
+      },
+      {
+        "name": "infinite_countermodel",
+        "file": "research/extensions/mereology-vectors/proofs/Infinite.v",
+        "label": "Binary sums and the missing singleton"
+      },
+      {
+        "name": "inclusion_vs_membership",
+        "file": "research/extensions/mereology-vectors/proofs/Inclusion.v",
+        "label": "The membership test and its limits"
+      },
+      {
+        "name": "atomless_regions",
+        "file": "research/extensions/mereology-vectors/proofs/Regions.v",
+        "label": "Every region has disjoint inhabited subregions"
+      }
+    ],
+    "report": [
+      {
+        "heading": "What changes when we count apples?",
+        "paragraphs": [
+          "A predicate is quantized if it cannot hold of both a whole and one of its proper parts. Fix the eater. A theme here is what that person eats in an event.",
+          "Krifka’s clause (50) requires uniqueness within a given theme. Why can we compare any two themes x and y of the same event e? Cumulativity in (54) makes their sum a theme of e combined with itself, which is just e. Both x and y lie inside this sum, so (50) forces them to coincide. By (49), a proper subevent must now have a strictly smaller theme. This proves transfer for any quantized noun under the stated conditions.",
+          "For a fixed numeral there is another route. Clauses (47) and (50) pair the atomic parts of a theme with the atomic parts of its event. If every event has atomic parts and inclusion of those parts reflects the event order, nested events with the same finite count must coincide. This proof needs no cumulativity. It assumes that we count all the theme’s atoms, that each satisfies the noun, and that the apples themselves are the counting units."
+        ],
+        "evidence": [
+          "krifka_54",
+          "all_quantized",
+          "local_equinumerosity",
+          "numeral_without_cum",
+          "two_apples",
+          "quantized_telic",
+          "simultaneous"
+        ]
+      },
+      {
+        "heading": "A competing theme outside the original pair",
+        "paragraphs": [
+          "Consider two subevents L and R. Give L the themes a and c, R the theme b, and their sum LR the theme ab. Within ab, only a is assigned to L. The additional c is outside ab. All the local conditions in (51) hold, but global uniqueness and cumulativity fail.",
+          "The noun that picks out ab and c is quantized. Its event predicate holds of both LR and L. This is the only noun extension with that failure in this model. It mixes a two-atom sum with a single atom. The fixed count of two still works. This example weakens Krifka’s assumptions."
+        ],
+        "evidence": [
+          "strict_alone_fails",
+          "unique_failure",
+          "rival_still_preserves_numerals",
+          "same_cart"
+        ]
+      },
+      {
+        "heading": "Which information survives in a sum?",
+        "paragraphs": [
+          "The vectors [a, b], [b, a] and [a, a, b] can represent the same sum. Under the atomic representation assumptions, two vectors of atoms have the same sum exactly when they have the same members. If neither repeats an individual, the vectors then differ only by a permutation.",
+          "Ada, Ben and Cy move a piano ten metres east. They might each move it in turn, or all three might move it once together. Both histories have the same participant sum and the same displacement per person. The joint reading requires a single shared event. With the event relation retained, both readings can be tested on the sum."
+        ],
+        "evidence": [
+          "fusion_kernel",
+          "distinct_count",
+          "observed_after_fusion",
+          "reordering_and_repetition",
+          "piano",
+          "handovers",
+          "no_recovery"
+        ]
+      },
+      {
+        "heading": "Link’s individuals and their material",
+        "paragraphs": [
+          "Two decks and 104 cards can cover the same material. Their individual counts depend on the chosen atoms. Under atomicity and strong supplementation, inclusion of atomic parts captures parthood. With fusions of all inhabited families, every inhabited predicate of atoms represents a unique individual.",
+          "Link’s account assumes a complete atomic Boolean algebra. In the earlier Atlas implementation, the binary sum laws alone allow a third atom below the sum of two names. Agreement with the distributive list reading of Greek paired ke needs a restriction on the atoms of the subject."
+        ],
+        "evidence": [
+          "two_decks",
+          "atomic_representation",
+          "binary_criterion",
+          "infinite_star_gap",
+          "third_breaks_fusion",
+          "uniform_agreement",
+          "link_john_mary"
+        ]
+      },
+      {
+        "heading": "What does inclusion tell us about membership?",
+        "paragraphs": [
+          "Hovda distinguishes three descriptions of a fusion. Under the Tarski assumptions they coincide for inhabited families. In his infinite example the least upper bound of all positive singletons contains zero as well. No member of that family overlaps the singleton of zero.",
+          "In our binary codes for hereditarily finite sets, swapping two bit positions preserves inclusion but changes a membership fact. No first-order formula of inclusion and equality alone defines membership in this model. Adding singleton recovers it, since x belongs to y exactly when {x} is included in y. Following the question raised by Champollion, a separate model of regions shows how parthood by inclusion can be atomless."
+        ],
+        "evidence": [
+          "three_fusions",
+          "clm_equivalence",
+          "infinite_countermodel",
+          "inclusion_vs_membership",
+          "atomless_regions"
+        ]
+      },
+      {
+        "heading": "Scope and verification",
+        "paragraphs": [
+          "Formal Atlas of Semantics · Stergios Chatzikyriakidis. Rocq 8.20.1 checked 28 theorems, 82 supporting lemmas and 29 examples in the main development without global axioms. Conditional results retain their hypotheses. Of four further results in the comparison with the earlier Link implementation, two use inherited declarations. Independent review of the source interpretations remains open."
+        ],
+        "evidence": []
+      }
+    ]
+  },
+  {
     "id": "sutton",
     "title": "When do three copies count as three books?",
     "description": "Sutton’s display example uses three damaged copies of one insightful work. In a neutral context the joint count requires three different works. Once the librarians sort books for display, a physical count can succeed. The two analyses use Cooper’s TTR and Chatzikyriakidis and Luo’s MTT. Their predictions agree given the same stock, salient piles and lexical interpretations.",

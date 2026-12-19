@@ -55,6 +55,7 @@ jobs:
           node atlas_data/site/test_proofs.cjs
           node atlas_data/site/test_research.cjs
           node atlas_data/site/test_edge_profiles.cjs
+          node research/extensions/mereology-vectors/check_reader.cjs
           node atlas_data/site/test_workspace.cjs
 
   build_and_deploy_job:

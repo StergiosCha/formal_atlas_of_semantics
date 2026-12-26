@@ -2131,6 +2131,101 @@
     "notes": "semantics-2026/pentus-context-free/README.md"
   },
   {
+    "id": "pentus-product-free",
+    "title": "Building a grammar without product types",
+    "description": "A sequence of types can stand in for a phrase when no single type meets the occurrence bound. The resulting grammar uses only the two directions of division and primitive types.",
+    "works": [
+      "Mati Pentus (1997), Product-Free Lambek Calculus and Context-Free Grammars"
+    ],
+    "results": [
+      {
+        "name": "interpolation",
+        "file": "research/extensions/semantics-2026/pentus-product-free/PentusPFProofs.v",
+        "label": "Sequence interpolation with occurrence bounds"
+      },
+      {
+        "name": "atlas_instances",
+        "file": "research/extensions/semantics-2026/pentus-product-free/PentusPFProofs.v",
+        "label": "Two necessary pieces and a 36-entry grammar"
+      },
+      {
+        "name": "cut_reduction",
+        "file": "research/extensions/semantics-2026/pentus-product-free/PentusPFProofs.v",
+        "label": "Bounded cut derivations and the restricted cut rule"
+      },
+      {
+        "name": "grammar",
+        "file": "research/extensions/semantics-2026/pentus-product-free/PentusPFProofs.v",
+        "label": "Language equality and exact enumeration of rewrite rules"
+      },
+      {
+        "name": "free_group",
+        "file": "research/extensions/semantics-2026/pentus-product-free/PentusPFProofs.v",
+        "label": "Check the two length conditions in Lemma 9.1"
+      }
+    ],
+    "report": [
+      {
+        "heading": "Why a sequence matters",
+        "paragraphs": [
+          "The selected segment splits into contiguous nonempty pieces, each deriving its own type. The empty segment takes zero pieces. In an Atlas example, NP followed by N needs two types to respect the occurrence bound. A small computed rule list also accepts ‘John walks’ and rejects ‘walks John’.",
+          "The computed list has 36 entries. The proof makes no claim that the entries are distinct or that the grammar is minimal."
+        ],
+        "evidence": [
+          "interpolation",
+          "atlas_instances"
+        ]
+      },
+      {
+        "heading": "From bounded proofs to a finite grammar",
+        "paragraphs": [
+          "For the Atlas product-free calculus, short sequents suffice as premises for cuts. Each structural rewrite has total right-hand type length at most twice the type bound. With an enumerated terminal alphabet, finite lexical lists and decidable equality of primitive types, the construction lists rules generating exactly the same strings. It collects just the primitives used by the goal and lexicon.",
+          "The comparison concerns the strings that a grammar accepts. It does not assign meanings to the strings. The construction imports the word reduction lemmas from the 1993 study and proves the 1997 length argument separately."
+        ],
+        "evidence": [
+          "cut_reduction",
+          "grammar",
+          "free_group"
+        ]
+      }
+    ],
+    "activity": {
+      "href": "#/extensions/pentus-context-free",
+      "label": "Compare the construction in Pentus (1993)"
+    },
+    "foundations": [
+      {
+        "path": "research/extensions/semantics-2026/pentus-context-free/PentusSpec.v",
+        "label": "Pentus (1993) · Spec"
+      },
+      {
+        "path": "research/extensions/semantics-2026/pentus-context-free/PentusProofs.v",
+        "label": "Pentus (1993) · Proofs"
+      },
+      {
+        "path": "atlas/type_logical/Lambek.v",
+        "label": "Lambek.v"
+      },
+      {
+        "path": "atlas/type_logical/Lambek_Count.v",
+        "label": "Lambek_Count.v"
+      },
+      {
+        "path": "atlas/type_logical/Lambek_Decision.v",
+        "label": "Lambek_Decision.v"
+      }
+    ],
+    "work_matches": {
+      "Mati Pentus (1997), Product-Free Lambek Calculus and Context-Free Grammars": "Mati Pentus, Product-free Lambek Calculus and Context-free Grammars"
+    },
+    "files": [
+      "research/extensions/semantics-2026/pentus-product-free/PentusPFProofs.v",
+      "research/extensions/semantics-2026/pentus-product-free/PentusPFSpec.v"
+    ],
+    "verification": "semantics-2026/pentus-product-free/verification.txt",
+    "notes": "semantics-2026/pentus-product-free/README.md"
+  },
+  {
     "id": "pregroup-cfg",
     "title": "From pregroup reductions to grammar rules",
     "description": "How can a context-free grammar recognize the same sentences as a pregroup grammar? Follow two sample sentences through the translation and see why counting distinct types can underestimate grammar size.",

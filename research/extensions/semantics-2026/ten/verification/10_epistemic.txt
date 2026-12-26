@@ -1,0 +1,499 @@
+The Coq Proof Assistant, version 8.20.1
+compiled with OCaml 5.2.1
+10_epistemic
+39daf775993eb88250e8c46f27994a15b4e84f7ac1f17f4454e1485adac5dce4  EpistemicProofs.v
+8b20b2c68ad1f96b740c7d7a6f1f1b2590dfa13ec9a8d7a8bfe92499d74cd4d4  EpistemicSpec.v
+coqc -q EpistemicSpec.v
+YalcinFinite.Weather.pointwise_paradox
+     : YalcinFinite.Weather.run YalcinFinite.Weather.paradox
+         YalcinFinite.Weather.all true = true
+Closed under the global context
+YalcinFinite.Weather.singleton_blocks
+     : YalcinFinite.Weather.run YalcinFinite.Weather.paradox
+         YalcinFinite.Weather.rainy true = false
+Closed under the global context
+YalcinFinite.Weather.shift_matters
+     : YalcinFinite.Weather.run
+         (YalcinFinite.Might (YalcinFinite.Neg YalcinFinite.Weather.rain))
+         YalcinFinite.Weather.all true = true /\
+       YalcinFinite.Weather.run
+         (YalcinFinite.Suppose 0
+            (YalcinFinite.Might (YalcinFinite.Neg YalcinFinite.Weather.rain)))
+         YalcinFinite.Weather.all true = false
+Closed under the global context
+YalcinFinite.Weather.supposition_consistent
+     : YalcinFinite.Weather.run
+         (YalcinFinite.Suppose 0 YalcinFinite.Weather.rain)
+         YalcinFinite.Weather.all false = true
+Closed under the global context
+YalcinFinite.Weather.empty_attitude_boundary
+     : YalcinFinite.eval YalcinFinite.Weather.worlds YalcinFinite.Weather.val
+         (fun (_ : nat) (_ _ : bool) => false)
+         (YalcinFinite.Suppose 0 YalcinFinite.Weather.paradox)
+         YalcinFinite.Weather.all true = true
+Closed under the global context
+YalcinFinite.Weather.nonempty_instance
+     : YalcinFinite.inhabited YalcinFinite.Weather.worlds
+         YalcinFinite.Weather.rainy
+Closed under the global context
+
+coqc -q EpistemicProofs.v
+acceptance_inclusion
+     : forall (worlds : list ?W) (val : ?W -> nat -> bool)
+         (attitude : nat -> ?W -> ?W -> bool),
+       acceptance_inclusion_statement worlds val attitude
+where
+?W : [ |- Type]
+Closed under the global context
+factual_preservation
+     : forall (worlds : list ?W) (val : ?W -> nat -> bool)
+         (attitude : nat -> ?W -> ?W -> bool),
+       factual_preservation_statement worlds val attitude
+where
+?W : [ |- Type]
+Closed under the global context
+acceptance_might
+     : forall (worlds : list ?W) (val : ?W -> nat -> bool)
+         (attitude : nat -> ?W -> ?W -> bool),
+       acceptance_might_statement worlds val attitude
+where
+?W : [ |- Type]
+Closed under the global context
+contradiction
+     : forall (worlds : list ?W) (val : ?W -> nat -> bool)
+         (attitude : nat -> ?W -> ?W -> bool),
+       contradiction_statement worlds val attitude
+where
+?W : [ |- Type]
+Closed under the global context
+supposition_shift
+     : forall (worlds : list ?W) (val : ?W -> nat -> bool)
+         (attitude : nat -> ?W -> ?W -> bool),
+       supposition_shift_statement worlds val attitude
+where
+?W : [ |- Type]
+Closed under the global context
+supposition_might
+     : forall (worlds : list ?W) (val : ?W -> nat -> bool)
+         (attitude : nat -> ?W -> ?W -> bool),
+       supposition_might_statement worlds val attitude
+where
+?W : [ |- Type]
+Closed under the global context
+supposition_contradiction
+     : forall (worlds : list ?W) (val : ?W -> nat -> bool)
+         (attitude : nat -> ?W -> ?W -> bool),
+       supposition_contradiction_statement worlds val attitude
+where
+?W : [ |- Type]
+Closed under the global context
+veltman_bridge
+     : forall (worlds : list ?W) (val : ?W -> nat -> bool)
+         (attitude : nat -> ?W -> ?W -> bool),
+       veltman_bridge_statement worlds val attitude
+where
+?W : [ |- Type]
+Closed under the global context
+supposition_veltman
+     : forall (worlds : list ?W) (val : ?W -> nat -> bool)
+         (attitude : nat -> ?W -> ?W -> bool),
+       supposition_veltman_statement worlds val attitude
+where
+?W : [ |- Type]
+Closed under the global context
+acceptance_inclusion_statement =
+fun (W : Type) (worlds : list W) (val : W -> nat -> bool)
+  (attitude : nat -> W -> W -> bool) =>
+forall (s : W -> bool) (p : form),
+accepts worlds val attitude s p <->
+InqB.sub (information worlds s) (truthset worlds val attitude s p)
+     : forall {W : Type},
+       list W -> (W -> nat -> bool) -> (nat -> W -> W -> bool) -> Prop
+
+Arguments acceptance_inclusion_statement {W}%type_scope
+  worlds%list_scope (val attitude)%function_scope
+factual_preservation_statement =
+fun (W : Type) (worlds : list W) (val : W -> nat -> bool)
+  (attitude : nat -> W -> W -> bool) =>
+forall (p : V1_Veltman_spec.formula) (s : W -> bool) (w : W),
+eval worlds val attitude (embed p) s w = V1_Veltman_spec.truth val p w
+     : forall {W : Type},
+       list W -> (W -> nat -> bool) -> (nat -> W -> W -> bool) -> Prop
+
+Arguments factual_preservation_statement {W}%type_scope
+  worlds%list_scope (val attitude)%function_scope
+acceptance_might_statement =
+fun (W : Type) (worlds : list W) (val : W -> nat -> bool)
+  (attitude : nat -> W -> W -> bool) =>
+forall (s : W -> bool) (p : form),
+inhabited worlds s ->
+accepts worlds val attitude s (Might p) <->
+(exists w : W,
+   In w worlds /\ s w = true /\ eval worlds val attitude p s w = true)
+     : forall {W : Type},
+       list W -> (W -> nat -> bool) -> (nat -> W -> W -> bool) -> Prop
+
+Arguments acceptance_might_statement {W}%type_scope
+  worlds%list_scope (val attitude)%function_scope
+contradiction_statement =
+fun (W : Type) (worlds : list W) (val : W -> nat -> bool)
+  (attitude : nat -> W -> W -> bool) =>
+forall (s : W -> bool) (p : form),
+inhabited worlds s ->
+~ accepts worlds val attitude s (Conj p (Might (Neg p)))
+     : forall {W : Type},
+       list W -> (W -> nat -> bool) -> (nat -> W -> W -> bool) -> Prop
+
+Arguments contradiction_statement {W}%type_scope worlds%list_scope
+  (val attitude)%function_scope
+supposition_shift_statement =
+fun (W : Type) (worlds : list W) (val : W -> nat -> bool)
+  (attitude : nat -> W -> W -> bool) =>
+forall (a : nat) (p : form) (s : W -> bool) (w : W),
+eval worlds val attitude (Suppose a p) s w = true <->
+accepts worlds val attitude (attitude a w) p
+     : forall {W : Type},
+       list W -> (W -> nat -> bool) -> (nat -> W -> W -> bool) -> Prop
+
+Arguments supposition_shift_statement {W}%type_scope
+  worlds%list_scope (val attitude)%function_scope
+supposition_might_statement =
+fun (W : Type) (worlds : list W) (val : W -> nat -> bool)
+  (attitude : nat -> W -> W -> bool) =>
+forall (a : nat) (p : form) (s : W -> bool) (w : W),
+inhabited worlds (attitude a w) ->
+eval worlds val attitude (Suppose a (Might p)) s w = true <->
+(exists v : W,
+   In v worlds /\
+   attitude a w v = true /\
+   eval worlds val attitude p (attitude a w) v = true)
+     : forall {W : Type},
+       list W -> (W -> nat -> bool) -> (nat -> W -> W -> bool) -> Prop
+
+Arguments supposition_might_statement {W}%type_scope
+  worlds%list_scope (val attitude)%function_scope
+supposition_contradiction_statement =
+fun (W : Type) (worlds : list W) (val : W -> nat -> bool)
+  (attitude : nat -> W -> W -> bool) =>
+forall (a : nat) (p : form) (s : W -> bool) (w : W),
+inhabited worlds (attitude a w) ->
+eval worlds val attitude (Suppose a (Conj p (Might (Neg p)))) s w = false
+     : forall {W : Type},
+       list W -> (W -> nat -> bool) -> (nat -> W -> W -> bool) -> Prop
+
+Arguments supposition_contradiction_statement {W}%type_scope
+  worlds%list_scope (val attitude)%function_scope
+veltman_bridge_statement =
+fun (W : Type) (worlds : list W) (val : W -> nat -> bool)
+  (attitude : nat -> W -> W -> bool) =>
+forall (p : V1_Veltman_spec.formula) (s : W -> bool),
+inhabited worlds s ->
+accepts worlds val attitude s (Might (embed p)) <->
+V1_Veltman_spec.beq (V1_Veltman_spec.might worlds val p s) s
+     : forall {W : Type},
+       list W -> (W -> nat -> bool) -> (nat -> W -> W -> bool) -> Prop
+
+Arguments veltman_bridge_statement {W}%type_scope
+  worlds%list_scope (val attitude)%function_scope
+supposition_veltman_statement =
+fun (W : Type) (worlds : list W) (val : W -> nat -> bool)
+  (attitude : nat -> W -> W -> bool) =>
+forall (a : nat) (p : V1_Veltman_spec.formula) (s : W -> bool) (w : W),
+inhabited worlds (attitude a w) ->
+eval worlds val attitude (Suppose a (Might (embed p))) s w = true <->
+V1_Veltman_spec.beq (V1_Veltman_spec.might worlds val p (attitude a w))
+  (attitude a w)
+     : forall {W : Type},
+       list W -> (W -> nat -> bool) -> (nat -> W -> W -> bool) -> Prop
+
+Arguments supposition_veltman_statement {W}%type_scope
+  worlds%list_scope (val attitude)%function_scope
+
+Audit of every named result after closing sections
+Require EpistemicSpec EpistemicProofs.
+Print EpistemicSpec.YalcinFinite.acceptance_inclusion_statement.
+Print EpistemicSpec.YalcinFinite.factual_preservation_statement.
+Print EpistemicSpec.YalcinFinite.contradiction_statement.
+Print EpistemicSpec.YalcinFinite.acceptance_might_statement.
+Print EpistemicSpec.YalcinFinite.supposition_shift_statement.
+Print EpistemicSpec.YalcinFinite.supposition_might_statement.
+Print EpistemicSpec.YalcinFinite.supposition_contradiction_statement.
+Print EpistemicSpec.YalcinFinite.veltman_bridge_statement.
+Print EpistemicSpec.YalcinFinite.supposition_veltman_statement.
+Check @EpistemicSpec.YalcinFinite.Weather.pointwise_paradox.
+Print Assumptions EpistemicSpec.YalcinFinite.Weather.pointwise_paradox.
+Check @EpistemicSpec.YalcinFinite.Weather.singleton_blocks.
+Print Assumptions EpistemicSpec.YalcinFinite.Weather.singleton_blocks.
+Check @EpistemicSpec.YalcinFinite.Weather.shift_matters.
+Print Assumptions EpistemicSpec.YalcinFinite.Weather.shift_matters.
+Check @EpistemicSpec.YalcinFinite.Weather.supposition_consistent.
+Print Assumptions EpistemicSpec.YalcinFinite.Weather.supposition_consistent.
+Check @EpistemicSpec.YalcinFinite.Weather.empty_attitude_boundary.
+Print Assumptions EpistemicSpec.YalcinFinite.Weather.empty_attitude_boundary.
+Check @EpistemicSpec.YalcinFinite.Weather.nonempty_instance.
+Print Assumptions EpistemicSpec.YalcinFinite.Weather.nonempty_instance.
+Check @EpistemicProofs.acceptance_inclusion.
+Print Assumptions EpistemicProofs.acceptance_inclusion.
+Check @EpistemicProofs.factual_preservation.
+Print Assumptions EpistemicProofs.factual_preservation.
+Check @EpistemicProofs.acceptance_might.
+Print Assumptions EpistemicProofs.acceptance_might.
+Check @EpistemicProofs.contradiction.
+Print Assumptions EpistemicProofs.contradiction.
+Check @EpistemicProofs.supposition_shift.
+Print Assumptions EpistemicProofs.supposition_shift.
+Check @EpistemicProofs.supposition_might.
+Print Assumptions EpistemicProofs.supposition_might.
+Check @EpistemicProofs.supposition_contradiction.
+Print Assumptions EpistemicProofs.supposition_contradiction.
+Check @EpistemicProofs.veltman_bridge.
+Print Assumptions EpistemicProofs.veltman_bridge.
+Check @EpistemicProofs.supposition_veltman.
+Print Assumptions EpistemicProofs.supposition_veltman.
+
+EpistemicSpec.YalcinFinite.acceptance_inclusion_statement =
+fun (W : Type) (worlds : list W) (val : W -> nat -> bool)
+  (attitude : nat -> W -> W -> bool) =>
+forall (s : W -> bool) (p : EpistemicSpec.YalcinFinite.form),
+EpistemicSpec.YalcinFinite.accepts worlds val attitude s p <->
+InqB.sub (EpistemicSpec.YalcinFinite.information worlds s)
+  (EpistemicSpec.YalcinFinite.truthset worlds val attitude s p)
+     : forall {W : Type},
+       list W -> (W -> nat -> bool) -> (nat -> W -> W -> bool) -> Prop
+
+Arguments EpistemicSpec.YalcinFinite.acceptance_inclusion_statement
+  {W}%type_scope worlds%list_scope (val attitude)%function_scope
+EpistemicSpec.YalcinFinite.factual_preservation_statement =
+fun (W : Type) (worlds : list W) (val : W -> nat -> bool)
+  (attitude : nat -> W -> W -> bool) =>
+forall (p : V1_Veltman_spec.formula) (s : W -> bool) (w : W),
+EpistemicSpec.YalcinFinite.eval worlds val attitude
+  (EpistemicSpec.YalcinFinite.embed p) s w = V1_Veltman_spec.truth val p w
+     : forall {W : Type},
+       list W -> (W -> nat -> bool) -> (nat -> W -> W -> bool) -> Prop
+
+Arguments EpistemicSpec.YalcinFinite.factual_preservation_statement
+  {W}%type_scope worlds%list_scope (val attitude)%function_scope
+EpistemicSpec.YalcinFinite.contradiction_statement =
+fun (W : Type) (worlds : list W) (val : W -> nat -> bool)
+  (attitude : nat -> W -> W -> bool) =>
+forall (s : W -> bool) (p : EpistemicSpec.YalcinFinite.form),
+EpistemicSpec.YalcinFinite.inhabited worlds s ->
+~
+EpistemicSpec.YalcinFinite.accepts worlds val attitude s
+  (EpistemicSpec.YalcinFinite.Conj p
+     (EpistemicSpec.YalcinFinite.Might (EpistemicSpec.YalcinFinite.Neg p)))
+     : forall {W : Type},
+       list W -> (W -> nat -> bool) -> (nat -> W -> W -> bool) -> Prop
+
+Arguments EpistemicSpec.YalcinFinite.contradiction_statement
+  {W}%type_scope worlds%list_scope (val attitude)%function_scope
+EpistemicSpec.YalcinFinite.acceptance_might_statement =
+fun (W : Type) (worlds : list W) (val : W -> nat -> bool)
+  (attitude : nat -> W -> W -> bool) =>
+forall (s : W -> bool) (p : EpistemicSpec.YalcinFinite.form),
+EpistemicSpec.YalcinFinite.inhabited worlds s ->
+EpistemicSpec.YalcinFinite.accepts worlds val attitude s
+  (EpistemicSpec.YalcinFinite.Might p) <->
+(exists w : W,
+   List.In w worlds /\
+   s w = true /\
+   EpistemicSpec.YalcinFinite.eval worlds val attitude p s w = true)
+     : forall {W : Type},
+       list W -> (W -> nat -> bool) -> (nat -> W -> W -> bool) -> Prop
+
+Arguments EpistemicSpec.YalcinFinite.acceptance_might_statement
+  {W}%type_scope worlds%list_scope (val attitude)%function_scope
+EpistemicSpec.YalcinFinite.supposition_shift_statement =
+fun (W : Type) (worlds : list W) (val : W -> nat -> bool)
+  (attitude : nat -> W -> W -> bool) =>
+forall (a : nat) (p : EpistemicSpec.YalcinFinite.form)
+  (s : W -> bool) (w : W),
+EpistemicSpec.YalcinFinite.eval worlds val attitude
+  (EpistemicSpec.YalcinFinite.Suppose a p) s w = true <->
+EpistemicSpec.YalcinFinite.accepts worlds val attitude (attitude a w) p
+     : forall {W : Type},
+       list W -> (W -> nat -> bool) -> (nat -> W -> W -> bool) -> Prop
+
+Arguments EpistemicSpec.YalcinFinite.supposition_shift_statement
+  {W}%type_scope worlds%list_scope (val attitude)%function_scope
+EpistemicSpec.YalcinFinite.supposition_might_statement =
+fun (W : Type) (worlds : list W) (val : W -> nat -> bool)
+  (attitude : nat -> W -> W -> bool) =>
+forall (a : nat) (p : EpistemicSpec.YalcinFinite.form)
+  (s : W -> bool) (w : W),
+EpistemicSpec.YalcinFinite.inhabited worlds (attitude a w) ->
+EpistemicSpec.YalcinFinite.eval worlds val attitude
+  (EpistemicSpec.YalcinFinite.Suppose a (EpistemicSpec.YalcinFinite.Might p))
+  s w = true <->
+(exists v : W,
+   List.In v worlds /\
+   attitude a w v = true /\
+   EpistemicSpec.YalcinFinite.eval worlds val attitude p (attitude a w) v =
+   true)
+     : forall {W : Type},
+       list W -> (W -> nat -> bool) -> (nat -> W -> W -> bool) -> Prop
+
+Arguments EpistemicSpec.YalcinFinite.supposition_might_statement
+  {W}%type_scope worlds%list_scope (val attitude)%function_scope
+EpistemicSpec.YalcinFinite.supposition_contradiction_statement =
+fun (W : Type) (worlds : list W) (val : W -> nat -> bool)
+  (attitude : nat -> W -> W -> bool) =>
+forall (a : nat) (p : EpistemicSpec.YalcinFinite.form)
+  (s : W -> bool) (w : W),
+EpistemicSpec.YalcinFinite.inhabited worlds (attitude a w) ->
+EpistemicSpec.YalcinFinite.eval worlds val attitude
+  (EpistemicSpec.YalcinFinite.Suppose a
+     (EpistemicSpec.YalcinFinite.Conj p
+        (EpistemicSpec.YalcinFinite.Might (EpistemicSpec.YalcinFinite.Neg p))))
+  s w = false
+     : forall {W : Type},
+       list W -> (W -> nat -> bool) -> (nat -> W -> W -> bool) -> Prop
+
+Arguments EpistemicSpec.YalcinFinite.supposition_contradiction_statement
+  {W}%type_scope worlds%list_scope (val attitude)%function_scope
+EpistemicSpec.YalcinFinite.veltman_bridge_statement =
+fun (W : Type) (worlds : list W) (val : W -> nat -> bool)
+  (attitude : nat -> W -> W -> bool) =>
+forall (p : V1_Veltman_spec.formula) (s : W -> bool),
+EpistemicSpec.YalcinFinite.inhabited worlds s ->
+EpistemicSpec.YalcinFinite.accepts worlds val attitude s
+  (EpistemicSpec.YalcinFinite.Might (EpistemicSpec.YalcinFinite.embed p)) <->
+V1_Veltman_spec.beq (V1_Veltman_spec.might worlds val p s) s
+     : forall {W : Type},
+       list W -> (W -> nat -> bool) -> (nat -> W -> W -> bool) -> Prop
+
+Arguments EpistemicSpec.YalcinFinite.veltman_bridge_statement
+  {W}%type_scope worlds%list_scope (val attitude)%function_scope
+EpistemicSpec.YalcinFinite.supposition_veltman_statement =
+fun (W : Type) (worlds : list W) (val : W -> nat -> bool)
+  (attitude : nat -> W -> W -> bool) =>
+forall (a : nat) (p : V1_Veltman_spec.formula) (s : W -> bool) (w : W),
+EpistemicSpec.YalcinFinite.inhabited worlds (attitude a w) ->
+EpistemicSpec.YalcinFinite.eval worlds val attitude
+  (EpistemicSpec.YalcinFinite.Suppose a
+     (EpistemicSpec.YalcinFinite.Might (EpistemicSpec.YalcinFinite.embed p)))
+  s w = true <->
+V1_Veltman_spec.beq (V1_Veltman_spec.might worlds val p (attitude a w))
+  (attitude a w)
+     : forall {W : Type},
+       list W -> (W -> nat -> bool) -> (nat -> W -> W -> bool) -> Prop
+
+Arguments EpistemicSpec.YalcinFinite.supposition_veltman_statement
+  {W}%type_scope worlds%list_scope (val attitude)%function_scope
+EpistemicSpec.YalcinFinite.Weather.pointwise_paradox
+     : EpistemicSpec.YalcinFinite.Weather.run
+         EpistemicSpec.YalcinFinite.Weather.paradox
+         EpistemicSpec.YalcinFinite.Weather.all true = true
+Closed under the global context
+EpistemicSpec.YalcinFinite.Weather.singleton_blocks
+     : EpistemicSpec.YalcinFinite.Weather.run
+         EpistemicSpec.YalcinFinite.Weather.paradox
+         EpistemicSpec.YalcinFinite.Weather.rainy true = false
+Closed under the global context
+EpistemicSpec.YalcinFinite.Weather.shift_matters
+     : EpistemicSpec.YalcinFinite.Weather.run
+         (EpistemicSpec.YalcinFinite.Might
+            (EpistemicSpec.YalcinFinite.Neg
+               EpistemicSpec.YalcinFinite.Weather.rain))
+         EpistemicSpec.YalcinFinite.Weather.all true = true /\
+       EpistemicSpec.YalcinFinite.Weather.run
+         (EpistemicSpec.YalcinFinite.Suppose 0
+            (EpistemicSpec.YalcinFinite.Might
+               (EpistemicSpec.YalcinFinite.Neg
+                  EpistemicSpec.YalcinFinite.Weather.rain)))
+         EpistemicSpec.YalcinFinite.Weather.all true = false
+Closed under the global context
+EpistemicSpec.YalcinFinite.Weather.supposition_consistent
+     : EpistemicSpec.YalcinFinite.Weather.run
+         (EpistemicSpec.YalcinFinite.Suppose 0
+            EpistemicSpec.YalcinFinite.Weather.rain)
+         EpistemicSpec.YalcinFinite.Weather.all false = true
+Closed under the global context
+EpistemicSpec.YalcinFinite.Weather.empty_attitude_boundary
+     : EpistemicSpec.YalcinFinite.eval
+         EpistemicSpec.YalcinFinite.Weather.worlds
+         EpistemicSpec.YalcinFinite.Weather.val
+         (fun (_ : nat) (_ _ : bool) => false)
+         (EpistemicSpec.YalcinFinite.Suppose 0
+            EpistemicSpec.YalcinFinite.Weather.paradox)
+         EpistemicSpec.YalcinFinite.Weather.all true = true
+Closed under the global context
+EpistemicSpec.YalcinFinite.Weather.nonempty_instance
+     : EpistemicSpec.YalcinFinite.inhabited
+         EpistemicSpec.YalcinFinite.Weather.worlds
+         EpistemicSpec.YalcinFinite.Weather.rainy
+Closed under the global context
+@EpistemicProofs.acceptance_inclusion
+     : forall (W : Type) (worlds : list W) (val : W -> nat -> bool)
+         (attitude : nat -> W -> W -> bool),
+       EpistemicSpec.YalcinFinite.acceptance_inclusion_statement worlds val
+         attitude
+Closed under the global context
+@EpistemicProofs.factual_preservation
+     : forall (W : Type) (worlds : list W) (val : W -> nat -> bool)
+         (attitude : nat -> W -> W -> bool),
+       EpistemicSpec.YalcinFinite.factual_preservation_statement worlds val
+         attitude
+Closed under the global context
+@EpistemicProofs.acceptance_might
+     : forall (W : Type) (worlds : list W) (val : W -> nat -> bool)
+         (attitude : nat -> W -> W -> bool),
+       EpistemicSpec.YalcinFinite.acceptance_might_statement worlds val
+         attitude
+Closed under the global context
+@EpistemicProofs.contradiction
+     : forall (W : Type) (worlds : list W) (val : W -> nat -> bool)
+         (attitude : nat -> W -> W -> bool),
+       EpistemicSpec.YalcinFinite.contradiction_statement worlds val attitude
+Closed under the global context
+@EpistemicProofs.supposition_shift
+     : forall (W : Type) (worlds : list W) (val : W -> nat -> bool)
+         (attitude : nat -> W -> W -> bool),
+       EpistemicSpec.YalcinFinite.supposition_shift_statement worlds val
+         attitude
+Closed under the global context
+@EpistemicProofs.supposition_might
+     : forall (W : Type) (worlds : list W) (val : W -> nat -> bool)
+         (attitude : nat -> W -> W -> bool),
+       EpistemicSpec.YalcinFinite.supposition_might_statement worlds val
+         attitude
+Closed under the global context
+@EpistemicProofs.supposition_contradiction
+     : forall (W : Type) (worlds : list W) (val : W -> nat -> bool)
+         (attitude : nat -> W -> W -> bool),
+       EpistemicSpec.YalcinFinite.supposition_contradiction_statement worlds
+         val attitude
+Closed under the global context
+@EpistemicProofs.veltman_bridge
+     : forall (W : Type) (worlds : list W) (val : W -> nat -> bool)
+         (attitude : nat -> W -> W -> bool),
+       EpistemicSpec.YalcinFinite.veltman_bridge_statement worlds val
+         attitude
+Closed under the global context
+@EpistemicProofs.supposition_veltman
+     : forall (W : Type) (worlds : list W) (val : W -> nat -> bool)
+         (attitude : nat -> W -> W -> bool),
+       EpistemicSpec.YalcinFinite.supposition_veltman_statement worlds val
+         attitude
+Closed under the global context
+
+coqchk -silent -o EpistemicSpec EpistemicProofs
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+
+10_epistemic | {'Example': 6, 'Theorem': 9} | 15 closed | coqchk passed

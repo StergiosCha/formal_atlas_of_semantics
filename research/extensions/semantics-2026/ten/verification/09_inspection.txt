@@ -1,0 +1,355 @@
+The Coq Proof Assistant, version 8.20.1
+compiled with OCaml 5.2.1
+09_inspection
+d6b7fb9c85d5c2ad9f2883239ca152f357e1ec2183d31c3cce27a159d3b07eff  InspectionProofs.v
+e8f1b146ac2a7d3d89fcd69f181db3f1f2393e10a67a04131b01f8a35b32c856  InspectionSpec.v
+coqc -q InspectionSpec.v
+
+coqc -q InspectionProofs.v
+blue_peer
+     : run (fun _ : row => True) blue1 [colour] blue2
+Closed under the global context
+blue_split
+     : ~ run (fun _ : row => True) blue1 [colour; number] blue2
+Closed under the global context
+combined_partition
+     : forall cs : list (?W -> ?D), is_question ?W (combined cs)
+where
+?W : [ |- Type]
+?D : [ |- Type]
+Closed under the global context
+agreement
+     : forall (cs : list (?W -> ?D)) (w v : ?W),
+       combined cs w v <-> (forall c : ?W -> ?D, In c cs -> c w = c v)
+where
+?W : [ |- Type]
+?D : [ |- Type]
+Closed under the global context
+inspection_cell
+     : update_statement
+where
+?W : [ |- Type]
+?D : [ |- Type]
+Closed under the global context
+actual_survives
+     : forall (s : state ?W) (w : ?W) (cs : list (?W -> ?D)),
+       s w -> run s w cs w
+where
+?W : [ |- Type]
+?D : [ |- Type]
+Closed under the global context
+unrestricted
+     : forall (cs : list (?W -> ?D)) (w v : ?W),
+       run (fun _ : ?W => True) w cs v <-> combined cs w v
+where
+?W : [ |- Type]
+?D : [ |- Type]
+Closed under the global context
+enumeration
+     : forall (cs ds : list (?W -> ?D)) (s : state ?W) (w v : ?W),
+       (forall c : ?W -> ?D, In c cs <-> In c ds) ->
+       run s w cs v <-> run s w ds v
+where
+?W : [ |- Type]
+?D : [ |- Type]
+Closed under the global context
+pointed_cell
+     : forall (cs ds : list (?W -> ?D)) (w : ?W),
+       kv w cs ds <-> (forall v : ?W, combined cs w v -> combined ds w v)
+where
+?W : [ |- Type]
+?D : [ |- Type]
+Closed under the global context
+local_issue
+     : local_statement
+where
+?W : [ |- Type]
+?D : [ |- Type]
+Closed under the global context
+global_refinement
+     : global_statement
+where
+?W : [ |- Type]
+?D : [ |- Type]
+Closed under the global context
+global_issue
+     : issue_statement
+where
+?W : [ |- Type]
+?D : [ |- Type]
+Closed under the global context
+armstrong
+     : armstrong_statement
+where
+?W : [ |- Type]
+?D : [ |- Type]
+Closed under the global context
+one_column
+     : forall (w : ?W) (c d : ?W -> ?D),
+       kv w [c] [d] <-> (forall v : ?W, c w = c v -> d w = d v)
+where
+?W : [ |- Type]
+?D : [ |- Type]
+Closed under the global context
+red_succeeds
+     : kv red [colour] [number]
+Closed under the global context
+blue_fails
+     : ~ kv blue1 [colour] [number]
+Closed under the global context
+no_refinement
+     : ~ entails row (combined [colour]) (combined [number])
+Closed under the global context
+merged_refines
+     : entails row (combined [colour]) (combined [merged])
+Closed under the global context
+repeated_sequence
+     : forall w v : row,
+       run (fun _ : row => True) w [number; colour; number] v <->
+       run (fun _ : row => True) w [colour; number] v
+Closed under the global context
+pointed_disjunction
+     : pointed_statement
+Closed under the global context
+jointly_sufficient
+     : ~ kv blue1 [colour] [number] /\
+       ~ kv blue1 [second_bit] [number] /\
+       (forall w : row, kv w [colour; second_bit] [number])
+Closed under the global context
+
+Audit of every named result after closing sections
+Require InspectionSpec InspectionProofs.
+Print InspectionSpec.update_statement.
+Print InspectionSpec.local_statement.
+Print InspectionSpec.global_statement.
+Print InspectionSpec.issue_statement.
+Print InspectionSpec.armstrong_statement.
+Check @InspectionSpec.blue_peer.
+Print Assumptions InspectionSpec.blue_peer.
+Check @InspectionSpec.blue_split.
+Print Assumptions InspectionSpec.blue_split.
+Print InspectionSpec.pointed_statement.
+Check @InspectionProofs.combined_partition.
+Print Assumptions InspectionProofs.combined_partition.
+Check @InspectionProofs.agreement.
+Print Assumptions InspectionProofs.agreement.
+Check @InspectionProofs.inspection_cell.
+Print Assumptions InspectionProofs.inspection_cell.
+Check @InspectionProofs.actual_survives.
+Print Assumptions InspectionProofs.actual_survives.
+Check @InspectionProofs.unrestricted.
+Print Assumptions InspectionProofs.unrestricted.
+Check @InspectionProofs.enumeration.
+Print Assumptions InspectionProofs.enumeration.
+Check @InspectionProofs.pointed_cell.
+Print Assumptions InspectionProofs.pointed_cell.
+Check @InspectionProofs.local_issue.
+Print Assumptions InspectionProofs.local_issue.
+Check @InspectionProofs.global_refinement.
+Print Assumptions InspectionProofs.global_refinement.
+Check @InspectionProofs.global_issue.
+Print Assumptions InspectionProofs.global_issue.
+Check @InspectionProofs.armstrong.
+Print Assumptions InspectionProofs.armstrong.
+Check @InspectionProofs.one_column.
+Print Assumptions InspectionProofs.one_column.
+Check @InspectionProofs.red_succeeds.
+Print Assumptions InspectionProofs.red_succeeds.
+Check @InspectionProofs.blue_fails.
+Print Assumptions InspectionProofs.blue_fails.
+Check @InspectionProofs.no_refinement.
+Print Assumptions InspectionProofs.no_refinement.
+Check @InspectionProofs.merged_refines.
+Print Assumptions InspectionProofs.merged_refines.
+Check @InspectionProofs.repeated_sequence.
+Print Assumptions InspectionProofs.repeated_sequence.
+Check @InspectionProofs.pointed_disjunction.
+Print Assumptions InspectionProofs.pointed_disjunction.
+Check @InspectionProofs.jointly_sufficient.
+Print Assumptions InspectionProofs.jointly_sufficient.
+
+InspectionSpec.update_statement =
+fun W D : Type =>
+forall (s : InqB.state W) (w : W) (cs : list (W -> D)) (v : W),
+InspectionSpec.run s w cs v <->
+s v /\ Questions_Partitions.answer W (InspectionSpec.combined cs) w v
+     : Type -> Type -> Prop
+
+Arguments InspectionSpec.update_statement {W D}%type_scope
+InspectionSpec.local_statement =
+fun W D : Type =>
+forall (w : W) (cs ds : list (W -> D)),
+InspectionSpec.kv w cs ds <->
+Questions_Partitions.issue W (InspectionSpec.combined ds)
+  (InspectionSpec.run (fun _ : W => True) w cs)
+     : Type -> Type -> Prop
+
+Arguments InspectionSpec.local_statement {W D}%type_scope
+InspectionSpec.global_statement =
+fun W D : Type =>
+forall cs ds : list (W -> D),
+(forall w : W, InspectionSpec.kv w cs ds) <->
+Questions_Partitions.entails W (InspectionSpec.combined cs)
+  (InspectionSpec.combined ds)
+     : Type -> Type -> Prop
+
+Arguments InspectionSpec.global_statement {W D}%type_scope
+InspectionSpec.issue_statement =
+fun W D : Type =>
+forall cs ds : list (W -> D),
+(forall w : W, InspectionSpec.kv w cs ds) <->
+InqB.refines W (Questions_Partitions.issue W (InspectionSpec.combined cs))
+  (Questions_Partitions.issue W (InspectionSpec.combined ds))
+     : Type -> Type -> Prop
+
+Arguments InspectionSpec.issue_statement {W D}%type_scope
+InspectionSpec.armstrong_statement =
+fun W D : Type =>
+forall (w : W) (cs ds es : list (W -> D)),
+(List.incl ds cs -> InspectionSpec.kv w cs ds) /\
+(InspectionSpec.kv w cs ds ->
+ InspectionSpec.kv w ds es -> InspectionSpec.kv w cs es) /\
+(InspectionSpec.kv w cs ds ->
+ InspectionSpec.kv w cs es -> InspectionSpec.kv w cs (ds ++ es))
+     : Type -> Type -> Prop
+
+Arguments InspectionSpec.armstrong_statement {W D}%type_scope
+InspectionSpec.blue_peer
+     : InspectionSpec.run (fun _ : InspectionSpec.row => True)
+         InspectionSpec.blue1 (InspectionSpec.colour :: nil)
+         InspectionSpec.blue2
+Closed under the global context
+InspectionSpec.blue_split
+     : ~
+       InspectionSpec.run (fun _ : InspectionSpec.row => True)
+         InspectionSpec.blue1
+         (InspectionSpec.colour :: InspectionSpec.number :: nil)
+         InspectionSpec.blue2
+Closed under the global context
+InspectionSpec.pointed_statement =
+(forall w : InspectionSpec.record4,
+ InspectionSpec.kv w (InspectionSpec.col_c :: nil)
+   (InspectionSpec.col_d :: nil) \/
+ InspectionSpec.kv w (InspectionSpec.col_c :: nil)
+   (InspectionSpec.col_e :: nil)) /\
+~
+((forall w : InspectionSpec.record4,
+  InspectionSpec.kv w (InspectionSpec.col_c :: nil)
+    (InspectionSpec.col_d :: nil)) \/
+ (forall w : InspectionSpec.record4,
+  InspectionSpec.kv w (InspectionSpec.col_c :: nil)
+    (InspectionSpec.col_e :: nil)))
+     : Prop
+@InspectionProofs.combined_partition
+     : forall (W D : Type) (cs : list (W -> D)),
+       Questions_Partitions.is_question W (InspectionSpec.combined cs)
+Closed under the global context
+@InspectionProofs.agreement
+     : forall (W D : Type) (cs : list (W -> D)) (w v : W),
+       InspectionSpec.combined cs w v <->
+       (forall c : W -> D, List.In c cs -> c w = c v)
+Closed under the global context
+@InspectionProofs.inspection_cell
+     : forall W D : Type, InspectionSpec.update_statement
+Closed under the global context
+@InspectionProofs.actual_survives
+     : forall (W D : Type) (s : InqB.state W) (w : W) (cs : list (W -> D)),
+       s w -> InspectionSpec.run s w cs w
+Closed under the global context
+@InspectionProofs.unrestricted
+     : forall (W D : Type) (cs : list (W -> D)) (w v : W),
+       InspectionSpec.run (fun _ : W => True) w cs v <->
+       InspectionSpec.combined cs w v
+Closed under the global context
+@InspectionProofs.enumeration
+     : forall (W D : Type) (cs ds : list (W -> D))
+         (s : InqB.state W) (w v : W),
+       (forall c : W -> D, List.In c cs <-> List.In c ds) ->
+       InspectionSpec.run s w cs v <-> InspectionSpec.run s w ds v
+Closed under the global context
+@InspectionProofs.pointed_cell
+     : forall (W D : Type) (cs ds : list (W -> D)) (w : W),
+       InspectionSpec.kv w cs ds <->
+       (forall v : W,
+        InspectionSpec.combined cs w v -> InspectionSpec.combined ds w v)
+Closed under the global context
+@InspectionProofs.local_issue
+     : forall W D : Type, InspectionSpec.local_statement
+Closed under the global context
+@InspectionProofs.global_refinement
+     : forall W D : Type, InspectionSpec.global_statement
+Closed under the global context
+@InspectionProofs.global_issue
+     : forall W D : Type, InspectionSpec.issue_statement
+Closed under the global context
+@InspectionProofs.armstrong
+     : forall W D : Type, InspectionSpec.armstrong_statement
+Closed under the global context
+@InspectionProofs.one_column
+     : forall (W D : Type) (w : W) (c d : W -> D),
+       InspectionSpec.kv w (c :: nil) (d :: nil) <->
+       (forall v : W, c w = c v -> d w = d v)
+Closed under the global context
+InspectionProofs.red_succeeds
+     : InspectionSpec.kv InspectionSpec.red (InspectionSpec.colour :: nil)
+         (InspectionSpec.number :: nil)
+Closed under the global context
+InspectionProofs.blue_fails
+     : ~
+       InspectionSpec.kv InspectionSpec.blue1 (InspectionSpec.colour :: nil)
+         (InspectionSpec.number :: nil)
+Closed under the global context
+InspectionProofs.no_refinement
+     : ~
+       Questions_Partitions.entails InspectionSpec.row
+         (InspectionSpec.combined (InspectionSpec.colour :: nil))
+         (InspectionSpec.combined (InspectionSpec.number :: nil))
+Closed under the global context
+InspectionProofs.merged_refines
+     : Questions_Partitions.entails InspectionSpec.row
+         (InspectionSpec.combined (InspectionSpec.colour :: nil))
+         (InspectionSpec.combined (InspectionSpec.merged :: nil))
+Closed under the global context
+InspectionProofs.repeated_sequence
+     : forall w v : InspectionSpec.row,
+       InspectionSpec.run (fun _ : InspectionSpec.row => True) w
+         (InspectionSpec.number
+          :: InspectionSpec.colour :: InspectionSpec.number :: nil) v <->
+       InspectionSpec.run (fun _ : InspectionSpec.row => True) w
+         (InspectionSpec.colour :: InspectionSpec.number :: nil) v
+Closed under the global context
+InspectionProofs.pointed_disjunction
+     : InspectionSpec.pointed_statement
+Closed under the global context
+InspectionProofs.jointly_sufficient
+     : ~
+       InspectionSpec.kv InspectionSpec.blue1 (InspectionSpec.colour :: nil)
+         (InspectionSpec.number :: nil) /\
+       ~
+       InspectionSpec.kv InspectionSpec.blue1
+         (InspectionProofs.second_bit :: nil) (InspectionSpec.number :: nil) /\
+       (forall w : InspectionSpec.row,
+        InspectionSpec.kv w
+          (InspectionSpec.colour :: InspectionProofs.second_bit :: nil)
+          (InspectionSpec.number :: nil))
+Closed under the global context
+
+coqchk -silent -o InspectionSpec InspectionProofs
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+
+09_inspection | {'Example': 8, 'Theorem': 9, 'Lemma': 4} | 21 closed | coqchk passed

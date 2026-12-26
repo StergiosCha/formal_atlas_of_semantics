@@ -1,0 +1,47 @@
+739413d99dacde539bf916d212148e9c38dcf351c0db3ca924cc062b97ba5e5e  SenseProofs.v
+299e3dbd2e0766a39488597918a20d94ecfccc289347c13df31217882cbaaaf3  SenseSpec.v
+The Coq Proof Assistant, version 8.20.1
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+compiled montague/PTQ.v
+compiled sense/SenseSpec.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+compiled sense/SenseProofs.v
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+check passed

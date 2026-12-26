@@ -1,0 +1,35 @@
+a1aaf29f1c8d60cd3b9659879d2f0a964b3d2f0ca7c2de48ede48a2cf9187c6d  PluralityProofs.v
+0491812fa8e49cc9f422bd38bc465e73b3cf12b0716105fb87aea08e6af24aad  PluralitySpec.v
+The Coq Proof Assistant, version 8.20.1
+compiled atlas/pilots/Davidson1967.v
+compiled mereology/Mereology.v
+compiled mereology/Link_spec.v
+compiled mereology/Krifka_spec.v
+compiled mereology/Krifka.v
+compiled kratzer/PluralitySpec.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+compiled kratzer/PluralityProofs.v
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+check passed

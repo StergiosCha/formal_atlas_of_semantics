@@ -1,0 +1,283 @@
+The Coq Proof Assistant, version 8.20.1
+compiled with OCaml 5.2.1
+joint
+4b0347e0aec873f3960dc8cae62ca09cf666ba6ecad13b07320b9016478cb92f  JointProofs.v
+4edac5c893c105d9e8b44b8a02026abed7a1e1c6292cbae035f25eec3f18b255  JointSpec.v
+7eaa36899dba2ddc98d974a822e8f586816a2a5ef79d3205ac09dd55d89178ec  FibresProofs.v
+9d867a011008ded07cbbae261bfe8649882ce6c940d8332eee9c7e2886d0dc08  FibresSpec.v
+c352bd75ec2b8bae8193ab432fcc2d7c9bdd8f2d72b709d4f83237bc0b08a621  BranchingProofs.v
+63ba56c502b9f741e3648925e66ac1c5f49d38e5ce8bfcb0c50d1e9a192cad78  BranchingSpec.v
+coqc -q JointSpec.v
+overlapping_rows
+     : individual class_list faculty overlap /\
+       search class_list faculty full full overlap 2 2 = None
+Closed under the global context
+identical_rows
+     : individual class_list faculty common_ab /\
+       search class_list faculty full full common_ab 2 2 =
+       Some (class_list, [A; B])
+Closed under the global context
+
+coqc -q JointProofs.v
+all_rows
+     : forall (l : list ?T) (q : ?T -> bool),
+       at_least l (length l) full q = true <->
+       (forall t : ?T, In t l -> q t = true)
+where
+?T : [ |- Type]
+Closed under the global context
+row_threshold
+     : forall (ps : list ?P) (has : ?S -> ?P -> bool) (s : ?S),
+       served ps has s <-> at_least ps (majority ps) full (has s) = true
+where
+?S : [ |- Type]
+?P : [ |- Type]
+Closed under the global context
+first_iteration
+     : forall (ss : list ?S) (ps : list ?P) (has : ?S -> ?P -> bool),
+       individual_statement ss ps has
+where
+?S : [ |- Type]
+?P : [ |- Type]
+Closed under the global context
+shared_first
+     : forall (ss : list ?S) (ps : list ?P) (has : ?S -> ?P -> bool),
+       Donkey_Sums.listing ss -> shared ss ps has -> first ps has
+where
+?S : [ |- Type]
+?P : [ |- Type]
+Closed under the global context
+rectangular_majority
+     : forall (ss : list ?S) (ps : list ?P) (has : ?S -> ?P -> bool)
+         (buy : triples), shared_statement ss ps has buy
+where
+?S : [ |- Type]
+?P : [ |- Type]
+?F : [ |- Type]
+Closed under the global context
+preserving_majority
+     : forall (ss : list ?S) (ps : list ?P) (has : ?S -> ?P -> bool)
+         (buy : triples),
+       Donkey_Sums.listing ss ->
+       Donkey_Sums.listing ps ->
+       ss <> [] ->
+       reflection_ok buy has ->
+       (forall k : triples, reads buy k <-> reads (unlinked buy) k) ->
+       first ps has <-> shared ss ps has
+where
+?S : [ |- Type]
+?P : [ |- Type]
+?F : [ |- Type]
+Closed under the global context
+class_listing
+     : Donkey_Sums.listing class_list
+Closed under the global context
+faculty_listing
+     : Donkey_Sums.listing faculty
+Closed under the global context
+one_reflects
+     : forall r : bool -> Prof -> bool, reflection_ok (one_flower r) r
+Closed under the global context
+individual_only
+     : reflection_ok (one_flower overlap) overlap /\
+       first faculty overlap /\
+       ~ shared class_list faculty overlap /\
+       ~ reads (unlinked (one_flower overlap)) (one_flower overlap)
+Closed under the global context
+common_majority
+     : reads (unlinked (one_flower common_ab)) (one_flower common_ab) /\
+       first faculty common_ab /\ shared class_list faculty common_ab
+Closed under the global context
+rectangularity_unnecessary
+     : reflection_ok purchases both /\
+       shared [tt] [true; false] both /\
+       ~ reads (unlinked purchases) purchases
+Closed under the global context
+empty_counterexample
+     : let ss := [] in
+       let ps := [] in
+       let r := fun (_ _ : Empty_set) (_ : unit) => False in
+       let h := fun _ _ : Empty_set => false in
+       Donkey_Sums.listing ss /\
+       Donkey_Sums.listing ps /\
+       reflection_ok r h /\
+       reads (unlinked r) r /\ first ps h /\ ~ shared ss ps h
+Closed under the global context
+
+Audit of every named result after closing sections
+Require JointSpec JointProofs.
+Print JointSpec.individual_statement.
+Print JointSpec.shared_statement.
+Check @JointSpec.overlapping_rows.
+Print Assumptions JointSpec.overlapping_rows.
+Check @JointSpec.identical_rows.
+Print Assumptions JointSpec.identical_rows.
+Check @JointProofs.all_rows.
+Print Assumptions JointProofs.all_rows.
+Check @JointProofs.row_threshold.
+Print Assumptions JointProofs.row_threshold.
+Check @JointProofs.first_iteration.
+Print Assumptions JointProofs.first_iteration.
+Check @JointProofs.shared_first.
+Print Assumptions JointProofs.shared_first.
+Check @JointProofs.rectangular_majority.
+Print Assumptions JointProofs.rectangular_majority.
+Check @JointProofs.preserving_majority.
+Print Assumptions JointProofs.preserving_majority.
+Check @JointProofs.class_listing.
+Print Assumptions JointProofs.class_listing.
+Check @JointProofs.faculty_listing.
+Print Assumptions JointProofs.faculty_listing.
+Check @JointProofs.one_reflects.
+Print Assumptions JointProofs.one_reflects.
+Check @JointProofs.individual_only.
+Print Assumptions JointProofs.individual_only.
+Check @JointProofs.common_majority.
+Print Assumptions JointProofs.common_majority.
+Check @JointProofs.rectangularity_unnecessary.
+Print Assumptions JointProofs.rectangularity_unnecessary.
+Check @JointProofs.empty_counterexample.
+Print Assumptions JointProofs.empty_counterexample.
+
+JointSpec.individual_statement =
+fun (S P : Type) (ss : list S) (ps : list P) (has : S -> P -> bool) =>
+Donkey_Sums.listing ss ->
+FibresSpec.first ps has <-> JointSpec.individual ss ps has
+     : forall {S P : Type}, list S -> list P -> (S -> P -> bool) -> Prop
+
+Arguments JointSpec.individual_statement {S P}%type_scope
+  (ss ps)%list_scope has%function_scope
+JointSpec.shared_statement =
+fun (S P F : Type) (ss : list S) (ps : list P) (has : S -> P -> bool)
+  (buy : FibresSpec.triples) =>
+Donkey_Sums.listing ss ->
+Donkey_Sums.listing ps ->
+ss <> nil ->
+FibresSpec.reflection_ok buy has ->
+FibresSpec.reads (FibresSpec.unlinked buy) buy ->
+FibresSpec.first ps has <-> JointSpec.shared ss ps has
+     : forall {S P F : Type},
+       list S -> list P -> (S -> P -> bool) -> FibresSpec.triples -> Prop
+
+Arguments JointSpec.shared_statement {S P F}%type_scope
+  (ss ps)%list_scope has%function_scope buy
+JointSpec.overlapping_rows
+     : JointSpec.individual JointSpec.class_list JointSpec.faculty
+         JointSpec.overlap /\
+       BranchingSpec.search JointSpec.class_list JointSpec.faculty
+         GQ_Properties.full GQ_Properties.full JointSpec.overlap 2 2 = None
+Closed under the global context
+JointSpec.identical_rows
+     : JointSpec.individual JointSpec.class_list JointSpec.faculty
+         JointSpec.common_ab /\
+       BranchingSpec.search JointSpec.class_list JointSpec.faculty
+         GQ_Properties.full GQ_Properties.full JointSpec.common_ab 2 2 =
+       Some (JointSpec.class_list, (JointSpec.A :: JointSpec.B :: nil)%list)
+Closed under the global context
+@JointProofs.all_rows
+     : forall (T : Type) (l : list T) (q : T -> bool),
+       GQ_Properties.at_least l (length l) GQ_Properties.full q = true <->
+       (forall t : T, List.In t l -> q t = true)
+Closed under the global context
+@JointProofs.row_threshold
+     : forall (S P : Type) (ps : list P) (has : S -> P -> bool) (s : S),
+       FibresSpec.served ps has s <->
+       GQ_Properties.at_least ps (JointSpec.majority ps) GQ_Properties.full
+         (has s) = true
+Closed under the global context
+@JointProofs.first_iteration
+     : forall (S P : Type) (ss : list S) (ps : list P) (has : S -> P -> bool),
+       JointSpec.individual_statement ss ps has
+Closed under the global context
+@JointProofs.shared_first
+     : forall (S P : Type) (ss : list S) (ps : list P) (has : S -> P -> bool),
+       Donkey_Sums.listing ss ->
+       JointSpec.shared ss ps has -> FibresSpec.first ps has
+Closed under the global context
+@JointProofs.rectangular_majority
+     : forall (S P F : Type) (ss : list S) (ps : list P)
+         (has : S -> P -> bool) (buy : FibresSpec.triples),
+       JointSpec.shared_statement ss ps has buy
+Closed under the global context
+@JointProofs.preserving_majority
+     : forall (S P F : Type) (ss : list S) (ps : list P)
+         (has : S -> P -> bool) (buy : FibresSpec.triples),
+       Donkey_Sums.listing ss ->
+       Donkey_Sums.listing ps ->
+       ss <> nil ->
+       FibresSpec.reflection_ok buy has ->
+       (forall k : FibresSpec.triples,
+        FibresSpec.reads buy k <->
+        FibresSpec.reads (FibresSpec.unlinked buy) k) ->
+       FibresSpec.first ps has <-> JointSpec.shared ss ps has
+Closed under the global context
+JointProofs.class_listing
+     : Donkey_Sums.listing JointSpec.class_list
+Closed under the global context
+JointProofs.faculty_listing
+     : Donkey_Sums.listing JointSpec.faculty
+Closed under the global context
+JointProofs.one_reflects
+     : forall r : bool -> JointSpec.Prof -> bool,
+       FibresSpec.reflection_ok (JointSpec.one_flower r) r
+Closed under the global context
+JointProofs.individual_only
+     : FibresSpec.reflection_ok (JointSpec.one_flower JointSpec.overlap)
+         JointSpec.overlap /\
+       FibresSpec.first JointSpec.faculty JointSpec.overlap /\
+       ~
+       JointSpec.shared JointSpec.class_list JointSpec.faculty
+         JointSpec.overlap /\
+       ~
+       FibresSpec.reads
+         (FibresSpec.unlinked (JointSpec.one_flower JointSpec.overlap))
+         (JointSpec.one_flower JointSpec.overlap)
+Closed under the global context
+JointProofs.common_majority
+     : FibresSpec.reads
+         (FibresSpec.unlinked (JointSpec.one_flower JointSpec.common_ab))
+         (JointSpec.one_flower JointSpec.common_ab) /\
+       FibresSpec.first JointSpec.faculty JointSpec.common_ab /\
+       JointSpec.shared JointSpec.class_list JointSpec.faculty
+         JointSpec.common_ab
+Closed under the global context
+JointProofs.rectangularity_unnecessary
+     : FibresSpec.reflection_ok FibresSpec.purchases FibresSpec.both /\
+       JointSpec.shared (tt :: nil) (true :: false :: nil) FibresSpec.both /\
+       ~
+       FibresSpec.reads (FibresSpec.unlinked FibresSpec.purchases)
+         FibresSpec.purchases
+Closed under the global context
+JointProofs.empty_counterexample
+     : let ss := nil in
+       let ps := nil in
+       let r := fun (_ _ : Empty_set) (_ : unit) => False in
+       let h := fun _ _ : Empty_set => false in
+       Donkey_Sums.listing ss /\
+       Donkey_Sums.listing ps /\
+       FibresSpec.reflection_ok r h /\
+       FibresSpec.reads (FibresSpec.unlinked r) r /\
+       FibresSpec.first ps h /\ ~ JointSpec.shared ss ps h
+Closed under the global context
+
+coqchk -silent -o JointSpec JointProofs
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms:
+    Coq.Logic.FunctionalExtensionality.functional_extensionality_dep
+    Coq.Logic.Classical_Prop.classic
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+
+joint | {'Example': 6, 'Lemma': 5, 'Theorem': 4} | 15 closed | coqchk passed

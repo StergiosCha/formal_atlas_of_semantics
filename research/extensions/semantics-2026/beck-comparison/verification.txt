@@ -1,0 +1,40 @@
+e8a2e6945cccd2cf762bf6ac54b676df98b512bec2ddde3e53b6fb82c904b3ba  ComparisonProofs.v
+1a5413cada2073e24d52eb5f0ea361ef71b3a1a20fdd32df2a81549185f67e7d  ComparisonSpec.v
+The Coq Proof Assistant, version 8.20.1
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+compiled model_theoretic/Scale_Structure.v
+compiled beck/ComparisonSpec.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+compiled beck/ComparisonProofs.v
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+check passed

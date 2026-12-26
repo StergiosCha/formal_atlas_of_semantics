@@ -1,0 +1,177 @@
+The Coq Proof Assistant, version 8.20.1
+compiled with OCaml 5.2.1
+03_topoi
+7f6cf701f9b08b1a3763251e8605c4b09e318818d81cf1b1840def83f7f6769b  TopoiProofs.v
+23dd67ba720a4b8aaafc547def07c75e59e51daf4345a0e8f851e35bd43dbda9  TopoiSpec.v
+coqc -q TopoiSpec.v
+
+coqc -q TopoiProofs.v
+
+Audit of every named result after closing sections
+Require TopoiSpec TopoiProofs.
+Print TopoiSpec.factor_statement.
+Print TopoiSpec.closure_statement.
+Print TopoiSpec.divide_statement.
+Print TopoiSpec.failure_statement.
+Print TopoiSpec.control_statement.
+Print TopoiSpec.optimal_statement.
+Print TopoiSpec.common_statement.
+Check @TopoiSpec.scenario_19.
+Print Assumptions TopoiSpec.scenario_19.
+Check @TopoiSpec.both_B.
+Print Assumptions TopoiSpec.both_B.
+Check @TopoiSpec.both_C.
+Print Assumptions TopoiSpec.both_C.
+Check @TopoiSpec.reversed.
+Print Assumptions TopoiSpec.reversed.
+Check @TopoiProofs.factor.
+Print Assumptions TopoiProofs.factor.
+Check @TopoiProofs.paths.
+Print Assumptions TopoiProofs.paths.
+Check @TopoiProofs.exactly_triggered.
+Print Assumptions TopoiProofs.exactly_triggered.
+Check @TopoiProofs.different_hearers.
+Print Assumptions TopoiProofs.different_hearers.
+Check @TopoiProofs.coextensive_substitution_fails.
+Print Assumptions TopoiProofs.coextensive_substitution_fails.
+Check @TopoiProofs.extension_only_control.
+Print Assumptions TopoiProofs.extension_only_control.
+Check @TopoiProofs.control_used.
+Print Assumptions TopoiProofs.control_used.
+Check @TopoiProofs.intended_only.
+Print Assumptions TopoiProofs.intended_only.
+Check @TopoiProofs.common_bound.
+Print Assumptions TopoiProofs.common_bound.
+
+TopoiSpec.factor_statement =
+fun (D B P H O : Type) (M : TTR_Model.model D B P) =>
+forall L : H -> TTR.ty B P -> O -> Prop,
+TopoiSpec.stable M L <-> TopoiSpec.factors M L
+     : forall {D B P : Type}, Type -> Type -> TTR_Model.model D B P -> Prop
+
+Arguments TopoiSpec.factor_statement {D B P H O}%type_scope M
+TopoiSpec.closure_statement =
+fun (B P H : Type) (rule : H -> TTR.ty B P -> TTR.ty B P -> Prop)
+  (D : Type) (M : TTR_Model.model D B P) =>
+TopoiSpec.stable M rule -> TopoiSpec.factors M (TopoiSpec.infer rule)
+     : forall {B P H : Type},
+       (H -> TTR.ty B P -> TTR.ty B P -> Prop) ->
+       forall {D : Type}, TTR_Model.model D B P -> Prop
+
+Arguments TopoiSpec.closure_statement {B P H}%type_scope
+  rule%function_scope {D}%type_scope M
+TopoiSpec.divide_statement =
+TopoiSpec.infer TopoiSpec.trigger TopoiSpec.Bhear TopoiSpec.source
+  (TopoiSpec.msg true) /\
+TopoiSpec.infer TopoiSpec.trigger TopoiSpec.Chear TopoiSpec.source
+  (TopoiSpec.msg false) /\
+~
+TopoiSpec.infer TopoiSpec.trigger TopoiSpec.Bhear TopoiSpec.source
+  (TopoiSpec.msg false) /\
+~
+TopoiSpec.infer TopoiSpec.trigger TopoiSpec.Chear TopoiSpec.source
+  (TopoiSpec.msg true)
+     : Prop
+TopoiSpec.failure_statement =
+~ TopoiSpec.factors TopoiSpec.M (TopoiSpec.infer TopoiSpec.trigger)
+     : Prop
+TopoiSpec.control_statement =
+TopoiSpec.factors TopoiSpec.M (TopoiSpec.infer TopoiSpec.control)
+     : Prop
+TopoiSpec.optimal_statement =
+forall b c : bool,
+QArith_base.Qeq (TopoiSpec.mean b c)
+  {|
+    QArith_base.Qnum := BinNums.Zpos BinNums.xH;
+    QArith_base.Qden := BinNums.xH
+  |} <-> b = true /\ c = false
+     : Prop
+TopoiSpec.common_statement =
+forall b : bool,
+QArith_base.Qle (TopoiSpec.mean b b)
+  {|
+    QArith_base.Qnum := BinNums.Zpos BinNums.xH;
+    QArith_base.Qden := BinNums.xO (BinNums.xO BinNums.xH)
+  |}
+     : Prop
+TopoiSpec.scenario_19
+     : QArith_base.Qeq (TopoiSpec.mean true false)
+         {|
+           QArith_base.Qnum := BinNums.Zpos BinNums.xH;
+           QArith_base.Qden := BinNums.xH
+         |}
+Closed under the global context
+TopoiSpec.both_B
+     : QArith_base.Qeq (TopoiSpec.mean true true)
+         {|
+           QArith_base.Qnum := BinNums.Zpos BinNums.xH;
+           QArith_base.Qden := BinNums.xO (BinNums.xO BinNums.xH)
+         |}
+Closed under the global context
+TopoiSpec.both_C
+     : QArith_base.Qeq (TopoiSpec.mean false false)
+         {| QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH |}
+Closed under the global context
+TopoiSpec.reversed
+     : QArith_base.Qeq (TopoiSpec.mean false true)
+         (QArith_base.Qopp
+            {|
+              QArith_base.Qnum := BinNums.Zpos (BinNums.xI BinNums.xH);
+              QArith_base.Qden := BinNums.xO (BinNums.xO BinNums.xH)
+            |})
+Closed under the global context
+@TopoiProofs.factor
+     : forall (D B P H O : Type) (m : TTR_Model.model D B P),
+       TopoiSpec.factor_statement m
+Closed under the global context
+@TopoiProofs.paths
+     : forall (D B P H : Type) (m : TTR_Model.model D B P)
+         (L : H -> TTR.ty B P -> TTR.ty B P -> Prop),
+       TopoiSpec.closure_statement L m
+Closed under the global context
+TopoiProofs.exactly_triggered
+     : forall (h : TopoiSpec.hearer) (a b : TTR.ty bool bool),
+       TopoiSpec.infer TopoiSpec.trigger h a b <->
+       a = TopoiSpec.source /\ b = TopoiSpec.msg (TopoiSpec.goal h)
+Closed under the global context
+TopoiProofs.different_hearers
+     : TopoiSpec.divide_statement
+Closed under the global context
+TopoiProofs.coextensive_substitution_fails
+     : TopoiSpec.failure_statement
+Closed under the global context
+TopoiProofs.extension_only_control
+     : TopoiSpec.control_statement
+Closed under the global context
+TopoiProofs.control_used
+     : TopoiSpec.infer TopoiSpec.control TopoiSpec.Bhear TopoiSpec.source
+         (TopoiSpec.msg true) /\
+       TopoiSpec.infer TopoiSpec.control TopoiSpec.Bhear TopoiSpec.alternate
+         (TopoiSpec.msg true)
+Closed under the global context
+TopoiProofs.intended_only
+     : TopoiSpec.optimal_statement
+Closed under the global context
+TopoiProofs.common_bound
+     : TopoiSpec.common_statement
+Closed under the global context
+
+coqchk -silent -o TopoiSpec TopoiProofs
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+
+03_topoi | {'Example': 4, 'Theorem': 9} | 13 closed | coqchk passed

@@ -1,0 +1,142 @@
+The Coq Proof Assistant, version 8.20.1
+compiled with OCaml 5.2.1
+06_gapping
+36c9bc5b3d6f52c8ccc351148eb9399661d7c224aee82e60de286c56e844edc9  GapsProofs.v
+f7282bb470f144703e19624eae590d2be0c00bc54651d16c1adb63f6b15dbc71  GapsSpec.v
+coqc -q GapsSpec.v
+
+coqc -q GapsProofs.v
+
+Audit of every named result after closing sections
+Require GapsSpec GapsProofs.
+Check @GapsSpec.sort_dec.
+Print Assumptions GapsSpec.sort_dec.
+Print GapsSpec.linear_statement.
+Check @GapsSpec.shared_string.
+Print Assumptions GapsSpec.shared_string.
+Print GapsSpec.reductions_statement.
+Print GapsSpec.entails_statement.
+Print GapsSpec.separation_statement.
+Print GapsSpec.converse_statement.
+Check @GapsProofs.verb_balance.
+Print Assumptions GapsProofs.verb_balance.
+Check @GapsProofs.lexical_reductions.
+Print Assumptions GapsProofs.lexical_reductions.
+Check @GapsProofs.scope_entailment.
+Print Assumptions GapsProofs.scope_entailment.
+Check @GapsProofs.different.
+Print Assumptions GapsProofs.different.
+Check @GapsProofs.agreement_with_access.
+Print Assumptions GapsProofs.agreement_with_access.
+Check @GapsProofs.converse_exact.
+Print Assumptions GapsProofs.converse_exact.
+
+GapsSpec.sort_dec
+     : forall x y : GapsSpec.sort, {x = y} + {x <> y}
+Closed under the global context
+GapsSpec.linear_statement =
+~ Lambek.derivable (GapsSpec.np :: GapsSpec.pp :: nil)%list GapsSpec.s /\
+~
+Lambek.derivable
+  (GapsSpec.np :: GapsSpec.tv :: GapsSpec.tv :: GapsSpec.pp :: nil)%list
+  GapsSpec.s
+     : Prop
+GapsSpec.shared_string
+     : GapsSpec.spoken GapsSpec.wide = GapsSpec.target /\
+       GapsSpec.spoken GapsSpec.distributed = GapsSpec.target
+Closed under the global context
+GapsSpec.reductions_statement =
+fun (W E L : Type) (who : bool -> E) (where_at : bool -> L)
+  (live : L -> E -> W -> Prop) (mu : (W -> Prop) -> W -> Prop) =>
+(forall
+   (v : (fix sem (A : Lambek.formula GapsSpec.sort) : Type :=
+           match A with
+           | Lambek.at_ a => GapsSpec.interp a
+           | Lambek.bs A0 B | Lambek.sl B A0 => sem A0 -> sem B
+           end) GapsSpec.np ->
+        (fix sem (A : Lambek.formula GapsSpec.sort) : Type :=
+           match A with
+           | Lambek.at_ a => GapsSpec.interp a
+           | Lambek.bs A0 B | Lambek.sl B A0 => sem A0 -> sem B
+           end) GapsSpec.s) (x : GapsSpec.interp GapsSpec.subj)
+   (w : W),
+ GapsSpec.derive_low
+   (GapsSpec.interpret_entry who where_at live mu GapsSpec.high
+      GapsSpec.Auxiliary) v x w <-> mu (v x) w) /\
+(forall w : W,
+ GapsSpec.read_tree who where_at live mu GapsSpec.wide w <->
+ mu
+   (fun u : W =>
+    GapsSpec.side who where_at live true u /\
+    GapsSpec.side who where_at live false u) w) /\
+(forall w : W,
+ GapsSpec.read_tree who where_at live mu GapsSpec.distributed w <->
+ mu (GapsSpec.side who where_at live true) w /\
+ mu (GapsSpec.side who where_at live false) w)
+     : forall {W E L : Type},
+       (bool -> E) ->
+       (bool -> L) ->
+       (L -> E -> W -> Prop) -> ((W -> Prop) -> W -> Prop) -> Prop
+
+Arguments GapsSpec.reductions_statement {W E L}%type_scope
+  (who where_at live mu)%function_scope
+GapsSpec.entails_statement =
+forall (W E L : Type) (who : bool -> E) (where_at : bool -> L)
+  (live : L -> E -> W -> Prop) (R : W -> W -> Prop)
+  (w : W),
+GapsSpec.read_tree who where_at live (GapsSpec.cannot R) GapsSpec.distributed
+  w ->
+GapsSpec.read_tree who where_at live (GapsSpec.cannot R) GapsSpec.wide w
+     : Prop
+GapsSpec.separation_statement =
+GapsSpec.test_read GapsSpec.wide true /\
+~ GapsSpec.test_read GapsSpec.distributed true
+     : Prop
+GapsSpec.converse_statement =
+forall (W : Type) (R : W -> W -> Prop) (w : W),
+GapsSpec.unrestricted_converse R w <-> (forall u : W, ~ R w u)
+     : Prop
+GapsProofs.verb_balance
+     : GapsSpec.linear_statement
+Closed under the global context
+GapsProofs.lexical_reductions
+     : forall (W E L : Type) (who : bool -> E) (wh : bool -> L)
+         (live : L -> E -> W -> Prop) (mu : (W -> Prop) -> W -> Prop),
+       GapsSpec.reductions_statement who wh live mu
+Closed under the global context
+GapsProofs.scope_entailment
+     : GapsSpec.entails_statement
+Closed under the global context
+GapsProofs.different
+     : GapsSpec.separation_statement
+Closed under the global context
+GapsProofs.agreement_with_access
+     : let live := fun _ _ _ : bool => False in
+       let eval :=
+         GapsSpec.read_tree (fun b : bool => b) (fun b : bool => b) live
+           (GapsSpec.cannot GapsSpec.see_all) in
+       eval GapsSpec.wide true /\ eval GapsSpec.distributed true
+Closed under the global context
+GapsProofs.converse_exact
+     : GapsSpec.converse_statement
+Closed under the global context
+
+coqchk -silent -o GapsSpec GapsProofs
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+
+06_gapping | {'Definition': 1, 'Example': 2, 'Theorem': 5} | 8 closed | coqchk passed

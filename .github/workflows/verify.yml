@@ -88,6 +88,13 @@ jobs:
       - name: Check mereology, quantization and dependent vectors
         run: python3 research/extensions/mereology-vectors/check.py
 
+      - name: Rebuild the semantics studies and check their proofs
+        run: |
+          python3 research/extensions/semantics-2026/ten/check.py
+          for check in research/extensions/semantics-2026/*/check.sh; do
+            bash "$check"
+          done
+
       - name: Compile the corpus
         run: |
           # The committed Makefile.conf contains local macOS tool paths.

@@ -1,0 +1,32 @@
+f4f21e6263ae619aaea4c6874e078695ef39a6c226838e02cc8473ba648a26d0  HedgesProofs.v
+efa8eba1568bc010e6460780cbe4741b1a69e7ee072b0403406f927c1b7d3d53  HedgesSpec.v
+The Coq Proof Assistant, version 8.20.1
+compiled pilots/Rosch1978.v
+compiled hedges/HedgesSpec.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+compiled hedges/HedgesProofs.v
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+check passed

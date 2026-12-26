@@ -133,7 +133,26 @@ for (const extension of data.extension_studies.filter(study => study.results)) {
     if (extension.verification) {
       assert.equal(source.verification_log, 'research/extensions/' + extension.verification);
       const log = fs.readFileSync(path.join(root, source.verification_log), 'utf8');
-      assert(log.includes(source.sha256) && log.includes('* Axioms: <none>'));
+      assert(log.includes(source.sha256));
+      // DPL loads two global principles. Check each kernel summary separately,
+      // including both the independent DMG proofs and their DPL bridge.
+      const dpl = ['Coq.Logic.Classical_Prop.classic',
+                   'Coq.Logic.FunctionalExtensionality.functional_extensionality_dep'];
+      if (['common-recipients','anaphora-purchases','dynamic-montague-grammar','muskens-cdrt'].includes(extension.id)) {
+        const summaries = [...log.matchAll(/^\* Axioms:([^*]+)\* Constants\/Inductives/gm)]
+          .map(m=>m[1].trim().split(/\s+/).sort());
+        if (extension.id === 'muskens-cdrt') {
+          assert.deepEqual(summaries, [['<none>'], dpl, dpl]);
+        } else if (extension.id === 'dynamic-montague-grammar') {
+          assert.deepEqual(summaries, [['<none>'], dpl]);
+        } else {
+          assert.deepEqual(summaries, [dpl]);
+          assert(!/^Axioms:/m.test(log));
+          assert(log.includes('Closed under the global context'));
+        }
+      } else {
+        assert(log.includes('* Axioms: <none>'));
+      }
     }
     const line = source.text.split('\n')[result.line - 1];
     assert(line.includes(result.name.split('.').pop()), result.name);

@@ -1,0 +1,42 @@
+295918e0872ce0d715056be6858bc310244a472bf35407f003de692760573066  ChangeProofs.v
+b78cd913f5618c98b63a7df6f964398edf9be8bbdd72d54389a316cec0545cad  ChangeSpec.v
+The Coq Proof Assistant, version 8.20.1
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+compiled atlas/model_theoretic/Scale_Structure.v
+compiled atlas/pilots/Davidson1967.v
+compiled change/ChangeSpec.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+compiled change/ChangeProofs.v
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+check passed

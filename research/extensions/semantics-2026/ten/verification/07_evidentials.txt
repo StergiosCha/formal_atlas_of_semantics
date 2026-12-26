@@ -1,0 +1,367 @@
+The Coq Proof Assistant, version 8.20.1
+compiled with OCaml 5.2.1
+07_evidentials
+ed9eb8dedbc25ab03bec9f7efb40cd0b7aa11f4c45dbe1ee6a1e5219612ae58e  MurrayProofs.v
+04ef89ed8db295bd8b4d05199449832272c7c6634bd0fa47d49fb462a399f9b0  MurraySpec.v
+coqc -q MurraySpec.v
+
+coqc -q MurrayProofs.v
+restriction_content
+     : forall (F : File) (p : ?W -> Prop) (w : ?W),
+       world_content (restrict F p) w <-> world_content F w /\ p w
+where
+?W : [ |- Type]
+?D : [ |- Type]
+Closed under the global context
+plain_intersection
+     : plain_intersection_statement
+where
+?W : [ |- Type]
+?D : [ |- Type]
+Closed under the global context
+report_commitment
+     : report_commitment_statement
+where
+?W : [ |- Type]
+?D : [ |- Type]
+Closed under the global context
+english_commitment
+     : english_commitment_statement
+where
+?W : [ |- Type]
+?D : [ |- Type]
+Closed under the global context
+report_denial
+     : report_denial_statement
+where
+?W : [ |- Type]
+?D : [ |- Type]
+Closed under the global context
+direct_denial_impossible
+     : direct_denial_impossible_statement
+where
+?W : [ |- Type]
+?D : [ |- Type]
+Closed under the global context
+english_exclusion
+     : english_exclusion_statement
+where
+?W : [ |- Type]
+?D : [ |- Type]
+Closed under the global context
+weakening
+     : weakening_statement
+where
+?W : [ |- Type]
+?D : [ |- Type]
+Closed under the global context
+content_preserved
+     : content_preserved_statement
+where
+?W : [ |- Type]
+?D : [ |- Type]
+Closed under the global context
+polar_control
+     : forall W : Type, polar_control_statement
+Closed under the global context
+loss_survives
+     : world_content reported_loss false
+Closed under the global context
+loss_fails_parenthetical
+     : ~ world_content parenthetical_loss false
+Closed under the global context
+loss_fails_declaration
+     : ~ world_content declaration_loss false
+Closed under the global context
+english_without_win
+     : world_content
+         (accept (english both_file win heard universal_possible)) false /\
+       ~ win false
+Closed under the global context
+win_positive
+     : world_content (accept (direct both_file win heard)) true
+Closed under the global context
+polar_separates
+     : ~ polar (fun w : bool => w) true false
+Closed under the global context
+collapse_iff
+     : collapse_iff_statement
+where
+?W : [ |- Type]
+?D : [ |- Type]
+Closed under the global context
+file_support
+     : file_support_statement
+where
+?W : [ |- Type]
+?D : [ |- Type]
+Closed under the global context
+english_exclusion_statement =
+fun W D : Type =>
+forall (F : File) (p e : W -> Prop) (diamond : (W -> Prop) -> W -> Prop)
+  (d : W -> Prop),
+(forall w : W, d w -> ~ diamond p w) ->
+forall w : W, ~ world_content (deny (accept (english F p e diamond)) p d) w
+     : Type -> Type -> Prop
+
+Arguments english_exclusion_statement {W D}%type_scope
+weakening_statement =
+fun W D : Type =>
+forall (F : File) (p e : W -> Prop) (diamond : (W -> Prop) -> W -> Prop),
+(forall w : W, p w -> diamond p w) ->
+forall w : W,
+world_content (accept (direct F p e)) w ->
+world_content (accept (english F p e diamond)) w
+     : Type -> Type -> Prop
+
+Arguments weakening_statement {W D}%type_scope
+collapse_iff_statement =
+fun W D : Type =>
+forall (F : File) (p e : W -> Prop),
+(forall w : W,
+ world_content (accept (report F p e)) w <->
+ world_content (accept (direct F p e)) w) <->
+(forall w : W, world_content F w -> e w -> p w)
+     : Type -> Type -> Prop
+
+Arguments collapse_iff_statement {W D}%type_scope
+file_support_statement =
+fun W D : Type =>
+forall (F : File) (p : W -> Prop), supported F -> supported (restrict F p)
+     : Type -> Type -> Prop
+
+Arguments file_support_statement {W D}%type_scope
+
+Audit of every named result after closing sections
+Require MurraySpec MurrayProofs.
+Print MurraySpec.plain_intersection_statement.
+Print MurraySpec.report_commitment_statement.
+Print MurraySpec.english_commitment_statement.
+Print MurraySpec.report_denial_statement.
+Print MurraySpec.direct_denial_impossible_statement.
+Print MurraySpec.english_exclusion_statement.
+Print MurraySpec.weakening_statement.
+Print MurraySpec.collapse_iff_statement.
+Print MurraySpec.file_support_statement.
+Print MurraySpec.content_preserved_statement.
+Print MurraySpec.polar_control_statement.
+Check @MurraySpec.loss_survives.
+Print Assumptions MurraySpec.loss_survives.
+Check @MurraySpec.loss_fails_parenthetical.
+Print Assumptions MurraySpec.loss_fails_parenthetical.
+Check @MurraySpec.loss_fails_declaration.
+Print Assumptions MurraySpec.loss_fails_declaration.
+Check @MurraySpec.english_without_win.
+Print Assumptions MurraySpec.english_without_win.
+Check @MurraySpec.win_positive.
+Print Assumptions MurraySpec.win_positive.
+Check @MurraySpec.polar_separates.
+Print Assumptions MurraySpec.polar_separates.
+Check @MurrayProofs.restriction_content.
+Print Assumptions MurrayProofs.restriction_content.
+Check @MurrayProofs.plain_intersection.
+Print Assumptions MurrayProofs.plain_intersection.
+Check @MurrayProofs.report_commitment.
+Print Assumptions MurrayProofs.report_commitment.
+Check @MurrayProofs.english_commitment.
+Print Assumptions MurrayProofs.english_commitment.
+Check @MurrayProofs.report_denial.
+Print Assumptions MurrayProofs.report_denial.
+Check @MurrayProofs.direct_denial_impossible.
+Print Assumptions MurrayProofs.direct_denial_impossible.
+Check @MurrayProofs.english_exclusion.
+Print Assumptions MurrayProofs.english_exclusion.
+Check @MurrayProofs.weakening.
+Print Assumptions MurrayProofs.weakening.
+Check @MurrayProofs.collapse_iff.
+Print Assumptions MurrayProofs.collapse_iff.
+Check @MurrayProofs.file_support.
+Print Assumptions MurrayProofs.file_support.
+Check @MurrayProofs.content_preserved.
+Print Assumptions MurrayProofs.content_preserved.
+Check @MurrayProofs.polar_control.
+Print Assumptions MurrayProofs.polar_control.
+
+MurraySpec.plain_intersection_statement =
+fun W D : Type =>
+forall (F : Heim1982.File) (p : W -> Prop) (w : W),
+Heim1982.world_content (MurraySpec.accept (MurraySpec.plain F p)) w <->
+MurraySpec.retained F p w
+     : Type -> Type -> Prop
+
+Arguments MurraySpec.plain_intersection_statement {W D}%type_scope
+MurraySpec.report_commitment_statement =
+fun W D : Type =>
+forall (F : Heim1982.File) (p e : W -> Prop) (w : W),
+Heim1982.world_content (MurraySpec.accept (MurraySpec.report F p e)) w <->
+MurraySpec.retained F e w
+     : Type -> Type -> Prop
+
+Arguments MurraySpec.report_commitment_statement {W D}%type_scope
+MurraySpec.english_commitment_statement =
+fun W D : Type =>
+forall (F : Heim1982.File) (p e : W -> Prop)
+  (diamond : (W -> Prop) -> W -> Prop) (w : W),
+Heim1982.world_content (MurraySpec.accept (MurraySpec.english F p e diamond))
+  w <-> Heim1982.world_content F w /\ e w /\ diamond p w
+     : Type -> Type -> Prop
+
+Arguments MurraySpec.english_commitment_statement {W D}%type_scope
+MurraySpec.report_denial_statement =
+fun W D : Type =>
+forall (F : Heim1982.File) (p e d : W -> Prop) (w : W),
+Heim1982.world_content
+  (MurraySpec.deny (MurraySpec.accept (MurraySpec.report F p e)) p d) w <->
+Heim1982.world_content F w /\ e w /\ d w /\ ~ p w
+     : Type -> Type -> Prop
+
+Arguments MurraySpec.report_denial_statement {W D}%type_scope
+MurraySpec.direct_denial_impossible_statement =
+fun W D : Type =>
+forall (F : Heim1982.File) (p e d : W -> Prop) (w : W),
+~
+Heim1982.world_content
+  (MurraySpec.deny (MurraySpec.accept (MurraySpec.direct F p e)) p d) w
+     : Type -> Type -> Prop
+
+Arguments MurraySpec.direct_denial_impossible_statement {W D}%type_scope
+MurraySpec.english_exclusion_statement =
+fun W D : Type =>
+forall (F : Heim1982.File) (p e : W -> Prop)
+  (diamond : (W -> Prop) -> W -> Prop) (d : W -> Prop),
+(forall w : W, d w -> ~ diamond p w) ->
+forall w : W,
+~
+Heim1982.world_content
+  (MurraySpec.deny (MurraySpec.accept (MurraySpec.english F p e diamond)) p d)
+  w
+     : Type -> Type -> Prop
+
+Arguments MurraySpec.english_exclusion_statement {W D}%type_scope
+MurraySpec.weakening_statement =
+fun W D : Type =>
+forall (F : Heim1982.File) (p e : W -> Prop)
+  (diamond : (W -> Prop) -> W -> Prop),
+(forall w : W, p w -> diamond p w) ->
+forall w : W,
+Heim1982.world_content (MurraySpec.accept (MurraySpec.direct F p e)) w ->
+Heim1982.world_content (MurraySpec.accept (MurraySpec.english F p e diamond))
+  w
+     : Type -> Type -> Prop
+
+Arguments MurraySpec.weakening_statement {W D}%type_scope
+MurraySpec.collapse_iff_statement =
+fun W D : Type =>
+forall (F : Heim1982.File) (p e : W -> Prop),
+(forall w : W,
+ Heim1982.world_content (MurraySpec.accept (MurraySpec.report F p e)) w <->
+ Heim1982.world_content (MurraySpec.accept (MurraySpec.direct F p e)) w) <->
+(forall w : W, Heim1982.world_content F w -> e w -> p w)
+     : Type -> Type -> Prop
+
+Arguments MurraySpec.collapse_iff_statement {W D}%type_scope
+MurraySpec.file_support_statement =
+fun W D : Type =>
+forall (F : Heim1982.File) (p : W -> Prop),
+Heim1982.supported F -> Heim1982.supported (MurraySpec.restrict F p)
+     : Type -> Type -> Prop
+
+Arguments MurraySpec.file_support_statement {W D}%type_scope
+MurraySpec.content_preserved_statement =
+fun W D : Type =>
+forall (F : Heim1982.File) (p e : W -> Prop)
+  (diamond : (W -> Prop) -> W -> Prop) (w : W),
+(MurraySpec.at_issue (MurraySpec.report F p e) w <-> p w) /\
+(MurraySpec.at_issue (MurraySpec.english F p e diamond) w <-> p w)
+     : Type -> Type -> Prop
+
+Arguments MurraySpec.content_preserved_statement {W D}%type_scope
+MurraySpec.polar_control_statement =
+fun W : Type =>
+forall p : W -> bool, Questions_Partitions.is_question W (MurraySpec.polar p)
+     : Type -> Prop
+
+Arguments MurraySpec.polar_control_statement {W}%type_scope
+MurraySpec.loss_survives
+     : Heim1982.world_content MurraySpec.reported_loss false
+Closed under the global context
+MurraySpec.loss_fails_parenthetical
+     : ~ Heim1982.world_content MurraySpec.parenthetical_loss false
+Closed under the global context
+MurraySpec.loss_fails_declaration
+     : ~ Heim1982.world_content MurraySpec.declaration_loss false
+Closed under the global context
+MurraySpec.english_without_win
+     : Heim1982.world_content
+         (MurraySpec.accept
+            (MurraySpec.english MurraySpec.both_file MurraySpec.win
+               MurraySpec.heard MurraySpec.universal_possible)) false /\
+       ~ MurraySpec.win false
+Closed under the global context
+MurraySpec.win_positive
+     : Heim1982.world_content
+         (MurraySpec.accept
+            (MurraySpec.direct MurraySpec.both_file MurraySpec.win
+               MurraySpec.heard)) true
+Closed under the global context
+MurraySpec.polar_separates
+     : ~ MurraySpec.polar (fun w : bool => w) true false
+Closed under the global context
+@MurrayProofs.restriction_content
+     : forall (W D : Type) (F : Heim1982.File) (p : W -> Prop) (w : W),
+       Heim1982.world_content (MurraySpec.restrict F p) w <->
+       Heim1982.world_content F w /\ p w
+Closed under the global context
+@MurrayProofs.plain_intersection
+     : forall W D : Type, MurraySpec.plain_intersection_statement
+Closed under the global context
+@MurrayProofs.report_commitment
+     : forall W D : Type, MurraySpec.report_commitment_statement
+Closed under the global context
+@MurrayProofs.english_commitment
+     : forall W D : Type, MurraySpec.english_commitment_statement
+Closed under the global context
+@MurrayProofs.report_denial
+     : forall W D : Type, MurraySpec.report_denial_statement
+Closed under the global context
+@MurrayProofs.direct_denial_impossible
+     : forall W D : Type, MurraySpec.direct_denial_impossible_statement
+Closed under the global context
+@MurrayProofs.english_exclusion
+     : forall W D : Type, MurraySpec.english_exclusion_statement
+Closed under the global context
+@MurrayProofs.weakening
+     : forall W D : Type, MurraySpec.weakening_statement
+Closed under the global context
+@MurrayProofs.collapse_iff
+     : forall W D : Type, MurraySpec.collapse_iff_statement
+Closed under the global context
+@MurrayProofs.file_support
+     : forall W D : Type, MurraySpec.file_support_statement
+Closed under the global context
+@MurrayProofs.content_preserved
+     : forall W D : Type, MurraySpec.content_preserved_statement
+Closed under the global context
+MurrayProofs.polar_control
+     : forall W : Type, MurraySpec.polar_control_statement
+Closed under the global context
+
+coqchk -silent -o MurraySpec MurrayProofs
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+
+07_evidentials | {'Example': 6, 'Lemma': 1, 'Theorem': 11} | 18 closed | coqchk passed

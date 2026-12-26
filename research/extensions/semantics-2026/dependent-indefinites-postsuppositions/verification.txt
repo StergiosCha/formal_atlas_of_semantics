@@ -1,0 +1,50 @@
+cfeb165045ea2d4d146d2415d6eea750bf2a391a59dda167d0dc227a7fc1eb01  PostsupProofs.v
+51c02a56760988ee7d7429756a4da34a9f21e3d1bab01c5b8ecfab3a924fa349  PostsupSpec.v
+The Coq Proof Assistant, version 8.20.1
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+compiled mtt_ranta/Numerals_IC.v
+compiled postsup/PostsupSpec.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+compiled postsup/PostsupProofs.v
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+check passed

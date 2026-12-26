@@ -1,0 +1,517 @@
+The Coq Proof Assistant, version 8.20.1
+compiled with OCaml 5.2.1
+08_cards
+2d28dfed42f9c6d95354e457465e288174f38e4334989038a6d239bd4494dc25  PottsProofs.v
+95dc82e9f7fcc659b0483c8487c5e4557a7a792db00db9825184248479db5bd1  PottsSpec.v
+coqc -q PottsSpec.v
+
+coqc -q PottsProofs.v
+pair_raw
+     : smooth adjacent initial true == 4 /\
+       smooth adjacent initial false == 2
+Closed under the global context
+pair_normalized
+     : meaning [true; false] adjacent 1 initial true == 2 # 3 /\
+       meaning [true; false] adjacent 1 initial false == 1 # 3
+Closed under the global context
+degree_positive
+     : forall ns : list ?A, ns <> [] -> 0 < degree ns
+where
+?A : [ |- Type]
+Closed under the global context
+mapped_nonnegative
+     : forall (f : ?A -> Q) (xs : list ?A),
+       (forall a : ?A, 0 <= f a) -> forall q : Q, In q (map f xs) -> 0 <= q
+where
+?A : [ |- Type]
+Closed under the global context
+positive_cell
+     : forall (f : ?A -> Q) (xs : list ?A),
+       0 < total xs f -> exists a : ?A, In a xs /\ 0 < f a
+where
+?A : [ |- Type]
+Closed under the global context
+round_bounds
+     : forall (next : ?A -> list ?A) (n : nat) (f : ?A -> Q),
+       (forall a : ?A, next a <> []) ->
+       (forall a : ?A, 0 <= f a) ->
+       (forall a : ?A, 0 <= rounds next n f a) /\
+       (forall a : ?A, 0 < f a -> 0 < rounds next n f a)
+where
+?A : [ |- Type]
+Closed under the global context
+distribution
+     : distribution_statement
+where
+?A : [ |- Type]
+Closed under the global context
+rounds_linear
+     : forall (next : ?A -> list ?A) (n : nat) (f : ?A -> Q) (k : Q) (a : ?A),
+       rounds next n (fun x : ?A => k * f x) a == k * rounds next n f a
+where
+?A : [ |- Type]
+Closed under the global context
+scale_invariant
+     : scale_statement
+where
+?A : [ |- Type]
+Closed under the global context
+scaled_counts
+     : forall (cells : list ?A) (f : ?A -> Q) (k : Q),
+       counts cells f -> 0 < k -> counts cells (fun x : ?A => k * f x)
+where
+?A : [ |- Type]
+Closed under the global context
+decisions_preserved
+     : decision_statement
+where
+?A : [ |- Type]
+Closed under the global context
+meeting_implies_region
+     : forall (f : ?A -> Q) (goal : ?A -> ?R), meeting f -> settles f goal
+where
+?A : [ |- Type]
+?R : [ |- Type]
+Closed under the global context
+test_pair
+     : (forall i j : ?R, {i = j} + {i <> j}) ->
+       forall (f : ?A -> Q) (goal : ?A -> ?R) (a b : ?A),
+       {clash f goal a b} + {~ clash f goal a b}
+where
+?A : [ |- Type]
+?R : [ |- Type]
+Closed under the global context
+find_clash
+     : (forall i j : ?R, {i = j} + {i <> j}) ->
+       forall (f : ?A -> Q) (goal : ?A -> ?R) (pairs : list (?A * ?A)),
+       {p : ?A * ?A | clash f goal (fst p) (snd p)} +
+       {forall a b : ?A, In (a, b) pairs -> ~ clash f goal a b}
+where
+?A : [ |- Type]
+?R : [ |- Type]
+Closed under the global context
+decide_goal
+     : (forall i j : ?R, {i = j} + {i <> j}) ->
+       forall (f : ?A -> Q) (goal : ?A -> ?R) (cells : list ?A),
+       (forall a : ?A, In a cells) ->
+       {p : ?A * ?A | clash f goal (fst p) (snd p)} + {settles f goal}
+where
+?A : [ |- Type]
+?R : [ |- Type]
+Closed under the global context
+region_only
+     : forall cells : list ?A,
+       (forall a : ?A, In a cells) ->
+       (forall a b : ?A, {a = b} + {a <> b}) ->
+       forall (f : ?A -> Q) (goal : ?A -> ?R),
+       settles f goal /\ ~ meeting f <->
+       (forall a b : ?A, 0 < f a -> 0 < f b -> goal a = goal b) /\
+       (exists a b : ?A, 0 < f a /\ 0 < f b /\ a <> b)
+where
+?A : [ |- Type]
+?R : [ |- Type]
+Closed under the global context
+valid_pair
+     : valid_board [true; false] adjacent /\ counts [true; false] initial
+Closed under the global context
+changed_mass
+     : total [true; false] initial == 2 /\
+       total [true; false] (smooth adjacent initial) == 6
+Closed under the global context
+pair_all_depths
+     : forall n : nat,
+       total [true; false] (meaning [true; false] adjacent n initial) == 1 /\
+       (forall a : bool,
+        meaning [true; false] adjacent n (fun x : bool => 3 * initial x) a ==
+        meaning [true; false] adjacent n initial a)
+Closed under the global context
+four_squares
+     : contrast_statement
+Closed under the global context
+live_meaning
+     : forall (cells : list ?A) (next : ?A -> list ?A)
+         (n : nat) (f : ?A -> Q),
+       valid_board cells next ->
+       counts cells f ->
+       exists a : ?A, In a cells /\ 0 < meaning cells next n f a
+where
+?A : [ |- Type]
+Closed under the global context
+valid_four
+     : valid_board board4 orthogonal /\ counts board4 at_corner
+Closed under the global context
+depth_changes_search
+     : settles (meaning board4 orthogonal 0 at_corner) north /\
+       ~ settles (meaning board4 orthogonal 1 at_corner) north
+Closed under the global context
+
+Audit of every named result after closing sections
+Require PottsSpec PottsProofs.
+Print PottsSpec.distribution_statement.
+Print PottsSpec.scale_statement.
+Print PottsSpec.decision_statement.
+Check @PottsSpec.pair_raw.
+Print Assumptions PottsSpec.pair_raw.
+Check @PottsSpec.pair_normalized.
+Print Assumptions PottsSpec.pair_normalized.
+Print PottsSpec.contrast_statement.
+Check @PottsProofs.degree_positive.
+Print Assumptions PottsProofs.degree_positive.
+Check @PottsProofs.mapped_nonnegative.
+Print Assumptions PottsProofs.mapped_nonnegative.
+Check @PottsProofs.positive_cell.
+Print Assumptions PottsProofs.positive_cell.
+Check @PottsProofs.round_bounds.
+Print Assumptions PottsProofs.round_bounds.
+Check @PottsProofs.distribution.
+Print Assumptions PottsProofs.distribution.
+Check @PottsProofs.rounds_linear.
+Print Assumptions PottsProofs.rounds_linear.
+Check @PottsProofs.scale_invariant.
+Print Assumptions PottsProofs.scale_invariant.
+Check @PottsProofs.scaled_counts.
+Print Assumptions PottsProofs.scaled_counts.
+Check @PottsProofs.decisions_preserved.
+Print Assumptions PottsProofs.decisions_preserved.
+Check @PottsProofs.meeting_implies_region.
+Print Assumptions PottsProofs.meeting_implies_region.
+Check @PottsProofs.test_pair.
+Print Assumptions PottsProofs.test_pair.
+Check @PottsProofs.find_clash.
+Print Assumptions PottsProofs.find_clash.
+Check @PottsProofs.decide_goal.
+Print Assumptions PottsProofs.decide_goal.
+Check @PottsProofs.region_only.
+Print Assumptions PottsProofs.region_only.
+Check @PottsProofs.valid_pair.
+Print Assumptions PottsProofs.valid_pair.
+Check @PottsProofs.changed_mass.
+Print Assumptions PottsProofs.changed_mass.
+Check @PottsProofs.pair_all_depths.
+Print Assumptions PottsProofs.pair_all_depths.
+Check @PottsProofs.four_squares.
+Print Assumptions PottsProofs.four_squares.
+Check @PottsProofs.live_meaning.
+Print Assumptions PottsProofs.live_meaning.
+Check @PottsProofs.valid_four.
+Print Assumptions PottsProofs.valid_four.
+Check @PottsProofs.depth_changes_search.
+Print Assumptions PottsProofs.depth_changes_search.
+
+PottsSpec.distribution_statement =
+fun A : Type =>
+forall (cells : list A) (next : A -> list A) (n : nat)
+  (f : A -> QArith_base.Q),
+PottsSpec.valid_board cells next ->
+PottsSpec.counts cells f ->
+PottsSpec.counts cells (PottsSpec.rounds next n f) /\
+(forall a : A,
+ QArith_base.Qlt
+   {| QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH |}
+   (f a) ->
+ QArith_base.Qlt
+   {| QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH |}
+   (PottsSpec.rounds next n f a)) /\
+(forall a : A,
+ QArith_base.Qle
+   {| QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH |}
+   (PottsSpec.meaning cells next n f a)) /\
+QArith_base.Qeq (PottsSpec.total cells (PottsSpec.meaning cells next n f))
+  {|
+    QArith_base.Qnum := BinNums.Zpos BinNums.xH;
+    QArith_base.Qden := BinNums.xH
+  |}
+     : Type -> Prop
+
+Arguments PottsSpec.distribution_statement {A}%type_scope
+PottsSpec.scale_statement =
+fun A : Type =>
+forall (cells : list A) (next : A -> list A) (n : nat)
+  (f : A -> QArith_base.Q) (k : QArith_base.Q),
+PottsSpec.valid_board cells next ->
+PottsSpec.counts cells f ->
+QArith_base.Qlt
+  {| QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH |} k ->
+forall a : A,
+QArith_base.Qeq
+  (PottsSpec.meaning cells next n (fun x : A => QArith_base.Qmult k (f x)) a)
+  (PottsSpec.meaning cells next n f a)
+     : Type -> Prop
+
+Arguments PottsSpec.scale_statement {A}%type_scope
+PottsSpec.decision_statement =
+fun A : Type =>
+forall (cells : list A) (next : A -> list A) (n : nat)
+  (f : A -> QArith_base.Q) (k : QArith_base.Q) (R : Type)
+  (goal : A -> R),
+PottsSpec.valid_board cells next ->
+PottsSpec.counts cells f ->
+QArith_base.Qlt
+  {| QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH |} k ->
+PottsSpec.settles
+  (PottsSpec.meaning cells next n (fun x : A => QArith_base.Qmult k (f x)))
+  goal <-> PottsSpec.settles (PottsSpec.meaning cells next n f) goal
+     : Type -> Prop
+
+Arguments PottsSpec.decision_statement {A}%type_scope
+PottsSpec.pair_raw
+     : QArith_base.Qeq
+         (PottsSpec.smooth PottsSpec.adjacent PottsSpec.initial true)
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos (BinNums.xO (BinNums.xO BinNums.xH));
+           QArith_base.Qden := BinNums.xH
+         |} /\
+       QArith_base.Qeq
+         (PottsSpec.smooth PottsSpec.adjacent PottsSpec.initial false)
+         {|
+           QArith_base.Qnum := BinNums.Zpos (BinNums.xO BinNums.xH);
+           QArith_base.Qden := BinNums.xH
+         |}
+Closed under the global context
+PottsSpec.pair_normalized
+     : QArith_base.Qeq
+         (PottsSpec.meaning (true :: false :: nil) PottsSpec.adjacent 1
+            PottsSpec.initial true)
+         {|
+           QArith_base.Qnum := BinNums.Zpos (BinNums.xO BinNums.xH);
+           QArith_base.Qden := BinNums.xI BinNums.xH
+         |} /\
+       QArith_base.Qeq
+         (PottsSpec.meaning (true :: false :: nil) PottsSpec.adjacent 1
+            PottsSpec.initial false)
+         {|
+           QArith_base.Qnum := BinNums.Zpos BinNums.xH;
+           QArith_base.Qden := BinNums.xI BinNums.xH
+         |}
+Closed under the global context
+PottsSpec.contrast_statement =
+(PottsSpec.settles PottsSpec.across_top PottsSpec.north /\
+ ~ PottsSpec.meeting PottsSpec.across_top) /\
+(~ PottsSpec.settles PottsSpec.down_left PottsSpec.north /\
+ ~ PottsSpec.meeting PottsSpec.down_left) /\
+PottsSpec.settles PottsSpec.at_corner PottsSpec.north /\
+PottsSpec.meeting PottsSpec.at_corner
+     : Prop
+@PottsProofs.degree_positive
+     : forall (A : Type) (ns : list A),
+       ns <> nil ->
+       QArith_base.Qlt
+         {| QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH |}
+         (PottsSpec.degree ns)
+Closed under the global context
+@PottsProofs.mapped_nonnegative
+     : forall (A : Type) (f : A -> QArith_base.Q) (xs : list A),
+       (forall a : A,
+        QArith_base.Qle
+          {|
+            QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH
+          |} (f a)) ->
+       forall q : QArith_base.Q,
+       List.In q (List.map f xs) ->
+       QArith_base.Qle
+         {| QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH |}
+         q
+Closed under the global context
+@PottsProofs.positive_cell
+     : forall (A : Type) (f : A -> QArith_base.Q) (xs : list A),
+       QArith_base.Qlt
+         {| QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH |}
+         (PottsSpec.total xs f) ->
+       exists a : A,
+         List.In a xs /\
+         QArith_base.Qlt
+           {|
+             QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH
+           |} (f a)
+Closed under the global context
+@PottsProofs.round_bounds
+     : forall (A : Type) (next : A -> list A) (n : nat)
+         (f : A -> QArith_base.Q),
+       (forall a : A, next a <> nil) ->
+       (forall a : A,
+        QArith_base.Qle
+          {|
+            QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH
+          |} (f a)) ->
+       (forall a : A,
+        QArith_base.Qle
+          {|
+            QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH
+          |} (PottsSpec.rounds next n f a)) /\
+       (forall a : A,
+        QArith_base.Qlt
+          {|
+            QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH
+          |} (f a) ->
+        QArith_base.Qlt
+          {|
+            QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH
+          |} (PottsSpec.rounds next n f a))
+Closed under the global context
+@PottsProofs.distribution
+     : forall A : Type, PottsSpec.distribution_statement
+Closed under the global context
+@PottsProofs.rounds_linear
+     : forall (A : Type) (next : A -> list A) (n : nat)
+         (f : A -> QArith_base.Q) (k : QArith_base.Q)
+         (a : A),
+       QArith_base.Qeq
+         (PottsSpec.rounds next n (fun x : A => QArith_base.Qmult k (f x)) a)
+         (QArith_base.Qmult k (PottsSpec.rounds next n f a))
+Closed under the global context
+@PottsProofs.scale_invariant
+     : forall A : Type, PottsSpec.scale_statement
+Closed under the global context
+@PottsProofs.scaled_counts
+     : forall (A : Type) (cells : list A) (f : A -> QArith_base.Q)
+         (k : QArith_base.Q),
+       PottsSpec.counts cells f ->
+       QArith_base.Qlt
+         {| QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH |}
+         k -> PottsSpec.counts cells (fun x : A => QArith_base.Qmult k (f x))
+Closed under the global context
+@PottsProofs.decisions_preserved
+     : forall A : Type, PottsSpec.decision_statement
+Closed under the global context
+@PottsProofs.meeting_implies_region
+     : forall (A R : Type) (f : A -> QArith_base.Q) (goal : A -> R),
+       PottsSpec.meeting f -> PottsSpec.settles f goal
+Closed under the global context
+@PottsProofs.test_pair
+     : forall A R : Type,
+       (forall i j : R, {i = j} + {i <> j}) ->
+       forall (f : A -> QArith_base.Q) (goal : A -> R) (a b : A),
+       {PottsProofs.clash f goal a b} + {~ PottsProofs.clash f goal a b}
+Closed under the global context
+@PottsProofs.find_clash
+     : forall A R : Type,
+       (forall i j : R, {i = j} + {i <> j}) ->
+       forall (f : A -> QArith_base.Q) (goal : A -> R) (pairs : list (A * A)),
+       {p : A * A | PottsProofs.clash f goal (fst p) (snd p)} +
+       {forall a b : A,
+        List.In (a, b) pairs -> ~ PottsProofs.clash f goal a b}
+Closed under the global context
+@PottsProofs.decide_goal
+     : forall A R : Type,
+       (forall i j : R, {i = j} + {i <> j}) ->
+       forall (f : A -> QArith_base.Q) (goal : A -> R) (cells : list A),
+       (forall a : A, List.In a cells) ->
+       {p : A * A | PottsProofs.clash f goal (fst p) (snd p)} +
+       {PottsSpec.settles f goal}
+Closed under the global context
+@PottsProofs.region_only
+     : forall (A R : Type) (cells : list A),
+       (forall a : A, List.In a cells) ->
+       (forall a b : A, {a = b} + {a <> b}) ->
+       forall (f : A -> QArith_base.Q) (goal : A -> R),
+       PottsSpec.settles f goal /\ ~ PottsSpec.meeting f <->
+       (forall a b : A,
+        QArith_base.Qlt
+          {|
+            QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH
+          |} (f a) ->
+        QArith_base.Qlt
+          {|
+            QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH
+          |} (f b) -> goal a = goal b) /\
+       (exists a b : A,
+          QArith_base.Qlt
+            {|
+              QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH
+            |} (f a) /\
+          QArith_base.Qlt
+            {|
+              QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH
+            |} (f b) /\ a <> b)
+Closed under the global context
+PottsProofs.valid_pair
+     : PottsSpec.valid_board (true :: false :: nil) PottsSpec.adjacent /\
+       PottsSpec.counts (true :: false :: nil) PottsSpec.initial
+Closed under the global context
+PottsProofs.changed_mass
+     : QArith_base.Qeq
+         (PottsSpec.total (true :: false :: nil) PottsSpec.initial)
+         {|
+           QArith_base.Qnum := BinNums.Zpos (BinNums.xO BinNums.xH);
+           QArith_base.Qden := BinNums.xH
+         |} /\
+       QArith_base.Qeq
+         (PottsSpec.total (true :: false :: nil)
+            (PottsSpec.smooth PottsSpec.adjacent PottsSpec.initial))
+         {|
+           QArith_base.Qnum :=
+             BinNums.Zpos (BinNums.xO (BinNums.xI BinNums.xH));
+           QArith_base.Qden := BinNums.xH
+         |}
+Closed under the global context
+PottsProofs.pair_all_depths
+     : forall n : nat,
+       QArith_base.Qeq
+         (PottsSpec.total (true :: false :: nil)
+            (PottsSpec.meaning (true :: false :: nil) PottsSpec.adjacent n
+               PottsSpec.initial))
+         {|
+           QArith_base.Qnum := BinNums.Zpos BinNums.xH;
+           QArith_base.Qden := BinNums.xH
+         |} /\
+       (forall a : bool,
+        QArith_base.Qeq
+          (PottsSpec.meaning (true :: false :: nil) PottsSpec.adjacent n
+             (fun x : bool =>
+              QArith_base.Qmult
+                {|
+                  QArith_base.Qnum := BinNums.Zpos (BinNums.xI BinNums.xH);
+                  QArith_base.Qden := BinNums.xH
+                |} (PottsSpec.initial x)) a)
+          (PottsSpec.meaning (true :: false :: nil) PottsSpec.adjacent n
+             PottsSpec.initial a))
+Closed under the global context
+PottsProofs.four_squares
+     : PottsSpec.contrast_statement
+Closed under the global context
+@PottsProofs.live_meaning
+     : forall (A : Type) (cells : list A) (next : A -> list A)
+         (n : nat) (f : A -> QArith_base.Q),
+       PottsSpec.valid_board cells next ->
+       PottsSpec.counts cells f ->
+       exists a : A,
+         List.In a cells /\
+         QArith_base.Qlt
+           {|
+             QArith_base.Qnum := BinNums.Z0; QArith_base.Qden := BinNums.xH
+           |} (PottsSpec.meaning cells next n f a)
+Closed under the global context
+PottsProofs.valid_four
+     : PottsSpec.valid_board PottsProofs.board4 PottsProofs.orthogonal /\
+       PottsSpec.counts PottsProofs.board4 PottsSpec.at_corner
+Closed under the global context
+PottsProofs.depth_changes_search
+     : PottsSpec.settles
+         (PottsSpec.meaning PottsProofs.board4 PottsProofs.orthogonal 0
+            PottsSpec.at_corner) PottsSpec.north /\
+       ~
+       PottsSpec.settles
+         (PottsSpec.meaning PottsProofs.board4 PottsProofs.orthogonal 1
+            PottsSpec.at_corner) PottsSpec.north
+Closed under the global context
+
+coqchk -silent -o PottsSpec PottsProofs
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+
+08_cards | {'Example': 7, 'Lemma': 4, 'Theorem': 9, 'Definition': 2, 'Fixpoint': 1} | 23 closed | coqchk passed

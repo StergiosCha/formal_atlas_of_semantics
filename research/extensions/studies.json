@@ -1,5 +1,2282 @@
 [
   {
+    "id": "common-recipients",
+    "title": "Who gets the flowers?",
+    "description": "Every student bought most professors a flower. Must there be a majority of professors who received a flower from every student?",
+    "works": [
+      "Justyna Grudzińska and Marek Zawadowski (2017), Generalized Quantifiers on Dependent Types: A System for Anaphora",
+      "Jakub Szymanik (2010), Computational Complexity of Polyadic Lifts of Generalized Quantifiers in Natural Language"
+    ],
+    "results": [
+      {
+        "name": "individual_only",
+        "file": "research/extensions/semantics-2026/ten/joint/JointProofs.v",
+        "label": "Check the two-student counterexample"
+      },
+      {
+        "name": "first_iteration",
+        "file": "research/extensions/semantics-2026/ten/joint/JointProofs.v",
+        "label": "Compare individual majorities with iterated quantification"
+      },
+      {
+        "name": "rectangular_majority",
+        "file": "research/extensions/semantics-2026/ten/joint/JointProofs.v",
+        "label": "Derive a shared majority under the condition on triples"
+      },
+      {
+        "name": "rectangularity_unnecessary",
+        "file": "research/extensions/semantics-2026/ten/joint/JointProofs.v",
+        "label": "Keep the same recipients while changing the flowers"
+      }
+    ],
+    "report": [
+      {
+        "heading": "Two lists, one common recipient",
+        "paragraphs": [
+          "One student bought flowers for A and B, the other for B and C. Each reached two professors out of three. Only B appears on both lists. The first reading lets the majority vary with the student. The second reading requires a shared majority."
+        ],
+        "evidence": [
+          "individual_only",
+          "first_iteration"
+        ]
+      },
+      {
+        "heading": "When can we forget who bought what?",
+        "paragraphs": [
+          "The Atlas comparison combines the purchase example in §3.5 with Szymanik’s branching quantifiers. Assume complete lists without duplicates, at least one student and a test that correctly detects whether a flower was bought for each student–professor pair.",
+          "If every combination of a buying student, a recipient and a purchased flower is itself an actual purchase, individual majorities guarantee a shared majority. This is a strong sufficient condition. Even when students agree on recipients they may give different flowers. The shared reading requires no agreement on flower identity."
+        ],
+        "evidence": [
+          "rectangular_majority",
+          "rectangularity_unnecessary"
+        ]
+      }
+    ],
+    "files": [
+      "research/extensions/semantics-2026/ten/joint/JointProofs.v",
+      "research/extensions/semantics-2026/ten/joint/JointSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "research/extensions/semantics-2026/ten/01_anaphora/FibresProofs.v",
+        "label": "FibresProofs.v"
+      },
+      {
+        "path": "research/extensions/semantics-2026/ten/04_branching/BranchingProofs.v",
+        "label": "BranchingProofs.v"
+      },
+      {
+        "path": "atlas/mtt_ranta/Donkey_Sums.v",
+        "label": "Donkey_Sums.v"
+      },
+      {
+        "path": "atlas/mtt_ranta/Ranta_GQ.v",
+        "label": "Ranta_GQ.v"
+      },
+      {
+        "path": "research/extensions/semantics-2026/ten/01_anaphora/FibresSpec.v",
+        "label": "FibresSpec.v"
+      },
+      {
+        "path": "research/extensions/semantics-2026/ten/04_branching/BranchingSpec.v",
+        "label": "BranchingSpec.v"
+      }
+    ],
+    "verification": "semantics-2026/ten/verification/joint.txt",
+    "notes": "semantics-2026/ten/joint/README.md"
+  },
+  {
+    "id": "anaphora-purchases",
+    "title": "Who gives which flower to whom?",
+    "description": "After “Every student bought most professors a flower”, the continuation “They will give them to them tomorrow” depends on how the buyers, recipients and flowers are linked.",
+    "works": [
+      "Justyna Grudzińska and Marek Zawadowski (2017), Generalized Quantifiers on Dependent Types: A System for Anaphora"
+    ],
+    "results": [
+      {
+        "name": "nested",
+        "file": "research/extensions/semantics-2026/ten/01_anaphora/FibresProofs.v",
+        "label": "Compare dependent families with triples"
+      },
+      {
+        "name": "dynamic",
+        "file": "research/extensions/semantics-2026/ten/01_anaphora/FibresProofs.v",
+        "label": "Express the universal test as a dynamic implication"
+      },
+      {
+        "name": "lost_link",
+        "file": "research/extensions/semantics-2026/ten/01_anaphora/FibresProofs.v",
+        "label": "Inspect the swapped deliveries"
+      },
+      {
+        "name": "erasure",
+        "file": "research/extensions/semantics-2026/ten/01_anaphora/FibresProofs.v",
+        "label": "When separate lists suffice"
+      },
+      {
+        "name": "escape",
+        "file": "research/extensions/semantics-2026/ten/01_anaphora/FibresProofs.v",
+        "label": "Project onto flowers alone"
+      }
+    ],
+    "report": [
+      {
+        "heading": "Retaining each purchase",
+        "paragraphs": [
+          "In §3.5, example (5), the professors depend on the student and the flowers depend on both. For the distributive continuation, checking each dependent family gives the same answer as checking a relation of purchase triples. Reading the majority test as a claim about purchases requires a complete list of professors without repetitions and a test that detects exactly the existence of a purchase."
+        ],
+        "evidence": [
+          "nested",
+          "dynamic"
+        ]
+      },
+      {
+        "heading": "Swapping deliveries",
+        "paragraphs": [
+          "A swap preserves three separate lists and can still send a flower to the wrong professor. All universal tests survive separation exactly when every combination from the lists was present. For a test about flowers alone the flower list suffices. The dynamic comparison uses an update that ignores the incoming assignment, so it establishes only the implication test for these triples."
+        ],
+        "evidence": [
+          "lost_link",
+          "erasure",
+          "escape"
+        ]
+      }
+    ],
+    "activity": {
+      "href": "#/extensions/common-recipients",
+      "label": "Compare the two readings in “Who gets the flowers?”"
+    },
+    "files": [
+      "research/extensions/semantics-2026/ten/01_anaphora/FibresProofs.v",
+      "research/extensions/semantics-2026/ten/01_anaphora/FibresSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/mtt_ranta/Donkey_Sums.v",
+        "label": "Donkey_Sums.v"
+      },
+      {
+        "path": "atlas/mtt_ranta/Ranta_GQ.v",
+        "label": "Ranta_GQ.v"
+      },
+      {
+        "path": "atlas/dynamic/DPL.v",
+        "label": "DPL.v"
+      }
+    ],
+    "verification": "semantics-2026/ten/verification/01_anaphora.txt",
+    "notes": "semantics-2026/ten/01_anaphora/README.md"
+  },
+  {
+    "id": "modal-subordination",
+    "title": "Where can a hypothetical wolf be mentioned again?",
+    "description": "If a wolf came in, when could “it” refer back to the wolf? This study isolates the scope restriction on a context name in modal dependent type semantics.",
+    "works": [
+      "Iimura, Mizuno and Bekki (2025), Modal Subordination in Dependent Type Semantics"
+    ],
+    "results": [
+      {
+        "name": "extraction_exact",
+        "file": "research/extensions/semantics-2026/ten/02_modal_dts/ModalDTSProofs.v",
+        "label": "Characterise the extractable names"
+      },
+      {
+        "name": "figure_three",
+        "file": "research/extensions/semantics-2026/ten/02_modal_dts/ModalDTSProofs.v",
+        "label": "Inspect the encoded case from Figure 3"
+      },
+      {
+        "name": "resolution_exact",
+        "file": "research/extensions/semantics-2026/ten/02_modal_dts/ModalDTSProofs.v",
+        "label": "Compare ordinary and hypothetical routes"
+      },
+      {
+        "name": "no_unmodalised_resolution",
+        "file": "research/extensions/semantics-2026/ten/02_modal_dts/ModalDTSProofs.v",
+        "label": "Check the case with neither route"
+      }
+    ],
+    "report": [
+      {
+        "heading": "A name that remains in scope",
+        "paragraphs": [
+          "The encoding of possibility elimination in Appendix A.4 tracks which context names occur free under nested binders. An external name can be extracted from some well-formed package exactly when it is on the supplied list. A name introduced only inside the package cannot escape."
+        ],
+        "evidence": [
+          "extraction_exact",
+          "figure_three"
+        ]
+      },
+      {
+        "heading": "What the example assumes",
+        "paragraphs": [
+          "External names are assumed to have the required context type. Ordinary antecedents have already been filtered. The hypothetical route also requires a lexical premise that wolves are nonhuman. The proof checks availability of a way to fill the slot. It does not track which arrival supplied the wolf or select a preferred antecedent."
+        ],
+        "evidence": [
+          "resolution_exact",
+          "no_unmodalised_resolution"
+        ]
+      }
+    ],
+    "files": [
+      "research/extensions/semantics-2026/ten/02_modal_dts/ModalDTSProofs.v",
+      "research/extensions/semantics-2026/ten/02_modal_dts/ModalDTSSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/mtt_ranta/DTS_Resolution.v",
+        "label": "DTS_Resolution.v"
+      },
+      {
+        "path": "atlas/mtt_ranta/DTS.v",
+        "label": "DTS.v"
+      }
+    ],
+    "verification": "semantics-2026/ten/verification/02_modal_dts.txt",
+    "notes": "semantics-2026/ten/02_modal_dts/README.md"
+  },
+  {
+    "id": "topoi-inference",
+    "title": "Do coextensive messages license the same inferences?",
+    "description": "Two descriptions can apply to exactly the same things. What must a hearer’s inference rule preserve if we replace one description with the other?",
+    "works": [
+      "Breitholtz and Cooper (2021), Dogwhistles as Inferences in Interaction"
+    ],
+    "results": [
+      {
+        "name": "factor",
+        "file": "research/extensions/semantics-2026/ten/03_topoi/TopoiProofs.v",
+        "label": "Characterise inference from extensions"
+      },
+      {
+        "name": "paths",
+        "file": "research/extensions/semantics-2026/ten/03_topoi/TopoiProofs.v",
+        "label": "Extend invariance to paths"
+      },
+      {
+        "name": "different_hearers",
+        "file": "research/extensions/semantics-2026/ten/03_topoi/TopoiProofs.v",
+        "label": "Compare the two hearers"
+      },
+      {
+        "name": "coextensive_substitution_fails",
+        "file": "research/extensions/semantics-2026/ten/03_topoi/TopoiProofs.v",
+        "label": "Replace the code and keep its extension"
+      },
+      {
+        "name": "intended_only",
+        "file": "research/extensions/semantics-2026/ten/03_topoi/TopoiProofs.v",
+        "label": "Check the four payoffs"
+      }
+    ],
+    "report": [
+      {
+        "heading": "What the hearer can ignore",
+        "paragraphs": [
+          "A relation on TTR types can use just the extension of its input precisely when substituting any coextensive input preserves its possible conclusions. The conclusions remain type codes. The result extends to finite paths of licensed steps."
+        ],
+        "evidence": [
+          "factor",
+          "paths"
+        ]
+      },
+      {
+        "heading": "A two-hearer example",
+        "paragraphs": [
+          "We stipulate a rule that recognises a particular code. Two hearers then draw different conclusions and a coextensive replacement can block the inference. This is one possible model of a topos. The separate calculation for reward table (17) checks which response pair gives mean reward 1. Neither calculation establishes speaker intent or the probability of a response."
+        ],
+        "evidence": [
+          "different_hearers",
+          "coextensive_substitution_fails",
+          "intended_only"
+        ]
+      }
+    ],
+    "files": [
+      "research/extensions/semantics-2026/ten/03_topoi/TopoiProofs.v",
+      "research/extensions/semantics-2026/ten/03_topoi/TopoiSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/ttr/TTR.v",
+        "label": "TTR.v"
+      },
+      {
+        "path": "atlas/ttr/TTR_Model.v",
+        "label": "TTR_Model.v"
+      },
+      {
+        "path": "atlas/probabilistic/RSA.v",
+        "label": "RSA.v"
+      }
+    ],
+    "verification": "semantics-2026/ten/verification/03_topoi.txt",
+    "notes": "semantics-2026/ten/03_topoi/README.md"
+  },
+  {
+    "id": "branching-quantifiers",
+    "title": "Did the students read the same books?",
+    "description": "Two classes can have the same number of books per student and readers per book. Only one may contain two students who read the same two books.",
+    "works": [
+      "Jakub Szymanik (2010), Computational Complexity of Polyadic Lifts of Generalized Quantifiers in Natural Language"
+    ],
+    "results": [
+      {
+        "name": "branch_iteration",
+        "file": "research/extensions/semantics-2026/ten/04_branching/BranchingProofs.v",
+        "label": "From branching to iteration"
+      },
+      {
+        "name": "degrees_insufficient",
+        "file": "research/extensions/semantics-2026/ten/04_branching/BranchingProofs.v",
+        "label": "Compare two relations with matching counts"
+      },
+      {
+        "name": "certificates",
+        "file": "research/extensions/semantics-2026/ten/04_branching/BranchingProofs.v",
+        "label": "Check the search result"
+      },
+      {
+        "name": "duplicate_failure",
+        "file": "research/extensions/semantics-2026/ten/04_branching/BranchingProofs.v",
+        "label": "See why repeated list entries matter"
+      }
+    ],
+    "report": [
+      {
+        "heading": "Shared and individual lists",
+        "paragraphs": [
+          "The threshold fragment of Definitions 17 and 20 compares a single group of books read by every selected student with a separate list for each student. The shared reading implies the individual reading. Matching row and column counts do not settle whether there is a shared group."
+        ],
+        "evidence": [
+          "branch_iteration",
+          "degrees_insufficient"
+        ]
+      },
+      {
+        "heading": "Finding witnesses",
+        "paragraphs": [
+          "On duplicate-free input lists the search selects groups on one side and counts their common neighbours. It returns witnesses of the required sizes or rules them out. The proof establishes correctness for numerical thresholds. The paper’s complexity classification and proportional determiners are outside the fragment."
+        ],
+        "evidence": [
+          "certificates",
+          "duplicate_failure"
+        ]
+      }
+    ],
+    "doi": "10.1007/s10988-010-9076-z",
+    "activity": {
+      "href": "#/extensions/common-recipients",
+      "label": "Compare the two readings in “Who gets the flowers?”"
+    },
+    "files": [
+      "research/extensions/semantics-2026/ten/04_branching/BranchingProofs.v",
+      "research/extensions/semantics-2026/ten/04_branching/BranchingSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/model_theoretic/GQ_Properties.v",
+        "label": "GQ_Properties.v"
+      }
+    ],
+    "verification": "semantics-2026/ten/verification/04_branching.txt",
+    "notes": "semantics-2026/ten/04_branching/README.md"
+  },
+  {
+    "id": "stratified-reference",
+    "title": "Which parts are small enough?",
+    "description": "When can we build every object satisfying a predicate out of smaller pieces that also satisfy it? Compare counting distinct atoms with measuring the length of a participant vector.",
+    "works": [
+      "Champollion (2017), Parts of a Whole: Distributivity as a Bridge"
+    ],
+    "results": [
+      {
+        "name": "generation",
+        "file": "research/extensions/semantics-2026/ten/05_stratification/StratificationProofs.v",
+        "label": "Characterise generation by small pieces"
+      },
+      {
+        "name": "pairs",
+        "file": "research/extensions/semantics-2026/ten/05_stratification/StratificationProofs.v",
+        "label": "Cover pluralities with pairs of atoms"
+      },
+      {
+        "name": "count_test_correct",
+        "file": "research/extensions/semantics-2026/ten/05_stratification/StratifiedVectorsProofs.v",
+        "label": "Compare distinct counts with the sum"
+      },
+      {
+        "name": "vector_pair_instance",
+        "file": "research/extensions/semantics-2026/ten/05_stratification/StratifiedVectorsProofs.v",
+        "label": "Test two presentations and a repetition"
+      }
+    ],
+    "report": [
+      {
+        "heading": "From parts to sums",
+        "paragraphs": [
+          "We use the 2017 book, pp. 94–95, (62)–(64). The book relates these formulas to the 2015 article, which we have yet to check directly. A piece must satisfy the predicate and a fixed granularity test. We use finite nonempty sums and allow pieces to overlap.",
+          "If every member can be built from pieces, closure under binary sums ensures that the pieces generate exactly the predicate. For finite atomic sums the study also gives a cover test. The stated cover theorem includes strong supplementation as a redundant hypothesis."
+        ],
+        "evidence": [
+          "generation",
+          "pairs"
+        ]
+      },
+      {
+        "heading": "What survives fusion?",
+        "paragraphs": [
+          "A vector listing A, A and B is longer than one listing A and B, yet both have the same sum. Counting distinct atoms gives the same bound on each presentation. The pair example uses the identity dimension and the predicate of pluralities."
+        ],
+        "evidence": [
+          "count_test_correct",
+          "vector_pair_instance"
+        ]
+      }
+    ],
+    "work_matches": {
+      "Champollion (2017), Parts of a Whole: Distributivity as a Bridge": "Champollion, L. (2017) - \"Parts of a Whole: Distributivity as a Bridge\""
+    },
+    "files": [
+      "research/extensions/semantics-2026/ten/05_stratification/StratificationProofs.v",
+      "research/extensions/semantics-2026/ten/05_stratification/StratificationSpec.v",
+      "research/extensions/semantics-2026/ten/05_stratification/StratifiedVectorsProofs.v",
+      "research/extensions/semantics-2026/ten/05_stratification/StratifiedVectorsSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "research/extensions/mereology-vectors/proofs/Mereology.v",
+        "label": "Mereology.v"
+      },
+      {
+        "path": "research/extensions/mereology-vectors/proofs/Link_spec.v",
+        "label": "Link_spec.v"
+      },
+      {
+        "path": "research/extensions/mereology-vectors/proofs/AtomicSums.v",
+        "label": "AtomicSums.v"
+      },
+      {
+        "path": "research/extensions/mereology-vectors/proofs/Krifka_spec.v",
+        "label": "Krifka_spec.v"
+      },
+      {
+        "path": "research/extensions/mereology-vectors/proofs/DVE_Selection.v",
+        "label": "DVE_Selection.v"
+      },
+      {
+        "path": "research/extensions/mereology-vectors/proofs/VectorSums.v",
+        "label": "VectorSums.v"
+      },
+      {
+        "path": "research/extensions/mereology-vectors/proofs/Vectors_spec.v",
+        "label": "Vectors_spec.v"
+      },
+      {
+        "path": "research/extensions/mereology-vectors/proofs/SumExamples.v",
+        "label": "SumExamples.v"
+      }
+    ],
+    "verification": "semantics-2026/ten/verification/05_stratification.txt",
+    "notes": "semantics-2026/ten/05_stratification/README.md"
+  },
+  {
+    "id": "gapping",
+    "title": "Two modal readings of one gapped sentence",
+    "description": "“Mrs. J can’t live in Boston and Mr. J in LA.” Is it impossible for them to do both, or is each move impossible on its own?",
+    "works": [
+      "Kubota and Levine (2016), Gapping as hypothetical reasoning"
+    ],
+    "results": [
+      {
+        "name": "lexical_reductions",
+        "file": "research/extensions/semantics-2026/ten/06_gapping/GapsProofs.v",
+        "label": "The two meanings computed from lexical derivations"
+      },
+      {
+        "name": "scope_entailment",
+        "file": "research/extensions/semantics-2026/ten/06_gapping/GapsProofs.v",
+        "label": "Separate impossibilities entail joint impossibility"
+      },
+      {
+        "name": "different",
+        "file": "research/extensions/semantics-2026/ten/06_gapping/GapsProofs.v",
+        "label": "Two accessible worlds separate the readings"
+      },
+      {
+        "name": "converse_exact",
+        "file": "research/extensions/semantics-2026/ten/06_gapping/GapsProofs.v",
+        "label": "Uniform converse holds exactly without accessible worlds"
+      }
+    ],
+    "report": [
+      {
+        "heading": "Derivations and scope",
+        "paragraphs": [
+          "The lexical derivations compute both modal scopes. A model with two accessible worlds permits each arrangement separately while forbidding their conjunction, separating the readings."
+        ],
+        "evidence": [
+          "lexical_reductions",
+          "scope_entailment",
+          "different"
+        ]
+      },
+      {
+        "heading": "Scope and source choices",
+        "paragraphs": [
+          "The locative example adapts the analysis of eating in the manuscript discussion on pp. 32–34 and appendix derivations on pp. 38–39. Lowering is an added rule with a checked interpretation. We supply the order of the words. The converse holds for every choice of predicates only when there are no accessible worlds, where both readings are vacuously true."
+        ],
+        "evidence": [
+          "lexical_reductions",
+          "converse_exact"
+        ]
+      }
+    ],
+    "files": [
+      "research/extensions/semantics-2026/ten/06_gapping/GapsProofs.v",
+      "research/extensions/semantics-2026/ten/06_gapping/GapsSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/type_logical/Lambek_Count.v",
+        "label": "Lambek_Count.v"
+      },
+      {
+        "path": "atlas/type_logical/Lambek.v",
+        "label": "Lambek.v"
+      },
+      {
+        "path": "research/extensions/appendix/spec_skeletons/ACG_Unicorn_spec.v",
+        "label": "ACG_Unicorn_spec.v"
+      }
+    ],
+    "verification": "semantics-2026/ten/verification/06_gapping.txt",
+    "notes": "semantics-2026/ten/06_gapping/README.md"
+  },
+  {
+    "id": "evidentials",
+    "title": "Reporting a claim without accepting it",
+    "description": "A Heim-file interpretation separates the evidence a report adds from the proposition it reports. The comparison gives an exact condition under which reportative and direct-assertion commitments coincide.",
+    "works": [
+      "Murray (2014), Varieties of update"
+    ],
+    "results": [
+      {
+        "name": "report_commitment",
+        "file": "research/extensions/semantics-2026/ten/07_evidentials/MurrayProofs.v",
+        "label": "A report retains worlds satisfying its evidence"
+      },
+      {
+        "name": "report_denial",
+        "file": "research/extensions/semantics-2026/ten/07_evidentials/MurrayProofs.v",
+        "label": "A report can coexist with denial of its content"
+      },
+      {
+        "name": "collapse_iff",
+        "file": "research/extensions/semantics-2026/ten/07_evidentials/MurrayProofs.v",
+        "label": "Exact condition for report and direct assertion to coincide"
+      },
+      {
+        "file": "research/extensions/semantics-2026/ten/07_evidentials/MurrayProofs.v",
+        "name": "english_exclusion",
+        "label": "Check the extra premise for English"
+      }
+    ],
+    "report": [
+      {
+        "heading": "Evidence and reported content",
+        "paragraphs": [
+          "In this file interpretation, a report commits the current context to its evidential condition, while a direct assertion additionally restricts it to the asserted proposition. Report and denial can therefore leave worlds available. Collapse_iff identifies when the two commitment patterns coincide."
+        ],
+        "evidence": [
+          "report_commitment",
+          "report_denial",
+          "collapse_iff"
+        ]
+      },
+      {
+        "heading": "Scope and source choices",
+        "paragraphs": [
+          "The report first restricts the file by evidence and then proposes True relative to that file, matching the proposal of p1 in Murray’s Figure 3. Acceptance is modeled as carrying out the proposal, and denial is explicitly supplied the reported proposition. These are intersection-based commitment results, not a model of discourse infelicity, retraction or how speakers choose evidence.",
+          "The English contrast additionally requires direct evidence that excludes the possibility of the claim. Mere falsity does not suffice."
+        ],
+        "evidence": [
+          "report_commitment",
+          "report_denial",
+          "english_exclusion"
+        ]
+      }
+    ],
+    "files": [
+      "research/extensions/semantics-2026/ten/07_evidentials/MurrayProofs.v",
+      "research/extensions/semantics-2026/ten/07_evidentials/MurraySpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/dynamic/Heim1982.v",
+        "label": "Heim1982.v"
+      },
+      {
+        "path": "atlas/inquisitive/Questions_Partitions.v",
+        "label": "Questions_Partitions.v"
+      }
+    ],
+    "verification": "semantics-2026/ten/verification/07_evidentials.txt",
+    "notes": "semantics-2026/ten/07_evidentials/README.md"
+  },
+  {
+    "id": "cards",
+    "title": "Why rescaling counts leaves the answer unchanged",
+    "description": "Repeated smoothing and normalization preserve the distribution when all counts are multiplied by a positive factor. An additional decision rule contrasts finding a search region with identifying a meeting square.",
+    "works": [
+      "Potts (2012), Goal-Driven Answers in the Cards Dialogue Corpus"
+    ],
+    "results": [
+      {
+        "name": "distribution",
+        "file": "research/extensions/semantics-2026/ten/08_cards/PottsProofs.v",
+        "label": "Smoothing yields a normalized distribution under board conditions"
+      },
+      {
+        "name": "scale_invariant",
+        "file": "research/extensions/semantics-2026/ten/08_cards/PottsProofs.v",
+        "label": "Positive rescaling survives any finite smoothing depth"
+      },
+      {
+        "name": "decisions_preserved",
+        "file": "research/extensions/semantics-2026/ten/08_cards/PottsProofs.v",
+        "label": "Rescaling preserves the added support-based decisions"
+      },
+      {
+        "name": "four_squares",
+        "file": "research/extensions/semantics-2026/ten/08_cards/PottsProofs.v",
+        "label": "Raw location meanings separate region and meeting goals"
+      },
+      {
+        "file": "research/extensions/semantics-2026/ten/08_cards/PottsProofs.v",
+        "name": "changed_mass",
+        "label": "Compute the change in total mass"
+      },
+      {
+        "file": "research/extensions/semantics-2026/ten/08_cards/PottsProofs.v",
+        "name": "depth_changes_search",
+        "label": "Change the smoothing depth on four squares"
+      }
+    ],
+    "report": [
+      {
+        "heading": "Smoothing and normalization",
+        "paragraphs": [
+          "Assume nonnegative counts with positive total mass and nonempty neighbour lists on a valid board. Multiplying all counts by a positive factor leaves the normalized distribution unchanged at every finite smoothing depth. Definition 4 divides by the number of neighbours. On two adjacent cells, (2, 0) becomes (4, 2), then normalizes to (2/3, 1/3). Raw mass can change."
+        ],
+        "evidence": [
+          "distribution",
+          "scale_invariant",
+          "changed_mass"
+        ]
+      },
+      {
+        "heading": "Decisions and their limits",
+        "paragraphs": [
+          "Our additional decision rule considers every square with positive probability. An answer can identify a search region while leaving the meeting square open. The four-square contrast uses raw counts. With open, symmetric adjacency, smoothing immediately spreads support to neighbours. A unique meeting square can therefore disappear. The test makes no prediction about player behaviour."
+        ],
+        "evidence": [
+          "decisions_preserved",
+          "four_squares",
+          "depth_changes_search"
+        ]
+      }
+    ],
+    "work_matches": {
+      "Potts (2012), Goal-Driven Answers in the Cards Dialogue Corpus": "Potts, C. (2012) - \"Goal-Driven Answers in the Cards Dialogue Corpus\""
+    },
+    "files": [
+      "research/extensions/semantics-2026/ten/08_cards/PottsProofs.v",
+      "research/extensions/semantics-2026/ten/08_cards/PottsSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/probabilistic/RSA.v",
+        "label": "RSA.v"
+      },
+      {
+        "path": "atlas/inquisitive/Questions_Partitions.v",
+        "label": "Questions_Partitions.v"
+      }
+    ],
+    "verification": "semantics-2026/ten/verification/08_cards.txt",
+    "notes": "semantics-2026/ten/08_cards/README.md"
+  },
+  {
+    "id": "inspection",
+    "title": "What revealing a value lets you know",
+    "description": "Inspection keeps worlds that agree with the observed value. A sequence of inspections settles another value everywhere exactly when the combined answer partition refines that value’s partition.",
+    "works": [
+      "van Eijck, Gattinger and Wang (2017), Knowing Values and Public Inspection"
+    ],
+    "results": [
+      {
+        "name": "inspection_cell",
+        "file": "research/extensions/semantics-2026/ten/09_inspection/InspectionProofs.v",
+        "label": "A sequence of inspections intersects answer cells"
+      },
+      {
+        "name": "global_refinement",
+        "file": "research/extensions/semantics-2026/ten/09_inspection/InspectionProofs.v",
+        "label": "Guaranteed knowledge is partition refinement"
+      },
+      {
+        "name": "armstrong",
+        "file": "research/extensions/semantics-2026/ten/09_inspection/InspectionProofs.v",
+        "label": "Pointwise functional dependencies obey Armstrong conditions"
+      },
+      {
+        "name": "pointed_disjunction",
+        "file": "research/extensions/semantics-2026/ten/09_inspection/InspectionProofs.v",
+        "label": "A local disjunction need not pick one global dependency"
+      }
+    ],
+    "report": [
+      {
+        "heading": "Inspection as answer restriction",
+        "paragraphs": [
+          "For arbitrary finite lists of inspected values, updating intersects the initial state with their common answer cell. Guaranteed knowledge of another value is exactly refinement of its answer partition. The dependency results recover standard Armstrong conditions."
+        ],
+        "evidence": [
+          "inspection_cell",
+          "global_refinement",
+          "armstrong"
+        ]
+      },
+      {
+        "heading": "Scope and source choices",
+        "paragraphs": [
+          "The initial unrestricted world set matches the single-agent model in Definition 2, checked against the source. Inspection is represented by eliminating worlds at a fixed actual world. This is a pointed single-agent interpretation, not a full account of nested evaluation across agents. The disjunction example distinguishes a dependency that can vary locally from one fixed global dependency."
+        ],
+        "evidence": [
+          "pointed_disjunction",
+          "global_refinement"
+        ]
+      }
+    ],
+    "files": [
+      "research/extensions/semantics-2026/ten/09_inspection/InspectionProofs.v",
+      "research/extensions/semantics-2026/ten/09_inspection/InspectionSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/inquisitive/InqB.v",
+        "label": "InqB.v"
+      },
+      {
+        "path": "atlas/inquisitive/Questions_Partitions.v",
+        "label": "Questions_Partitions.v"
+      }
+    ],
+    "verification": "semantics-2026/ten/verification/09_inspection.txt",
+    "notes": "semantics-2026/ten/09_inspection/README.md"
+  },
+  {
+    "id": "epistemic",
+    "title": "Possible at a world, unacceptable as information",
+    "description": "An epistemic contradiction can hold at one world while no nonempty information state accepts it throughout. Recursive supposition shifts the information state used by embedded possibility claims.",
+    "works": [
+      "Yalcin (2007), Epistemic Modals"
+    ],
+    "results": [
+      {
+        "name": "contradiction",
+        "file": "research/extensions/semantics-2026/ten/10_epistemic/EpistemicProofs.v",
+        "label": "No nonempty state accepts an epistemic contradiction"
+      },
+      {
+        "name": "supposition_contradiction",
+        "file": "research/extensions/semantics-2026/ten/10_epistemic/EpistemicProofs.v",
+        "label": "Nonempty supposition states reject the contradiction"
+      },
+      {
+        "name": "veltman_bridge",
+        "file": "research/extensions/semantics-2026/ten/10_epistemic/EpistemicProofs.v",
+        "label": "Factual possibility acceptance agrees with Veltman’s test"
+      },
+      {
+        "name": "supposition_veltman",
+        "file": "research/extensions/semantics-2026/ten/10_epistemic/EpistemicProofs.v",
+        "label": "The factual test follows the shifted supposition state"
+      }
+    ],
+    "report": [
+      {
+        "heading": "Truth and acceptance differ",
+        "paragraphs": [
+          "The recursive clauses allow a world to satisfy p and might not-p, yet prevent any nonempty state from accepting that conjunction. Supposition universally evaluates its complement in the agent’s own state and passes that state to embedded modals. Empty supposition states form an explicit boundary because universal acceptance becomes vacuous."
+        ],
+        "evidence": [
+          "contradiction",
+          "supposition_contradiction"
+        ]
+      },
+      {
+        "heading": "Scope and source choices",
+        "paragraphs": [
+          "The comparison with the imported Veltman development covers possibility applied to factual formulas, including when the test is evaluated inside supposition. It does not equate nested modal languages or sequential dynamic conjunction. The Yalcin clauses were checked against the author-hosted published PDF. Veltman source fidelity is inherited from the earlier Atlas study. These are finite propositional clause checks and bridges, not the full probability or conditional analysis."
+        ],
+        "evidence": [
+          "veltman_bridge",
+          "supposition_veltman"
+        ]
+      }
+    ],
+    "files": [
+      "research/extensions/semantics-2026/ten/10_epistemic/EpistemicProofs.v",
+      "research/extensions/semantics-2026/ten/10_epistemic/EpistemicSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/defaults/V1_Veltman_spec.v",
+        "label": "V1_Veltman_spec.v"
+      },
+      {
+        "path": "atlas/inquisitive/InqB.v",
+        "label": "InqB.v"
+      }
+    ],
+    "verification": "semantics-2026/ten/verification/10_epistemic.txt",
+    "notes": "semantics-2026/ten/10_epistemic/README.md"
+  },
+  {
+    "id": "beck-comparison",
+    "title": "Four patterns of comparison",
+    "description": "Three yes-or-no parameters give eight settings. The study asks which settings a fragment of comparison grammar can distinguish and how the answer fits the language table.",
+    "works": [
+      "Beck, Krasikova, Fleischer, Gergel, Hofstetter, Savelsberg, Vanderelst and Villalta (2009), Crosslinguistic Variation in Comparison Constructions"
+    ],
+    "results": [
+      {
+        "name": "dependency",
+        "file": "research/extensions/semantics-2026/beck-comparison/ComparisonProofs.v",
+        "label": "Four patterns for the restricted expressions"
+      },
+      {
+        "name": "clusters",
+        "file": "research/extensions/semantics-2026/beck-comparison/ComparisonProofs.v",
+        "label": "Construction availability under the licensing rules"
+      },
+      {
+        "name": "subcomparative",
+        "file": "research/extensions/semantics-2026/beck-comparison/ComparisonProofs.v",
+        "label": "Independent scale shifts separate cross-adjective comparisons"
+      },
+      {
+        "name": "table",
+        "file": "research/extensions/semantics-2026/beck-comparison/ComparisonProofs.v",
+        "label": "Sensitivity to Japanese and missing observations"
+      }
+    ],
+    "report": [
+      {
+        "heading": "Which settings differ?",
+        "paragraphs": [
+          "The fragment identifies four distinct licensing patterns for closed expressions without referential fillers. The result depends on a rule that uses adjective identity to model ellipsis. Allowing a referential filler exposes an additional distinction."
+        ],
+        "evidence": [
+          "dependency",
+          "clusters"
+        ]
+      },
+      {
+        "heading": "Comparing different adjectives",
+        "paragraphs": [
+          "With overt degree positions disabled, expressions in the specified fragment without named degrees survive independent shifts of adjective scales. A comparison across distinct adjective scales can change under such a shift."
+        ],
+        "evidence": [
+          "subcomparative"
+        ]
+      },
+      {
+        "heading": "Reading the manuscript tables",
+        "paragraphs": [
+          "Japanese comparison with a degree is marked % in the table. Coding it as no, as the prose says, leaves no exact fit for that row. Leaving it open or coding it as yes restores the assigned fit. How unavailable observations are coded also affects the exact test for scope and negative islands."
+        ],
+        "evidence": [
+          "table"
+        ]
+      }
+    ],
+    "work_matches": {
+      "Beck, Krasikova, Fleischer, Gergel, Hofstetter, Savelsberg, Vanderelst and Villalta (2009), Crosslinguistic Variation in Comparison Constructions": "Beck, S., Krasikova, S., Fleischer, D., Gergel, R., Hofstetter, S., Savelsberg, C., ... & Villalta, E. (2009) - \"Crosslinguistic Variation in Comparison Constructions\""
+    },
+    "files": [
+      "research/extensions/semantics-2026/beck-comparison/ComparisonProofs.v",
+      "research/extensions/semantics-2026/beck-comparison/ComparisonSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/model_theoretic/Scale_Structure.v",
+        "label": "Scale_Structure.v"
+      }
+    ],
+    "verification": "semantics-2026/beck-comparison/verification.txt",
+    "notes": "semantics-2026/beck-comparison/README.md"
+  },
+  {
+    "id": "buring-dtrees",
+    "title": "What contrastive topic adds to focus",
+    "description": "A compositional comparison shows how contrastive-topic values group alternatives that ordinary focus flattens together. It also identifies what is lost when sets of answers are represented as partitions.",
+    "works": [
+      "Büring (2003), On D-Trees, Beans, and B-Accents"
+    ],
+    "results": [
+      {
+        "name": "ct_focus",
+        "file": "research/extensions/semantics-2026/buring-dtrees/DtreesProofs.v",
+        "label": "Flattening contrastive-topic values preserves focus alternatives"
+      },
+      {
+        "name": "exchange",
+        "file": "research/extensions/semantics-2026/buring-dtrees/DtreesProofs.v",
+        "label": "Distinct lexical propositions separate the two topic–focus patterns"
+      },
+      {
+        "name": "ct_questions",
+        "file": "research/extensions/semantics-2026/buring-dtrees/DtreesProofs.v",
+        "label": "Partitions preserve entailment but lose answer-set distinctions"
+      }
+    ],
+    "report": [
+      {
+        "heading": "Compositional comparison",
+        "paragraphs": [
+          "The flattening result is proved by structural induction on typed phrase markers. Topic and focus may therefore share ordinary alternatives while organizing those alternatives differently."
+        ],
+        "evidence": [
+          "ct_focus",
+          "exchange",
+          "ct_questions"
+        ]
+      },
+      {
+        "heading": "Scope and source choices",
+        "paragraphs": [
+          "The partition bridge preserves question entailment, but distinct sets of propositions can induce the same partition. The source used is the December 2000 manuscript. Focus marking uses an explicit singleton repair and discourse congruence uses a two-question reading."
+        ],
+        "evidence": [
+          "ct_questions"
+        ]
+      }
+    ],
+    "work_matches": {
+      "Büring (2003), On D-Trees, Beans, and B-Accents": "Büring, D. (2003) - \"On D-Trees, Beans, and B-Accents\""
+    },
+    "files": [
+      "research/extensions/semantics-2026/buring-dtrees/DtreesProofs.v",
+      "research/extensions/semantics-2026/buring-dtrees/DtreesSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/inquisitive/Questions_Partitions.v",
+        "label": "Questions_Partitions.v"
+      },
+      {
+        "path": "atlas/model_theoretic/Focus_Alternatives.v",
+        "label": "Focus_Alternatives.v"
+      }
+    ],
+    "verification": "semantics-2026/buring-dtrees/verification.txt",
+    "notes": "semantics-2026/buring-dtrees/README.md"
+  },
+  {
+    "id": "ccg-combinators",
+    "title": "When crossed composition changes word order",
+    "description": "Trace how a slash’s direction and mode affect which words can combine. The study tests specific English, Turkish and Swiss German patterns against the Atlas Lambek calculus.",
+    "works": [
+      "Mark Steedman and Jason Baldridge (2011), Combinatory Categorial Grammar"
+    ],
+    "results": [
+      {
+        "name": "lambek_bridge",
+        "file": "research/extensions/semantics-2026/ccg-combinators/CcgProofs.v",
+        "label": "Meaning preservation without crossing"
+      },
+      {
+        "name": "crossing",
+        "file": "research/extensions/semantics-2026/ccg-combinators/CcgProofs.v",
+        "label": "Two separating patterns and a family of derivations"
+      },
+      {
+        "name": "modal_control",
+        "file": "research/extensions/semantics-2026/ccg-combinators/CcgProofs.v",
+        "label": "When slash modes license composition"
+      },
+      {
+        "name": "scrambled_order",
+        "file": "research/extensions/semantics-2026/ccg-combinators/CcgProofs.v",
+        "label": "A verb-first reading under permissive modes"
+      }
+    ],
+    "report": [
+      {
+        "heading": "What the Lambek translation preserves",
+        "paragraphs": [
+          "With crossing disabled, each derivation in the encoded fragment yields a Lambek proof with the same denotation. Two crossed-dependency examples fail after erasure. The longer family has a general positive construction, with the negative tests confined to the two fixed examples."
+        ],
+        "evidence": [
+          "lambek_bridge",
+          "crossing"
+        ]
+      },
+      {
+        "heading": "Lexical choices matter",
+        "paragraphs": [
+          "The study follows the 62-page manuscript. In (65c) the mode controls the intermediate constituent, while its slash direction already conflicts with the relative pronoun. With permissive slashes, the raised categories from (109) also yield ‘proved Marcel completeness’. Blocking depends on the chosen lexicon and rule inventory."
+        ],
+        "evidence": [
+          "modal_control",
+          "scrambled_order"
+        ]
+      }
+    ],
+    "work_matches": {
+      "Mark Steedman and Jason Baldridge (2011), Combinatory Categorial Grammar": "Mark Steedman and Jason Baldridge, Combinatory Categorial Grammar"
+    },
+    "files": [
+      "research/extensions/semantics-2026/ccg-combinators/CcgProofs.v",
+      "research/extensions/semantics-2026/ccg-combinators/CcgSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/type_logical/Lambek.v",
+        "label": "Lambek.v"
+      },
+      {
+        "path": "atlas/type_logical/Lambek_Count.v",
+        "label": "Lambek_Count.v"
+      },
+      {
+        "path": "atlas/type_logical/Lambek_Decision.v",
+        "label": "Lambek_Decision.v"
+      }
+    ],
+    "verification": "semantics-2026/ccg-combinators/verification.txt",
+    "notes": "semantics-2026/ccg-combinators/README.md"
+  },
+  {
+    "id": "chierchia-scalar",
+    "title": "How scalar strengthening changes under embedding",
+    "description": "A typed compositional fragment tracks scalar alternatives through upward and downward contexts. Its comparisons identify conditions under which strengthened meanings entail plain meanings and when local and global strengthening differ.",
+    "works": [
+      "Chierchia (2004), Scalar Implicatures, Polarity Phenomena, and the Syntax/Pragmatics Interface"
+    ],
+    "results": [
+      {
+        "name": "strength_condition",
+        "file": "research/extensions/semantics-2026/chierchia-scalar/ScalarProofs.v",
+        "label": "Strengthening preserves entailment in monotone trees"
+      },
+      {
+        "name": "de_recalibration",
+        "file": "research/extensions/semantics-2026/chierchia-scalar/ScalarProofs.v",
+        "label": "Downward contexts recompute scalar strengthening"
+      },
+      {
+        "name": "determiner_bridge",
+        "file": "research/extensions/semantics-2026/chierchia-scalar/ScalarProofs.v",
+        "label": "Scope and restrictor monotonicity agree with the determiner core"
+      },
+      {
+        "name": "local_global",
+        "file": "research/extensions/semantics-2026/chierchia-scalar/ScalarProofs.v",
+        "label": "Local and global belief strengthening need different conditions"
+      }
+    ],
+    "report": [
+      {
+        "heading": "Composition and monotonicity",
+        "paragraphs": [
+          "Strong meanings entail plain meanings when every application is upward or downward monotone. Downward application uses the plain argument and recalculates alternatives. An exactly-two model shows why the monotonicity restriction matters. The determiner bridge uses the existing scope and restrictor definitions."
+        ],
+        "evidence": [
+          "strength_condition",
+          "de_recalibration",
+          "determiner_bridge"
+        ]
+      },
+      {
+        "heading": "Local versus global strengthening",
+        "paragraphs": [
+          "Believing strengthened content and strengthening a belief claim differ. One entailment requires a nonempty accessibility domain. The converse requires competence about the stronger alternative. These premises remain explicit."
+        ],
+        "evidence": [
+          "local_global"
+        ]
+      },
+      {
+        "heading": "Source and implementation scope",
+        "paragraphs": [
+          "The source is the May 2002 manuscript associated with the 2004 chapter. Alternatives are implemented as lists, with a one-entry test replacing the source’s singleton-set test. Duplicate or extensionally collapsed entries can therefore affect the recursion. The results concern this specified fragment, not a representation theorem for arbitrary alternative sets or the full NPI analysis."
+        ],
+        "evidence": [
+          "strength_condition",
+          "de_recalibration"
+        ]
+      }
+    ],
+    "work_matches": {
+      "Chierchia (2004), Scalar Implicatures, Polarity Phenomena, and the Syntax/Pragmatics Interface": "Chierchia, G. (2004) - \"Scalar Implicatures, Polarity Phenomena, and the Syntax/Pragmatics Interface\""
+    },
+    "files": [
+      "research/extensions/semantics-2026/chierchia-scalar/ScalarProofs.v",
+      "research/extensions/semantics-2026/chierchia-scalar/ScalarSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/model_theoretic/GQ_Properties.v",
+        "label": "GQ_Properties.v"
+      },
+      {
+        "path": "atlas/pragmatics/Horn1984.v",
+        "label": "Horn1984.v"
+      }
+    ],
+    "verification": "semantics-2026/chierchia-scalar/verification.txt",
+    "notes": "semantics-2026/chierchia-scalar/README.md"
+  },
+  {
+    "id": "church-simple-types",
+    "title": "What Church’s typed proofs require",
+    "description": "Follow the axioms through Church’s derivations and compare their interpretation with the Atlas Ty2 semantics. The higher numeral theorem exposes an extra dependency in the printed proof.",
+    "works": [
+      "Alonzo Church (1940), A Formulation of the Simple Theory of Types"
+    ],
+    "results": [
+      {
+        "name": "deduction",
+        "file": "research/extensions/semantics-2026/church-simple-types/ChurchProofs.v",
+        "label": "Deduction with a specified stock of axioms"
+      },
+      {
+        "name": "derived_theorems",
+        "file": "research/extensions/semantics-2026/church-simple-types/ChurchProofs.v",
+        "label": "The numeral derivations and their axiom sets"
+      },
+      {
+        "name": "independence",
+        "file": "research/extensions/semantics-2026/church-simple-types/ChurchProofs.v",
+        "label": "Separate independence tests for Axioms 7 and 8"
+      },
+      {
+        "name": "ty2_bridge",
+        "file": "research/extensions/semantics-2026/church-simple-types/ChurchProofs.v",
+        "label": "Preservation of denotation in Ty2"
+      }
+    ],
+    "report": [
+      {
+        "heading": "From axiom variants to higher numerals",
+        "paragraphs": [
+          "Church permits variants of axioms as proof lines on p. 62. The derivation of formula 26 starts with Axiom 8 at the individual type. Its higher steps use 30 and hence 28, whose proof passes through 27 and Axiom 7. The study leaves open whether another route avoids 7."
+        ],
+        "evidence": [
+          "deduction",
+          "derived_theorems"
+        ]
+      },
+      {
+        "heading": "Model assumptions",
+        "paragraphs": [
+          "With function extensionality the two infinity axioms can each be separated from the rest. In the Ty2 embedding, interpretation commutes with translation and theorem truth requires validity of the selected axioms. The comparison with unprovable propositional equality uses additional classical truth and choice assumptions."
+        ],
+        "evidence": [
+          "independence",
+          "ty2_bridge"
+        ]
+      }
+    ],
+    "work_matches": {
+      "Alonzo Church (1940), A Formulation of the Simple Theory of Types": "Church, A. (1940) - \"A Formulation of the Simple Theory of Types\""
+    },
+    "files": [
+      "research/extensions/semantics-2026/church-simple-types/ChurchProofs.v",
+      "research/extensions/semantics-2026/church-simple-types/ChurchSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "deep/montague_core/Models.v",
+        "label": "Models.v"
+      },
+      {
+        "path": "deep/montague_core/BooleanFinite.v",
+        "label": "BooleanFinite.v"
+      },
+      {
+        "path": "deep/montague_core/BooleanModels.v",
+        "label": "BooleanModels.v"
+      },
+      {
+        "path": "deep/montague_core/Ty2Syntax.v",
+        "label": "Ty2Syntax.v"
+      },
+      {
+        "path": "deep/montague_core/Ty2Models.v",
+        "label": "Ty2Models.v"
+      }
+    ],
+    "verification": "semantics-2026/church-simple-types/verification.txt",
+    "notes": "semantics-2026/church-simple-types/README.md"
+  },
+  {
+    "id": "deal-modals",
+    "title": "Possibility without a stronger scale-mate",
+    "description": "Finite modal models separate a weak meaning without scalar strengthening from ambiguity between weak and strong meanings. Downward-entailing contexts and restricted negation reveal distinctions hidden in positive contexts.",
+    "works": [
+      "Deal (2011), Modals Without Scales"
+    ],
+    "results": [
+      {
+        "name": "table1",
+        "file": "research/extensions/semantics-2026/deal-modals/ModalsProofs.v",
+        "label": "Strength and scalar exclusion reverse in downward contexts"
+      },
+      {
+        "name": "domain_restriction",
+        "file": "research/extensions/semantics-2026/deal-modals/ModalsProofs.v",
+        "label": "Nonempty restricted universal domains compared with possibility"
+      },
+      {
+        "name": "negation_scope",
+        "file": "research/extensions/semantics-2026/deal-modals/ModalsProofs.v",
+        "label": "A restricted modal language cannot express necessity"
+      }
+    ],
+    "report": [
+      {
+        "heading": "Contexts reveal semantic differences",
+        "paragraphs": [
+          "The table theorem states when reversing entailment also reverses which alternative can be excluded. Domain restriction coincides with possibility only under an explicit nonempty-domain condition, and negation separates the interpretations."
+        ],
+        "evidence": [
+          "table1",
+          "domain_restriction",
+          "negation_scope"
+        ]
+      },
+      {
+        "heading": "Scope and source choices",
+        "paragraphs": [
+          "The expressive limitation concerns a recursively defined propositional language with negation prohibited inside can. The source is the October 2010 draft. Fixed-horizon conditionals and strengthened content are explicit modeling choices, not a full account of the language."
+        ],
+        "evidence": [
+          "negation_scope"
+        ]
+      }
+    ],
+    "work_matches": {
+      "Deal (2011), Modals Without Scales": "Deal, A. R. (2011) - \"Modals without Scales\""
+    },
+    "files": [
+      "research/extensions/semantics-2026/deal-modals/ModalsProofs.v",
+      "research/extensions/semantics-2026/deal-modals/ModalsSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/pragmatics/Horn1984.v",
+        "label": "Horn1984.v"
+      },
+      {
+        "path": "atlas/model_theoretic/GQ_Properties.v",
+        "label": "GQ_Properties.v"
+      },
+      {
+        "path": "atlas/model_theoretic/Counterfactuals.v",
+        "label": "Counterfactuals.v"
+      }
+    ],
+    "verification": "semantics-2026/deal-modals/verification.txt",
+    "notes": "semantics-2026/deal-modals/README.md"
+  },
+  {
+    "id": "dynamic-montague-grammar",
+    "title": "How dynamic meanings carry reference forward",
+    "description": "Two expressions can agree in truth conditions yet leave different possibilities for the next pronoun. What information must an update preserve?",
+    "works": [
+      "Groenendijk and Stokhof (1990), Dynamic Montague Grammar"
+    ],
+    "results": [
+      {
+        "name": "binding",
+        "file": "research/extensions/semantics-2026/dynamic-montague-grammar/DmgProofs.v",
+        "label": "Binding across a dynamic conjunction"
+      },
+      {
+        "name": "ptq_bridge",
+        "file": "research/extensions/semantics-2026/dynamic-montague-grammar/DmgProofs.v",
+        "label": "Same truth conditions, different continuations"
+      },
+      {
+        "name": "extended_dynamics",
+        "file": "research/extensions/semantics-2026/dynamic-montague-grammar/DmgProofs.v",
+        "label": "A universal beyond relational updates"
+      },
+      {
+        "name": "dpl_embedding",
+        "file": "research/extensions/semantics-2026/dynamic-montague-grammar/DmgBridge.v",
+        "label": "Check the embedding into dynamic predicate logic"
+      }
+    ],
+    "report": [
+      {
+        "heading": "Meaning and continuation",
+        "paragraphs": [
+          "The shallow fragment reconstructs state switching, dynamic binding and translations of example sentences. Its PTQ comparison preserves truth conditions while separating meanings that behave differently when a pronoun follows. Some named operator laws hold by computation. They are checks on the representation, not independent metatheorems."
+        ],
+        "evidence": [
+          "binding",
+          "ptq_bridge"
+        ]
+      },
+      {
+        "heading": "Scope and source choices",
+        "paragraphs": [
+          "Truth values are propositions, so results needing classical reasoning carry explicit double-negation or stability premises. The dynamic-universal separation concerns relational update expressibility. The separate DmgBridge.v imports the existing DPL core and depends on classical logic and dependent functional extensionality. The core proof file is separate."
+        ],
+        "evidence": [
+          "extended_dynamics",
+          "dpl_embedding"
+        ]
+      }
+    ],
+    "work_matches": {
+      "Groenendijk and Stokhof (1990), Dynamic Montague Grammar": "Jeroen Groenendijk and Martin Stokhof, Dynamic Montague Grammar"
+    },
+    "files": [
+      "research/extensions/semantics-2026/dynamic-montague-grammar/DmgBridge.v",
+      "research/extensions/semantics-2026/dynamic-montague-grammar/DmgProofs.v",
+      "research/extensions/semantics-2026/dynamic-montague-grammar/DmgSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/dynamic/DPL.v",
+        "label": "DPL.v"
+      },
+      {
+        "path": "deep/montague_core/ILSyntax.v",
+        "label": "ILSyntax.v"
+      },
+      {
+        "path": "atlas/montague/PTQ.v",
+        "label": "PTQ.v"
+      }
+    ],
+    "verification": "semantics-2026/dynamic-montague-grammar/verification.txt",
+    "notes": "semantics-2026/dynamic-montague-grammar/README.md"
+  },
+  {
+    "id": "dependent-indefinites-postsuppositions",
+    "title": "When a plurality requirement waits until later",
+    "description": "When can we check a plurality condition at the end of a discourse without remembering which indefinite introduced it?",
+    "works": [
+      "Henderson (2014), Dependent indefinites and their post-suppositions"
+    ],
+    "results": [
+      {
+        "name": "index_elimination",
+        "file": "research/extensions/semantics-2026/dependent-indefinites-postsuppositions/PostsupProofs.v",
+        "label": "When pending tests can be eliminated"
+      },
+      {
+        "name": "theta_blocks_plurality",
+        "file": "research/extensions/semantics-2026/dependent-indefinites-postsuppositions/PostsupProofs.v",
+        "label": "Why a functional event role blocks a local reading"
+      },
+      {
+        "name": "numeral_bridge",
+        "file": "research/extensions/semantics-2026/dependent-indefinites-postsuppositions/PostsupProofs.v",
+        "label": "Counting values rather than assignments"
+      }
+    ],
+    "report": [
+      {
+        "heading": "Delayed tests",
+        "paragraphs": [
+          "The indexed and index-free semantics coincide under fresh, nonrepeated post-suppositions and inhabited input. Explicit countermodels show why the conditions matter. Functional thematic roles explain a separate obstruction to local plurality."
+        ],
+        "evidence": [
+          "index_elimination",
+          "theta_blocks_plurality"
+        ]
+      },
+      {
+        "heading": "Counting and scope",
+        "paragraphs": [
+          "The numeral bridge distinguishes the number of values from the number of assignments. The development covers basic overlined conditions and a one-sorted fragment. It is connected to the Atlas numeral core, not to DPL. The repeated-test finding uses the set-union reading printed in Appendix A."
+        ],
+        "evidence": [
+          "numeral_bridge"
+        ]
+      }
+    ],
+    "work_matches": {
+      "Henderson (2014), Dependent indefinites and their post-suppositions": "Henderson, R. (2014) - \"Dependent Indefinites and their Post-Suppositions\" Cross-linguistic indefinites Formalization: Dependent indefinite interpretation Gap: Systematic dependency constraints"
+    },
+    "files": [
+      "research/extensions/semantics-2026/dependent-indefinites-postsuppositions/PostsupProofs.v",
+      "research/extensions/semantics-2026/dependent-indefinites-postsuppositions/PostsupSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/mtt_ranta/Numerals_IC.v",
+        "label": "Numerals_IC.v"
+      }
+    ],
+    "verification": "semantics-2026/dependent-indefinites-postsuppositions/verification.txt",
+    "notes": "semantics-2026/dependent-indefinites-postsuppositions/README.md"
+  },
+  {
+    "id": "inquisitive-logic",
+    "title": "From inquisitive meanings to complete proof systems",
+    "description": "A disjunctive-negative normal form connects inquisitive support with finite-premise completeness. A further translation characterizes validity through intuitionistic derivability.",
+    "works": [
+      "Ciardelli and Roelofsen (2011), Inquisitive Logic"
+    ],
+    "results": [
+      {
+        "name": "support_canonical",
+        "file": "research/extensions/semantics-2026/inquisitive-logic/InqLogicProofs.v",
+        "label": "Moving support between arbitrary models and the canonical model"
+      },
+      {
+        "name": "dnt_normal_form",
+        "file": "research/extensions/semantics-2026/inquisitive-logic/InqLogicProofs.v",
+        "label": "Every formula has an equivalent disjunction of negations"
+      },
+      {
+        "name": "completeness",
+        "file": "research/extensions/semantics-2026/inquisitive-logic/InqLogicProofs.v",
+        "label": "Completeness for finite lists of premises"
+      },
+      {
+        "name": "dnt_translation",
+        "file": "research/extensions/semantics-2026/inquisitive-logic/InqLogicProofs.v",
+        "label": "Validity translated into intuitionistic derivability"
+      }
+    ],
+    "report": [
+      {
+        "heading": "Normal forms connect meaning and proof",
+        "paragraphs": [
+          "Support is preserved when states are mapped into the canonical model of Boolean valuations. A compositional disjunctive-negative translation preserves support and supports a completeness proof for the existing Atlas calculus."
+        ],
+        "evidence": [
+          "support_canonical",
+          "dnt_normal_form",
+          "completeness"
+        ]
+      },
+      {
+        "heading": "Finite premises and validity translation",
+        "paragraphs": [
+          "Completeness covers finite premise lists and assumes decidable equality of atoms. The intuitionistic translation result concerns validity. Arbitrary-premise consequence, compactness and Medvedev logic are outside this study. The definitions were checked against the 33-page author manuscript."
+        ],
+        "evidence": [
+          "completeness",
+          "dnt_translation"
+        ]
+      }
+    ],
+    "work_matches": {
+      "Ciardelli and Roelofsen (2011), Inquisitive Logic": "Ciardelli, I. & Roelofsen, F. (2011) - \"Inquisitive Logic\""
+    },
+    "files": [
+      "research/extensions/semantics-2026/inquisitive-logic/InqLogicProofs.v",
+      "research/extensions/semantics-2026/inquisitive-logic/InqLogicSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/inquisitive/InqB.v",
+        "label": "InqB.v"
+      }
+    ],
+    "verification": "semantics-2026/inquisitive-logic/verification.txt",
+    "notes": "semantics-2026/inquisitive-logic/README.md"
+  },
+  {
+    "id": "kennedy-levin-change",
+    "title": "Measuring how much an object changes",
+    "description": "A shirt dries and then stays dry. The whole interval shows change, but its final part does not. What must a trajectory satisfy for every subinterval to count?",
+    "works": [
+      "Kennedy and Levin (2008), Measure of Change: The Adjectival Core of Degree Achievements"
+    ],
+    "results": [
+      {
+        "name": "subinterval",
+        "file": "research/extensions/semantics-2026/kennedy-levin-change/ChangeProofs.v",
+        "label": "A criterion for change on every subinterval"
+      },
+      {
+        "name": "telic_truth",
+        "file": "research/extensions/semantics-2026/kennedy-levin-change/ChangeProofs.v",
+        "label": "How initial maximality affects the endpoint test"
+      },
+      {
+        "name": "measure_phrase",
+        "file": "research/extensions/semantics-2026/kennedy-levin-change/ChangeProofs.v",
+        "label": "Absolute coordinates versus amounts of change"
+      }
+    ],
+    "report": [
+      {
+        "heading": "Change throughout an interval",
+        "paragraphs": [
+          "In a rational-time model, the minimum reading holds on every positive-length subinterval exactly when the measure increases strictly throughout. A drying trajectory that levels off separates change over the whole interval from this stronger requirement."
+        ],
+        "evidence": [
+          "subinterval"
+        ]
+      },
+      {
+        "heading": "Starting at the endpoint",
+        "paragraphs": [
+          "The derived measure takes the greater of the initial and final values. Its maximum reading can therefore succeed when the object starts at the maximum. Excluding that initial state makes the reading equivalent to reaching the maximum at the end."
+        ],
+        "evidence": [
+          "telic_truth"
+        ]
+      },
+      {
+        "heading": "Where is zero?",
+        "paragraphs": [
+          "The February 2007 draft calls the starting point a derived zero. Comparing an absolute coordinate directly with a measure phrase can make an unchanged twenty-inch gap pass a six-inch test. Subtracting the initial coordinate measures the increase from that origin."
+        ],
+        "evidence": [
+          "measure_phrase"
+        ]
+      }
+    ],
+    "work_matches": {
+      "Kennedy and Levin (2008), Measure of Change: The Adjectival Core of Degree Achievements": "Kennedy, C. & Levin, B. (2008) - \"Measure of Change: The Adjectival Core of Degree Achievements\""
+    },
+    "files": [
+      "research/extensions/semantics-2026/kennedy-levin-change/ChangeProofs.v",
+      "research/extensions/semantics-2026/kennedy-levin-change/ChangeSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/model_theoretic/Scale_Structure.v",
+        "label": "Scale_Structure.v"
+      },
+      {
+        "path": "atlas/pilots/Davidson1967.v",
+        "label": "Davidson1967.v"
+      }
+    ],
+    "verification": "semantics-2026/kennedy-levin-change/verification.txt",
+    "notes": "semantics-2026/kennedy-levin-change/README.md"
+  },
+  {
+    "id": "kennedy-vagueness",
+    "title": "Where does a positive adjective begin?",
+    "description": "“At least the standard” and “above the standard” can agree on every object in a finite sample. A dense scale exposes the difference.",
+    "works": [
+      "Kennedy (2007), Vagueness and Grammar: The Semantics of Relative and Absolute Gradable Adjectives"
+    ],
+    "results": [
+      {
+        "name": "positive_form",
+        "file": "research/extensions/semantics-2026/kennedy-vagueness/VaguenessProofs.v",
+        "label": "Finite agreement and a dense-scale separation"
+      },
+      {
+        "name": "interpretive_economy",
+        "file": "research/extensions/semantics-2026/kennedy-vagueness/VaguenessProofs.v",
+        "label": "Endpoint preferences under a contextual cost rule"
+      },
+      {
+        "name": "entailment_tests",
+        "file": "research/extensions/semantics-2026/kennedy-vagueness/VaguenessProofs.v",
+        "label": "Why two measured objects can mislead"
+      },
+      {
+        "name": "similarity",
+        "file": "research/extensions/semantics-2026/kennedy-vagueness/VaguenessProofs.v",
+        "label": "Pairwise agreement without a common standard"
+      }
+    ],
+    "report": [
+      {
+        "heading": "What the sample hides",
+        "paragraphs": [
+          "The April 2006 draft gives a weak threshold for relative adjectives in (77a). On any finite list of measured objects a shifted strict threshold can match it, and conversely. On the full rational scale with an interior standard the equivalence fails."
+        ],
+        "evidence": [
+          "positive_form"
+        ]
+      },
+      {
+        "heading": "What endpoints predict",
+        "paragraphs": [
+          "The study assigns one contextual input to a relative standard and zero to each available endpoint. Minimizing this count favors an endpoint whenever one exists. Both endpoint interpretations remain available on a closed scale. Comparative entailment tests also depend on how fully objects populate the scale."
+        ],
+        "evidence": [
+          "interpretive_economy",
+          "entailment_tests"
+        ]
+      },
+      {
+        "heading": "Changing the standard",
+        "paragraphs": [
+          "When each step in a series is smaller than the difference between its endpoints, a suitable standard can treat each neighboring pair alike while distinguishing the endpoints. No one standard can do this for every pair."
+        ],
+        "evidence": [
+          "similarity"
+        ]
+      }
+    ],
+    "work_matches": {
+      "Kennedy (2007), Vagueness and Grammar: The Semantics of Relative and Absolute Gradable Adjectives": "Kennedy, C. (2007) - \"Vagueness and Grammar: The Semantics of Relative and Absolute Gradable Adjectives\""
+    },
+    "files": [
+      "research/extensions/semantics-2026/kennedy-vagueness/VaguenessProofs.v",
+      "research/extensions/semantics-2026/kennedy-vagueness/VaguenessSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/model_theoretic/Scale_Structure.v",
+        "label": "Scale_Structure.v"
+      }
+    ],
+    "verification": "semantics-2026/kennedy-vagueness/verification.txt",
+    "notes": "semantics-2026/kennedy-vagueness/README.md"
+  },
+  {
+    "id": "kratzer-plurality",
+    "title": "When do plural events distribute?",
+    "description": "Two children can each lift two boxes. Which readings follow from summing events, and which require closing the whole verb phrase under sums?",
+    "works": [
+      "Kratzer (2007), On the Plurality of Verbs"
+    ],
+    "results": [
+      {
+        "name": "distributive",
+        "file": "research/extensions/semantics-2026/kratzer-plurality/PluralityProofs.v",
+        "label": "A phrasal reading beyond lexical closure"
+      },
+      {
+        "name": "single_ball",
+        "file": "research/extensions/semantics-2026/kratzer-plurality/PluralityProofs.v",
+        "label": "A sufficient condition for retaining one ball"
+      },
+      {
+        "name": "winter",
+        "file": "research/extensions/semantics-2026/kratzer-plurality/PluralityProofs.v",
+        "label": "Atomic events and the limit of two generating pairs"
+      }
+    ],
+    "report": [
+      {
+        "heading": "Closing the phrase",
+        "paragraphs": [
+          "In the June 2005 manuscript, (12a) and (18a) place closure at different levels. The phrasal reading admits a model that the lexical reading misses. It also admits joint action, so it does not force each child to act separately."
+        ],
+        "evidence": [
+          "distributive"
+        ]
+      },
+      {
+        "heading": "Why the ball stays the same",
+        "paragraphs": [
+          "Under cumulative predication, atomic ball themes and uniqueness of the theme for each event, a qualifying subevent must involve the same ball. The study adds uniqueness as a precise sufficient condition for the discussion on p. 21. A countermodel shows what can happen without it."
+        ],
+        "evidence": [
+          "single_ball"
+        ]
+      },
+      {
+        "heading": "Counting event pairs",
+        "paragraphs": [
+          "At an atomic event, closing a relation under finite sums reduces to closing the individuals associated with that event. The model of Figure 7 needs more than two original pairs to generate the displayed sum."
+        ],
+        "evidence": [
+          "winter"
+        ]
+      }
+    ],
+    "work_matches": {
+      "Kratzer (2007), On the Plurality of Verbs": "Kratzer, A. (2007) - \"On the Plurality of Verbs\""
+    },
+    "files": [
+      "research/extensions/semantics-2026/kratzer-plurality/PluralityProofs.v",
+      "research/extensions/semantics-2026/kratzer-plurality/PluralitySpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "research/extensions/mereology-vectors/proofs/Mereology.v",
+        "label": "Mereology.v"
+      },
+      {
+        "path": "research/extensions/mereology-vectors/proofs/Link_spec.v",
+        "label": "Link_spec.v"
+      },
+      {
+        "path": "research/extensions/mereology-vectors/proofs/Krifka_spec.v",
+        "label": "Krifka_spec.v"
+      },
+      {
+        "path": "research/extensions/mereology-vectors/proofs/Krifka.v",
+        "label": "Krifka.v"
+      },
+      {
+        "path": "atlas/pilots/Davidson1967.v",
+        "label": "Davidson1967.v"
+      }
+    ],
+    "verification": "semantics-2026/kratzer-plurality/verification.txt",
+    "notes": "semantics-2026/kratzer-plurality/README.md"
+  },
+  {
+    "id": "lakoff-hedges",
+    "title": "How hedges change degrees of truth",
+    "description": "What happens at the midpoint of a fuzzy scale? The study checks an intensifier, tests criteria for “regular” and finds how much room a presupposition leaves for nonsense.",
+    "works": [
+      "Lakoff (1973), Hedges: A Study in Meaning Criteria and the Logic of Fuzzy Concepts"
+    ],
+    "results": [
+      {
+        "name": "zadeh",
+        "file": "research/extensions/semantics-2026/lakoff-hedges/HedgesProofs.v",
+        "label": "Printed and amended contrast intensification"
+      },
+      {
+        "name": "criteria_first_version_false",
+        "file": "research/extensions/semantics-2026/lakoff-hedges/HedgesProofs.v",
+        "label": "Counterexample to the first Atlas conjecture"
+      },
+      {
+        "name": "criteria_corrected",
+        "file": "research/extensions/semantics-2026/lakoff-hedges/HedgesProofs.v",
+        "label": "Which exclusions survive the example"
+      },
+      {
+        "name": "presupposition",
+        "file": "research/extensions/semantics-2026/lakoff-hedges/HedgesProofs.v",
+        "label": "A sharp lower bound for nonsense"
+      }
+    ],
+    "report": [
+      {
+        "heading": "An intensifier at the midpoint",
+        "paragraphs": [
+          "On p. 480 the lower formula gives 1 at a membership degree of one half. The upper formula gives one half. Squaring the membership degree in the lower formula makes the two branches agree and lowers values below the midpoint."
+        ],
+        "evidence": [
+          "zadeh"
+        ]
+      },
+      {
+        "heading": "Can a regular fish qualify strictly?",
+        "paragraphs": [
+          "An example meeting the definitional, primary and characteristic criteria while missing a secondary one defeats the study’s original exclusion claim. The revised result records the overlap. A separate alternative using union restores exclusion."
+        ],
+        "evidence": [
+          "criteria_first_version_false",
+          "criteria_corrected"
+        ]
+      },
+      {
+        "heading": "Three components of a judgment",
+        "paragraphs": [
+          "Under the study’s truth-based entailment rule, a presupposition of truth degree q requires a nonsense component of at least 1 − 2q. For q between zero and one half this bound is attainable."
+        ],
+        "evidence": [
+          "presupposition"
+        ]
+      }
+    ],
+    "work_matches": {
+      "Lakoff (1973), Hedges: A Study in Meaning Criteria and the Logic of Fuzzy Concepts": "Lakoff, G. (1973). Hedges: A Study in Meaning Criteria and the Logic of Fuzzy Concepts. Journal of Philosophical Logic 2(4): 458-508 (revised from CLS 8, 1972; the 1987 book's bibliography and its p. 67 cite it as 'Lakoff 1972'). Sections read: 1 'Degrees of Truth' (birdiness hierarchy (1), degree-of-truth (4), pp. 459-461); 2 'Fuzzy Logic' (Zadeh definition (1) with max/min/1-x, p. 461; degree of entailment, p. 470); 3 'Hedges' (hedge list incl. 'a real', p. 472; technically/strictly speaking/loosely speaking/regular, pp. 475-477; criterion types (16) and informal hedge semantics (17), pp. 477-478); 4 'Fuzzy Logic with Hedges' (vector value ||F||, def/prim/sec/char, hedge valuations (3), pp. 478-479). Not cited by the Coq file, which names only the 1987 book."
+    },
+    "files": [
+      "research/extensions/semantics-2026/lakoff-hedges/HedgesProofs.v",
+      "research/extensions/semantics-2026/lakoff-hedges/HedgesSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/pilots/Rosch1978.v",
+        "label": "Rosch1978.v"
+      }
+    ],
+    "verification": "semantics-2026/lakoff-hedges/verification.txt",
+    "notes": "semantics-2026/lakoff-hedges/README.md"
+  },
+  {
+    "id": "lewis-general-semantics",
+    "title": "Meaning retains the structure that intension forgets",
+    "description": "Does replacing a word with a synonym preserve the structure of a meaning? Compare a lexical replacement with a compound that has the same intension.",
+    "works": [
+      "Lewis (1970), General Semantics"
+    ],
+    "results": [
+      {
+        "name": "binders",
+        "file": "research/extensions/semantics-2026/lewis-general-semantics/LewisProofs.v",
+        "label": "Conditions for recovering an extensional predicate"
+      },
+      {
+        "name": "logical_truth",
+        "file": "research/extensions/semantics-2026/lewis-general-semantics/LewisProofs.v",
+        "label": "Lexical and compound synonymy behave differently"
+      },
+      {
+        "name": "il_bridge",
+        "file": "research/extensions/semantics-2026/lewis-general-semantics/LewisProofs.v",
+        "label": "An application-fragment bridge to intensional logic"
+      }
+    ],
+    "report": [
+      {
+        "heading": "Structure and logical truth",
+        "paragraphs": [
+          "The formalization separates structured meaning from intension and states conditions under which binding recovers an extensional predicate. A chosen base structure reproduces Lewis’s contrast between lexical synonym substitution and a synonymous compound."
+        ],
+        "evidence": [
+          "binders",
+          "logical_truth"
+        ]
+      },
+      {
+        "heading": "Bridge and boundaries",
+        "paragraphs": [
+          "An application-only translation preserves denotations while forgetting some constituent structure. Indices are reduced to worlds for this bridge. The finite model instance has an explicit function-extensionality premise, and the chosen determiner and copula entries are additions to the source presentation."
+        ],
+        "evidence": [
+          "il_bridge"
+        ]
+      }
+    ],
+    "work_matches": {
+      "Lewis (1970), General Semantics": "Lewis, D. (1970) - \"General Semantics\""
+    },
+    "files": [
+      "research/extensions/semantics-2026/lewis-general-semantics/LewisProofs.v",
+      "research/extensions/semantics-2026/lewis-general-semantics/LewisSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "deep/montague_core/BooleanFinite.v",
+        "label": "BooleanFinite.v"
+      },
+      {
+        "path": "atlas/montague/PTQ.v",
+        "label": "PTQ.v"
+      },
+      {
+        "path": "deep/montague_core/Models.v",
+        "label": "Models.v"
+      },
+      {
+        "path": "deep/montague_core/Ty2Syntax.v",
+        "label": "Ty2Syntax.v"
+      },
+      {
+        "path": "deep/montague_core/Ty2Models.v",
+        "label": "Ty2Models.v"
+      },
+      {
+        "path": "deep/montague_core/ILSyntax.v",
+        "label": "ILSyntax.v"
+      },
+      {
+        "path": "deep/montague_core/ILTranslation.v",
+        "label": "ILTranslation.v"
+      }
+    ],
+    "verification": "semantics-2026/lewis-general-semantics/verification.txt",
+    "notes": "semantics-2026/lewis-general-semantics/README.md"
+  },
+  {
+    "id": "muskens-cdrt",
+    "title": "From discourse boxes to truth conditions",
+    "description": "A weakest-precondition calculus connects discourse accessibility with closed truth conditions. The study also identifies when composing boxes preserves their full update relation and when only truth conditions are preserved.",
+    "works": [
+      "Muskens (1996), Combining Montague Semantics and Discourse Representation"
+    ],
+    "results": [
+      {
+        "name": "unselective_binding",
+        "file": "research/extensions/semantics-2026/muskens-cdrt/CdrtProofs.v",
+        "label": "The conditions for assigning several referents at once"
+      },
+      {
+        "name": "wp_calculus",
+        "file": "research/extensions/semantics-2026/muskens-cdrt/CdrtProofs.v",
+        "label": "Weakest preconditions and frame stability"
+      },
+      {
+        "name": "proper_boxes",
+        "file": "research/extensions/semantics-2026/muskens-cdrt/CdrtProofs.v",
+        "label": "Accessibility corresponds to closed truth conditions"
+      },
+      {
+        "name": "corrected",
+        "file": "research/extensions/semantics-2026/muskens-cdrt/CdrtProofs.v",
+        "label": "Merging and worked examples with explicit premises"
+      },
+      {
+        "file": "research/extensions/semantics-2026/muskens-cdrt/CdrtProofs.v",
+        "name": "merging_under_em",
+        "label": "Recover the merging statement with excluded middle"
+      },
+      {
+        "file": "research/extensions/semantics-2026/muskens-cdrt/CdrtProofs.v",
+        "name": "examples_under_em",
+        "label": "Recover the examples with excluded middle"
+      },
+      {
+        "file": "research/extensions/semantics-2026/muskens-cdrt/CdrtBridge.v",
+        "name": "drt_bridge",
+        "label": "Connect discourse boxes to the existing DRT library"
+      }
+    ],
+    "report": [
+      {
+        "heading": "Accessibility and truth",
+        "paragraphs": [
+          "The binding theorem separates the role of distinct registers from single-register update. The weakest-precondition calculus preserves the selected semantics under frame stability, while syntactic properness corresponds exactly to closedness of the resulting formula. Classical principles remain explicit premises where the Prop-valued interpretation needs them."
+        ],
+        "evidence": [
+          "unselective_binding",
+          "wp_calculus",
+          "proper_boxes"
+        ]
+      },
+      {
+        "heading": "What the merging proof establishes",
+        "paragraphs": [
+          "The merging proof preserves the full update relation under the paper’s proviso when we can decide whether a register is the one a given name denotes. The weaker truth comparison avoids this extra premise. Assuming excluded middle recovers both original statements, including the worked examples. The proofs leave open whether the extra premise can be removed."
+        ],
+        "evidence": [
+          "corrected",
+          "merging_under_em",
+          "examples_under_em"
+        ]
+      },
+      {
+        "heading": "Representation and bridge limits",
+        "paragraphs": [
+          "The representation uses syntax for boxes and Rocq functions for lambda terms. It leaves relation arities unchecked. The comparison with the existing DRT implementation inherits classical logic and dependent functional extensionality from the dynamic predicate logic library. Page references follow the author’s version."
+        ],
+        "evidence": [
+          "drt_bridge"
+        ]
+      }
+    ],
+    "work_matches": {
+      "Muskens (1996), Combining Montague Semantics and Discourse Representation": "Muskens, R. (1996) - \"Combining Montague Semantics and Discourse Representation\""
+    },
+    "files": [
+      "research/extensions/semantics-2026/muskens-cdrt/CdrtBridge.v",
+      "research/extensions/semantics-2026/muskens-cdrt/CdrtProofs.v",
+      "research/extensions/semantics-2026/muskens-cdrt/CdrtSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/dynamic/DPL.v",
+        "label": "DPL.v"
+      },
+      {
+        "path": "atlas/dynamic/DRT_to_DPL.v",
+        "label": "DRT_to_DPL.v"
+      },
+      {
+        "path": "atlas/montague/PTQ.v",
+        "label": "PTQ.v"
+      }
+    ],
+    "verification": "semantics-2026/muskens-cdrt/verification.txt",
+    "notes": "semantics-2026/muskens-cdrt/README.md"
+  },
+  {
+    "id": "sense-computation-reference",
+    "title": "Different senses can compute the same reference",
+    "description": "Two descriptions can reach the same answer by different steps. Does reversing the order of two queries count as a different computation?",
+    "works": [
+      "Muskens (2005), Sense and the Computation of Reference"
+    ],
+    "results": [
+      {
+        "name": "program_correct",
+        "file": "research/extensions/semantics-2026/sense-computation-reference/SenseProofs.v",
+        "label": "Correctness of the liberal reference program"
+      },
+      {
+        "name": "hyperintensional",
+        "file": "research/extensions/semantics-2026/sense-computation-reference/SenseProofs.v",
+        "label": "Equal reference without identical sense"
+      },
+      {
+        "name": "denotes",
+        "file": "research/extensions/semantics-2026/sense-computation-reference/SenseProofs.v",
+        "label": "Which closure assumptions drive the denotation paradox"
+      }
+    ],
+    "report": [
+      {
+        "heading": "Programs and senses",
+        "paragraphs": [
+          "For the selected normal-form language, the liberal reference program computes the intended classical interpretation. Distinct senses can share reference, and the representation distinguishes query identity with and without conjunction order."
+        ],
+        "evidence": [
+          "program_correct",
+          "hyperintensional"
+        ]
+      },
+      {
+        "heading": "Source readings and limits",
+        "paragraphs": [
+          "The printed-schema and liberal programs are kept distinct. The denotation paradox is tested in a reduced propositional model: the contradiction uses additional closure converses, while a countermodel satisfies only the stated fragment. This does not refute the full theory or its least-model reading."
+        ],
+        "evidence": [
+          "denotes"
+        ]
+      }
+    ],
+    "work_matches": {
+      "Muskens (2005), Sense and the Computation of Reference": "Muskens, R. (2005) - \"Sense and the Computation of Reference\""
+    },
+    "files": [
+      "research/extensions/semantics-2026/sense-computation-reference/SenseProofs.v",
+      "research/extensions/semantics-2026/sense-computation-reference/SenseSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/montague/PTQ.v",
+        "label": "PTQ.v"
+      }
+    ],
+    "verification": "semantics-2026/sense-computation-reference/verification.txt",
+    "notes": "semantics-2026/sense-computation-reference/README.md"
+  },
+  {
+    "id": "pentus-context-free",
+    "title": "How Lambek proofs become grammar rules",
+    "description": "Bounded sequents supply unary and binary rewrite rules. The same construction handles the Atlas product-free lexicon by allowing product types in the auxiliary vocabulary.",
+    "works": [
+      "Mati Pentus (1993), Lambek Grammars Are Context Free"
+    ],
+    "results": [
+      {
+        "name": "fg_lengths",
+        "file": "research/extensions/semantics-2026/pentus-context-free/PentusProofs.v",
+        "label": "Counterexamples and the length lemmas used downstream"
+      },
+      {
+        "name": "binary_reduction",
+        "file": "research/extensions/semantics-2026/pentus-context-free/PentusProofs.v",
+        "label": "Bounded derivations from short sequents"
+      },
+      {
+        "name": "grammar",
+        "file": "research/extensions/semantics-2026/pentus-context-free/PentusProofs.v",
+        "label": "Language equality and finite rule coverage"
+      },
+      {
+        "name": "atlas_grammar",
+        "file": "research/extensions/semantics-2026/pentus-context-free/PentusProofs.v",
+        "label": "Transfer to Atlas lexica with auxiliary product symbols"
+      }
+    ],
+    "report": [
+      {
+        "heading": "A cancellation check",
+        "paragraphs": [
+          "The printed Lemma 6 fails when a letter and its inverse flank the identity. A second witness has a nonempty middle word. The proof establishes the length comparison needed for Lemma 7 directly, so the reduction to short sequents survives."
+        ],
+        "evidence": [
+          "fg_lengths",
+          "binary_reduction"
+        ]
+      },
+      {
+        "heading": "Which grammars are finite?",
+        "paragraphs": [
+          "Language equality holds given a length bound on lexical and goal types. The separate finite cover of the rules assumes enumerations of both terminals and primitive types. The paper first narrows the primitive stock to those in use. The formal result takes that choice as input."
+        ],
+        "evidence": [
+          "grammar",
+          "atlas_grammar"
+        ]
+      }
+    ],
+    "work_matches": {
+      "Mati Pentus (1993), Lambek Grammars Are Context Free": "Mati Pentus, Lambek Grammars Are Context Free"
+    },
+    "files": [
+      "research/extensions/semantics-2026/pentus-context-free/PentusProofs.v",
+      "research/extensions/semantics-2026/pentus-context-free/PentusSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/type_logical/Lambek.v",
+        "label": "Lambek.v"
+      },
+      {
+        "path": "atlas/type_logical/Lambek_Count.v",
+        "label": "Lambek_Count.v"
+      },
+      {
+        "path": "atlas/type_logical/Lambek_Decision.v",
+        "label": "Lambek_Decision.v"
+      }
+    ],
+    "verification": "semantics-2026/pentus-context-free/verification.txt",
+    "notes": "semantics-2026/pentus-context-free/README.md"
+  },
+  {
+    "id": "pregroup-cfg",
+    "title": "From pregroup reductions to grammar rules",
+    "description": "How can a context-free grammar recognize the same sentences as a pregroup grammar? Follow two sample sentences through the translation and see why counting distinct types can underestimate grammar size.",
+    "works": [
+      "Wojciech Buszkowski and Katarzyna Moroz (2008), Pregroup Grammars and Context-free Grammars"
+    ],
+    "results": [
+      {
+        "name": "proposition1",
+        "file": "research/extensions/semantics-2026/pregroup-cfg/PregroupCfgProofs.v",
+        "label": "Why the intermediate grammar needs nonempty lexical types"
+      },
+      {
+        "name": "theorem1",
+        "file": "research/extensions/semantics-2026/pregroup-cfg/PregroupCfgProofs.v",
+        "label": "Language equality and four checks against Table 1"
+      },
+      {
+        "name": "size_bound",
+        "file": "research/extensions/semantics-2026/pregroup-cfg/PregroupCfgProofs.v",
+        "label": "A bound using lexical entries and a family sharing one type"
+      },
+      {
+        "name": "cfg_to_pg",
+        "file": "research/extensions/semantics-2026/pregroup-cfg/PregroupCfgProofs.v",
+        "label": "A restricted equivalence and a compound-argument counterexample"
+      }
+    ],
+    "report": [
+      {
+        "heading": "A grammar with the same sentences",
+        "paragraphs": [
+          "For basic types ordered only by equality and nonempty lexical types, the pregroup grammar and the constructed G4 generate the same strings. The intermediate G3 can miss a word if a lexical type is empty. The paper treats that extension separately."
+        ],
+        "evidence": [
+          "proposition1",
+          "theorem1"
+        ]
+      },
+      {
+        "heading": "What counts toward grammar size?",
+        "paragraphs": [
+          "The list representation of G3 has size at most 68 times the fifth power of the sum of type lengths over lexical entries. Counting each distinct type only once loses the cost of assigning the same type to many words. This bound concerns the intermediate grammar and gives no runtime guarantee."
+        ],
+        "evidence": [
+          "size_bound"
+        ]
+      },
+      {
+        "heading": "A converse with a restriction",
+        "paragraphs": [
+          "For application grammars taking atomic arguments by forward slash, translation into pregroups preserves and reflects acceptance. A compound argument can break the converse. The preceding conversion of an arbitrary context-free grammar into an application grammar is outside this study."
+        ],
+        "evidence": [
+          "cfg_to_pg"
+        ]
+      }
+    ],
+    "work_matches": {
+      "Wojciech Buszkowski and Katarzyna Moroz (2008), Pregroup Grammars and Context-free Grammars": "Wojciech Buszkowski and Katarzyna Moroz, Pregroup Grammars and Context-free Grammars"
+    },
+    "files": [
+      "research/extensions/semantics-2026/pregroup-cfg/PregroupCfgBase.v",
+      "research/extensions/semantics-2026/pregroup-cfg/PregroupCfgProofs.v",
+      "research/extensions/semantics-2026/pregroup-cfg/PregroupCfgSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/type_logical/Lambek.v",
+        "label": "Lambek.v"
+      },
+      {
+        "path": "atlas/categorical/DisCoCat.v",
+        "label": "DisCoCat.v"
+      }
+    ],
+    "verification": "semantics-2026/pregroup-cfg/verification.txt",
+    "notes": "semantics-2026/pregroup-cfg/README.md"
+  },
+  {
+    "id": "wagner-association",
+    "title": "When only licenses a downward inference",
+    "description": "The study separates the contribution of presuppositions from the choice of contextual alternatives in inferences with only. Bridges to focus semantics and generalized quantifiers expose conditions that must remain fixed.",
+    "works": [
+      "Wagner (2006), Association by Movement: Evidence from NPI-Licensing"
+    ],
+    "results": [
+      {
+        "name": "scope_sde",
+        "file": "research/extensions/semantics-2026/wagner-association/AssociationProofs.v",
+        "label": "Scope inference under preservation of entailed alternatives"
+      },
+      {
+        "name": "restrictor_fixed_C",
+        "file": "research/extensions/semantics-2026/wagner-association/AssociationProofs.v",
+        "label": "Fixed contextual alternatives validate restrictor inference"
+      },
+      {
+        "name": "focus_bridge",
+        "file": "research/extensions/semantics-2026/wagner-association/AssociationProofs.v",
+        "label": "Entailment-based only compared with the focus core"
+      }
+    ],
+    "report": [
+      {
+        "heading": "Inference depends on alternatives",
+        "paragraphs": [
+          "The scope theorem requires entailed alternatives to remain entailed after strengthening. Holding the same contextual alternative set fixed also validates a restrictor inference, so the distinction depends on how alternatives vary."
+        ],
+        "evidence": [
+          "scope_sde",
+          "restrictor_fixed_C",
+          "focus_bridge"
+        ]
+      },
+      {
+        "heading": "Scope and source choices",
+        "paragraphs": [
+          "The focus bridge compares entailment-based exclusion with the core's stronger equality condition. This is a semantic fragment of the author manuscript, not a derivation of movement, islands, or all NPI licensing."
+        ],
+        "evidence": [
+          "focus_bridge"
+        ]
+      }
+    ],
+    "work_matches": {
+      "Wagner (2006), Association by Movement: Evidence from NPI-Licensing": "Wagner, M. (2006) - \"Association by Movement\""
+    },
+    "files": [
+      "research/extensions/semantics-2026/wagner-association/AssociationProofs.v",
+      "research/extensions/semantics-2026/wagner-association/AssociationSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/model_theoretic/Focus_Alternatives.v",
+        "label": "Focus_Alternatives.v"
+      },
+      {
+        "path": "atlas/model_theoretic/GQ_Properties.v",
+        "label": "GQ_Properties.v"
+      }
+    ],
+    "verification": "semantics-2026/wagner-association/verification.txt",
+    "notes": "semantics-2026/wagner-association/README.md"
+  },
+  {
     "id": "mereology-vectors",
     "title": "Mereology, sets and dependent vectors",
     "description": "Why does “eat two apples” describe a whole event but no proper part of it? Follow Krifka’s argument, change one assignment in the counterexample, then compare how Link’s sums and dependent vectors count individuals.",

@@ -1,0 +1,37 @@
+14708877e4340145bfa2a87712f90c2e7fadf806c0cedaae3f9c63f861f2cac6  ChurchProofs.v
+7bae3f854d930ce7d3bf8b7be159de7c01590a9f26ae46c1587d3671e7bad8ed  ChurchSpec.v
+The Coq Proof Assistant, version 8.20.1
+compiled montague_core/Syntax.v
+compiled montague_core/Models.v
+compiled montague_core/Calculus.v
+compiled montague_core/BooleanModels.v
+compiled montague_core/BooleanFinite.v
+compiled montague_core/Ty2Syntax.v
+compiled montague_core/Ty2Models.v
+compiled church/ChurchSpec.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+compiled church/ChurchProofs.v
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+check passed

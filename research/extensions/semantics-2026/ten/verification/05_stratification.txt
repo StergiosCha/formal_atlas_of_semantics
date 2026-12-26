@@ -1,0 +1,343 @@
+The Coq Proof Assistant, version 8.20.1
+compiled with OCaml 5.2.1
+05_stratification
+dc3963413666317eed1822108f7bae2a5ed0264c303718639637bc220e4fba44  StratificationProofs.v
+a82870c05fb4187839baef163c8567152135615a9a5836de3262f37f31f33ad3  StratificationSpec.v
+1be3440cdb57816f7f622e180ec3776632696a99249de94de3936fc4bd5e88f8  StratifiedVectorsProofs.v
+66f8252bf741a5c9da22aee73fda2079908c73a85eedffe5f7391ed54bb7bd39  StratifiedVectorsSpec.v
+coqc -q StratificationSpec.v
+closure_needed
+     : USR combine (Atomic sub) (fun x : PairSum => x) (Atomic sub) /\
+       ~
+       (forall x : PairSum,
+        Atomic sub x <->
+        LocalSR combine (Atomic sub) (fun y : PairSum => y) (Atomic sub) x)
+Closed under the global context
+
+coqc -q StratifiedVectorsSpec.v
+File "./StratifiedVectorsSpec.v", line 4, characters 0-64:
+Warning: Using Vector.t is known to be technically difficult, see
+<https://github.com/coq/coq/blob/master/theories/Vectors/Vector.v>.
+[warn-library-file-stdlib-vector,stdlib-vector,warn-library-file,user-warn,default]
+raw_bound_fails
+     : Permutation (to_list abvec) (to_list bavec) /\
+       fuses sub abvec Both /\
+       fuses sub bavec Both /\
+       fuses sub aabvec Both /\
+       length (to_list abvec) <= 2 /\ ~ length (to_list aabvec) <= 2
+Closed under the global context
+
+coqc -q StratificationProofs.v
+generation
+     : forall (j : ?A -> ?A -> ?A) (P : ?A -> Prop)
+         (d : ?A -> ?D) (g : ?D -> Prop), generation_statement j P d g
+where
+?A : [ |- Type]
+?D : [ |- Type]
+Closed under the global context
+cover
+     : forall (R : ?A -> ?A -> Prop) (j : ?A -> ?A -> ?A),
+       cover_statement R j
+where
+?A : [ |- Type]
+Closed under the global context
+pairs
+     : forall (R : ?A -> ?A -> Prop) (j : ?A -> ?A -> ?A),
+       pairs_statement R j
+where
+?A : [ |- Type]
+Closed under the global context
+
+coqc -q StratifiedVectorsProofs.v
+transport
+     : forall (R : ?A -> ?A -> Prop) (j : ?A -> ?A -> ?A),
+       transport_statement R j
+where
+?A : [ |- Type]
+Closed under the global context
+count_test_correct
+     : forall R : ?A -> ?A -> Prop, count_test_statement R
+where
+?A : [ |- Type]
+Closed under the global context
+two_count
+     : forall R : ?A -> ?A -> Prop, two_statement R
+where
+?A : [ |- Type]
+Closed under the global context
+cumulative_if_two
+     : forall (R : ?A -> ?A -> Prop) (j : ?A -> ?A -> ?A),
+       (forall a b : ?A, {a = b} + {a <> b}) ->
+       Order R ->
+       HasAtoms R ->
+       Strong R ->
+       Joins R j ->
+       BinaryFusion R j ->
+       (forall x : ?A, FinStar j (Atomic R) x) ->
+       Two (Plural R) -> Cum j (Plural R)
+where
+?A : [ |- Type]
+Closed under the global context
+finite_vectors
+     : forall (R : ?A -> ?A -> Prop) (j : ?A -> ?A -> ?A),
+       finite_vectors_statement R j
+where
+?A : [ |- Type]
+Closed under the global context
+vector_pairs
+     : forall (R : ?A -> ?A -> Prop) (j : ?A -> ?A -> ?A),
+       vector_pairs_statement R j
+where
+?A : [ |- Type]
+Closed under the global context
+vector_pair_instance
+     : USR combine (Plural sub) (fun x : PairSum => x)
+         (LiftTest sub (count_test decide_pair 2)) /\
+       ~ USR combine (Plural sub) (fun x : PairSum => x) (Atomic sub) /\
+       count_test decide_pair 2 3 aabvec
+Closed under the global context
+
+Audit of every named result after closing sections
+Require StratificationSpec StratifiedVectorsSpec StratificationProofs StratifiedVectorsProofs.
+Print StratificationSpec.generation_statement.
+Print StratificationSpec.cover_statement.
+Print StratificationSpec.pairs_statement.
+Check @StratificationSpec.closure_needed.
+Print Assumptions StratificationSpec.closure_needed.
+Print StratifiedVectorsSpec.transport_statement.
+Print StratifiedVectorsSpec.count_test_statement.
+Print StratifiedVectorsSpec.two_statement.
+Check @StratifiedVectorsSpec.raw_bound_fails.
+Print Assumptions StratifiedVectorsSpec.raw_bound_fails.
+Print StratifiedVectorsSpec.finite_vectors_statement.
+Print StratifiedVectorsSpec.vector_pairs_statement.
+Check @StratificationProofs.generation.
+Print Assumptions StratificationProofs.generation.
+Check @StratificationProofs.cover.
+Print Assumptions StratificationProofs.cover.
+Check @StratificationProofs.pairs.
+Print Assumptions StratificationProofs.pairs.
+Check @StratifiedVectorsProofs.transport.
+Print Assumptions StratifiedVectorsProofs.transport.
+Check @StratifiedVectorsProofs.count_test_correct.
+Print Assumptions StratifiedVectorsProofs.count_test_correct.
+Check @StratifiedVectorsProofs.two_count.
+Print Assumptions StratifiedVectorsProofs.two_count.
+Check @StratifiedVectorsProofs.cumulative_if_two.
+Print Assumptions StratifiedVectorsProofs.cumulative_if_two.
+Check @StratifiedVectorsProofs.finite_vectors.
+Print Assumptions StratifiedVectorsProofs.finite_vectors.
+Check @StratifiedVectorsProofs.vector_pairs.
+Print Assumptions StratifiedVectorsProofs.vector_pairs.
+Check @StratifiedVectorsProofs.decide_pair.
+Print Assumptions StratifiedVectorsProofs.decide_pair.
+Check @StratifiedVectorsProofs.vector_pair_instance.
+Print Assumptions StratifiedVectorsProofs.vector_pair_instance.
+
+StratificationSpec.generation_statement =
+fun (A D : Type) (j : A -> A -> A) (P : A -> Prop)
+  (d : A -> D) (g : D -> Prop) =>
+StratificationSpec.USR j P d g /\ Krifka_spec.ClosedSum j P <->
+(forall x : A, P x <-> StratificationSpec.LocalSR j P d g x)
+     : forall {A D : Type},
+       (A -> A -> A) -> (A -> Prop) -> (A -> D) -> (D -> Prop) -> Prop
+
+Arguments StratificationSpec.generation_statement
+  {A D}%type_scope (j P d g)%function_scope
+StratificationSpec.cover_statement =
+fun (A : Type) (R : A -> A -> Prop) (j : A -> A -> A) =>
+Mereology.Order R ->
+Mereology.HasAtoms R ->
+Mereology.Strong R ->
+Mereology.Joins R j ->
+Mereology.BinaryFusion R j ->
+forall (Q : A -> Prop) (x : A),
+Link_spec.FinStar j (Mereology.Atomic R) x ->
+Link_spec.FinStar j Q x <-> StratificationSpec.Covered R Q x
+     : forall {A : Type}, (A -> A -> Prop) -> (A -> A -> A) -> Prop
+
+Arguments StratificationSpec.cover_statement {A}%type_scope
+  (R j)%function_scope
+StratificationSpec.pairs_statement =
+fun (A : Type) (R : A -> A -> Prop) (j : A -> A -> A) =>
+(forall x y : A, {x = y} + {x <> y}) ->
+Mereology.Order R ->
+Mereology.HasAtoms R ->
+Mereology.Strong R ->
+Mereology.Joins R j ->
+Mereology.BinaryFusion R j ->
+(forall x : A, Link_spec.FinStar j (Mereology.Atomic R) x) ->
+(exists x : A, StratificationSpec.Plural R x) ->
+Krifka_spec.ClosedSum j (StratificationSpec.Plural R) /\
+StratificationSpec.USR j (StratificationSpec.Plural R)
+  (fun x : A => x) (StratificationSpec.ExactlyTwo R) /\
+~
+StratificationSpec.USR j (StratificationSpec.Plural R)
+  (fun x : A => x) (Mereology.Atomic R)
+     : forall {A : Type}, (A -> A -> Prop) -> (A -> A -> A) -> Prop
+
+Arguments StratificationSpec.pairs_statement {A}%type_scope
+  (R j)%function_scope
+StratificationSpec.closure_needed
+     : StratificationSpec.USR Link_spec.combine
+         (Mereology.Atomic Link_spec.sub) (fun x : Link_spec.PairSum => x)
+         (Mereology.Atomic Link_spec.sub) /\
+       ~
+       (forall x : Link_spec.PairSum,
+        Mereology.Atomic Link_spec.sub x <->
+        StratificationSpec.LocalSR Link_spec.combine
+          (Mereology.Atomic Link_spec.sub) (fun y : Link_spec.PairSum => y)
+          (Mereology.Atomic Link_spec.sub) x)
+Closed under the global context
+StratifiedVectorsSpec.transport_statement =
+fun (A : Type) (R : A -> A -> Prop) (j : A -> A -> A) =>
+forall (t : forall n : nat, Vector.t A n -> Prop) (g P : A -> Prop),
+(forall x : A,
+ P x -> exists (n : nat) (v : Vector.t A n), Vectors_spec.fuses R v x) ->
+(forall (n : nat) (v : Vector.t A n) (x : A),
+ Vectors_spec.fuses R v x -> t n v <-> g x) ->
+StratificationSpec.USR j P (fun x : A => x)
+  (StratifiedVectorsSpec.LiftTest R t) <->
+StratificationSpec.USR j P (fun x : A => x) g
+     : forall {A : Type}, (A -> A -> Prop) -> (A -> A -> A) -> Prop
+
+Arguments StratifiedVectorsSpec.transport_statement
+  {A}%type_scope (R j)%function_scope
+StratifiedVectorsSpec.count_test_statement =
+fun (A : Type) (R : A -> A -> Prop) =>
+Mereology.Order R ->
+forall (dec : forall a b : A, {a = b} + {a <> b})
+  (k n : nat) (v : Vector.t A n) (x : A),
+Vectors_spec.fuses R v x ->
+StratifiedVectorsSpec.count_test dec k n v <-> Vectors_spec.Count R k x
+     : forall {A : Type}, (A -> A -> Prop) -> Prop
+
+Arguments StratifiedVectorsSpec.count_test_statement
+  {A}%type_scope R%function_scope
+StratifiedVectorsSpec.two_statement =
+fun (A : Type) (R : A -> A -> Prop) =>
+forall x : A, StratificationSpec.ExactlyTwo R x <-> Vectors_spec.Count R 2 x
+     : forall {A : Type}, (A -> A -> Prop) -> Prop
+
+Arguments StratifiedVectorsSpec.two_statement {A}%type_scope R%function_scope
+StratifiedVectorsSpec.raw_bound_fails
+     : Permutation.Permutation (Vector.to_list Vectors_spec.abvec)
+         (Vector.to_list Vectors_spec.bavec) /\
+       Vectors_spec.fuses Link_spec.sub Vectors_spec.abvec Link_spec.Both /\
+       Vectors_spec.fuses Link_spec.sub Vectors_spec.bavec Link_spec.Both /\
+       Vectors_spec.fuses Link_spec.sub Vectors_spec.aabvec Link_spec.Both /\
+       length (Vector.to_list Vectors_spec.abvec) <= 2 /\
+       ~ length (Vector.to_list Vectors_spec.aabvec) <= 2
+Closed under the global context
+StratifiedVectorsSpec.finite_vectors_statement =
+fun (A : Type) (R : A -> A -> Prop) (j : A -> A -> A) =>
+Mereology.Order R ->
+Mereology.HasAtoms R ->
+Mereology.Joins R j ->
+Mereology.BinaryFusion R j ->
+forall x : A,
+Link_spec.FinStar j (Mereology.Atomic R) x ->
+exists (n : nat) (v : Vector.t A n), Vectors_spec.fuses R v x
+     : forall {A : Type}, (A -> A -> Prop) -> (A -> A -> A) -> Prop
+
+Arguments StratifiedVectorsSpec.finite_vectors_statement
+  {A}%type_scope (R j)%function_scope
+StratifiedVectorsSpec.vector_pairs_statement =
+fun (A : Type) (R : A -> A -> Prop) (j : A -> A -> A) =>
+forall dec : forall a b : A, {a = b} + {a <> b},
+Mereology.Order R ->
+Mereology.HasAtoms R ->
+Mereology.Strong R ->
+Mereology.Joins R j ->
+Mereology.BinaryFusion R j ->
+(forall x : A, Link_spec.FinStar j (Mereology.Atomic R) x) ->
+(exists x : A, StratificationSpec.Plural R x) ->
+StratificationSpec.USR j (StratificationSpec.Plural R)
+  (fun x : A => x)
+  (StratifiedVectorsSpec.LiftTest R (StratifiedVectorsSpec.count_test dec 2))
+     : forall {A : Type}, (A -> A -> Prop) -> (A -> A -> A) -> Prop
+
+Arguments StratifiedVectorsSpec.vector_pairs_statement
+  {A}%type_scope (R j)%function_scope
+@StratificationProofs.generation
+     : forall (A D : Type) (j : A -> A -> A) (P : A -> Prop)
+         (d : A -> D) (g : D -> Prop),
+       StratificationSpec.generation_statement j P d g
+Closed under the global context
+@StratificationProofs.cover
+     : forall (A : Type) (R : A -> A -> Prop) (j : A -> A -> A),
+       StratificationSpec.cover_statement R j
+Closed under the global context
+@StratificationProofs.pairs
+     : forall (A : Type) (R : A -> A -> Prop) (j : A -> A -> A),
+       StratificationSpec.pairs_statement R j
+Closed under the global context
+@StratifiedVectorsProofs.transport
+     : forall (A : Type) (R : A -> A -> Prop) (j : A -> A -> A),
+       StratifiedVectorsSpec.transport_statement R j
+Closed under the global context
+@StratifiedVectorsProofs.count_test_correct
+     : forall (A : Type) (R : A -> A -> Prop),
+       StratifiedVectorsSpec.count_test_statement R
+Closed under the global context
+@StratifiedVectorsProofs.two_count
+     : forall (A : Type) (R : A -> A -> Prop),
+       StratifiedVectorsSpec.two_statement R
+Closed under the global context
+@StratifiedVectorsProofs.cumulative_if_two
+     : forall (A : Type) (R : A -> A -> Prop) (j : A -> A -> A),
+       (forall a b : A, {a = b} + {a <> b}) ->
+       Mereology.Order R ->
+       Mereology.HasAtoms R ->
+       Mereology.Strong R ->
+       Mereology.Joins R j ->
+       Mereology.BinaryFusion R j ->
+       (forall x : A, Link_spec.FinStar j (Mereology.Atomic R) x) ->
+       Krifka_spec.Two (StratificationSpec.Plural R) ->
+       Krifka_spec.Cum j (StratificationSpec.Plural R)
+Closed under the global context
+@StratifiedVectorsProofs.finite_vectors
+     : forall (A : Type) (R : A -> A -> Prop) (j : A -> A -> A),
+       StratifiedVectorsSpec.finite_vectors_statement R j
+Closed under the global context
+@StratifiedVectorsProofs.vector_pairs
+     : forall (A : Type) (R : A -> A -> Prop) (j : A -> A -> A),
+       StratifiedVectorsSpec.vector_pairs_statement R j
+Closed under the global context
+StratifiedVectorsProofs.decide_pair
+     : forall x y : Link_spec.PairSum, {x = y} + {x <> y}
+Closed under the global context
+StratifiedVectorsProofs.vector_pair_instance
+     : StratificationSpec.USR Link_spec.combine
+         (StratificationSpec.Plural Link_spec.sub)
+         (fun x : Link_spec.PairSum => x)
+         (StratifiedVectorsSpec.LiftTest Link_spec.sub
+            (StratifiedVectorsSpec.count_test
+               StratifiedVectorsProofs.decide_pair 2)) /\
+       ~
+       StratificationSpec.USR Link_spec.combine
+         (StratificationSpec.Plural Link_spec.sub)
+         (fun x : Link_spec.PairSum => x) (Mereology.Atomic Link_spec.sub) /\
+       StratifiedVectorsSpec.count_test StratifiedVectorsProofs.decide_pair 2
+         3 Vectors_spec.aabvec
+Closed under the global context
+
+coqchk -silent -o StratificationSpec StratifiedVectorsSpec StratificationProofs StratifiedVectorsProofs
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+
+05_stratification | {'Example': 3, 'Theorem': 9, 'Definition': 1} | 13 closed | coqchk passed

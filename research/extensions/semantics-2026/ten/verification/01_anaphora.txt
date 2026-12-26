@@ -1,0 +1,184 @@
+The Coq Proof Assistant, version 8.20.1
+compiled with OCaml 5.2.1
+01_anaphora
+7eaa36899dba2ddc98d974a822e8f586816a2a5ef79d3205ac09dd55d89178ec  FibresProofs.v
+9d867a011008ded07cbbae261bfe8649882ce6c940d8332eee9c7e2886d0dc08  FibresSpec.v
+coqc -q FibresSpec.v
+
+coqc -q FibresProofs.v
+
+Audit of every named result after closing sections
+Require FibresSpec FibresProofs.
+Print FibresSpec.erasure_statement.
+Print FibresSpec.escape_statement.
+Print FibresSpec.dynamic_statement.
+Print FibresSpec.nesting_statement.
+Print FibresSpec.truthful_statement.
+Print FibresSpec.witnesses_statement.
+Check @FibresSpec.first_true.
+Print Assumptions FibresSpec.first_true.
+Check @FibresSpec.faithful.
+Print Assumptions FibresSpec.faithful.
+Check @FibresSpec.wrong_recipient.
+Print Assumptions FibresSpec.wrong_recipient.
+Check @FibresProofs.remember.
+Print Assumptions FibresProofs.remember.
+Check @FibresProofs.erasure.
+Print Assumptions FibresProofs.erasure.
+Check @FibresProofs.escape.
+Print Assumptions FibresProofs.escape.
+Check @FibresProofs.dynamic.
+Print Assumptions FibresProofs.dynamic.
+Check @FibresProofs.nested.
+Print Assumptions FibresProofs.nested.
+Check @FibresProofs.true_first.
+Print Assumptions FibresProofs.true_first.
+Check @FibresProofs.nonempty.
+Print Assumptions FibresProofs.nonempty.
+Check @FibresProofs.matching_marginals.
+Print Assumptions FibresProofs.matching_marginals.
+Check @FibresProofs.lost_link.
+Print Assumptions FibresProofs.lost_link.
+Check @FibresProofs.single.
+Print Assumptions FibresProofs.single.
+
+FibresSpec.erasure_statement =
+fun S P F : Type =>
+forall r : FibresSpec.triples,
+(forall k : FibresSpec.triples,
+ FibresSpec.reads r k <-> FibresSpec.reads (FibresSpec.unlinked r) k) <->
+FibresSpec.reads (FibresSpec.unlinked r) r
+     : Type -> Type -> Type -> Prop
+
+Arguments FibresSpec.erasure_statement {S P F}%type_scope
+FibresSpec.escape_statement =
+fun S P F : Type =>
+forall (r : FibresSpec.triples) (t : F -> Prop),
+FibresSpec.reads r (fun (_ : S) (_ : P) (f : F) => t f) <->
+(forall f : F, FibresSpec.flowers r f -> t f)
+     : Type -> Type -> Type -> Prop
+
+Arguments FibresSpec.escape_statement {S P F}%type_scope
+FibresSpec.dynamic_statement =
+fun S P F : Type =>
+forall (r k : FibresSpec.triples) (g : S * P * F),
+DPL.sat (DPL.rimpl (FibresSpec.update r) (FibresSpec.after k)) g <->
+FibresSpec.reads r k
+     : Type -> Type -> Type -> Prop
+
+Arguments FibresSpec.dynamic_statement {S P F}%type_scope
+FibresSpec.nesting_statement =
+fun (S P F : Type) (ps : list P) (buy : FibresSpec.triples)
+  (has : S -> P -> bool) =>
+forall k : FibresSpec.triples,
+FibresSpec.continuation ps buy has k <->
+FibresSpec.reads (FibresSpec.keep ps buy has) k
+     : forall {S P F : Type},
+       list P -> FibresSpec.triples -> (S -> P -> bool) -> Prop
+
+Arguments FibresSpec.nesting_statement {S P F}%type_scope
+  ps%list_scope buy has%function_scope
+FibresSpec.truthful_statement =
+fun (S P F : Type) (ps : list P) (buy : FibresSpec.triples)
+  (has : S -> P -> bool) =>
+FibresSpec.first ps has ->
+forall k : FibresSpec.triples,
+FibresSpec.continuation ps buy has k <-> FibresSpec.reads buy k
+     : forall {S P F : Type},
+       list P -> FibresSpec.triples -> (S -> P -> bool) -> Prop
+
+Arguments FibresSpec.truthful_statement {S P F}%type_scope
+  ps%list_scope buy has%function_scope
+FibresSpec.witnesses_statement =
+fun (S P F : Type) (ps : list P) (buy : FibresSpec.triples)
+  (has : S -> P -> bool) =>
+Donkey_Sums.listing ps ->
+FibresSpec.reflection_ok buy has ->
+forall s : S,
+FibresSpec.served ps has s ->
+exists (p : P) (f : F), List.In p ps /\ buy s p f
+     : forall {S P F : Type},
+       list P -> FibresSpec.triples -> (S -> P -> bool) -> Prop
+
+Arguments FibresSpec.witnesses_statement {S P F}%type_scope
+  ps%list_scope buy has%function_scope
+FibresSpec.first_true
+     : FibresSpec.first (true :: false :: nil) FibresSpec.both
+Closed under the global context
+FibresSpec.faithful
+     : FibresSpec.continuation (true :: false :: nil) FibresSpec.purchases
+         FibresSpec.both FibresSpec.purchases
+Closed under the global context
+FibresSpec.wrong_recipient
+     : ~
+       FibresSpec.continuation (true :: false :: nil) FibresSpec.purchases
+         FibresSpec.both FibresSpec.swapped
+Closed under the global context
+@FibresProofs.remember
+     : forall (S P F : Type) (r : FibresSpec.triples),
+       FibresSpec.reads r (FibresSpec.unlinked r)
+Closed under the global context
+@FibresProofs.erasure
+     : forall S P F : Type, FibresSpec.erasure_statement
+Closed under the global context
+@FibresProofs.escape
+     : forall S P F : Type, FibresSpec.escape_statement
+Closed under the global context
+@FibresProofs.dynamic
+     : forall S P F : Type, FibresSpec.dynamic_statement
+Closed under the global context
+@FibresProofs.nested
+     : forall (S P F : Type) (ps : list P) (buy : FibresSpec.triples)
+         (has : S -> P -> bool), FibresSpec.nesting_statement ps buy has
+Closed under the global context
+@FibresProofs.true_first
+     : forall (S P F : Type) (ps : list P) (buy : FibresSpec.triples)
+         (has : S -> P -> bool), FibresSpec.truthful_statement ps buy has
+Closed under the global context
+@FibresProofs.nonempty
+     : forall (S P F : Type) (ps : list P) (buy : FibresSpec.triples)
+         (has : S -> P -> bool), FibresSpec.witnesses_statement ps buy has
+Closed under the global context
+FibresProofs.matching_marginals
+     : (forall s : unit,
+        FibresSpec.students FibresSpec.purchases s <->
+        FibresSpec.students FibresSpec.swapped s) /\
+       (forall p : bool,
+        FibresSpec.professors FibresSpec.purchases p <->
+        FibresSpec.professors FibresSpec.swapped p) /\
+       (forall f : bool,
+        FibresSpec.flowers FibresSpec.purchases f <->
+        FibresSpec.flowers FibresSpec.swapped f)
+Closed under the global context
+FibresProofs.lost_link
+     : ~
+       FibresSpec.reads (FibresSpec.unlinked FibresSpec.purchases)
+         FibresSpec.purchases
+Closed under the global context
+FibresProofs.single
+     : let r := fun (_ : unit) (p f : bool) => p = true /\ f = true in
+       forall k : FibresSpec.triples,
+       FibresSpec.reads r k <-> FibresSpec.reads (FibresSpec.unlinked r) k
+Closed under the global context
+
+coqchk -silent -o FibresSpec FibresProofs
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms:
+    Coq.Logic.FunctionalExtensionality.functional_extensionality_dep
+    Coq.Logic.Classical_Prop.classic
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+
+01_anaphora | {'Example': 5, 'Theorem': 8} | 13 closed | coqchk passed

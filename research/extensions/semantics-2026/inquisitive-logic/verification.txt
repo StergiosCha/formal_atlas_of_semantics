@@ -1,0 +1,44 @@
+9c042caf09271c2a69ee2855772290a229c8a45d8cab6309118c6c3db2efa792  InqLogicProofs.v
+cd64ae034f1b3bd1f816d336c8fca56db84c46a8db157dc9a8c08b868972daca  InqLogicSpec.v
+The Coq Proof Assistant, version 8.20.1
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+compiled inquisitive/InqB.v
+compiled inql/InqLogicSpec.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+compiled inql/InqLogicProofs.v
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+check passed

@@ -122,21 +122,30 @@ def build_paper_index(data, root):
             add(paper["citation"], Path(path).name, "#/proof/" + proof_keys[path], identity=key)
 
     by_citation = {entry["citation"]: key for key, entry in works.items()}
+    for key, entry in works.items():
+        for alias in entry["aliases"]:
+            by_citation.setdefault(alias, key)
     # Studies can cite the short survey title of an already indexed work.
     for citation, key in survey_citations.items():
         by_citation.setdefault(citation, key)
-    for study in data.get("extension_studies", []):
-        for citation in study["works"]:
-            key = by_citation.get(citation, citation)
-            work = add(citation, study["title"], "#/extensions/" + study["id"], identity=key)
-            if citation == "Ranta, A. (1995). Type-Theoretical Grammar. OUP.":
-                if citation not in work["aliases"]:
-                    work["aliases"].append(citation)
-                work["citation"] = "Aarne Ranta (1994), Type-Theoretical Grammar"
     for edition in data.get("source_editions", []):
         citation = edition["citation"]
         add(citation, "Source edition", "#/edition/" + edition["sha256"],
             identity=by_citation.get(citation, citation))
+        by_citation.setdefault(citation, citation)
+    for study in data.get("extension_studies", []):
+        for citation in study["works"]:
+            # Explicit, reviewed bibliographic identity; display citations stay readable.
+            lookup = study.get("work_matches", {}).get(citation, citation)
+            if lookup != citation and lookup not in by_citation:
+                raise ValueError(f"Unknown work match for {study['id']}: {lookup}")
+            key = by_citation.get(lookup, citation)
+            work = add(citation, study["title"], "#/extensions/" + study["id"], identity=key)
+            by_citation[citation] = key
+            if citation == "Ranta, A. (1995). Type-Theoretical Grammar. OUP.":
+                if citation not in work["aliases"]:
+                    work["aliases"].append(citation)
+                work["citation"] = "Aarne Ranta (1994), Type-Theoretical Grammar"
     add("Stergios Chatzikyriakidis and Aarne Talman, Formalizing Formal Semantics: The Formal Atlas",
         "System report on arXiv", "https://arxiv.org/abs/2611.19509")
     return sorted(works.values(), key=lambda work: work["citation"].casefold())

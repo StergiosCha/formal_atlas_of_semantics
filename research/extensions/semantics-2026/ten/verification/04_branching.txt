@@ -1,0 +1,503 @@
+The Coq Proof Assistant, version 8.20.1
+compiled with OCaml 5.2.1
+04_branching
+c352bd75ec2b8bae8193ab432fcc2d7c9bdd8f2d72b709d4f83237bc0b08a621  BranchingProofs.v
+63ba56c502b9f741e3648925e66ac1c5f49d38e5ce8bfcb0c50d1e9a192cad78  BranchingSpec.v
+coqc -q BranchingSpec.v
+disjoint_run
+     : iterated students books full full disjoint_reads 2 2 = true /\
+       search students books full full disjoint_reads 2 2 = None
+Closed under the global context
+shared_run
+     : iterated students books full full shared_reads 2 2 = true /\
+       search students books full full shared_reads 2 2 =
+       Some ([0; 1], [0; 1])
+Closed under the global context
+boundary_runs
+     : search students books full full disjoint_reads 0 4 = Some ([], books) /\
+       search students books full full disjoint_reads 2 0 =
+       Some (students, []) /\
+       search students books full full shared_reads 3 1 = None /\
+       search [0; 0] books full full shared_reads 2 2 = Some ([0; 0], [0; 1])
+Closed under the global context
+equal_degrees
+     : degrees blocks = ([2; 2; 2; 2], [2; 2; 2; 2]) /\
+       degrees blocks = degrees cycle4 /\
+       search four four full full blocks 2 2 = Some ([0; 1], [0; 1]) /\
+       search four four full full cycle4 2 2 = None
+Closed under the global context
+
+coqc -q BranchingProofs.v
+threshold_swap
+     : forall (E : list ?U) (k : nat) (A X : eset),
+       at_least E k A X = at_least E k X A
+where
+?U : [ |- Type]
+Closed under the global context
+threshold_up
+     : forall (E : list ?U) (k : nat), MonUp E (at_least E k)
+where
+?U : [ |- Type]
+Closed under the global context
+prefix_incl
+     : forall (l : list ?U) (k : nat), incl (firstn k l) l
+where
+?U : [ |- Type]
+Closed under the global context
+prefix_nodup
+     : forall (l : list ?U) (k : nat), NoDup l -> NoDup (firstn k l)
+where
+?U : [ |- Type]
+Closed under the global context
+selections_correct
+     : forall l : list ?U,
+       NoDup l ->
+       forall (k : nat) (xs : list ?U),
+       In xs (selections k l) -> NoDup xs /\ length xs = k /\ incl xs l
+where
+?U : [ |- Type]
+Closed under the global context
+selections_prefix
+     : forall (l : list ?U) (P : ?U -> bool) (k : nat),
+       k <= length (filter P l) ->
+       In (firstn k (filter P l)) (selections k l)
+where
+?U : [ |- Type]
+Closed under the global context
+member_spec
+     : forall (dec : forall a b : ?U, {a = b} + {a <> b})
+         (l : list ?U) (x : ?U), member dec l x = true <-> In x l
+where
+?U : [ |- Type]
+Closed under the global context
+side_witness
+     : forall (E : list ?U) (A : ?U -> bool) (m : nat)
+         (xs : list ?U) (dec : forall a b : ?U, {a = b} + {a <> b}),
+       side E A m xs ->
+       sub E (member dec xs) A /\ at_least E m (member dec xs) A = true
+where
+?U : [ |- Type]
+Closed under the global context
+branch_iteration
+     : forall (E : list ?U) (F : list ?V) (A : ?U -> bool)
+         (B : ?V -> bool) (R : ?U -> ?V -> bool) (m n : nat),
+       iteration_statement E F A B R m n
+where
+?U : [ |- Type]
+?V : [ |- Type]
+Closed under the global context
+from_rectangle
+     : forall (E : list ?U) (F : list ?V) (A : ?U -> bool)
+         (B : ?V -> bool) (R : ?U -> ?V -> bool) (m n : nat),
+       (forall x y : ?U, {x = y} + {x <> y}) ->
+       (forall x y : ?V, {x = y} + {x <> y}) ->
+       forall (xs : list ?U) (ys : list ?V),
+       rectangle E F A B R m n xs ys -> branching E F A B R m n
+where
+?U : [ |- Type]
+?V : [ |- Type]
+Closed under the global context
+common_iff
+     : forall (F : list ?V) (B : ?V -> bool) (R : ?U -> ?V -> bool)
+         (xs : list ?U) (y : ?V),
+       In y (common F B R xs) <->
+       In y F /\ B y = true /\ (forall x : ?U, In x xs -> R x y = true)
+where
+?U : [ |- Type]
+?V : [ |- Type]
+Closed under the global context
+sound_search
+     : forall (E : list ?U) (F : list ?V) (A : ?U -> bool)
+         (B : ?V -> bool) (R : ?U -> ?V -> bool) (m n : nat),
+       sound_statement E F A B R m n
+where
+?U : [ |- Type]
+?V : [ |- Type]
+Closed under the global context
+complete_search
+     : forall (E : list ?U) (F : list ?V) (A : ?U -> bool)
+         (B : ?V -> bool) (R : ?U -> ?V -> bool) (m n : nat),
+       complete_statement E F A B R m n
+where
+?U : [ |- Type]
+?V : [ |- Type]
+Closed under the global context
+certificates
+     : forall (E : list ?U) (F : list ?V) (A : ?U -> bool)
+         (B : ?V -> bool) (R : ?U -> ?V -> bool) (m n : nat),
+       certificate_statement E F A B R m n
+where
+?U : [ |- Type]
+?V : [ |- Type]
+Closed under the global context
+decide_rectangle
+     : forall (E : list ?U) (F : list ?V) (A : ?U -> bool)
+         (B : ?V -> bool) (R : ?U -> ?V -> bool) (m n : nat),
+       NoDup E ->
+       NoDup F ->
+       {p : list ?U * list ?V | rectangle E F A B R m n (fst p) (snd p)} +
+       {~ branching E F A B R m n}
+where
+?U : [ |- Type]
+?V : [ |- Type]
+Closed under the global context
+students_nd
+     : NoDup students
+Closed under the global context
+books_nd
+     : NoDup books
+Closed under the global context
+branching_gap
+     : iterated students books full full disjoint_reads 2 2 = true /\
+       ~ branching students books full full disjoint_reads 2 2 /\
+       branching students books full full shared_reads 2 2 /\
+       iterated students books full full shared_reads 2 2 = true
+Closed under the global context
+degrees_insufficient
+     : degrees blocks = degrees cycle4 /\
+       branching four four full full blocks 2 2 /\
+       ~ branching four four full full cycle4 2 2
+Closed under the global context
+strict_threshold
+     : forall (E : list ?U) (A X : eset) (k : nat),
+       sub E X A -> k < card E X <-> at_least E (S k) X A = true
+where
+?U : [ |- Type]
+Closed under the global context
+strict_bridge
+     : forall (E : list ?U) (F : list ?V) (A : ?U -> bool)
+         (B : ?V -> bool) (R : ?U -> ?V -> bool) (k l : nat),
+       more_branch E F A B R k l <-> branching E F A B R (S k) (S l)
+where
+?U : [ |- Type]
+?V : [ |- Type]
+Closed under the global context
+duplicate_failure
+     : branching [0; 0] books full full shared_reads 2 2 /\
+       ~
+       (exists xs ys : list nat,
+          rectangle [0; 0] books full full shared_reads 2 2 xs ys)
+Closed under the global context
+
+Audit of every named result after closing sections
+Require BranchingSpec BranchingProofs.
+Print BranchingSpec.iteration_statement.
+Print BranchingSpec.sound_statement.
+Print BranchingSpec.complete_statement.
+Print BranchingSpec.certificate_statement.
+Check @BranchingSpec.disjoint_run.
+Print Assumptions BranchingSpec.disjoint_run.
+Check @BranchingSpec.shared_run.
+Print Assumptions BranchingSpec.shared_run.
+Check @BranchingSpec.boundary_runs.
+Print Assumptions BranchingSpec.boundary_runs.
+Check @BranchingSpec.equal_degrees.
+Print Assumptions BranchingSpec.equal_degrees.
+Check @BranchingProofs.threshold_swap.
+Print Assumptions BranchingProofs.threshold_swap.
+Check @BranchingProofs.threshold_up.
+Print Assumptions BranchingProofs.threshold_up.
+Check @BranchingProofs.prefix_incl.
+Print Assumptions BranchingProofs.prefix_incl.
+Check @BranchingProofs.prefix_nodup.
+Print Assumptions BranchingProofs.prefix_nodup.
+Check @BranchingProofs.selections_correct.
+Print Assumptions BranchingProofs.selections_correct.
+Check @BranchingProofs.selections_prefix.
+Print Assumptions BranchingProofs.selections_prefix.
+Check @BranchingProofs.member_spec.
+Print Assumptions BranchingProofs.member_spec.
+Check @BranchingProofs.side_witness.
+Print Assumptions BranchingProofs.side_witness.
+Check @BranchingProofs.branch_iteration.
+Print Assumptions BranchingProofs.branch_iteration.
+Check @BranchingProofs.from_rectangle.
+Print Assumptions BranchingProofs.from_rectangle.
+Check @BranchingProofs.common_iff.
+Print Assumptions BranchingProofs.common_iff.
+Check @BranchingProofs.sound_search.
+Print Assumptions BranchingProofs.sound_search.
+Check @BranchingProofs.complete_search.
+Print Assumptions BranchingProofs.complete_search.
+Check @BranchingProofs.certificates.
+Print Assumptions BranchingProofs.certificates.
+Check @BranchingProofs.decide_rectangle.
+Print Assumptions BranchingProofs.decide_rectangle.
+Check @BranchingProofs.students_nd.
+Print Assumptions BranchingProofs.students_nd.
+Check @BranchingProofs.books_nd.
+Print Assumptions BranchingProofs.books_nd.
+Check @BranchingProofs.branching_gap.
+Print Assumptions BranchingProofs.branching_gap.
+Check @BranchingProofs.degrees_insufficient.
+Print Assumptions BranchingProofs.degrees_insufficient.
+Check @BranchingProofs.strict_threshold.
+Print Assumptions BranchingProofs.strict_threshold.
+Check @BranchingProofs.strict_bridge.
+Print Assumptions BranchingProofs.strict_bridge.
+Check @BranchingProofs.duplicate_failure.
+Print Assumptions BranchingProofs.duplicate_failure.
+
+BranchingSpec.iteration_statement =
+fun (U V : Type) (E : list U) (F : list V) (A : U -> bool)
+  (B : V -> bool) (R : U -> V -> bool) (m n : nat) =>
+BranchingSpec.branching E F A B R m n ->
+BranchingSpec.iterated E F A B R m n = true
+     : forall {U V : Type},
+       list U ->
+       list V ->
+       (U -> bool) -> (V -> bool) -> (U -> V -> bool) -> nat -> nat -> Prop
+
+Arguments BranchingSpec.iteration_statement {U V}%type_scope
+  (E F)%list_scope (A B R)%function_scope (m n)%nat_scope
+BranchingSpec.sound_statement =
+fun (U V : Type) (E : list U) (F : list V) (A : U -> bool)
+  (B : V -> bool) (R : U -> V -> bool) (m n : nat) =>
+List.NoDup E ->
+List.NoDup F ->
+forall (xs : list U) (ys : list V),
+BranchingSpec.search E F A B R m n = Some (xs, ys) ->
+BranchingSpec.rectangle E F A B R m n xs ys
+     : forall {U V : Type},
+       list U ->
+       list V ->
+       (U -> bool) -> (V -> bool) -> (U -> V -> bool) -> nat -> nat -> Prop
+
+Arguments BranchingSpec.sound_statement {U V}%type_scope
+  (E F)%list_scope (A B R)%function_scope (m n)%nat_scope
+BranchingSpec.complete_statement =
+fun (U V : Type) (E : list U) (F : list V) (A : U -> bool)
+  (B : V -> bool) (R : U -> V -> bool) (m n : nat) =>
+BranchingSpec.branching E F A B R m n ->
+exists (xs : list U) (ys : list V),
+  BranchingSpec.search E F A B R m n = Some (xs, ys)
+     : forall {U V : Type},
+       list U ->
+       list V ->
+       (U -> bool) -> (V -> bool) -> (U -> V -> bool) -> nat -> nat -> Prop
+
+Arguments BranchingSpec.complete_statement {U V}%type_scope
+  (E F)%list_scope (A B R)%function_scope (m n)%nat_scope
+BranchingSpec.certificate_statement =
+fun (U V : Type) (E : list U) (F : list V) (A : U -> bool)
+  (B : V -> bool) (R : U -> V -> bool) (m n : nat) =>
+List.NoDup E ->
+List.NoDup F ->
+(forall x y : U, {x = y} + {x <> y}) ->
+(forall x y : V, {x = y} + {x <> y}) ->
+(BranchingSpec.branching E F A B R m n <->
+ (exists (xs : list U) (ys : list V),
+    BranchingSpec.rectangle E F A B R m n xs ys)) /\
+(BranchingSpec.branching E F A B R m n <->
+ (exists (xs : list U) (ys : list V),
+    BranchingSpec.search E F A B R m n = Some (xs, ys))) /\
+(BranchingSpec.search E F A B R m n = None <->
+ ~ BranchingSpec.branching E F A B R m n)
+     : forall {U V : Type},
+       list U ->
+       list V ->
+       (U -> bool) -> (V -> bool) -> (U -> V -> bool) -> nat -> nat -> Prop
+
+Arguments BranchingSpec.certificate_statement {U V}%type_scope
+  (E F)%list_scope (A B R)%function_scope (m n)%nat_scope
+BranchingSpec.disjoint_run
+     : BranchingSpec.iterated BranchingSpec.students BranchingSpec.books
+         GQ_Properties.full GQ_Properties.full BranchingSpec.disjoint_reads 2
+         2 = true /\
+       BranchingSpec.search BranchingSpec.students BranchingSpec.books
+         GQ_Properties.full GQ_Properties.full BranchingSpec.disjoint_reads 2
+         2 = None
+Closed under the global context
+BranchingSpec.shared_run
+     : BranchingSpec.iterated BranchingSpec.students BranchingSpec.books
+         GQ_Properties.full GQ_Properties.full BranchingSpec.shared_reads 2 2 =
+       true /\
+       BranchingSpec.search BranchingSpec.students BranchingSpec.books
+         GQ_Properties.full GQ_Properties.full BranchingSpec.shared_reads 2 2 =
+       Some ((0 :: 1 :: nil)%list, (0 :: 1 :: nil)%list)
+Closed under the global context
+BranchingSpec.boundary_runs
+     : BranchingSpec.search BranchingSpec.students BranchingSpec.books
+         GQ_Properties.full GQ_Properties.full BranchingSpec.disjoint_reads 0
+         4 = Some (nil, BranchingSpec.books) /\
+       BranchingSpec.search BranchingSpec.students BranchingSpec.books
+         GQ_Properties.full GQ_Properties.full BranchingSpec.disjoint_reads 2
+         0 = Some (BranchingSpec.students, nil) /\
+       BranchingSpec.search BranchingSpec.students BranchingSpec.books
+         GQ_Properties.full GQ_Properties.full BranchingSpec.shared_reads 3 1 =
+       None /\
+       BranchingSpec.search (0 :: 0 :: nil) BranchingSpec.books
+         GQ_Properties.full GQ_Properties.full BranchingSpec.shared_reads 2 2 =
+       Some ((0 :: 0 :: nil)%list, (0 :: 1 :: nil)%list)
+Closed under the global context
+BranchingSpec.equal_degrees
+     : BranchingSpec.degrees BranchingSpec.blocks =
+       ((2 :: 2 :: 2 :: 2 :: nil)%list, (2 :: 2 :: 2 :: 2 :: nil)%list) /\
+       BranchingSpec.degrees BranchingSpec.blocks =
+       BranchingSpec.degrees BranchingSpec.cycle4 /\
+       BranchingSpec.search BranchingSpec.four BranchingSpec.four
+         GQ_Properties.full GQ_Properties.full BranchingSpec.blocks 2 2 =
+       Some ((0 :: 1 :: nil)%list, (0 :: 1 :: nil)%list) /\
+       BranchingSpec.search BranchingSpec.four BranchingSpec.four
+         GQ_Properties.full GQ_Properties.full BranchingSpec.cycle4 2 2 =
+       None
+Closed under the global context
+@BranchingProofs.threshold_swap
+     : forall (U : Type) (E : list U) (k : nat) (A X : GQ_Properties.eset),
+       GQ_Properties.at_least E k A X = GQ_Properties.at_least E k X A
+Closed under the global context
+@BranchingProofs.threshold_up
+     : forall (U : Type) (E : list U) (k : nat),
+       GQ_Properties.MonUp E (GQ_Properties.at_least E k)
+Closed under the global context
+@BranchingProofs.prefix_incl
+     : forall (U : Type) (l : list U) (k : nat),
+       List.incl (List.firstn k l) l
+Closed under the global context
+@BranchingProofs.prefix_nodup
+     : forall (U : Type) (l : list U) (k : nat),
+       List.NoDup l -> List.NoDup (List.firstn k l)
+Closed under the global context
+@BranchingProofs.selections_correct
+     : forall (U : Type) (l : list U),
+       List.NoDup l ->
+       forall (k : nat) (xs : list U),
+       List.In xs (BranchingSpec.selections k l) ->
+       List.NoDup xs /\ length xs = k /\ List.incl xs l
+Closed under the global context
+@BranchingProofs.selections_prefix
+     : forall (U : Type) (l : list U) (P : U -> bool) (k : nat),
+       k <= length (List.filter P l) ->
+       List.In (List.firstn k (List.filter P l))
+         (BranchingSpec.selections k l)
+Closed under the global context
+@BranchingProofs.member_spec
+     : forall (U : Type) (dec : forall a b : U, {a = b} + {a <> b})
+         (l : list U) (x : U),
+       BranchingProofs.member dec l x = true <-> List.In x l
+Closed under the global context
+@BranchingProofs.side_witness
+     : forall (U : Type) (E : list U) (A : U -> bool)
+         (m : nat) (xs : list U) (dec : forall a b : U, {a = b} + {a <> b}),
+       BranchingSpec.side E A m xs ->
+       GQ_Properties.sub E (BranchingProofs.member dec xs) A /\
+       GQ_Properties.at_least E m (BranchingProofs.member dec xs) A = true
+Closed under the global context
+@BranchingProofs.branch_iteration
+     : forall (U V : Type) (E : list U) (F : list V)
+         (A : U -> bool) (B : V -> bool) (R : U -> V -> bool)
+         (m n : nat), BranchingSpec.iteration_statement E F A B R m n
+Closed under the global context
+@BranchingProofs.from_rectangle
+     : forall (U V : Type) (E : list U) (F : list V)
+         (A : U -> bool) (B : V -> bool) (R : U -> V -> bool)
+         (m n : nat),
+       (forall x y : U, {x = y} + {x <> y}) ->
+       (forall x y : V, {x = y} + {x <> y}) ->
+       forall (xs : list U) (ys : list V),
+       BranchingSpec.rectangle E F A B R m n xs ys ->
+       BranchingSpec.branching E F A B R m n
+Closed under the global context
+@BranchingProofs.common_iff
+     : forall (U V : Type) (F : list V) (B : V -> bool)
+         (R : U -> V -> bool) (xs : list U) (y : V),
+       List.In y (BranchingSpec.common F B R xs) <->
+       List.In y F /\
+       B y = true /\ (forall x : U, List.In x xs -> R x y = true)
+Closed under the global context
+@BranchingProofs.sound_search
+     : forall (U V : Type) (E : list U) (F : list V)
+         (A : U -> bool) (B : V -> bool) (R : U -> V -> bool)
+         (m n : nat), BranchingSpec.sound_statement E F A B R m n
+Closed under the global context
+@BranchingProofs.complete_search
+     : forall (U V : Type) (E : list U) (F : list V)
+         (A : U -> bool) (B : V -> bool) (R : U -> V -> bool)
+         (m n : nat), BranchingSpec.complete_statement E F A B R m n
+Closed under the global context
+@BranchingProofs.certificates
+     : forall (U V : Type) (E : list U) (F : list V)
+         (A : U -> bool) (B : V -> bool) (R : U -> V -> bool)
+         (m n : nat), BranchingSpec.certificate_statement E F A B R m n
+Closed under the global context
+@BranchingProofs.decide_rectangle
+     : forall (U V : Type) (E : list U) (F : list V)
+         (A : U -> bool) (B : V -> bool) (R : U -> V -> bool)
+         (m n : nat),
+       List.NoDup E ->
+       List.NoDup F ->
+       {p : list U * list V
+       | BranchingSpec.rectangle E F A B R m n (fst p) (snd p)} +
+       {~ BranchingSpec.branching E F A B R m n}
+Closed under the global context
+BranchingProofs.students_nd
+     : List.NoDup BranchingSpec.students
+Closed under the global context
+BranchingProofs.books_nd
+     : List.NoDup BranchingSpec.books
+Closed under the global context
+BranchingProofs.branching_gap
+     : BranchingSpec.iterated BranchingSpec.students BranchingSpec.books
+         GQ_Properties.full GQ_Properties.full BranchingSpec.disjoint_reads 2
+         2 = true /\
+       ~
+       BranchingSpec.branching BranchingSpec.students BranchingSpec.books
+         GQ_Properties.full GQ_Properties.full BranchingSpec.disjoint_reads 2
+         2 /\
+       BranchingSpec.branching BranchingSpec.students BranchingSpec.books
+         GQ_Properties.full GQ_Properties.full BranchingSpec.shared_reads 2 2 /\
+       BranchingSpec.iterated BranchingSpec.students BranchingSpec.books
+         GQ_Properties.full GQ_Properties.full BranchingSpec.shared_reads 2 2 =
+       true
+Closed under the global context
+BranchingProofs.degrees_insufficient
+     : BranchingSpec.degrees BranchingSpec.blocks =
+       BranchingSpec.degrees BranchingSpec.cycle4 /\
+       BranchingSpec.branching BranchingSpec.four BranchingSpec.four
+         GQ_Properties.full GQ_Properties.full BranchingSpec.blocks 2 2 /\
+       ~
+       BranchingSpec.branching BranchingSpec.four BranchingSpec.four
+         GQ_Properties.full GQ_Properties.full BranchingSpec.cycle4 2 2
+Closed under the global context
+@BranchingProofs.strict_threshold
+     : forall (U : Type) (E : list U) (A X : GQ_Properties.eset) (k : nat),
+       GQ_Properties.sub E X A ->
+       k < GQ_Properties.card E X <->
+       GQ_Properties.at_least E (S k) X A = true
+Closed under the global context
+@BranchingProofs.strict_bridge
+     : forall (U V : Type) (E : list U) (F : list V)
+         (A : U -> bool) (B : V -> bool) (R : U -> V -> bool)
+         (k l : nat),
+       BranchingSpec.more_branch E F A B R k l <->
+       BranchingSpec.branching E F A B R (S k) (S l)
+Closed under the global context
+BranchingProofs.duplicate_failure
+     : BranchingSpec.branching (0 :: 0 :: nil) BranchingSpec.books
+         GQ_Properties.full GQ_Properties.full BranchingSpec.shared_reads 2 2 /\
+       ~
+       (exists xs ys : list nat,
+          BranchingSpec.rectangle (0 :: 0 :: nil) BranchingSpec.books
+            GQ_Properties.full GQ_Properties.full BranchingSpec.shared_reads
+            2 2 xs ys)
+Closed under the global context
+
+coqchk -silent -o BranchingSpec BranchingProofs
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+
+04_branching | {'Example': 7, 'Lemma': 13, 'Theorem': 5, 'Definition': 1} | 26 closed | coqchk passed

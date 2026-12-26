@@ -1,0 +1,266 @@
+The Coq Proof Assistant, version 8.20.1
+compiled with OCaml 5.2.1
+02_modal_dts
+722d9d33a6bcc57e928723100fa6287b2d6cd85e5c2cb66d2cf0c61a193315e2  ModalDTSProofs.v
+91d0e374b585d664bdb6ed150d07e6858586ac2b72bdda6b211329d38ce8ff2a  ModalDTSSpec.v
+coqc -q ModalDTSSpec.v
+
+coqc -q ModalDTSProofs.v
+fig2_free
+     : free_psi 0 (let_dia (pair_poss 1 0))
+Closed under the global context
+fig3_package
+     : forms [] 0 (let_dia (pair_poss 0 0))
+Closed under the global context
+fig3_no_escape
+     : forall k : nat, ~ free_psi k (let_dia (pair_poss 0 0))
+Closed under the global context
+ordinary_search
+     : search [evidence; entity] = [1]
+Closed under the global context
+free_is_available
+     : invariant_statement
+Closed under the global context
+figure_two
+     : forall (ext : list nat) (k : nat),
+       In k ext -> extracts ext (let_dia (pair_poss (S k) 0)) k
+Closed under the global context
+extraction_exact
+     : extraction_statement
+Closed under the global context
+resolution_exact
+     : forall (E : Type) (wolf human enter : E -> Prop),
+       resolution_statement E wolf human enter
+Closed under the global context
+no_unmodalised_resolution
+     : forall (E : Type) (wolf human enter : E -> Prop),
+       blocked_statement E wolf human enter
+Closed under the global context
+shared_resolution
+     : forall (E : Type) (wolf human enter : E -> Prop),
+       positive_statement E wolf human enter
+Closed under the global context
+wolf_nonhuman
+     : forall x : bool, is_wolf x -> ~ is_human x
+Closed under the global context
+positive_test
+     : fills bool is_wolf is_human enters [0] []
+         (hypothetical bool is_wolf is_human enters
+            (let_dia (pair_poss 1 0)) 0
+            (it_of_wolf bool is_wolf is_human enters wolf_nonhuman)) /\
+       proj1_sig
+         (it_of_wolf bool is_wolf is_human enters wolf_nonhuman witness) =
+       true
+Closed under the global context
+evidence_test
+     : forall t : answer_term bool is_wolf is_human enters,
+       ~ fills bool is_wolf is_human enters [] [evidence] t
+Closed under the global context
+independent_test
+     : fills bool is_wolf is_human enters [] [evidence; entity]
+         (ordinary bool is_wolf is_human enters 1)
+Closed under the global context
+wrong_name_test
+     : forall m : package, ~ extracts [1] m 0
+Closed under the global context
+figure_three
+     : (exists p : package, forms [] 0 p) /\
+       ~
+       (exists t : answer_term bool is_wolf is_human enters,
+          fills bool is_wolf is_human enters [] [] t)
+Closed under the global context
+
+Audit of every named result after closing sections
+Require ModalDTSSpec ModalDTSProofs.
+Print ModalDTSSpec.resolution_statement.
+Print ModalDTSSpec.blocked_statement.
+Print ModalDTSSpec.positive_statement.
+Print ModalDTSSpec.invariant_statement.
+Print ModalDTSSpec.extraction_statement.
+Check @ModalDTSSpec.fig2_free.
+Print Assumptions ModalDTSSpec.fig2_free.
+Check @ModalDTSSpec.fig3_package.
+Print Assumptions ModalDTSSpec.fig3_package.
+Check @ModalDTSSpec.fig3_no_escape.
+Print Assumptions ModalDTSSpec.fig3_no_escape.
+Check @ModalDTSSpec.ordinary_search.
+Print Assumptions ModalDTSSpec.ordinary_search.
+Check @ModalDTSProofs.free_is_available.
+Print Assumptions ModalDTSProofs.free_is_available.
+Check @ModalDTSProofs.figure_two.
+Print Assumptions ModalDTSProofs.figure_two.
+Check @ModalDTSProofs.extraction_exact.
+Print Assumptions ModalDTSProofs.extraction_exact.
+Check @ModalDTSProofs.resolution_exact.
+Print Assumptions ModalDTSProofs.resolution_exact.
+Check @ModalDTSProofs.no_unmodalised_resolution.
+Print Assumptions ModalDTSProofs.no_unmodalised_resolution.
+Check @ModalDTSProofs.shared_resolution.
+Print Assumptions ModalDTSProofs.shared_resolution.
+Check @ModalDTSProofs.wolf_nonhuman.
+Print Assumptions ModalDTSProofs.wolf_nonhuman.
+Check @ModalDTSProofs.positive_test.
+Print Assumptions ModalDTSProofs.positive_test.
+Check @ModalDTSProofs.evidence_test.
+Print Assumptions ModalDTSProofs.evidence_test.
+Check @ModalDTSProofs.independent_test.
+Print Assumptions ModalDTSProofs.independent_test.
+Check @ModalDTSProofs.wrong_name_test.
+Print Assumptions ModalDTSProofs.wrong_name_test.
+Check @ModalDTSProofs.figure_three.
+Print Assumptions ModalDTSProofs.figure_three.
+
+ModalDTSSpec.resolution_statement =
+fun (E : Type) (wolf human enter : E -> Prop) =>
+forall (ext : list nat) (G : list DTS_Resolution.sort),
+(exists t : ModalDTSSpec.answer_term E wolf human enter,
+   ModalDTSSpec.fills E wolf human enter ext G t) <->
+(exists n : nat, List.In n (DTS_Resolution.search G)) \/
+(exists k : nat, List.In k ext) /\ (forall x : E, wolf x -> ~ human x)
+     : forall E : Type, (E -> Prop) -> (E -> Prop) -> (E -> Prop) -> Prop
+
+Arguments ModalDTSSpec.resolution_statement E%type_scope
+  (wolf human enter)%function_scope
+ModalDTSSpec.blocked_statement =
+fun (E : Type) (wolf human enter : E -> Prop) =>
+forall G : list DTS_Resolution.sort,
+DTS_Resolution.search G = nil ->
+forall t : ModalDTSSpec.answer_term E wolf human enter,
+~ ModalDTSSpec.fills E wolf human enter nil G t
+     : forall E : Type, (E -> Prop) -> (E -> Prop) -> (E -> Prop) -> Prop
+
+Arguments ModalDTSSpec.blocked_statement E%type_scope
+  (wolf human enter)%function_scope
+ModalDTSSpec.positive_statement =
+fun (E : Type) (wolf human enter : E -> Prop) =>
+forall (f : forall x : E, wolf x -> ~ human x) (k : nat),
+ModalDTSSpec.fills E wolf human enter (k :: nil) nil
+  (ModalDTSSpec.hypothetical E wolf human enter
+     (ModalDTSSpec.let_dia (ModalDTSSpec.pair_poss (S k) 0)) k
+     (ModalDTSSpec.it_of_wolf E wolf human enter f)) /\
+(forall d : ModalDTSSpec.arrival E wolf enter,
+ proj1_sig (ModalDTSSpec.it_of_wolf E wolf human enter f d) =
+ proj1_sig (proj1_sig d))
+     : forall E : Type, (E -> Prop) -> (E -> Prop) -> (E -> Prop) -> Prop
+
+Arguments ModalDTSSpec.positive_statement E%type_scope
+  (wolf human enter)%function_scope
+ModalDTSSpec.invariant_statement =
+forall (ext : list nat) (depth : nat) (m : ModalDTSSpec.package),
+ModalDTSSpec.forms ext depth m ->
+forall k : nat, ModalDTSSpec.free_psi (depth + k) m -> List.In k ext
+     : Prop
+ModalDTSSpec.extraction_statement =
+forall (ext : list nat) (k : nat),
+(exists m : ModalDTSSpec.package, ModalDTSSpec.extracts ext m k) <->
+List.In k ext
+     : Prop
+ModalDTSSpec.fig2_free
+     : ModalDTSSpec.free_psi 0
+         (ModalDTSSpec.let_dia (ModalDTSSpec.pair_poss 1 0))
+Closed under the global context
+ModalDTSSpec.fig3_package
+     : ModalDTSSpec.forms nil 0
+         (ModalDTSSpec.let_dia (ModalDTSSpec.pair_poss 0 0))
+Closed under the global context
+ModalDTSSpec.fig3_no_escape
+     : forall k : nat,
+       ~
+       ModalDTSSpec.free_psi k
+         (ModalDTSSpec.let_dia (ModalDTSSpec.pair_poss 0 0))
+Closed under the global context
+ModalDTSSpec.ordinary_search
+     : DTS_Resolution.search
+         (DTS_Resolution.evidence :: DTS_Resolution.entity :: nil) =
+       (1 :: nil)%list
+Closed under the global context
+ModalDTSProofs.free_is_available
+     : ModalDTSSpec.invariant_statement
+Closed under the global context
+ModalDTSProofs.figure_two
+     : forall (ext : list nat) (k : nat),
+       List.In k ext ->
+       ModalDTSSpec.extracts ext
+         (ModalDTSSpec.let_dia (ModalDTSSpec.pair_poss (S k) 0)) k
+Closed under the global context
+ModalDTSProofs.extraction_exact
+     : ModalDTSSpec.extraction_statement
+Closed under the global context
+ModalDTSProofs.resolution_exact
+     : forall (E : Type) (wolf human enter : E -> Prop),
+       ModalDTSSpec.resolution_statement E wolf human enter
+Closed under the global context
+ModalDTSProofs.no_unmodalised_resolution
+     : forall (E : Type) (wolf human enter : E -> Prop),
+       ModalDTSSpec.blocked_statement E wolf human enter
+Closed under the global context
+ModalDTSProofs.shared_resolution
+     : forall (E : Type) (wolf human enter : E -> Prop),
+       ModalDTSSpec.positive_statement E wolf human enter
+Closed under the global context
+ModalDTSProofs.wolf_nonhuman
+     : forall x : bool,
+       ModalDTSProofs.is_wolf x -> ~ ModalDTSProofs.is_human x
+Closed under the global context
+ModalDTSProofs.positive_test
+     : ModalDTSSpec.fills bool ModalDTSProofs.is_wolf ModalDTSProofs.is_human
+         ModalDTSProofs.enters (0 :: nil) nil
+         (ModalDTSSpec.hypothetical bool ModalDTSProofs.is_wolf
+            ModalDTSProofs.is_human ModalDTSProofs.enters
+            (ModalDTSSpec.let_dia (ModalDTSSpec.pair_poss 1 0)) 0
+            (ModalDTSSpec.it_of_wolf bool ModalDTSProofs.is_wolf
+               ModalDTSProofs.is_human ModalDTSProofs.enters
+               ModalDTSProofs.wolf_nonhuman)) /\
+       proj1_sig
+         (ModalDTSSpec.it_of_wolf bool ModalDTSProofs.is_wolf
+            ModalDTSProofs.is_human ModalDTSProofs.enters
+            ModalDTSProofs.wolf_nonhuman ModalDTSProofs.witness) = true
+Closed under the global context
+ModalDTSProofs.evidence_test
+     : forall
+         t : ModalDTSSpec.answer_term bool ModalDTSProofs.is_wolf
+               ModalDTSProofs.is_human ModalDTSProofs.enters,
+       ~
+       ModalDTSSpec.fills bool ModalDTSProofs.is_wolf ModalDTSProofs.is_human
+         ModalDTSProofs.enters nil (DTS_Resolution.evidence :: nil) t
+Closed under the global context
+ModalDTSProofs.independent_test
+     : ModalDTSSpec.fills bool ModalDTSProofs.is_wolf ModalDTSProofs.is_human
+         ModalDTSProofs.enters nil
+         (DTS_Resolution.evidence :: DTS_Resolution.entity :: nil)
+         (ModalDTSSpec.ordinary bool ModalDTSProofs.is_wolf
+            ModalDTSProofs.is_human ModalDTSProofs.enters 1)
+Closed under the global context
+ModalDTSProofs.wrong_name_test
+     : forall m : ModalDTSSpec.package,
+       ~ ModalDTSSpec.extracts (1 :: nil) m 0
+Closed under the global context
+ModalDTSProofs.figure_three
+     : (exists p : ModalDTSSpec.package, ModalDTSSpec.forms nil 0 p) /\
+       ~
+       (exists
+          t : ModalDTSSpec.answer_term bool ModalDTSProofs.is_wolf
+                ModalDTSProofs.is_human ModalDTSProofs.enters,
+          ModalDTSSpec.fills bool ModalDTSProofs.is_wolf
+            ModalDTSProofs.is_human ModalDTSProofs.enters nil nil t)
+Closed under the global context
+
+coqchk -silent -o ModalDTSSpec ModalDTSProofs
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+
+02_modal_dts | {'Example': 9, 'Theorem': 5, 'Lemma': 2} | 16 closed | coqchk passed

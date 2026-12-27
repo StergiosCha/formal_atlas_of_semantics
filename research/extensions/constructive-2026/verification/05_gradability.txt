@@ -1,0 +1,480 @@
+The Coq Proof Assistant, version 8.20.1
+compiled with OCaml 5.2.1
+05_gradability
+Shared source SHA256
+9b6ffbd7f82c30be4efc37cc85c435fa0412b354f082d000ba1348e6e8ac0a39  atlas/mtt_ranta/Ranta.v
+e0d183763e204f851cc719e8bd87649063a0c5f1814d6828eee46168b7b81fc8  atlas/mtt_ranta/MTT.v
+86b2d8d21d7a36a28703c74e9fe4b2d57bf5dffeee69145f1b0a50393a3920c8  atlas/mtt_ranta/DTS.v
+187ecf4857868d18af7e277c33839764184f90351e4f2470c3ebb24bf0f97818  atlas/mtt_ranta/DTS_Resolution.v
+c9dd3f947031e40f7d51f8ca82403182a90785b9df97cf025a3e65e0c79aebf8  atlas/mtt_ranta/Ranta_GQ.v
+a2412bf87f1a32da74546a5f6b4f20b379d51e3e248ff37ed7f2571824ee4468  atlas/mtt_ranta/Donkey_Sums.v
+885c53a1775aed2e056ad626579d74cd9d0e6c4c3bc0c6c070224ad6c17822c1  research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/constructive/Donkey_Relative.v
+3d3647202929eb3c234e3ee044171e00cb668f6715d95b658d624ed1e82b1830  atlas/ttr/TTR.v
+d1144efd70b6e68c452f1cf25e1bf2e10e81d1843afdf8e522d06a82e5d35072  atlas/ttr/TTR_Model.v
+Study and local dependency SHA256
+a50d0fe045dff5221ff277c9d0df5b499343f068cc7d1e91c121fba052a26655  DimensionsProofs.v
+128720ea828b7f740d35ecbf51d4a576232324fb5e80225253287d6183b5fd40  DimensionsSpec.v
+coqc -q DimensionsSpec.v
+healthy_statement
+     : (?D -> bool) -> Prop
+where
+?D : [ |- Type]
+exception_statement
+     : (?D -> bool) -> Prop
+where
+?D : [ |- Type]
+panel_statement
+     : (?D -> bool) -> Prop
+where
+?D : [ |- Type]
+pivot_statement
+     : (?D -> bool) -> Prop
+where
+?D : [ |- Type]
+three_readings
+     : AllD (fun _ : Health => true) panel /\
+       MostD two_ok panel /\
+       ~ AllD two_ok panel /\
+       SomeD just_heart panel /\ ~ MostD just_heart panel
+Closed under the global context
+budget_statement
+     : (?D -> bool) -> Prop
+where
+?D : [ |- Type]
+coqc -q DimensionsProofs.v
+failure_split
+     : forall (b : ?D -> bool) (l : list ?D),
+       cnt ?D l b + length (failed b l) = length l
+where
+?D : [ |- Type]
+Closed under the global context
+failed_iff
+     : forall (b : ?D -> bool) (H : ?D -> Prop),
+       reflects H b ->
+       forall (l : list ?D) (a : ?D), In a (failed b l) <-> In a l /\ ~ H a
+where
+?D : [ |- Type]
+Closed under the global context
+all_iff
+     : forall (b : ?D -> bool) (l : list ?D),
+       AllD b l <-> (forall a : ?D, In a l -> b a = true)
+where
+?D : [ |- Type]
+Closed under the global context
+failed_witness
+     : forall (b : ?D -> bool) (H : ?D -> Prop) (l : list ?D),
+       reflects H b ->
+       (forall a : ?D, In a l) ->
+       Sick H -> strong_some ?D (fun d : ?D => ~ H d)
+where
+?D : [ |- Type]
+Closed under the global context
+reflected_readings
+     : forall b : ?D -> bool, healthy_statement b
+where
+?D : [ |- Type]
+Closed under the global context
+single_exception
+     : forall b : ?D -> bool, exception_statement b
+where
+?D : [ |- Type]
+Closed under the global context
+sum_panel
+     : forall b : ?D -> bool, panel_statement b
+where
+?D : [ |- Type]
+Closed under the global context
+pivot
+     : forall b : ?D -> bool, pivot_statement b
+where
+?D : [ |- Type]
+Closed under the global context
+strength
+     : forall (b : ?D -> bool) (l : list ?D),
+       (l <> [] -> AllD b l -> MostD b l) /\ (MostD b l -> SomeD b l)
+where
+?D : [ |- Type]
+Closed under the global context
+majority_evidence
+     : forall (b : ?D -> bool) (l : list ?D),
+       NoDup l -> MostD b l -> most_wit ?D l (fun d : ?D => b d = true)
+where
+?D : [ |- Type]
+Closed under the global context
+evidence_exact
+     : forall (b : ?D -> bool) (l : list ?D),
+       NoDup l ->
+       MostD b l <-> inhabited (most_wit ?D l (fun d : ?D => b d = true))
+where
+?D : [ |- Type]
+Closed under the global context
+except_majority
+     : forall (b : ?D -> bool) (H : ?D -> Prop) (l : list ?D) (a : ?D),
+       reflects H b -> NoDup l -> Except H l a -> MostD b l <-> 3 <= length l
+where
+?D : [ |- Type]
+Closed under the global context
+canonical_repair
+     : forall (b : ?D -> bool) (H : ?D -> Prop),
+       reflects H b ->
+       forall l : list ?D,
+       repair H l (failed b l) /\
+       (forall removed : list ?D,
+        repair H l removed -> incl (failed b l) removed)
+where
+?D : [ |- Type]
+Closed under the global context
+repair_budget
+     : forall b : ?D -> bool, budget_statement b
+where
+?D : [ |- Type]
+Closed under the global context
+repair_test
+     : (?D -> bool) ->
+       (forall a c : ?D, {a = c} + {a <> c}) ->
+       forall (H : ?D -> Prop) (l removed : list ?D),
+       repair H l removed <-> covers_except H l removed
+where
+?D : [ |- Type]
+Closed under the global context
+failed_implications
+     : some Health dan /\
+       some Health (fun d : Health => ~ dan d) /\
+       Sick dan /\
+       ~ (some Health dan -> Healthy dan) /\
+       ~ (some Health (fun d : Health => ~ dan d) -> Healthy dan)
+Closed under the global context
+blood_exception
+     : Except dan panel Blood /\
+       ~ Healthy dan /\ MostD two_ok panel /\ ~ MostD two_ok [Heart; Blood]
+Closed under the global context
+no_single_repair
+     : ~
+       (exists removed : list Health,
+          length removed <= 1 /\
+          repair (fun d : Health => just_heart d = true) panel removed)
+Closed under the global context
+duplicate_dimension
+     : ~ MostD two_ok [Heart; Blood] /\
+       MostD two_ok [Heart; Heart; Blood] /\
+       Except dan [Blood; Blood] Blood /\
+       failed two_ok [Blood; Blood] <> [Blood] /\
+       repair dan [Blood; Blood] [Blood]
+Closed under the global context
+opposite_pivots
+     : MostD two_ok [Heart] /\
+       ~ MostD two_ok [Blood; Heart] /\
+       MostD two_ok [Cholesterol; Blood; Heart]
+Closed under the global context
+empty_panel
+     : AllD just_heart [] /\
+       ~ MostD just_heart [] /\
+       ~ SomeD just_heart [] /\
+       ~ Healthy (fun d : Health => just_heart d = true)
+Closed under the global context
+blood_selected
+     : let r : reflects dan two_ok :=
+         fun a : Health => iff_refl (two_ok a = true) in
+       let l : forall d : Health, In d panel :=
+         fun d : Health =>
+         match d as x return (In x panel) with
+         | Heart => or_introl eq_refl
+         | Blood => or_intror (or_introl eq_refl)
+         | Cholesterol => or_intror (or_intror (or_introl eq_refl))
+         end in
+       strong_witness Health (fun d : Health => ~ dan d)
+         (failed_witness two_ok dan panel r l
+            (proj1 (proj2 (proj2 failed_implications)))) = Blood
+Closed under the global context
+Post-section audit
+Require DimensionsSpec DimensionsProofs.
+Print DimensionsSpec.healthy_statement.
+Print DimensionsSpec.exception_statement.
+Print DimensionsSpec.panel_statement.
+Print DimensionsSpec.pivot_statement.
+Check @DimensionsSpec.three_readings.
+Print Assumptions DimensionsSpec.three_readings.
+Print DimensionsSpec.budget_statement.
+Check @DimensionsProofs.failure_split.
+Print Assumptions DimensionsProofs.failure_split.
+Check @DimensionsProofs.failed_iff.
+Print Assumptions DimensionsProofs.failed_iff.
+Check @DimensionsProofs.all_iff.
+Print Assumptions DimensionsProofs.all_iff.
+Check @DimensionsProofs.failed_witness.
+Print Assumptions DimensionsProofs.failed_witness.
+Check @DimensionsProofs.reflected_readings.
+Print Assumptions DimensionsProofs.reflected_readings.
+Check @DimensionsProofs.single_exception.
+Print Assumptions DimensionsProofs.single_exception.
+Check @DimensionsProofs.sum_panel.
+Print Assumptions DimensionsProofs.sum_panel.
+Check @DimensionsProofs.pivot.
+Print Assumptions DimensionsProofs.pivot.
+Check @DimensionsProofs.strength.
+Print Assumptions DimensionsProofs.strength.
+Check @DimensionsProofs.majority_evidence.
+Print Assumptions DimensionsProofs.majority_evidence.
+Check @DimensionsProofs.evidence_exact.
+Print Assumptions DimensionsProofs.evidence_exact.
+Check @DimensionsProofs.except_majority.
+Print Assumptions DimensionsProofs.except_majority.
+Check @DimensionsProofs.canonical_repair.
+Print Assumptions DimensionsProofs.canonical_repair.
+Check @DimensionsProofs.repair_budget.
+Print Assumptions DimensionsProofs.repair_budget.
+Check @DimensionsProofs.repair_test.
+Print Assumptions DimensionsProofs.repair_test.
+Check @DimensionsProofs.failed_implications.
+Print Assumptions DimensionsProofs.failed_implications.
+Check @DimensionsProofs.blood_exception.
+Print Assumptions DimensionsProofs.blood_exception.
+Check @DimensionsProofs.no_single_repair.
+Print Assumptions DimensionsProofs.no_single_repair.
+Check @DimensionsProofs.duplicate_dimension.
+Print Assumptions DimensionsProofs.duplicate_dimension.
+Check @DimensionsProofs.opposite_pivots.
+Print Assumptions DimensionsProofs.opposite_pivots.
+Check @DimensionsProofs.empty_panel.
+Print Assumptions DimensionsProofs.empty_panel.
+Check @DimensionsProofs.blood_selected.
+Print Assumptions DimensionsProofs.blood_selected.
+DimensionsSpec.healthy_statement =
+fun (D : Type) (b : D -> bool) =>
+forall (H : D -> Prop) (l : list D),
+DimensionsSpec.reflects H b ->
+(forall a : D, List.In a l) ->
+(DimensionsSpec.Healthy H <-> DimensionsSpec.AllD b l) /\
+(DimensionsSpec.Sick H <-> (exists d : D, ~ H d)) /\
+(MTT.some D H <-> DimensionsSpec.SomeD b l)
+     : forall {D : Type}, (D -> bool) -> Prop
+
+Arguments DimensionsSpec.healthy_statement {D}%type_scope b%function_scope
+DimensionsSpec.exception_statement =
+fun (D : Type) (b : D -> bool) =>
+forall (H : D -> Prop) (l : list D) (a : D),
+DimensionsSpec.reflects H b ->
+List.NoDup l ->
+DimensionsSpec.Except H l a <-> DimensionsSpec.failed b l = (a :: nil)%list
+     : forall {D : Type}, (D -> bool) -> Prop
+
+Arguments DimensionsSpec.exception_statement {D}%type_scope b%function_scope
+DimensionsSpec.panel_statement =
+fun (D : Type) (b : D -> bool) =>
+forall l k : list D,
+DimensionsSpec.MostD b (l ++ k) <->
+Ranta_GQ.cnt D l b + Ranta_GQ.cnt D k b >
+length (DimensionsSpec.failed b l) + length (DimensionsSpec.failed b k)
+     : forall {D : Type}, (D -> bool) -> Prop
+
+Arguments DimensionsSpec.panel_statement {D}%type_scope b%function_scope
+DimensionsSpec.pivot_statement =
+fun (D : Type) (b : D -> bool) =>
+forall (l : list D) (a : D),
+(DimensionsSpec.MostD b l /\ ~ DimensionsSpec.MostD b (a :: l) <->
+ b a = false /\ Ranta_GQ.cnt D l b = S (length (DimensionsSpec.failed b l))) /\
+(~ DimensionsSpec.MostD b l /\ DimensionsSpec.MostD b (a :: l) <->
+ b a = true /\ Ranta_GQ.cnt D l b = length (DimensionsSpec.failed b l))
+     : forall {D : Type}, (D -> bool) -> Prop
+
+Arguments DimensionsSpec.pivot_statement {D}%type_scope b%function_scope
+DimensionsSpec.three_readings
+     : DimensionsSpec.AllD (fun _ : DimensionsSpec.Health => true)
+         DimensionsSpec.panel /\
+       DimensionsSpec.MostD DimensionsSpec.two_ok DimensionsSpec.panel /\
+       ~ DimensionsSpec.AllD DimensionsSpec.two_ok DimensionsSpec.panel /\
+       DimensionsSpec.SomeD DimensionsSpec.just_heart DimensionsSpec.panel /\
+       ~ DimensionsSpec.MostD DimensionsSpec.just_heart DimensionsSpec.panel
+Closed under the global context
+DimensionsSpec.budget_statement =
+fun (D : Type) (b : D -> bool) =>
+forall (H : D -> Prop) (l : list D) (k : nat),
+DimensionsSpec.reflects H b ->
+List.NoDup l ->
+(exists removed : list D,
+   length removed <= k /\ DimensionsSpec.repair H l removed) <->
+length (DimensionsSpec.failed b l) <= k
+     : forall {D : Type}, (D -> bool) -> Prop
+
+Arguments DimensionsSpec.budget_statement {D}%type_scope b%function_scope
+@DimensionsProofs.failure_split
+     : forall (D : Type) (b : D -> bool) (l : list D),
+       Ranta_GQ.cnt D l b + length (DimensionsSpec.failed b l) = length l
+Closed under the global context
+@DimensionsProofs.failed_iff
+     : forall (D : Type) (b : D -> bool) (H : D -> Prop),
+       DimensionsSpec.reflects H b ->
+       forall (l : list D) (a : D),
+       List.In a (DimensionsSpec.failed b l) <-> List.In a l /\ ~ H a
+Closed under the global context
+@DimensionsProofs.all_iff
+     : forall (D : Type) (b : D -> bool) (l : list D),
+       DimensionsSpec.AllD b l <-> (forall a : D, List.In a l -> b a = true)
+Closed under the global context
+@DimensionsProofs.failed_witness
+     : forall (D : Type) (b : D -> bool) (H : D -> Prop) (l : list D),
+       DimensionsSpec.reflects H b ->
+       (forall a : D, List.In a l) ->
+       DimensionsSpec.Sick H -> MTT.strong_some D (fun d : D => ~ H d)
+Closed under the global context
+@DimensionsProofs.reflected_readings
+     : forall (D : Type) (b : D -> bool), DimensionsSpec.healthy_statement b
+Closed under the global context
+@DimensionsProofs.single_exception
+     : forall (D : Type) (b : D -> bool),
+       DimensionsSpec.exception_statement b
+Closed under the global context
+@DimensionsProofs.sum_panel
+     : forall (D : Type) (b : D -> bool), DimensionsSpec.panel_statement b
+Closed under the global context
+@DimensionsProofs.pivot
+     : forall (D : Type) (b : D -> bool), DimensionsSpec.pivot_statement b
+Closed under the global context
+@DimensionsProofs.strength
+     : forall (D : Type) (b : D -> bool) (l : list D),
+       (l <> nil -> DimensionsSpec.AllD b l -> DimensionsSpec.MostD b l) /\
+       (DimensionsSpec.MostD b l -> DimensionsSpec.SomeD b l)
+Closed under the global context
+@DimensionsProofs.majority_evidence
+     : forall (D : Type) (b : D -> bool) (l : list D),
+       List.NoDup l ->
+       DimensionsSpec.MostD b l ->
+       Ranta_GQ.most_wit D l (fun d : D => b d = true)
+Closed under the global context
+@DimensionsProofs.evidence_exact
+     : forall (D : Type) (b : D -> bool) (l : list D),
+       List.NoDup l ->
+       DimensionsSpec.MostD b l <->
+       inhabited (Ranta_GQ.most_wit D l (fun d : D => b d = true))
+Closed under the global context
+@DimensionsProofs.except_majority
+     : forall (D : Type) (b : D -> bool) (H : D -> Prop) (l : list D) (a : D),
+       DimensionsSpec.reflects H b ->
+       List.NoDup l ->
+       DimensionsSpec.Except H l a ->
+       DimensionsSpec.MostD b l <-> 3 <= length l
+Closed under the global context
+@DimensionsProofs.canonical_repair
+     : forall (D : Type) (b : D -> bool) (H : D -> Prop),
+       DimensionsSpec.reflects H b ->
+       forall l : list D,
+       DimensionsSpec.repair H l (DimensionsSpec.failed b l) /\
+       (forall removed : list D,
+        DimensionsSpec.repair H l removed ->
+        List.incl (DimensionsSpec.failed b l) removed)
+Closed under the global context
+@DimensionsProofs.repair_budget
+     : forall (D : Type) (b : D -> bool), DimensionsSpec.budget_statement b
+Closed under the global context
+@DimensionsProofs.repair_test
+     : forall D : Type,
+       (D -> bool) ->
+       (forall a c : D, {a = c} + {a <> c}) ->
+       forall (H : D -> Prop) (l removed : list D),
+       DimensionsSpec.repair H l removed <->
+       DimensionsSpec.covers_except H l removed
+Closed under the global context
+DimensionsProofs.failed_implications
+     : MTT.some DimensionsSpec.Health DimensionsSpec.dan /\
+       MTT.some DimensionsSpec.Health
+         (fun d : DimensionsSpec.Health => ~ DimensionsSpec.dan d) /\
+       DimensionsSpec.Sick DimensionsSpec.dan /\
+       ~
+       (MTT.some DimensionsSpec.Health DimensionsSpec.dan ->
+        DimensionsSpec.Healthy DimensionsSpec.dan) /\
+       ~
+       (MTT.some DimensionsSpec.Health
+          (fun d : DimensionsSpec.Health => ~ DimensionsSpec.dan d) ->
+        DimensionsSpec.Healthy DimensionsSpec.dan)
+Closed under the global context
+DimensionsProofs.blood_exception
+     : DimensionsSpec.Except DimensionsSpec.dan DimensionsSpec.panel
+         DimensionsSpec.Blood /\
+       ~ DimensionsSpec.Healthy DimensionsSpec.dan /\
+       DimensionsSpec.MostD DimensionsSpec.two_ok DimensionsSpec.panel /\
+       ~
+       DimensionsSpec.MostD DimensionsSpec.two_ok
+         (DimensionsSpec.Heart :: DimensionsSpec.Blood :: nil)
+Closed under the global context
+DimensionsProofs.no_single_repair
+     : ~
+       (exists removed : list DimensionsSpec.Health,
+          length removed <= 1 /\
+          DimensionsSpec.repair
+            (fun d : DimensionsSpec.Health =>
+             DimensionsSpec.just_heart d = true) DimensionsSpec.panel removed)
+Closed under the global context
+DimensionsProofs.duplicate_dimension
+     : ~
+       DimensionsSpec.MostD DimensionsSpec.two_ok
+         (DimensionsSpec.Heart :: DimensionsSpec.Blood :: nil) /\
+       DimensionsSpec.MostD DimensionsSpec.two_ok
+         (DimensionsSpec.Heart
+          :: DimensionsSpec.Heart :: DimensionsSpec.Blood :: nil) /\
+       DimensionsSpec.Except DimensionsSpec.dan
+         (DimensionsSpec.Blood :: DimensionsSpec.Blood :: nil)
+         DimensionsSpec.Blood /\
+       DimensionsSpec.failed DimensionsSpec.two_ok
+         (DimensionsSpec.Blood :: DimensionsSpec.Blood :: nil) <>
+       (DimensionsSpec.Blood :: nil)%list /\
+       DimensionsSpec.repair DimensionsSpec.dan
+         (DimensionsSpec.Blood :: DimensionsSpec.Blood :: nil)
+         (DimensionsSpec.Blood :: nil)
+Closed under the global context
+DimensionsProofs.opposite_pivots
+     : DimensionsSpec.MostD DimensionsSpec.two_ok
+         (DimensionsSpec.Heart :: nil) /\
+       ~
+       DimensionsSpec.MostD DimensionsSpec.two_ok
+         (DimensionsSpec.Blood :: DimensionsSpec.Heart :: nil) /\
+       DimensionsSpec.MostD DimensionsSpec.two_ok
+         (DimensionsSpec.Cholesterol
+          :: DimensionsSpec.Blood :: DimensionsSpec.Heart :: nil)
+Closed under the global context
+DimensionsProofs.empty_panel
+     : DimensionsSpec.AllD DimensionsSpec.just_heart nil /\
+       ~ DimensionsSpec.MostD DimensionsSpec.just_heart nil /\
+       ~ DimensionsSpec.SomeD DimensionsSpec.just_heart nil /\
+       ~
+       DimensionsSpec.Healthy
+         (fun d : DimensionsSpec.Health => DimensionsSpec.just_heart d = true)
+Closed under the global context
+DimensionsProofs.blood_selected
+     : let r :
+         DimensionsSpec.reflects DimensionsSpec.dan DimensionsSpec.two_ok :=
+         fun a : DimensionsSpec.Health =>
+         iff_refl (DimensionsSpec.two_ok a = true) in
+       let l :
+         forall d : DimensionsSpec.Health, List.In d DimensionsSpec.panel :=
+         fun d : DimensionsSpec.Health =>
+         match d as x return (List.In x DimensionsSpec.panel) with
+         | DimensionsSpec.Heart => or_introl eq_refl
+         | DimensionsSpec.Blood => or_intror (or_introl eq_refl)
+         | DimensionsSpec.Cholesterol =>
+             or_intror (or_intror (or_introl eq_refl))
+         end in
+       MTT.strong_witness DimensionsSpec.Health
+         (fun d : DimensionsSpec.Health => ~ DimensionsSpec.dan d)
+         (DimensionsProofs.failed_witness DimensionsSpec.two_ok
+            DimensionsSpec.dan DimensionsSpec.panel r l
+            (proj1 (proj2 (proj2 DimensionsProofs.failed_implications)))) =
+       DimensionsSpec.Blood
+Closed under the global context
+coqchk -silent -o DimensionsSpec DimensionsProofs
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+05_gradability | {'Example': 8, 'Lemma': 3, 'Definition': 2, 'Theorem': 10} | 23 closed | coqchk passed

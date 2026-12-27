@@ -95,6 +95,9 @@ jobs:
             bash "$check"
           done
 
+      - name: Check the constructive semantics studies and the supplementary comparison
+        run: python3 research/extensions/constructive-2026/check.py
+
       - name: Compile the corpus
         run: |
           # The committed Makefile.conf contains local macOS tool paths.

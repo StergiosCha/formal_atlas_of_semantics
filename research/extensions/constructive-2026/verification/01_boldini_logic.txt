@@ -1,0 +1,316 @@
+The Coq Proof Assistant, version 8.20.1
+compiled with OCaml 5.2.1
+01_boldini_logic
+Shared source SHA256
+9b6ffbd7f82c30be4efc37cc85c435fa0412b354f082d000ba1348e6e8ac0a39  atlas/mtt_ranta/Ranta.v
+e0d183763e204f851cc719e8bd87649063a0c5f1814d6828eee46168b7b81fc8  atlas/mtt_ranta/MTT.v
+86b2d8d21d7a36a28703c74e9fe4b2d57bf5dffeee69145f1b0a50393a3920c8  atlas/mtt_ranta/DTS.v
+187ecf4857868d18af7e277c33839764184f90351e4f2470c3ebb24bf0f97818  atlas/mtt_ranta/DTS_Resolution.v
+c9dd3f947031e40f7d51f8ca82403182a90785b9df97cf025a3e65e0c79aebf8  atlas/mtt_ranta/Ranta_GQ.v
+a2412bf87f1a32da74546a5f6b4f20b379d51e3e248ff37ed7f2571824ee4468  atlas/mtt_ranta/Donkey_Sums.v
+885c53a1775aed2e056ad626579d74cd9d0e6c4c3bc0c6c070224ad6c17822c1  research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/constructive/Donkey_Relative.v
+3d3647202929eb3c234e3ee044171e00cb668f6715d95b658d624ed1e82b1830  atlas/ttr/TTR.v
+d1144efd70b6e68c452f1cf25e1bf2e10e81d1843afdf8e522d06a82e5d35072  atlas/ttr/TTR_Model.v
+Study and local dependency SHA256
+b8ebc8ce7429e1b1a5b8d0002c78eb70b8abfddb1313d2b6fb579118601145d0  BarnSpec.v
+63ec28d7ec615011af185e56f841ba934e100256bf2182d55f56aca8f0b492a5  BarnProofs.v
+a2e994496a76dc7b6028d1aceda908006f6021590552ae7e2af6203559f098d2  LocalProofs.v
+a58977963859228fd9bef42c06c3502dba436f64e658bce7c67e0cdcbc18f270  LocalSpec.v
+coqc -q BarnSpec.v (local dependency)
+coqc -q BarnProofs.v (local dependency)
+same_branch
+     : branch red = branch blue
+Closed under the global context
+distinct_branch
+     : branch red <> branch green
+Closed under the global context
+prefix
+     : forall p q u : Prop, (p -> u) -> (q -> u) -> encoded p q -> ~ ~ u
+Closed under the global context
+figure_one
+     : forall p q u : Prop,
+       stable u -> (p -> u) -> (q -> u) -> encoded p q -> u
+Closed under the global context
+stability_exact
+     : stability_statement
+Closed under the global context
+decidable_route
+     : decidable_statement
+Closed under the global context
+persistence
+     : forall P Q U : bool -> Prop,
+       increasing P ->
+       increasing Q ->
+       increasing U ->
+       forall (a : form) (w v : bool),
+       future w v -> forces P Q U w a -> forces P Q U v a
+Closed under the global context
+sound
+     : forall P Q U : bool -> Prop, soundness_statement P Q U
+Closed under the global context
+context_at_root
+     : forall b : form, In b background -> forces later never later false b
+Closed under the global context
+no_plain_proof
+     : ~ derives background thing
+Closed under the global context
+derive_prefix
+     : forall G : list form, incl background G -> derives G (neg (neg thing))
+Closed under the global context
+boundary
+     : boundary_statement
+Closed under the global context
+pack
+     : forall S D : ?E -> Type, tools S D -> identified S D
+where
+?E : [ |- Type]
+Closed under the global context
+unpack
+     : forall S D : ?E -> Type, identified S D -> tools S D
+where
+?E : [ |- Type]
+Closed under the global context
+refinement
+     : forall S D : ?E -> Type, refinement_statement S D
+where
+?E : [ |- Type]
+Closed under the global context
+recover_entities
+     : projT1 (pack red) = red_saw /\ projT1 (pack green) = green_drill
+Closed under the global context
+branch_insufficient
+     : ~
+       (exists resolve : bool -> tool,
+          forall t : tools IsSaw IsDrill,
+          resolve (branch t) = projT1 (pack t))
+Closed under the global context
+coqc -q LocalSpec.v
+coqc -q LocalProofs.v
+Post-section audit
+Require LocalSpec LocalProofs.
+Print LocalSpec.unique_statement.
+Print LocalSpec.inheritance_statement.
+Print LocalSpec.galois_statement.
+Print LocalSpec.closure_statement.
+Print LocalSpec.monotone_statement.
+Print LocalSpec.recover_statement.
+Print LocalSpec.positive_statement.
+Print LocalSpec.Books.locality_statement.
+Print LocalSpec.Books.books_statement.
+Check @LocalSpec.Books.lost.
+Print Assumptions LocalSpec.Books.lost.
+Check @LocalSpec.Books.same_work.
+Print Assumptions LocalSpec.Books.same_work.
+Print LocalSpec.criteria_statement.
+Check @LocalProofs.unique_on_cover.
+Print Assumptions LocalProofs.unique_on_cover.
+Check @LocalProofs.eps_subsheaf.
+Print Assumptions LocalProofs.eps_subsheaf.
+Check @LocalProofs.boldini_553.
+Print Assumptions LocalProofs.boldini_553.
+Check @LocalProofs.unit_points.
+Print Assumptions LocalProofs.unit_points.
+Check @LocalProofs.unit_traits.
+Print Assumptions LocalProofs.unit_traits.
+Check @LocalProofs.boldini_554.
+Print Assumptions LocalProofs.boldini_554.
+Check @LocalProofs.monotone.
+Print Assumptions LocalProofs.monotone.
+Check @LocalProofs.local_recovery.
+Print Assumptions LocalProofs.local_recovery.
+Check @LocalProofs.positive_recovery.
+Print Assumptions LocalProofs.positive_recovery.
+Check @LocalProofs.extra_open.
+Print Assumptions LocalProofs.extra_open.
+Check @LocalProofs.copies.
+Print Assumptions LocalProofs.copies.
+Check @LocalProofs.criteria.
+Print Assumptions LocalProofs.criteria.
+LocalSpec.unique_statement =
+fun (X O : Type) (inside : O -> X -> Prop) =>
+forall (I : Type) (v : O) (a : I -> O) (b : I -> X -> bool) (s t : X -> bool),
+LocalSpec.cover inside v a ->
+(forall i : I, LocalSpec.agrees inside (a i) s (b i)) ->
+(forall i : I, LocalSpec.agrees inside (a i) t (b i)) ->
+LocalSpec.agrees inside v s t
+     : forall {X O : Type}, (O -> X -> Prop) -> Prop
+
+Arguments LocalSpec.unique_statement {X O}%type_scope inside%function_scope
+LocalSpec.inheritance_statement =
+fun (X O : Type) (inside : O -> X -> Prop) (F : LocalSpec.family) =>
+forall S : X -> Prop,
+LocalSpec.sub (LocalSpec.eps inside F S) F /\
+(LocalSpec.restricts inside F ->
+ LocalSpec.restricts inside (LocalSpec.eps inside F S)) /\
+(LocalSpec.glues inside F ->
+ LocalSpec.glues inside (LocalSpec.eps inside F S))
+     : forall {X O : Type}, (O -> X -> Prop) -> LocalSpec.family -> Prop
+
+Arguments LocalSpec.inheritance_statement {X O}%type_scope
+  inside%function_scope F
+LocalSpec.galois_statement =
+fun (X O : Type) (inside : O -> X -> Prop) (F : LocalSpec.family) =>
+forall (S : X -> Prop) (G : LocalSpec.family),
+LocalSpec.sub G F ->
+LocalSpec.below S (LocalSpec.eta inside G) <->
+LocalSpec.sub G (LocalSpec.eps inside F S)
+     : forall {X O : Type}, (O -> X -> Prop) -> LocalSpec.family -> Prop
+
+Arguments LocalSpec.galois_statement {X O}%type_scope inside%function_scope F
+LocalSpec.closure_statement =
+fun (X O : Type) (inside : O -> X -> Prop) (F : LocalSpec.family) =>
+(forall S : X -> Prop,
+ LocalSpec.below S (LocalSpec.close inside F S) /\
+ (forall x : X,
+  LocalSpec.close inside F (LocalSpec.close inside F S) x <->
+  LocalSpec.close inside F S x)) /\
+(forall G : LocalSpec.family,
+ LocalSpec.sub G F ->
+ LocalSpec.sub G (LocalSpec.complete inside F G) /\
+ (forall (v : O) (t : X -> bool),
+  LocalSpec.complete inside F (LocalSpec.complete inside F G) v t <->
+  LocalSpec.complete inside F G v t))
+     : forall {X O : Type}, (O -> X -> Prop) -> LocalSpec.family -> Prop
+
+Arguments LocalSpec.closure_statement {X O}%type_scope
+  inside%function_scope F
+LocalSpec.monotone_statement =
+fun (X O : Type) (inside : O -> X -> Prop) (F : LocalSpec.family) =>
+(forall S T : X -> Prop,
+ LocalSpec.below S T ->
+ LocalSpec.below (LocalSpec.close inside F S) (LocalSpec.close inside F T)) /\
+(forall G H : LocalSpec.family,
+ LocalSpec.sub G H ->
+ LocalSpec.sub (LocalSpec.complete inside F G)
+   (LocalSpec.complete inside F H))
+     : forall {X O : Type}, (O -> X -> Prop) -> LocalSpec.family -> Prop
+
+Arguments LocalSpec.monotone_statement {X O}%type_scope
+  inside%function_scope F
+LocalSpec.recover_statement =
+fun (X O : Type) (inside : O -> X -> Prop) (F : LocalSpec.family)
+  (R : X -> X -> Prop) =>
+LocalSpec.respects inside F R ->
+LocalSpec.separates inside F R ->
+forall (S : X -> Prop) (x : X),
+LocalSpec.close inside F S x <-> ~ ~ LocalSpec.hit R S x
+     : forall {X O : Type},
+       (O -> X -> Prop) -> LocalSpec.family -> (X -> X -> Prop) -> Prop
+
+Arguments LocalSpec.recover_statement {X O}%type_scope
+  inside%function_scope F R%function_scope
+LocalSpec.positive_statement =
+fun (X O : Type) (inside : O -> X -> Prop) (F : LocalSpec.family)
+  (R : X -> X -> Prop) =>
+LocalSpec.respects inside F R ->
+LocalSpec.separates inside F R ->
+forall (S : X -> Prop) (x : X),
+(LocalSpec.close inside F S x -> LocalSpec.hit R S x) <->
+BarnSpec.uniform (LocalSpec.hit R S x)
+     : forall {X O : Type},
+       (O -> X -> Prop) -> LocalSpec.family -> (X -> X -> Prop) -> Prop
+
+Arguments LocalSpec.positive_statement {X O}%type_scope
+  inside%function_scope F R%function_scope
+LocalSpec.Books.locality_statement =
+LocalSpec.restricts LocalSpec.Books.fine LocalSpec.Books.constant_on /\
+LocalSpec.glues LocalSpec.Books.fine LocalSpec.Books.constant_on /\
+(forall t : MTT.Book0 -> bool,
+ LocalSpec.Books.by_work tt t <->
+ LocalSpec.Books.constant_on LocalSpec.Books.both t)
+     : Prop
+LocalSpec.Books.books_statement =
+MTT.count_ge_2 MTT.Book0 MTT.phy_eq /\
+~ MTT.count_ge_2 MTT.Book0 MTT.info_eq /\
+(forall x : MTT.Book0,
+ LocalSpec.close LocalSpec.Books.wide LocalSpec.Books.by_work
+   LocalSpec.Books.one x) /\
+(forall x : MTT.Book0,
+ LocalSpec.close LocalSpec.Books.wide LocalSpec.Books.by_copy
+   LocalSpec.Books.one x <-> LocalSpec.Books.one x) /\
+(forall x : MTT.Book0,
+ LocalSpec.close LocalSpec.Books.fine LocalSpec.Books.constant_on
+   LocalSpec.Books.one x <-> LocalSpec.Books.one x)
+     : Prop
+LocalSpec.Books.lost
+     : ~ LocalSpec.Books.one false
+Closed under the global context
+LocalSpec.Books.same_work
+     : MTT.info_eq true false
+Closed under the global context
+LocalSpec.criteria_statement =
+(LocalSpec.respects LocalSpec.Books.wide LocalSpec.Books.by_work MTT.info_eq /\
+ LocalSpec.separates LocalSpec.Books.wide LocalSpec.Books.by_work MTT.info_eq) /\
+(LocalSpec.respects LocalSpec.Books.wide LocalSpec.Books.by_copy MTT.phy_eq /\
+ LocalSpec.separates LocalSpec.Books.wide LocalSpec.Books.by_copy MTT.phy_eq) /\
+~ LocalSpec.separates LocalSpec.Books.wide LocalSpec.Books.by_work MTT.phy_eq /\
+~
+LocalSpec.respects LocalSpec.Books.fine LocalSpec.Books.constant_on
+  MTT.info_eq
+     : Prop
+@LocalProofs.unique_on_cover
+     : forall (X O : Type) (inside : O -> X -> Prop),
+       LocalSpec.unique_statement inside
+Closed under the global context
+@LocalProofs.eps_subsheaf
+     : forall (X O : Type) (inside : O -> X -> Prop) (F : LocalSpec.family),
+       LocalSpec.inheritance_statement inside F
+Closed under the global context
+@LocalProofs.boldini_553
+     : forall (X O : Type) (inside : O -> X -> Prop) (F : LocalSpec.family),
+       LocalSpec.galois_statement inside F
+Closed under the global context
+@LocalProofs.unit_points
+     : forall (X O : Type) (inside : O -> X -> Prop)
+         (F : LocalSpec.family) (S : X -> Prop),
+       LocalSpec.below S (LocalSpec.close inside F S)
+Closed under the global context
+@LocalProofs.unit_traits
+     : forall (X O : Type) (inside : O -> X -> Prop) (F G : LocalSpec.family),
+       LocalSpec.sub G F -> LocalSpec.sub G (LocalSpec.complete inside F G)
+Closed under the global context
+@LocalProofs.boldini_554
+     : forall (X O : Type) (inside : O -> X -> Prop) (F : LocalSpec.family),
+       LocalSpec.closure_statement inside F
+Closed under the global context
+@LocalProofs.monotone
+     : forall (X O : Type) (inside : O -> X -> Prop) (F : LocalSpec.family),
+       LocalSpec.monotone_statement inside F
+Closed under the global context
+@LocalProofs.local_recovery
+     : forall (X O : Type) (inside : O -> X -> Prop)
+         (F : LocalSpec.family) (R : X -> X -> Prop),
+       LocalSpec.recover_statement inside F R
+Closed under the global context
+@LocalProofs.positive_recovery
+     : forall (X O : Type) (inside : O -> X -> Prop)
+         (F : LocalSpec.family) (R : X -> X -> Prop),
+       LocalSpec.positive_statement inside F R
+Closed under the global context
+LocalProofs.extra_open
+     : LocalSpec.Books.locality_statement
+Closed under the global context
+LocalProofs.copies
+     : LocalSpec.Books.books_statement
+Closed under the global context
+LocalProofs.criteria
+     : LocalSpec.criteria_statement
+Closed under the global context
+coqchk -silent -o LocalSpec LocalProofs
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+01_boldini_logic | {'Example': 2, 'Theorem': 10, 'Lemma': 2} | 14 closed | coqchk passed

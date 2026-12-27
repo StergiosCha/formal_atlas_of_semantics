@@ -1,0 +1,214 @@
+The Coq Proof Assistant, version 8.20.1
+compiled with OCaml 5.2.1
+06_cooper_frames
+Shared source SHA256
+9b6ffbd7f82c30be4efc37cc85c435fa0412b354f082d000ba1348e6e8ac0a39  atlas/mtt_ranta/Ranta.v
+e0d183763e204f851cc719e8bd87649063a0c5f1814d6828eee46168b7b81fc8  atlas/mtt_ranta/MTT.v
+86b2d8d21d7a36a28703c74e9fe4b2d57bf5dffeee69145f1b0a50393a3920c8  atlas/mtt_ranta/DTS.v
+187ecf4857868d18af7e277c33839764184f90351e4f2470c3ebb24bf0f97818  atlas/mtt_ranta/DTS_Resolution.v
+c9dd3f947031e40f7d51f8ca82403182a90785b9df97cf025a3e65e0c79aebf8  atlas/mtt_ranta/Ranta_GQ.v
+a2412bf87f1a32da74546a5f6b4f20b379d51e3e248ff37ed7f2571824ee4468  atlas/mtt_ranta/Donkey_Sums.v
+885c53a1775aed2e056ad626579d74cd9d0e6c4c3bc0c6c070224ad6c17822c1  research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/constructive/Donkey_Relative.v
+3d3647202929eb3c234e3ee044171e00cb668f6715d95b658d624ed1e82b1830  atlas/ttr/TTR.v
+d1144efd70b6e68c452f1cf25e1bf2e10e81d1843afdf8e522d06a82e5d35072  atlas/ttr/TTR_Model.v
+Study and local dependency SHA256
+ed52b1e999ba5c10cd4ebd3e5410725744b65f052061d8bdb70de0bb797b532c  FramesProofs.v
+0c9e963baa8bd9b2b0030e427db3e76c0706c9082fcb913da3edb4e1e540e8c4  FramesSpec.v
+coqc -q FramesSpec.v
+coqc -q FramesProofs.v
+witness
+     : witness_statement
+Closed under the global context
+erasure_exact
+     : erasure_exact_statement
+Closed under the global context
+run_projects
+     : run_statement
+Closed under the global context
+separation
+     : separation_statement
+Closed under the global context
+history_preserved
+     : history_statement
+Closed under the global context
+conjunction_preserved
+     : compose_statement
+Closed under the global context
+current_agrees
+     : current warm = current cool
+Closed under the global context
+rise_instance
+     : rise warm
+Closed under the global context
+no_rise_instance
+     : ~ rise cool
+Closed under the global context
+witness_statement =
+forall (R : record -> Prop) (r : record),
+(says R r <-> R r) /\
+(R r -> TTR_Model.typing (model_for R) [] evidence (content r))
+     : Prop
+erasure_exact_statement =
+forall R : record -> Prop, factors R <-> invariant R
+     : Prop
+run_statement = forall P : nat -> Prop, factors (erased P)
+     : Prop
+separation_statement =
+frame warm /\
+frame cool /\
+current warm = current cool /\
+says rise warm /\ ~ says rise cool /\ ~ factors rise
+     : Prop
+history_statement =
+forall r s : record,
+current r = current s ->
+TTR.rlookup r 1 = TTR.rlookup s 1 -> says rise r <-> says rise s
+     : Prop
+compose_statement =
+forall R S : record -> Prop,
+factors R -> factors S -> factors (fun r : record => R r /\ S r)
+     : Prop
+argument_domain
+     : argument_statement
+Closed under the global context
+argument_statement =
+forall (R : record -> Prop) (r : record),
+frame r <->
+TTR.wf_rec nat r /\
+TTR_Model.typing (model_for R) [] (TTR.VRec r) argument_type
+     : Prop
+Post-section audit
+Require FramesSpec FramesProofs.
+Print FramesSpec.Frames.argument_statement.
+Print FramesSpec.Frames.witness_statement.
+Print FramesSpec.Frames.erasure_exact_statement.
+Print FramesSpec.Frames.run_statement.
+Print FramesSpec.Frames.separation_statement.
+Print FramesSpec.Frames.history_statement.
+Print FramesSpec.Frames.compose_statement.
+Check @FramesSpec.Frames.current_agrees.
+Print Assumptions FramesSpec.Frames.current_agrees.
+Check @FramesSpec.Frames.rise_instance.
+Print Assumptions FramesSpec.Frames.rise_instance.
+Check @FramesSpec.Frames.no_rise_instance.
+Print Assumptions FramesSpec.Frames.no_rise_instance.
+Check @FramesProofs.argument_domain.
+Print Assumptions FramesProofs.argument_domain.
+Check @FramesProofs.witness.
+Print Assumptions FramesProofs.witness.
+Check @FramesProofs.canonical_frame.
+Print Assumptions FramesProofs.canonical_frame.
+Check @FramesProofs.erasure_exact.
+Print Assumptions FramesProofs.erasure_exact.
+Check @FramesProofs.run_projects.
+Print Assumptions FramesProofs.run_projects.
+Check @FramesProofs.pair_frame.
+Print Assumptions FramesProofs.pair_frame.
+Check @FramesProofs.separation.
+Print Assumptions FramesProofs.separation.
+Check @FramesProofs.history_preserved.
+Print Assumptions FramesProofs.history_preserved.
+Check @FramesProofs.conjunction_preserved.
+Print Assumptions FramesProofs.conjunction_preserved.
+FramesSpec.Frames.argument_statement =
+forall (R : FramesSpec.Frames.record -> Prop) (r : FramesSpec.Frames.record),
+FramesSpec.Frames.frame r <->
+TTR.wf_rec nat r /\
+TTR_Model.typing (FramesSpec.Frames.model_for R) nil
+  (TTR.VRec r) FramesSpec.Frames.argument_type
+     : Prop
+FramesSpec.Frames.witness_statement =
+forall (R : FramesSpec.Frames.record -> Prop) (r : FramesSpec.Frames.record),
+(FramesSpec.Frames.says R r <-> R r) /\
+(R r ->
+ TTR_Model.typing (FramesSpec.Frames.model_for R) nil
+   FramesSpec.Frames.evidence (FramesSpec.Frames.content r))
+     : Prop
+FramesSpec.Frames.erasure_exact_statement =
+forall R : FramesSpec.Frames.record -> Prop,
+FramesSpec.Frames.factors R <-> FramesSpec.Frames.invariant R
+     : Prop
+FramesSpec.Frames.run_statement =
+forall P : nat -> Prop,
+FramesSpec.Frames.factors (FramesSpec.Frames.erased P)
+     : Prop
+FramesSpec.Frames.separation_statement =
+FramesSpec.Frames.frame FramesSpec.Frames.warm /\
+FramesSpec.Frames.frame FramesSpec.Frames.cool /\
+FramesSpec.Frames.current FramesSpec.Frames.warm =
+FramesSpec.Frames.current FramesSpec.Frames.cool /\
+FramesSpec.Frames.says FramesSpec.Frames.rise FramesSpec.Frames.warm /\
+~ FramesSpec.Frames.says FramesSpec.Frames.rise FramesSpec.Frames.cool /\
+~ FramesSpec.Frames.factors FramesSpec.Frames.rise
+     : Prop
+FramesSpec.Frames.history_statement =
+forall r s : FramesSpec.Frames.record,
+FramesSpec.Frames.current r = FramesSpec.Frames.current s ->
+TTR.rlookup r 1 = TTR.rlookup s 1 ->
+FramesSpec.Frames.says FramesSpec.Frames.rise r <->
+FramesSpec.Frames.says FramesSpec.Frames.rise s
+     : Prop
+FramesSpec.Frames.compose_statement =
+forall R S : FramesSpec.Frames.record -> Prop,
+FramesSpec.Frames.factors R ->
+FramesSpec.Frames.factors S ->
+FramesSpec.Frames.factors (fun r : FramesSpec.Frames.record => R r /\ S r)
+     : Prop
+FramesSpec.Frames.current_agrees
+     : FramesSpec.Frames.current FramesSpec.Frames.warm =
+       FramesSpec.Frames.current FramesSpec.Frames.cool
+Closed under the global context
+FramesSpec.Frames.rise_instance
+     : FramesSpec.Frames.rise FramesSpec.Frames.warm
+Closed under the global context
+FramesSpec.Frames.no_rise_instance
+     : ~ FramesSpec.Frames.rise FramesSpec.Frames.cool
+Closed under the global context
+FramesProofs.argument_domain
+     : FramesSpec.Frames.argument_statement
+Closed under the global context
+FramesProofs.witness
+     : FramesSpec.Frames.witness_statement
+Closed under the global context
+FramesProofs.canonical_frame
+     : forall n : nat,
+       FramesSpec.Frames.frame (FramesSpec.Frames.canonical n)
+Closed under the global context
+FramesProofs.erasure_exact
+     : FramesSpec.Frames.erasure_exact_statement
+Closed under the global context
+FramesProofs.run_projects
+     : FramesSpec.Frames.run_statement
+Closed under the global context
+FramesProofs.pair_frame
+     : forall n p : nat,
+       FramesSpec.Frames.frame
+         ((0, TTR.VBase n) :: (1, TTR.VBase p) :: nil)%list
+Closed under the global context
+FramesProofs.separation
+     : FramesSpec.Frames.separation_statement
+Closed under the global context
+FramesProofs.history_preserved
+     : FramesSpec.Frames.history_statement
+Closed under the global context
+FramesProofs.conjunction_preserved
+     : FramesSpec.Frames.compose_statement
+Closed under the global context
+coqchk -silent -o FramesSpec FramesProofs
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+06_cooper_frames | {'Example': 3, 'Theorem': 7, 'Lemma': 2} | 12 closed | coqchk passed

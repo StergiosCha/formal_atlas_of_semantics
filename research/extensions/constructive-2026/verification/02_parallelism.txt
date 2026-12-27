@@ -1,0 +1,298 @@
+The Coq Proof Assistant, version 8.20.1
+compiled with OCaml 5.2.1
+02_parallelism
+Shared source SHA256
+9b6ffbd7f82c30be4efc37cc85c435fa0412b354f082d000ba1348e6e8ac0a39  atlas/mtt_ranta/Ranta.v
+e0d183763e204f851cc719e8bd87649063a0c5f1814d6828eee46168b7b81fc8  atlas/mtt_ranta/MTT.v
+86b2d8d21d7a36a28703c74e9fe4b2d57bf5dffeee69145f1b0a50393a3920c8  atlas/mtt_ranta/DTS.v
+187ecf4857868d18af7e277c33839764184f90351e4f2470c3ebb24bf0f97818  atlas/mtt_ranta/DTS_Resolution.v
+c9dd3f947031e40f7d51f8ca82403182a90785b9df97cf025a3e65e0c79aebf8  atlas/mtt_ranta/Ranta_GQ.v
+a2412bf87f1a32da74546a5f6b4f20b379d51e3e248ff37ed7f2571824ee4468  atlas/mtt_ranta/Donkey_Sums.v
+885c53a1775aed2e056ad626579d74cd9d0e6c4c3bc0c6c070224ad6c17822c1  research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/constructive/Donkey_Relative.v
+3d3647202929eb3c234e3ee044171e00cb668f6715d95b658d624ed1e82b1830  atlas/ttr/TTR.v
+d1144efd70b6e68c452f1cf25e1bf2e10e81d1843afdf8e522d06a82e5d35072  atlas/ttr/TTR_Model.v
+Study and local dependency SHA256
+7dc01c987fa870213600dd81154f9ff45ca4f8aa92fb0ef248b9242ced718282  ParallelismProofs.v
+73cd64716bd188326aea9234177738bafbaebc6cd6d7fe698f9b599798e8799e  ParallelismSpec.v
+coqc -q ParallelismSpec.v
+coqc -q ParallelismProofs.v
+File "./ParallelismProofs.v", line 47, characters 29-39:
+Warning: Notation map_length is deprecated since 8.20.
+Use length_map instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+File "./ParallelismProofs.v", line 47, characters 29-39:
+Warning: Notation map_length is deprecated since 8.20.
+Use length_map instead.
+[deprecated-syntactic-definition-since-8.20,deprecated-since-8.20,deprecated-syntactic-definition,deprecated,default]
+no_unresolved_copy
+     : no_unresolved_copy_statement
+Closed under the global context
+fill_sound
+     : fill_sound_statement
+Closed under the global context
+resolve_before_copy
+     : resolve_before_copy_statement
+Closed under the global context
+candidates
+     : candidates_statement
+Closed under the global context
+sharing_sound
+     : sharing_sound_statement
+Closed under the global context
+sharing_uniform
+     : sharing_uniform_statement
+Closed under the global context
+pair_exact
+     : pair_exact_statement
+Closed under the global context
+fixed_reading_bridge
+     : forall (E : Type) (global : E) (English American : E -> Type)
+         (think believe : E -> E -> Type),
+       fixed_reading_bridge_statement E global English American think believe
+Closed under the global context
+genuine_separation
+     : genuine_separation_statement
+Closed under the global context
+mixed_inhabited
+     : mixed
+Closed under the global context
+no_bound
+     : bound -> False
+Closed under the global context
+no_free
+     : free -> False
+Closed under the global context
+distinct_bound_referents
+     : lifted 0 antecedent englishman <> lifted 0 antecedent american
+Closed under the global context
+unresolved_copy_fails
+     : ~ unique (duplicate (R.atom 0 (R.hole 7)))
+Closed under the global context
+resolved_copy_passes
+     : unique (duplicate (R.atom 0 (R.ref 0)))
+Closed under the global context
+positive_shared_bound
+     : shared_reading person antecedent eng amer self_attitude self_attitude
+Closed under the global context
+positive_shared_free
+     : shared_reading person antecedent eng amer global_attitude
+         global_attitude
+Closed under the global context
+Post-section audit
+Require ParallelismSpec ParallelismProofs.
+Print ParallelismSpec.no_unresolved_copy_statement.
+Print ParallelismSpec.fill_sound_statement.
+Print ParallelismSpec.resolve_before_copy_statement.
+Print ParallelismSpec.candidates_statement.
+Print ParallelismSpec.sharing_sound_statement.
+Print ParallelismSpec.sharing_uniform_statement.
+Print ParallelismSpec.pair_exact_statement.
+Print ParallelismSpec.fixed_reading_bridge_statement.
+Check @ParallelismSpec.mixed_inhabited.
+Print Assumptions ParallelismSpec.mixed_inhabited.
+Check @ParallelismSpec.no_bound.
+Print Assumptions ParallelismSpec.no_bound.
+Check @ParallelismSpec.no_free.
+Print Assumptions ParallelismSpec.no_free.
+Check @ParallelismSpec.distinct_bound_referents.
+Print Assumptions ParallelismSpec.distinct_bound_referents.
+Check @ParallelismSpec.unresolved_copy_fails.
+Print Assumptions ParallelismSpec.unresolved_copy_fails.
+Check @ParallelismSpec.resolved_copy_passes.
+Print Assumptions ParallelismSpec.resolved_copy_passes.
+Print ParallelismSpec.genuine_separation_statement.
+Check @ParallelismSpec.positive_shared_bound.
+Print Assumptions ParallelismSpec.positive_shared_bound.
+Check @ParallelismSpec.positive_shared_free.
+Print Assumptions ParallelismSpec.positive_shared_free.
+Check @ParallelismProofs.nodup_double.
+Print Assumptions ParallelismProofs.nodup_double.
+Check @ParallelismProofs.no_unresolved_copy.
+Print Assumptions ParallelismProofs.no_unresolved_copy.
+Check @ParallelismProofs.fill_preserves.
+Print Assumptions ParallelismProofs.fill_preserves.
+Check @ParallelismProofs.fill_sound.
+Print Assumptions ParallelismProofs.fill_sound.
+Check @ParallelismProofs.resolve_before_copy.
+Print Assumptions ParallelismProofs.resolve_before_copy.
+Check @ParallelismProofs.candidates.
+Print Assumptions ParallelismProofs.candidates.
+Check @ParallelismProofs.sharing_sound.
+Print Assumptions ParallelismProofs.sharing_sound.
+Check @ParallelismProofs.sharing_uniform.
+Print Assumptions ParallelismProofs.sharing_uniform.
+Check @ParallelismProofs.pair_exact.
+Print Assumptions ParallelismProofs.pair_exact.
+Check @ParallelismProofs.fixed_reading_bridge.
+Print Assumptions ParallelismProofs.fixed_reading_bridge.
+Check @ParallelismProofs.genuine_separation.
+Print Assumptions ParallelismProofs.genuine_separation.
+ParallelismSpec.no_unresolved_copy_statement =
+forall s : ParallelismSpec.R.sentence,
+ParallelismSpec.unique (ParallelismSpec.duplicate s) <->
+ParallelismSpec.slots s = nil
+     : Prop
+ParallelismSpec.fill_sound_statement =
+forall (G : list ParallelismSpec.R.sort) (hs : list nat)
+  (sigma : ParallelismSpec.R.substitution)
+  (s out : ParallelismSpec.R.sentence),
+ParallelismSpec.R.sound_substitution G sigma ->
+ParallelismSpec.R.well_formed G hs s ->
+ParallelismSpec.fill sigma s = Some out ->
+ParallelismSpec.R.well_formed G nil out /\
+ParallelismSpec.slots out = nil /\
+ParallelismSpec.unique (ParallelismSpec.duplicate out)
+     : Prop
+ParallelismSpec.resolve_before_copy_statement =
+forall (sigma : ParallelismSpec.R.substitution)
+  (s out : ParallelismSpec.R.sentence),
+ParallelismSpec.fill sigma s = Some out ->
+ParallelismSpec.fill sigma (ParallelismSpec.duplicate s) =
+Some (ParallelismSpec.duplicate out)
+     : Prop
+ParallelismSpec.candidates_statement =
+forall n : nat, ParallelismSpec.candidate n <-> n = 0 \/ n = 1
+     : Prop
+ParallelismSpec.sharing_sound_statement =
+forall (t : ParallelismSpec.ctree) (n : nat),
+ParallelismSpec.candidate n ->
+ParallelismSpec.independent_choices t (ParallelismSpec.shared_choices t n)
+     : Prop
+ParallelismSpec.sharing_uniform_statement =
+forall (t : ParallelismSpec.ctree) (n m : nat),
+List.In m (ParallelismSpec.shared_choices t n) -> m = n
+     : Prop
+ParallelismSpec.pair_exact_statement =
+forall a b : nat,
+(exists n : nat,
+   ParallelismSpec.candidate n /\
+   ParallelismSpec.shared_choices
+     (ParallelismSpec.fork (ParallelismSpec.leaf 0) (ParallelismSpec.leaf 1))
+     n = (a :: b :: nil)%list) <-> a = 0 /\ b = 0 \/ a = 1 /\ b = 1
+     : Prop
+ParallelismSpec.fixed_reading_bridge_statement =
+fun (E : Type) (global : E) (English American : E -> Type)
+  (think believe : E -> E -> Type) =>
+forall a b : nat,
+inhabited
+  (Ranta.tequiv
+     (ParallelismSpec.reading E global English American think believe a b)
+     ((forall x : E,
+       English x -> think x (ParallelismSpec.argument a x global)) *
+      (forall x : E,
+       American x -> believe x (ParallelismSpec.argument b x global))))
+     : forall E : Type,
+       E ->
+       (E -> Type) ->
+       (E -> Type) -> (E -> E -> Type) -> (E -> E -> Type) -> Prop
+
+Arguments ParallelismSpec.fixed_reading_bridge_statement
+  E%type_scope global (English American think believe)%function_scope
+ParallelismSpec.mixed_inhabited
+     : ParallelismSpec.mixed
+Closed under the global context
+ParallelismSpec.no_bound
+     : ParallelismSpec.bound -> False
+Closed under the global context
+ParallelismSpec.no_free
+     : ParallelismSpec.free -> False
+Closed under the global context
+ParallelismSpec.distinct_bound_referents
+     : ParallelismSpec.lifted 0 ParallelismSpec.antecedent
+         ParallelismSpec.englishman <>
+       ParallelismSpec.lifted 0 ParallelismSpec.antecedent
+         ParallelismSpec.american
+Closed under the global context
+ParallelismSpec.unresolved_copy_fails
+     : ~
+       ParallelismSpec.unique
+         (ParallelismSpec.duplicate
+            (ParallelismSpec.R.atom 0 (ParallelismSpec.R.hole 7)))
+Closed under the global context
+ParallelismSpec.resolved_copy_passes
+     : ParallelismSpec.unique
+         (ParallelismSpec.duplicate
+            (ParallelismSpec.R.atom 0 (ParallelismSpec.R.ref 0)))
+Closed under the global context
+ParallelismSpec.genuine_separation_statement =
+inhabited
+  (ParallelismSpec.independent_reading ParallelismSpec.person
+     ParallelismSpec.antecedent ParallelismSpec.eng ParallelismSpec.amer
+     ParallelismSpec.thinks ParallelismSpec.believes) /\
+~
+inhabited
+  (ParallelismSpec.shared_reading ParallelismSpec.person
+     ParallelismSpec.antecedent ParallelismSpec.eng ParallelismSpec.amer
+     ParallelismSpec.thinks ParallelismSpec.believes)
+     : Prop
+ParallelismSpec.positive_shared_bound
+     : ParallelismSpec.shared_reading ParallelismSpec.person
+         ParallelismSpec.antecedent ParallelismSpec.eng ParallelismSpec.amer
+         ParallelismSpec.self_attitude ParallelismSpec.self_attitude
+Closed under the global context
+ParallelismSpec.positive_shared_free
+     : ParallelismSpec.shared_reading ParallelismSpec.person
+         ParallelismSpec.antecedent ParallelismSpec.eng ParallelismSpec.amer
+         ParallelismSpec.global_attitude ParallelismSpec.global_attitude
+Closed under the global context
+ParallelismProofs.nodup_double
+     : forall xs : list nat, List.NoDup (xs ++ xs) <-> xs = nil
+Closed under the global context
+ParallelismProofs.no_unresolved_copy
+     : ParallelismSpec.no_unresolved_copy_statement
+Closed under the global context
+ParallelismProofs.fill_preserves
+     : forall (G : list ParallelismSpec.R.sort) (hs : list nat)
+         (sigma : ParallelismSpec.R.substitution)
+         (s out : ParallelismSpec.R.sentence),
+       ParallelismSpec.R.sound_substitution G sigma ->
+       ParallelismSpec.R.well_formed G hs s ->
+       ParallelismSpec.fill sigma s = Some out ->
+       ParallelismSpec.R.well_formed G nil out /\
+       ParallelismSpec.slots out = nil
+Closed under the global context
+ParallelismProofs.fill_sound
+     : ParallelismSpec.fill_sound_statement
+Closed under the global context
+ParallelismProofs.resolve_before_copy
+     : ParallelismSpec.resolve_before_copy_statement
+Closed under the global context
+ParallelismProofs.candidates
+     : ParallelismSpec.candidates_statement
+Closed under the global context
+ParallelismProofs.sharing_sound
+     : ParallelismSpec.sharing_sound_statement
+Closed under the global context
+ParallelismProofs.sharing_uniform
+     : ParallelismSpec.sharing_uniform_statement
+Closed under the global context
+ParallelismProofs.pair_exact
+     : ParallelismSpec.pair_exact_statement
+Closed under the global context
+ParallelismProofs.fixed_reading_bridge
+     : forall (E : Type) (global : E) (English American : E -> Type)
+         (think believe : E -> E -> Type),
+       ParallelismSpec.fixed_reading_bridge_statement E global English
+         American think believe
+Closed under the global context
+ParallelismProofs.genuine_separation
+     : ParallelismSpec.genuine_separation_statement
+Closed under the global context
+coqchk -silent -o ParallelismSpec ParallelismProofs
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+02_parallelism | {'Example': 8, 'Lemma': 2, 'Theorem': 9} | 19 closed | coqchk passed

@@ -1,0 +1,277 @@
+The Coq Proof Assistant, version 8.20.1
+compiled with OCaml 5.2.1
+04_polyadicity
+Shared source SHA256
+9b6ffbd7f82c30be4efc37cc85c435fa0412b354f082d000ba1348e6e8ac0a39  atlas/mtt_ranta/Ranta.v
+e0d183763e204f851cc719e8bd87649063a0c5f1814d6828eee46168b7b81fc8  atlas/mtt_ranta/MTT.v
+86b2d8d21d7a36a28703c74e9fe4b2d57bf5dffeee69145f1b0a50393a3920c8  atlas/mtt_ranta/DTS.v
+187ecf4857868d18af7e277c33839764184f90351e4f2470c3ebb24bf0f97818  atlas/mtt_ranta/DTS_Resolution.v
+c9dd3f947031e40f7d51f8ca82403182a90785b9df97cf025a3e65e0c79aebf8  atlas/mtt_ranta/Ranta_GQ.v
+a2412bf87f1a32da74546a5f6b4f20b379d51e3e248ff37ed7f2571824ee4468  atlas/mtt_ranta/Donkey_Sums.v
+885c53a1775aed2e056ad626579d74cd9d0e6c4c3bc0c6c070224ad6c17822c1  research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/constructive/Donkey_Relative.v
+3d3647202929eb3c234e3ee044171e00cb668f6715d95b658d624ed1e82b1830  atlas/ttr/TTR.v
+d1144efd70b6e68c452f1cf25e1bf2e10e81d1843afdf8e522d06a82e5d35072  atlas/ttr/TTR_Model.v
+Study and local dependency SHA256
+d288e523ef9b0c05cd309885dae77a1ba60c633a78dda6f79f43a325a96d7d13  PolyadicProofs.v
+0bcf1cd717c5d979e511aa46a18ae66b810f1d262286dd0ab3ab561e2e72b044  PolyadicSpec.v
+coqc -q PolyadicSpec.v
+normal_statement
+     : Prop
+where
+?E : [ |- Type]
+guard_statement
+     : Prop
+where
+?E : [ |- Type]
+support_statement
+     : Prop
+kitchen_knife
+     : forall (E : Type) (b : Verb) (k h : Modifier) (x y : E),
+       vp b [k; h] x y <-> (b x y /\ h (b x) y) /\ k (b x) y
+Closed under the global context
+coqc -q PolyadicProofs.v
+delayed
+     : forall (l : list Modifier) (v : Arity (length l))
+         (b : Verb) (x y : ?E),
+       supply l (extend (length l) v b) x y <-> supply l v x y /\ b x y
+where
+?E : [ |- Type]
+Closed under the global context
+normalize_vp
+     : normal_statement
+where
+?E : [ |- Type]
+Closed under the global context
+drop_labels
+     : forall (b : Verb) (l r : list Modifier) (x y : ?E),
+       incl r l -> vp b l x y -> vp b r x y
+where
+?E : [ |- Type]
+Closed under the global context
+permute
+     : forall (b : Verb) (l r : list Modifier) (x y : ?E),
+       Permutation l r -> vp b l x y <-> vp b r x y
+where
+?E : [ |- Type]
+Closed under the global context
+nested_exact
+     : guard_statement
+where
+?E : [ |- Type]
+Closed under the global context
+one_package
+     : forall (b : Verb) (a : VAdv ?E) (x y : ?E),
+       vp b [proj1_sig a] x y <-> proj1_sig a (b x) y
+where
+?E : [ |- Type]
+Closed under the global context
+labels
+     : forall (rho : ?L -> VAdv unit) (xs : list ?L),
+       lit rho xs <->
+       (forall a : ?L, In a xs -> proj1_sig (rho a) (fun _ : unit => True) tt)
+where
+?L : [ |- Type]
+Closed under the global context
+uniform_entailment
+     : support_statement
+Closed under the global context
+nesting_gap
+     : extensional (proj1_sig everywhere) /\
+       ~ nesting (proj1_sig everywhere) /\
+       vp (fun _ _ : bool => True)
+         [proj1_sig local_guard; proj1_sig everywhere] true true /\
+       ~
+       proj1_sig everywhere (proj1_sig local_guard (fun _ : bool => True))
+         true
+Closed under the global context
+duplication_and_drop
+     : (forall rho : bool -> VAdv unit,
+        lit rho [true; false; true] <-> lit rho [false; true]) /\
+       ~
+       (forall rho : bool -> VAdv unit,
+        lit rho [true] -> lit rho [true; false])
+Closed under the global context
+all_models
+     : forall (L : Type) (xs ys : list L),
+       incl ys xs <->
+       (forall (E : Type) (b : Verb) (rho : L -> Modifier) (x y : E),
+        vp b (map rho xs) x y -> vp b (map rho ys) x y)
+Closed under the global context
+sequential_criterion
+     : forall m : VAdv ?E,
+       extensional (proj1_sig m) ->
+       (forall (b : Verb) (G : ?E -> Prop) (x y : ?E),
+        proj1_sig m (proj1_sig (quickly ?E G) (b x)) y <->
+        vp b [proj1_sig (quickly ?E G); proj1_sig m] x y) <->
+       fixed_guard (proj1_sig m)
+where
+?E : [ |- Type]
+Closed under the global context
+local_case
+     : forall G : ?E -> Prop,
+       extensional (proj1_sig (quickly ?E G)) /\
+       fixed_guard (proj1_sig (quickly ?E G))
+where
+?E : [ |- Type]
+Closed under the global context
+Post-section audit
+Require PolyadicSpec PolyadicProofs.
+Print PolyadicSpec.normal_statement.
+Print PolyadicSpec.guard_statement.
+Print PolyadicSpec.support_statement.
+Check @PolyadicSpec.everywhere.
+Print Assumptions PolyadicSpec.everywhere.
+Check @PolyadicSpec.kitchen_knife.
+Print Assumptions PolyadicSpec.kitchen_knife.
+Check @PolyadicProofs.delayed.
+Print Assumptions PolyadicProofs.delayed.
+Check @PolyadicProofs.normalize_vp.
+Print Assumptions PolyadicProofs.normalize_vp.
+Check @PolyadicProofs.drop_labels.
+Print Assumptions PolyadicProofs.drop_labels.
+Check @PolyadicProofs.permute.
+Print Assumptions PolyadicProofs.permute.
+Check @PolyadicProofs.nested_exact.
+Print Assumptions PolyadicProofs.nested_exact.
+Check @PolyadicProofs.one_package.
+Print Assumptions PolyadicProofs.one_package.
+Check @PolyadicProofs.labels.
+Print Assumptions PolyadicProofs.labels.
+Check @PolyadicProofs.uniform_entailment.
+Print Assumptions PolyadicProofs.uniform_entailment.
+Check @PolyadicProofs.nesting_gap.
+Print Assumptions PolyadicProofs.nesting_gap.
+Check @PolyadicProofs.duplication_and_drop.
+Print Assumptions PolyadicProofs.duplication_and_drop.
+Check @PolyadicProofs.all_models.
+Print Assumptions PolyadicProofs.all_models.
+Check @PolyadicProofs.sequential_criterion.
+Print Assumptions PolyadicProofs.sequential_criterion.
+Check @PolyadicProofs.local_case.
+Print Assumptions PolyadicProofs.local_case.
+PolyadicSpec.normal_statement =
+fun E : Type =>
+forall (b : PolyadicSpec.Verb) (l : list PolyadicSpec.Modifier) (x y : E),
+PolyadicSpec.vp b l x y <->
+b x y /\ (forall m : PolyadicSpec.Modifier, List.In m l -> m (b x) y)
+     : Type -> Prop
+
+Arguments PolyadicSpec.normal_statement {E}%type_scope
+PolyadicSpec.guard_statement =
+fun E : Type =>
+forall v : MTT.VAdv E,
+PolyadicSpec.extensional (proj1_sig v) ->
+PolyadicSpec.nesting (proj1_sig v) <-> PolyadicSpec.fixed_guard (proj1_sig v)
+     : Type -> Prop
+
+Arguments PolyadicSpec.guard_statement {E}%type_scope
+PolyadicSpec.support_statement =
+forall (L : Type) (xs ys : list L),
+(forall rho : L -> MTT.VAdv unit,
+ PolyadicSpec.lit rho xs -> PolyadicSpec.lit rho ys) <->
+List.incl ys xs
+     : Prop
+PolyadicSpec.everywhere
+     : MTT.VAdv bool
+Closed under the global context
+PolyadicSpec.kitchen_knife
+     : forall (E : Type) (b : PolyadicSpec.Verb)
+         (k h : PolyadicSpec.Modifier) (x y : E),
+       PolyadicSpec.vp b (k :: h :: nil) x y <->
+       (b x y /\ h (b x) y) /\ k (b x) y
+Closed under the global context
+@PolyadicProofs.delayed
+     : forall (E : Type) (l : list PolyadicSpec.Modifier)
+         (v : PolyadicSpec.Arity (length l)) (b : PolyadicSpec.Verb)
+         (x y : E),
+       PolyadicSpec.supply l (PolyadicSpec.extend (length l) v b) x y <->
+       PolyadicSpec.supply l v x y /\ b x y
+Closed under the global context
+@PolyadicProofs.normalize_vp
+     : forall E : Type, PolyadicSpec.normal_statement
+Closed under the global context
+@PolyadicProofs.drop_labels
+     : forall (E : Type) (b : PolyadicSpec.Verb)
+         (l r : list PolyadicSpec.Modifier) (x y : E),
+       List.incl r l -> PolyadicSpec.vp b l x y -> PolyadicSpec.vp b r x y
+Closed under the global context
+@PolyadicProofs.permute
+     : forall (E : Type) (b : PolyadicSpec.Verb)
+         (l r : list PolyadicSpec.Modifier) (x y : E),
+       Permutation.Permutation l r ->
+       PolyadicSpec.vp b l x y <-> PolyadicSpec.vp b r x y
+Closed under the global context
+@PolyadicProofs.nested_exact
+     : forall E : Type, PolyadicSpec.guard_statement
+Closed under the global context
+@PolyadicProofs.one_package
+     : forall (E : Type) (b : PolyadicSpec.Verb) (a : MTT.VAdv E) (x y : E),
+       PolyadicSpec.vp b (proj1_sig a :: nil) x y <-> proj1_sig a (b x) y
+Closed under the global context
+@PolyadicProofs.labels
+     : forall (L : Type) (rho : L -> MTT.VAdv unit) (xs : list L),
+       PolyadicSpec.lit rho xs <->
+       (forall a : L,
+        List.In a xs -> proj1_sig (rho a) (fun _ : unit => True) tt)
+Closed under the global context
+PolyadicProofs.uniform_entailment
+     : PolyadicSpec.support_statement
+Closed under the global context
+PolyadicProofs.nesting_gap
+     : PolyadicSpec.extensional (proj1_sig PolyadicSpec.everywhere) /\
+       ~ PolyadicSpec.nesting (proj1_sig PolyadicSpec.everywhere) /\
+       PolyadicSpec.vp (fun _ _ : bool => True)
+         (proj1_sig PolyadicSpec.local_guard
+          :: proj1_sig PolyadicSpec.everywhere :: nil) true true /\
+       ~
+       proj1_sig PolyadicSpec.everywhere
+         (proj1_sig PolyadicSpec.local_guard (fun _ : bool => True)) true
+Closed under the global context
+PolyadicProofs.duplication_and_drop
+     : (forall rho : bool -> MTT.VAdv unit,
+        PolyadicSpec.lit rho (true :: false :: true :: nil) <->
+        PolyadicSpec.lit rho (false :: true :: nil)) /\
+       ~
+       (forall rho : bool -> MTT.VAdv unit,
+        PolyadicSpec.lit rho (true :: nil) ->
+        PolyadicSpec.lit rho (true :: false :: nil))
+Closed under the global context
+PolyadicProofs.all_models
+     : forall (L : Type) (xs ys : list L),
+       List.incl ys xs <->
+       (forall (E : Type) (b : PolyadicSpec.Verb)
+          (rho : L -> PolyadicSpec.Modifier) (x y : E),
+        PolyadicSpec.vp b (List.map rho xs) x y ->
+        PolyadicSpec.vp b (List.map rho ys) x y)
+Closed under the global context
+@PolyadicProofs.sequential_criterion
+     : forall (E : Type) (m : MTT.VAdv E),
+       PolyadicSpec.extensional (proj1_sig m) ->
+       (forall (b : PolyadicSpec.Verb) (G : E -> Prop) (x y : E),
+        proj1_sig m (proj1_sig (MTT.quickly E G) (b x)) y <->
+        PolyadicSpec.vp b (proj1_sig (MTT.quickly E G) :: proj1_sig m :: nil)
+          x y) <-> PolyadicSpec.fixed_guard (proj1_sig m)
+Closed under the global context
+@PolyadicProofs.local_case
+     : forall (E : Type) (G : E -> Prop),
+       PolyadicSpec.extensional (proj1_sig (MTT.quickly E G)) /\
+       PolyadicSpec.fixed_guard (proj1_sig (MTT.quickly E G))
+Closed under the global context
+coqchk -silent -o PolyadicSpec PolyadicProofs
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+04_polyadicity | {'Definition': 1, 'Example': 4, 'Lemma': 2, 'Theorem': 8} | 15 closed | coqchk passed

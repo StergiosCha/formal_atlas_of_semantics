@@ -1,5 +1,953 @@
 [
   {
+    "id": "boldini-local-features",
+    "title": "Can a description pick out one copy of a book?",
+    "description": "Two copies contain the same work. If every global feature applies to both copies equally, can a feature that applies only locally tell them apart?",
+    "works": [
+      "Pascal Boldini (1993), Structuration cognitive et logique intrinsèque, Mathématiques et sciences humaines 121, pp. 49–70"
+    ],
+    "results": [
+      {
+        "name": "boldini_553",
+        "file": "research/extensions/constructive-2026/01_boldini_logic/LocalProofs.v",
+        "label": "Read the correspondence in Lemma 5.5.3"
+      },
+      {
+        "name": "boldini_554",
+        "file": "research/extensions/constructive-2026/01_boldini_logic/LocalProofs.v",
+        "label": "Repeat the round trip"
+      },
+      {
+        "name": "eps_subsheaf",
+        "file": "research/extensions/constructive-2026/01_boldini_logic/LocalProofs.v",
+        "label": "Check restriction and gluing"
+      },
+      {
+        "name": "copies",
+        "file": "research/extensions/constructive-2026/01_boldini_logic/LocalProofs.v",
+        "label": "Compare the three readings"
+      },
+      {
+        "name": "extra_open",
+        "file": "research/extensions/constructive-2026/01_boldini_logic/LocalProofs.v",
+        "label": "Check that the global features stay fixed"
+      },
+      {
+        "name": "criteria",
+        "file": "research/extensions/constructive-2026/01_boldini_logic/LocalProofs.v",
+        "label": "See which invariance condition fails"
+      },
+      {
+        "name": "local_recovery",
+        "file": "research/extensions/constructive-2026/01_boldini_logic/LocalProofs.v",
+        "label": "Inspect the double negation and its hypotheses"
+      },
+      {
+        "name": "positive_recovery",
+        "file": "research/extensions/constructive-2026/01_boldini_logic/LocalProofs.v",
+        "label": "Apply the stability criterion"
+      }
+    ],
+    "report": [
+      {
+        "heading": "From objects to features and back",
+        "paragraphs": [
+          "Boldini’s Definitions 5.5.1–2 on pp. 60–61 take a collection of objects to the local Boolean features shared by its members. Going back collects all objects satisfying those features wherever they apply. Lemma 5.5.3 relates these operations by a Galois correspondence. Repeating the round trip makes no further change. The selected features inherit restriction and gluing when the original family supports them."
+        ],
+        "evidence": [
+          "boldini_553",
+          "boldini_554",
+          "eps_subsheaf"
+        ]
+      },
+      {
+        "heading": "One more neighbourhood",
+        "paragraphs": [
+          "Start with one physical copy. Global tests of the work recover both copies. A physical identifier recovers only the selected one. The Atlas also keeps the global tests fixed and adds an open containing just the other copy. Definition 5.5.2 admits every available feature on an open with no selected member. Even the constantly false feature qualifies there, excluding the other copy. This uses the empty case of the definition explicitly."
+        ],
+        "evidence": [
+          "copies",
+          "extra_open",
+          "criteria"
+        ]
+      },
+      {
+        "heading": "When does a match exist?",
+        "paragraphs": [
+          "Suppose related objects share neighbourhoods and feature values, and each point has a local test that fails there but passes on every unrelated point nearby. The Atlas proves that passing the description rules out the absence of a related selected object, and conversely. Inferring existence requires stability of that claim. The proof uses Boolean tests with total representatives and the stability theorem from the Piwek study. It covers this local fragment of Boldini’s 1993 paper."
+        ],
+        "evidence": [
+          "local_recovery",
+          "positive_recovery"
+        ]
+      }
+    ],
+    "files": [
+      "research/extensions/constructive-2026/01_boldini_logic/LocalProofs.v",
+      "research/extensions/constructive-2026/01_boldini_logic/LocalSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "research/extensions/constructive-2026/09_piwek_alligator/BarnSpec.v",
+        "label": "BarnSpec.v"
+      },
+      {
+        "path": "research/extensions/constructive-2026/09_piwek_alligator/BarnProofs.v",
+        "label": "BarnProofs.v"
+      },
+      {
+        "path": "atlas/mtt_ranta/MTT.v",
+        "label": "MTT.v"
+      }
+    ],
+    "verification": "constructive-2026/verification/01_boldini_logic.txt",
+    "notes": "constructive-2026/01_boldini_logic/README.md"
+  },
+  {
+    "id": "interpretive-parallelism",
+    "title": "Why must a shared pronoun be resolved before copying?",
+    "description": "Can a shared pronoun refer back to the subject in one clause and to someone else in the second clause?",
+    "works": [
+      "Kubota, Mineshima, Levine and Bekki (2019), Underspecification and interpretive parallelism in Dependent Type Semantics"
+    ],
+    "results": [
+      {
+        "name": "no_unresolved_copy",
+        "file": "research/extensions/constructive-2026/02_parallelism/ParallelismProofs.v",
+        "label": "Characterise safe copying"
+      },
+      {
+        "name": "fill_sound",
+        "file": "research/extensions/constructive-2026/02_parallelism/ParallelismProofs.v",
+        "label": "Resolve a typed constituent before copying"
+      },
+      {
+        "name": "sharing_uniform",
+        "file": "research/extensions/constructive-2026/02_parallelism/ParallelismProofs.v",
+        "label": "Carry one strategy through coordination"
+      },
+      {
+        "name": "pair_exact",
+        "file": "research/extensions/constructive-2026/02_parallelism/ParallelismProofs.v",
+        "label": "Classify the two shared strategies"
+      },
+      {
+        "name": "genuine_separation",
+        "file": "research/extensions/constructive-2026/02_parallelism/ParallelismProofs.v",
+        "label": "Separate a mixed reading from shared readings"
+      }
+    ],
+    "report": [
+      {
+        "heading": "Resolving the shared constituent",
+        "paragraphs": [
+          "The pronominal restrictions in Kubota et al. (2019), rules (20a–b) on page 6, motivate a unique-index condition. Copying a sentence satisfies that condition exactly when the sentence has no unresolved holes. A sound typed filling produces a well-formed sentence whose copy satisfies it."
+        ],
+        "evidence": [
+          "no_unresolved_copy",
+          "fill_sound"
+        ]
+      },
+      {
+        "heading": "A semantic difference between readings",
+        "paragraphs": [
+          "The lifted pronoun discussion in examples (23)–(26) on page 7 motivates bound and global projections. A shared strategy stays uniform through every binary coordination tree. For two copies the available strategies are bound in both clauses or global in both clauses. A concrete model supports a mixed reading while refuting both shared readings."
+        ],
+        "evidence": [
+          "sharing_uniform",
+          "pair_exact",
+          "genuine_separation"
+        ]
+      },
+      {
+        "heading": "The represented fragment",
+        "paragraphs": [
+          "The classification assumes exactly two projection choices. The proof represents resolution of a shared constituent directly and keeps predicate evidence in its quantified subjects. The full Hybrid TLCG derivation, indefinite scope scheduling and general normalization remain outside this fragment.",
+          "The semantic model assumes a single strategy. The syntactic check on copying and the semantic comparison are separate results."
+        ],
+        "evidence": [
+          "pair_exact"
+        ]
+      }
+    ],
+    "files": [
+      "research/extensions/constructive-2026/02_parallelism/ParallelismProofs.v",
+      "research/extensions/constructive-2026/02_parallelism/ParallelismSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/mtt_ranta/DTS.v",
+        "label": "DTS.v"
+      },
+      {
+        "path": "atlas/mtt_ranta/DTS_Resolution.v",
+        "label": "DTS_Resolution.v"
+      }
+    ],
+    "verification": "constructive-2026/verification/02_parallelism.txt",
+    "notes": "constructive-2026/02_parallelism/README.md"
+  },
+  {
+    "id": "certified-nli",
+    "title": "What does a bounded inference search establish?",
+    "description": "A short search can return Unknown for an implication chain that a deeper search proves. Certificates distinguish a resource limit from a positive or negative conclusion.",
+    "works": [
+      "Tomita, Matsubara, Daido and Bekki (2025), Natural Language Inference with CCG Parser and Automated Theorem Prover for DTS"
+    ],
+    "results": [
+      {
+        "name": "search_sound",
+        "file": "research/extensions/constructive-2026/03_certified_nli/NliProofs.v",
+        "label": "Check returned proof certificates"
+      },
+      {
+        "name": "labels_sound",
+        "file": "research/extensions/constructive-2026/03_certified_nli/NliProofs.v",
+        "label": "Interpret positive and negative labels"
+      },
+      {
+        "name": "realization",
+        "file": "research/extensions/constructive-2026/03_certified_nli/NliProofs.v",
+        "label": "Realise certificates in DTS"
+      },
+      {
+        "name": "timeout_not_refutation",
+        "file": "research/extensions/constructive-2026/03_certified_nli/NliProofs.v",
+        "label": "Exhibit a proof beyond the fuel limit"
+      },
+      {
+        "name": "independent_control",
+        "file": "research/extensions/constructive-2026/03_certified_nli/NliProofs.v",
+        "label": "Establish independence with two interpretations"
+      },
+      {
+        "name": "exclusivity",
+        "file": "research/extensions/constructive-2026/03_certified_nli/NliProofs.v",
+        "label": "Use consistency to separate proof and refutation"
+      }
+    ],
+    "report": [
+      {
+        "heading": "Certificates with semantic evidence",
+        "paragraphs": [
+          "Sections 3.2–3.3 of Tomita et al. (2025), pages 2–3, motivate forward projections and bounded backward search. The finite fragment has atoms, absurdity, conjunction and implication. Every returned certificate satisfies an inductive derivation judgment and yields a context-to-proof map in DTS. Positive labels prove the hypothesis and negative labels prove its implication to absurdity."
+        ],
+        "evidence": [
+          "search_sound",
+          "labels_sound",
+          "realization"
+        ]
+      },
+      {
+        "heading": "Two reasons for Unknown",
+        "paragraphs": [
+          "An implication chain gives Unknown with low fuel and a positive certificate with more fuel. A separate pair of interpretations establishes genuine independence for unrelated atoms. That control abstracts the resolved propositions in the scolding example in Table 1 on page 4."
+        ],
+        "evidence": [
+          "timeout_not_refutation",
+          "independent_control"
+        ]
+      },
+      {
+        "heading": "The boundary of the guarantee",
+        "paragraphs": [
+          "Consistency excludes simultaneous proof and refutation. The implementation certifies a finite inference fragment inspired by the search architecture. Japanese lexical analysis, CCG parsing, unrestricted dependent proof search and correspondence with the Wani implementation remain separate tasks.",
+          "The pair projection is nondependent. The search tries implication elimination only for an atomic goal or absurdity. It can miss valid derivations."
+        ],
+        "evidence": [
+          "exclusivity",
+          "realization"
+        ]
+      }
+    ],
+    "files": [
+      "research/extensions/constructive-2026/03_certified_nli/NliProofs.v",
+      "research/extensions/constructive-2026/03_certified_nli/NliSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/mtt_ranta/DTS.v",
+        "label": "DTS.v"
+      },
+      {
+        "path": "atlas/mtt_ranta/DTS_Resolution.v",
+        "label": "DTS_Resolution.v"
+      }
+    ],
+    "verification": "constructive-2026/verification/03_certified_nli.txt",
+    "notes": "constructive-2026/03_certified_nli/README.md"
+  },
+  {
+    "id": "polyadicity-adverbs",
+    "title": "Which adverbs can we drop?",
+    "description": "John buttered the toast with a knife in the kitchen. Which changes to the modifiers preserve what follows from that sentence?",
+    "works": [
+      "Zhaohui Luo and Yunbao Shi (2026), Variable polyadicity without events: a type-theoretic analysis of event semantics, Mathematical Structures in Computer Science 36, e11, pp. 1–23, DOI 10.1017/S0960129526100504"
+    ],
+    "results": [
+      {
+        "name": "normalize_vp",
+        "file": "research/extensions/constructive-2026/04_polyadicity/PolyadicProofs.v",
+        "label": "Expand a verb of any arity into a conjunction"
+      },
+      {
+        "name": "all_models",
+        "file": "research/extensions/constructive-2026/04_polyadicity/PolyadicProofs.v",
+        "label": "Characterize entailment by inclusion of labels"
+      },
+      {
+        "name": "uniform_entailment",
+        "file": "research/extensions/constructive-2026/04_polyadicity/PolyadicProofs.v",
+        "label": "Detect a missing label with one object"
+      },
+      {
+        "name": "duplication_and_drop",
+        "file": "research/extensions/constructive-2026/04_polyadicity/PolyadicProofs.v",
+        "label": "Check repetition, reordering and omission"
+      },
+      {
+        "name": "sequential_criterion",
+        "file": "research/extensions/constructive-2026/04_polyadicity/PolyadicProofs.v",
+        "label": "Identify the modifiers that commute with intersective restriction"
+      },
+      {
+        "name": "nesting_gap",
+        "file": "research/extensions/constructive-2026/04_polyadicity/PolyadicProofs.v",
+        "label": "Separate nested and parallel tests on two objects"
+      }
+    ],
+    "report": [
+      {
+        "heading": "One verb, any number of modifiers",
+        "paragraphs": [
+          "In §2.2.2, pp. 6–8, each modifier tests the original verb meaning with the subject fixed. The resulting sentence requires the base assertion and every modifier test. Appendix B.1, pp. 19–20, already proves that one modifier can be dropped. The Atlas proof gives the conjunction for every finite list.",
+          "The comparison uses a single entity type for both arguments."
+        ],
+        "evidence": [
+          "normalize_vp"
+        ]
+      },
+      {
+        "heading": "An exact test for entailment",
+        "paragraphs": [
+          "The Atlas comparison allows every interpretation of the verb and modifier labels. Entailment holds across all such interpretations exactly when every target label occurs in the source. Swapping the knife and kitchen phrases or repeating one preserves the reading. A single object suffices to expose a missing label, even when each modifier entails its input."
+        ],
+        "evidence": [
+          "all_models",
+          "uniform_entailment",
+          "duplication_and_drop"
+        ]
+      },
+      {
+        "heading": "What changes under nesting?",
+        "paragraphs": [
+          "Suppose an outer modifier respects equivalent input predicates and entails its input. Applying it after any intersective restriction agrees with testing both modifiers separately exactly when the outer modifier itself adds a fixed condition by conjunction.",
+          "In the two-object example the outer modifier requires its input to hold everywhere. It passes on the original predicate, then fails when the first modifier restricts that predicate to one object."
+        ],
+        "evidence": [
+          "sequential_criterion",
+          "nesting_gap"
+        ]
+      }
+    ],
+    "files": [
+      "research/extensions/constructive-2026/04_polyadicity/PolyadicProofs.v",
+      "research/extensions/constructive-2026/04_polyadicity/PolyadicSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/mtt_ranta/MTT.v",
+        "label": "MTT.v"
+      }
+    ],
+    "verification": "constructive-2026/verification/04_polyadicity.txt",
+    "notes": "constructive-2026/04_polyadicity/README.md"
+  },
+  {
+    "id": "gradability-dimensions",
+    "title": "Which dimensions count for “healthy”?",
+    "description": "Dan passes the heart and cholesterol checks but fails the blood pressure check. A single exception separates “all” from “most” and lets us ask which dimension changes the verdict.",
+    "works": [
+      "Stergios Chatzikyriakidis and Zhaohui Luo (2022), Gradability in MTT-Semantics, LNCS 13206, pp. 38–59, DOI 10.1007/978-3-030-98479-3_3"
+    ],
+    "results": [
+      {
+        "name": "reflected_readings",
+        "file": "research/extensions/constructive-2026/05_gradability/DimensionsProofs.v",
+        "label": "Connect universal and existential readings to finite tests"
+      },
+      {
+        "name": "blood_selected",
+        "file": "research/extensions/constructive-2026/05_gradability/DimensionsProofs.v",
+        "label": "Compute the blood pressure witness"
+      },
+      {
+        "name": "failed_implications",
+        "file": "research/extensions/constructive-2026/05_gradability/DimensionsProofs.v",
+        "label": "Test the two aborted implications"
+      },
+      {
+        "name": "except_majority",
+        "file": "research/extensions/constructive-2026/05_gradability/DimensionsProofs.v",
+        "label": "Find the smallest panel allowing one exception"
+      },
+      {
+        "name": "pivot",
+        "file": "research/extensions/constructive-2026/05_gradability/DimensionsProofs.v",
+        "label": "Locate both majority boundaries"
+      },
+      {
+        "name": "duplicate_dimension",
+        "file": "research/extensions/constructive-2026/05_gradability/DimensionsProofs.v",
+        "label": "See how repetition changes the verdict"
+      },
+      {
+        "name": "repair_budget",
+        "file": "research/extensions/constructive-2026/05_gradability/DimensionsProofs.v",
+        "label": "Prove the minimum number of removals"
+      }
+    ],
+    "report": [
+      {
+        "heading": "Finding a failed dimension",
+        "paragraphs": [
+          "In §3.3 of the author version, pp. 11–12, (33) requires success on every dimension and (34) negates that condition. The Atlas uses a complete finite list and a Boolean test that agrees with the property on every dimension. Under these assumptions it can return a failed dimension. For Dan it returns blood pressure.",
+          "Appendix A.2, pp. 22–23, leaves HEALTHY3 and HEALTHY4 as aborted proof attempts. Dan’s profile refutes both proposed implications. A passing dimension can coexist with a failure, and a failed dimension itself rules out universal success.",
+          "The appendix leaves the health predicate unspecified. Assigning the printed individual John the same profile as Dan gives a permissible interpretation of that predicate."
+        ],
+        "evidence": [
+          "reflected_readings",
+          "blood_selected",
+          "failed_implications"
+        ]
+      },
+      {
+        "heading": "When the majority changes",
+        "paragraphs": [
+          "Equation (35) suggests varying both the relevant dimensions and the quantifier. The Atlas uses a strict majority and counts each dimension once. With exactly one genuine exception, a majority passes exactly when there are at least three dimensions.",
+          "Adding one passing dimension creates a majority precisely from a tie. Adding one failing dimension removes a majority precisely when passes led by one. Counting the same dimension twice can distort that comparison."
+        ],
+        "evidence": [
+          "except_majority",
+          "pivot",
+          "duplicate_dimension"
+        ]
+      },
+      {
+        "heading": "How many exceptions are needed?",
+        "paragraphs": [
+          "The Atlas asks how many dimensions must be set aside so every retained check passes. On a list without repetitions, the failed dimensions give a smallest possible removal list. This concerns the truth of the chosen tests and leaves the conversational acceptability of exception phrases open."
+        ],
+        "evidence": [
+          "repair_budget"
+        ]
+      }
+    ],
+    "files": [
+      "research/extensions/constructive-2026/05_gradability/DimensionsProofs.v",
+      "research/extensions/constructive-2026/05_gradability/DimensionsSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/mtt_ranta/MTT.v",
+        "label": "MTT.v"
+      },
+      {
+        "path": "atlas/mtt_ranta/Ranta_GQ.v",
+        "label": "Ranta_GQ.v"
+      }
+    ],
+    "verification": "constructive-2026/verification/05_gradability.txt",
+    "notes": "constructive-2026/05_gradability/README.md"
+  },
+  {
+    "id": "cooper-frames",
+    "title": "Can the current temperature tell us whether it rose?",
+    "description": "It is 20 degrees now. Earlier it was either 10 or 30. Which properties of a record can we recover from its current value alone?",
+    "works": [
+      "Robin Cooper (2017), Adapting Type Theory with Records for Natural Language Semantics"
+    ],
+    "results": [
+      {
+        "name": "erasure_exact",
+        "file": "research/extensions/constructive-2026/06_cooper_frames/FramesProofs.v",
+        "label": "Individual-only representation exactly matches invariance under shared x"
+      },
+      {
+        "name": "separation",
+        "file": "research/extensions/constructive-2026/06_cooper_frames/FramesProofs.v",
+        "label": "Equal current temperatures can have different rise content"
+      },
+      {
+        "name": "history_preserved",
+        "file": "research/extensions/constructive-2026/06_cooper_frames/FramesProofs.v",
+        "label": "Keeping both observations preserves rise content"
+      }
+    ],
+    "report": [
+      {
+        "heading": "The exact representation criterion",
+        "paragraphs": [
+          "Cooper distinguishes run(r.x) and rise(r) on printed p.88, (35b) and (36a–b), in “Contents of Constituents in Compositional Semantics as Dependent Types”. The study uses actual well-formed TTR records whose argument type requires an individual field x, with an explicit evidence record for returned content. A property admits an equivalent representation through x exactly when it agrees on all records sharing x. A canonical one-field record supplies the constructive proof without choice or extensionality."
+        ],
+        "evidence": [
+          "erasure_exact"
+        ]
+      },
+      {
+        "heading": "Two observations distinguish rise",
+        "paragraphs": [
+          "Both records have current temperature 20. Earlier temperature is 10 in one and 30 in the other, so rise holds only in the first. Retaining both observations preserves this content when other fields change. The prior-temperature field and arithmetic definition of rise are choices of this example."
+        ],
+        "evidence": [
+          "separation",
+          "history_preserved"
+        ]
+      },
+      {
+        "heading": "Formal scope",
+        "paragraphs": [
+          "The result is a factorization lemma for predicates on well-formed TTR records. The Atlas builds a separate model for each predicate R and uses the record as a predicate code. Inhabitation then expresses R by construction. Interpreting run and rise together in one object-language model remains open here."
+        ],
+        "evidence": [
+          "erasure_exact"
+        ]
+      }
+    ],
+    "files": [
+      "research/extensions/constructive-2026/06_cooper_frames/FramesProofs.v",
+      "research/extensions/constructive-2026/06_cooper_frames/FramesSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/ttr/TTR.v",
+        "label": "TTR.v"
+      },
+      {
+        "path": "atlas/ttr/TTR_Model.v",
+        "label": "TTR_Model.v"
+      }
+    ],
+    "verification": "constructive-2026/verification/06_cooper_frames.txt",
+    "notes": "constructive-2026/06_cooper_frames/README.md"
+  },
+  {
+    "id": "record-lattices",
+    "title": "Incremental witnesses and common record supertypes",
+    "description": "Two descriptions agree on no fields. A record can then satisfy their common requirements while satisfying neither description.",
+    "works": [
+      "Julian Hough and Matthew Purver (2017), Probabilistic Record Type Lattices for Incremental Reference Processing"
+    ],
+    "results": [
+      {
+        "name": "functional_incremental",
+        "file": "research/extensions/constructive-2026/07_record_lattices/LatticesProofs.v",
+        "label": "Fresh field batches preserve functional record witnesses"
+      },
+      {
+        "name": "subtype_exact",
+        "file": "research/extensions/constructive-2026/07_record_lattices/LatticesProofs.v",
+        "label": "Semantic inclusion exactly matches reverse field inclusion"
+      },
+      {
+        "name": "common_is_minimal",
+        "file": "research/extensions/constructive-2026/07_record_lattices/LatticesProofs.v",
+        "label": "Common fields give the least semantic common supertype"
+      },
+      {
+        "name": "join_not_disjunction",
+        "file": "research/extensions/constructive-2026/07_record_lattices/LatticesProofs.v",
+        "label": "A common supertype admits witnesses beyond either schema"
+      }
+    ],
+    "report": [
+      {
+        "heading": "Incremental record construction",
+        "paragraphs": [
+          "Definition 1 on p.194, Definition 2 on p.195 and §§3.1.2–3 on p.196 motivate a fragment of finite independent Boolean singleton fields. Adding a fresh batch constructs an actual well-formed functional TTR witness. Freshness checks every old record field, including fields beyond its requirements. Core merge support specializes the imported TTR.merge_sound theorem."
+        ],
+        "evidence": [
+          "functional_incremental"
+        ]
+      },
+      {
+        "heading": "Exact inclusion and least common supertype",
+        "paragraphs": [
+          "For a well-formed source schema, semantic inclusion of all record witnesses is equivalent to reverse inclusion of required fields. Common fields form the least semantic common supertype among schemas in this fragment. These results formalize the record ordering discussed in §3.2 and Figure 2 on pp.199–201."
+        ],
+        "evidence": [
+          "subtype_exact",
+          "common_is_minimal"
+        ]
+      },
+      {
+        "heading": "Common fields and disjunction",
+        "paragraphs": [
+          "Take independent Boolean colour and shape fields. Schemas requiring (true,true) and (false,false) have empty common requirements, so any record meets them. A mixed record (true,false) satisfies their common-field supertype while satisfying neither original schema. Opposing requirements on one label have no common witness. Probability estimation, dependent fields, reference selection and disfluency algorithms lie outside this constructive record fragment."
+        ],
+        "evidence": [
+          "join_not_disjunction"
+        ]
+      }
+    ],
+    "files": [
+      "research/extensions/constructive-2026/07_record_lattices/LatticesProofs.v",
+      "research/extensions/constructive-2026/07_record_lattices/LatticesSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/ttr/TTR.v",
+        "label": "TTR.v"
+      },
+      {
+        "path": "atlas/ttr/TTR_Model.v",
+        "label": "TTR_Model.v"
+      }
+    ],
+    "verification": "constructive-2026/verification/07_record_lattices.txt",
+    "notes": "constructive-2026/07_record_lattices/README.md"
+  },
+  {
+    "id": "ranta-connections",
+    "title": "What does a train description hide?",
+    "description": "Given a proposed grouping of trains and the advertised endpoints, can we reconstruct the missing transfer proofs from the timetable?",
+    "works": [
+      "Ranta (2004), Grammatical Framework — A Type-Theoretical Grammar Formalism"
+    ],
+    "results": [
+      {
+        "name": "adjacency",
+        "file": "research/extensions/constructive-2026/08_ranta_connections/TrainProofs.v",
+        "label": "Reduce transfers to consecutive legs"
+      },
+      {
+        "name": "reconstruction",
+        "file": "research/extensions/constructive-2026/08_ranta_connections/TrainProofs.v",
+        "label": "Reconstruct a typed connection"
+      },
+      {
+        "name": "regroup",
+        "file": "research/extensions/constructive-2026/08_ranta_connections/TrainProofs.v",
+        "label": "Transfer evidence across regrouping"
+      },
+      {
+        "name": "check_connection",
+        "file": "research/extensions/constructive-2026/08_ranta_connections/TrainProofs.v",
+        "label": "Return a derivation or a refutation"
+      },
+      {
+        "name": "printed_trip",
+        "file": "research/extensions/constructive-2026/08_ranta_connections/TrainProofs.v",
+        "label": "Check the printed route"
+      },
+      {
+        "name": "simultaneous",
+        "file": "research/extensions/constructive-2026/08_ranta_connections/TrainProofs.v",
+        "label": "Reject a simultaneous transfer"
+      },
+      {
+        "name": "wrong_station",
+        "file": "research/extensions/constructive-2026/08_ranta_connections/TrainProofs.v",
+        "label": "Reject a mismatched station"
+      }
+    ],
+    "report": [
+      {
+        "heading": "Recovering omitted evidence",
+        "paragraphs": [
+          "Ranta (2004), preprint page 16, sections 4.3–4.4, requires a shared middle city and evidence of Before in Connect. Here a flattened sequence satisfies the transfer condition exactly when every consecutive pair has matching cities and a strict time increase. Together with matching endpoints, that condition reconstructs typed Train evidence. Any regrouping of the same sequence admits a transfer of evidence."
+        ],
+        "evidence": [
+          "adjacency",
+          "reconstruction",
+          "regroup"
+        ]
+      },
+      {
+        "heading": "Checking the route",
+        "paragraphs": [
+          "With decidable city equality, the checker returns a derivation or refutes every candidate derivation. The printed route succeeds under the supplied schedule. A simultaneous departure and a transfer from the wrong station fail."
+        ],
+        "evidence": [
+          "check_connection",
+          "printed_trip",
+          "simultaneous",
+          "wrong_station"
+        ]
+      },
+      {
+        "heading": "What the timetable assumes",
+        "paragraphs": [
+          "The source supplies the route and hides the transfer proof. Exact times and the natural-number time model are choices of this study. Inputs retain unambiguous leg identifiers and separately advertised endpoints. Service dates, minimum platform times, lexical ambiguity and GF parsing lie outside the checker."
+        ],
+        "evidence": [
+          "check_connection"
+        ]
+      }
+    ],
+    "files": [
+      "research/extensions/constructive-2026/08_ranta_connections/TrainProofs.v",
+      "research/extensions/constructive-2026/08_ranta_connections/TrainSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/mtt_ranta/Ranta.v",
+        "label": "Ranta.v"
+      }
+    ],
+    "verification": "constructive-2026/verification/08_ranta_connections.txt",
+    "notes": "constructive-2026/08_ranta_connections/README.md"
+  },
+  {
+    "id": "piwek-alligator",
+    "title": "What can “it” refer to in the barn?",
+    "description": "The barn contains a chain saw or a power drill. The proof separates reaching a proposition about a thing from recovering a particular tool.",
+    "works": [
+      "Piwek (2006), The ALLIGATOR Theorem Prover for Dependent Type Systems — Description and Proof Sample"
+    ],
+    "results": [
+      {
+        "name": "figure_one",
+        "file": "research/extensions/constructive-2026/09_piwek_alligator/BarnProofs.v",
+        "label": "Reproduce the printed proof term"
+      },
+      {
+        "name": "stability_exact",
+        "file": "research/extensions/constructive-2026/09_piwek_alligator/BarnProofs.v",
+        "label": "Characterise uniform elimination"
+      },
+      {
+        "name": "boundary",
+        "file": "research/extensions/constructive-2026/09_piwek_alligator/BarnProofs.v",
+        "label": "Locate the constructive proof boundary"
+      },
+      {
+        "name": "decidable_route",
+        "file": "research/extensions/constructive-2026/09_piwek_alligator/BarnProofs.v",
+        "label": "Eliminate with a decidable branch"
+      },
+      {
+        "name": "refinement",
+        "file": "research/extensions/constructive-2026/09_piwek_alligator/BarnProofs.v",
+        "label": "Retain tool identity and branch evidence"
+      },
+      {
+        "name": "branch_insufficient",
+        "file": "research/extensions/constructive-2026/09_piwek_alligator/BarnProofs.v",
+        "label": "Test the loss of tool identity"
+      }
+    ],
+    "report": [
+      {
+        "heading": "The principle used by the proof",
+        "paragraphs": [
+          "Piwek (2006), PDF pages 4–5 and Figure 1b, encodes disjunction as (p → False) → q and supplies maps from p and q to u. The reproduced term uses double-negation elimination at u. For a fixed u, uniform elimination over every p and q is equivalent to stability of u. The constructive prefix establishes double negation, and stability completes the argument."
+        ],
+        "evidence": [
+          "figure_one",
+          "stability_exact",
+          "boundary"
+        ]
+      },
+      {
+        "heading": "Easier instances and retained witnesses",
+        "paragraphs": [
+          "Decidability of p provides a constructive route for an individual instance. A tagged choice of typed tool witnesses preserves both the entity and its branch evidence. Two distinct saws show why branch information alone can lose the selected identity.",
+          "The tagged comparison is an elementary rearrangement of dependent pairs. It does not resolve a pronoun in discourse."
+        ],
+        "evidence": [
+          "decidable_route",
+          "refinement",
+          "branch_insufficient"
+        ]
+      },
+      {
+        "heading": "The diagnostic fragment",
+        "paragraphs": [
+          "A persistent two-world model validates the three premises while delaying u, which establishes the derivability boundary for the specified implication-and-absurdity calculus. The source presents a propositional sample. The typed tool refinement belongs to this comparison, while the full prover and its declared background knowledge have a broader scope."
+        ],
+        "evidence": [
+          "boundary",
+          "refinement"
+        ]
+      }
+    ],
+    "files": [
+      "research/extensions/constructive-2026/09_piwek_alligator/BarnProofs.v",
+      "research/extensions/constructive-2026/09_piwek_alligator/BarnSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/mtt_ranta/Ranta.v",
+        "label": "Ranta.v"
+      }
+    ],
+    "verification": "constructive-2026/verification/09_piwek_alligator.txt",
+    "notes": "constructive-2026/09_piwek_alligator/README.md"
+  },
+  {
+    "id": "signatures",
+    "title": "When named situations agree on every sentence",
+    "description": "Six names occur in the Cavern Club example. What changes if John and Paul name one person, or if there is an unnamed Beatle?",
+    "works": [
+      "Stergios Chatzikyriakidis and Zhaohui Luo (2015), Using Signatures in Type Theory to Represent Situations"
+    ],
+    "results": [
+      {
+        "name": "exact_criterion",
+        "file": "research/extensions/constructive-2026/10_signatures/SituationProofs.v",
+        "label": "Sentence agreement exactly requires facts, injectivity and exhaustive naming"
+      },
+      {
+        "name": "preservation",
+        "file": "research/extensions/constructive-2026/10_signatures/SituationProofs.v",
+        "label": "The three conditions preserve closed sentence truth"
+      },
+      {
+        "name": "Cases.controls",
+        "file": "research/extensions/constructive-2026/10_signatures/SituationProofs.v",
+        "label": "Concrete cases expose the role of exhaustive naming"
+      },
+      {
+        "name": "FivePersonCases.isolated_injectivity",
+        "file": "research/extensions/constructive-2026/10_signatures/SituationProofs.v",
+        "label": "A five-person target isolates the need for distinct names"
+      }
+    ],
+    "report": [
+      {
+        "heading": "A criterion for sentence agreement",
+        "paragraphs": [
+          "The source’s §2.2, p.5, Example 1 and §3.2, pp.7–8, (2)–(4) and Example 2 motivate the comparison. For finitely and exhaustively listed source names and arbitrary unary predicates, agreement on every closed sentence holds exactly when named facts are preserved and reflected, the name map is injective, and every target individual is named. Structural induction handles nested universal and existential quantifiers. Necessity uses identity sentences and a finite domain-closure sentence. The proofs directly reuse the MTT core operations sub_comp, pred_lift, in_prop, every and some.",
+          "This is an isomorphism criterion for the Atlas sentence language. A separate example checks the manifest entry by reduction. The theorem makes no assumption about how LF inserts coercions."
+        ],
+        "evidence": [
+          "exact_criterion",
+          "preservation"
+        ]
+      },
+      {
+        "heading": "Six people and an unnamed Beatle",
+        "paragraphs": [
+          "The table on p.8 lists John, Paul, George, Ringo, Brian and Bob. The first four are Beatles and the first three play guitar. Adding an unnamed Beatle who does not play guitar preserves all named facts and distinctness of names, while changing the truth of “every Beatle either plays guitar or is Ringo”. This case isolates exhaustive naming as a condition on the comparison."
+        ],
+        "evidence": [
+          "Cases.controls"
+        ]
+      },
+      {
+        "heading": "Five people isolate injectivity",
+        "paragraphs": [
+          "The target carrier has exactly five inhabitants, JohnPaul, George5, Ringo5, Brian5 and Bob5. John and Paul map to the same inhabitant. Every target individual is named and the full unary predicate table is preserved, while John = Paul changes truth. This concrete quotient presentation requires no quotient axiom. The comparison concerns truth in an explicitly defined language with unary predicates, identity, connectives and quantifiers. Open interpretation of ordinary declarations is a modeling choice, and the authors’ intended situation may already fix six distinct people. LF coherence, conservativity and normalization lie outside the claims."
+        ],
+        "evidence": [
+          "FivePersonCases.isolated_injectivity",
+          "exact_criterion"
+        ]
+      }
+    ],
+    "work_matches": {
+      "Stergios Chatzikyriakidis and Zhaohui Luo (2015), Using Signatures in Type Theory to Represent Situations": "Chatzikyriakidis and Luo, “Using Signatures in Type Theory to Represent Situations” (2015)"
+    },
+    "files": [
+      "research/extensions/constructive-2026/10_signatures/SituationProofs.v",
+      "research/extensions/constructive-2026/10_signatures/SituationSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "atlas/mtt_ranta/MTT.v",
+        "label": "MTT.v"
+      }
+    ],
+    "verification": "constructive-2026/verification/10_signatures.txt",
+    "notes": "constructive-2026/10_signatures/README.md"
+  },
+  {
+    "id": "donkey-choice-policies",
+    "title": "Can two owners choose different donkeys?",
+    "description": "Every man who owns a donkey beats it. Selecting one donkey for each owner can recover every single-owner test and still miss a comparison between owners.",
+    "works": [
+      "Michel Bourdeau and Pascal Boldini (2004), Avant propos sur la théorie constructive des types"
+    ],
+    "results": [
+      {
+        "name": "unary",
+        "file": "research/extensions/constructive-2026/01_boldini_choices/ChoiceProofs.v",
+        "label": "Check coverage of every owned pair"
+      },
+      {
+        "name": "enumeration",
+        "file": "research/extensions/constructive-2026/01_boldini_choices/ChoiceProofs.v",
+        "label": "Build a selection from a complete finite list and decidable ownership"
+      },
+      {
+        "name": "binary",
+        "file": "research/extensions/constructive-2026/01_boldini_choices/ChoiceProofs.v",
+        "label": "Test simultaneous coverage"
+      },
+      {
+        "name": "Examples.joint_failure",
+        "file": "research/extensions/constructive-2026/01_boldini_choices/ChoiceProofs.v",
+        "label": "Inspect the two-owner counterexample"
+      },
+      {
+        "name": "completion",
+        "file": "research/extensions/constructive-2026/01_boldini_choices/ChoiceProofs.v",
+        "label": "Change the selection for two distinct owners"
+      },
+      {
+        "name": "diagonal",
+        "file": "research/extensions/constructive-2026/01_boldini_choices/ChoiceProofs.v",
+        "label": "Repeat one owner instead"
+      }
+    ],
+    "report": [
+      {
+        "heading": "One owner at a time",
+        "paragraphs": [
+          "The earlier Atlas study cites p. 10, note 13, and credits the example to Sundholm. We use that passage record and its strong reading. The selection policies are an Atlas extension. Agreement for every predicate of an owner and a donkey holds exactly when each owned pair occurs in some allowed selection."
+        ],
+        "evidence": [
+          "unary",
+          "enumeration"
+        ]
+      },
+      {
+        "heading": "Comparing two owners",
+        "paragraphs": [
+          "Suppose both owners own both donkeys. A policy that always gives both owners the same donkey reaches each donkey separately. It misses every mixed pair. Agreement on all two-owner comparisons requires reaching every pair simultaneously. Given decidable owner equality and an initial valid selection, we can change the choices of two distinct owners independently under the unrestricted policy."
+        ],
+        "evidence": [
+          "binary",
+          "Examples.joint_failure",
+          "completion",
+          "diagonal"
+        ]
+      }
+    ],
+    "doi": "10.4000/msh.2942",
+    "files": [
+      "research/extensions/constructive-2026/01_boldini_choices/ChoiceProofs.v",
+      "research/extensions/constructive-2026/01_boldini_choices/ChoiceSpec.v"
+    ],
+    "foundations": [
+      {
+        "path": "research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/constructive/Donkey_Relative.v",
+        "label": "Donkey_Relative.v"
+      },
+      {
+        "path": "atlas/mtt_ranta/DTS.v",
+        "label": "DTS.v"
+      },
+      {
+        "path": "atlas/mtt_ranta/Ranta.v",
+        "label": "Ranta.v"
+      }
+    ],
+    "verification": "constructive-2026/verification/01_boldini_choices.txt",
+    "notes": "constructive-2026/01_boldini_choices/README.md"
+  },
+  {
     "id": "common-recipients",
     "title": "Who gets the flowers?",
     "description": "Every student bought most professors a flower. Must there be a majority of professors who received a flower from every student?",

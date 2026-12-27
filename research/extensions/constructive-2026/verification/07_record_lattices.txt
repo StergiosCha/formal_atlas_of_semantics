@@ -1,0 +1,409 @@
+The Coq Proof Assistant, version 8.20.1
+compiled with OCaml 5.2.1
+07_record_lattices
+Shared source SHA256
+9b6ffbd7f82c30be4efc37cc85c435fa0412b354f082d000ba1348e6e8ac0a39  atlas/mtt_ranta/Ranta.v
+e0d183763e204f851cc719e8bd87649063a0c5f1814d6828eee46168b7b81fc8  atlas/mtt_ranta/MTT.v
+86b2d8d21d7a36a28703c74e9fe4b2d57bf5dffeee69145f1b0a50393a3920c8  atlas/mtt_ranta/DTS.v
+187ecf4857868d18af7e277c33839764184f90351e4f2470c3ebb24bf0f97818  atlas/mtt_ranta/DTS_Resolution.v
+c9dd3f947031e40f7d51f8ca82403182a90785b9df97cf025a3e65e0c79aebf8  atlas/mtt_ranta/Ranta_GQ.v
+a2412bf87f1a32da74546a5f6b4f20b379d51e3e248ff37ed7f2571824ee4468  atlas/mtt_ranta/Donkey_Sums.v
+885c53a1775aed2e056ad626579d74cd9d0e6c4c3bc0c6c070224ad6c17822c1  research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/constructive/Donkey_Relative.v
+3d3647202929eb3c234e3ee044171e00cb668f6715d95b658d624ed1e82b1830  atlas/ttr/TTR.v
+d1144efd70b6e68c452f1cf25e1bf2e10e81d1843afdf8e522d06a82e5d35072  atlas/ttr/TTR_Model.v
+Study and local dependency SHA256
+84106b04b9b90db6cad81a5c21e9fa43c2b24b6b33b4ca749e6bb857a655ff52  LatticesProofs.v
+1a9ac6fa59ae9b196d83a32c8acaacbcc46871bc74788439eb6522b881dd1009  LatticesSpec.v
+coqc -q LatticesSpec.v
+coqc -q LatticesProofs.v
+typing_exact
+     : typing_statement
+Closed under the global context
+realization
+     : realization_statement
+Closed under the global context
+incremental
+     : incremental_statement
+Closed under the global context
+merge_witness
+     : merge_statement
+Closed under the global context
+lattice_bounds
+     : lattice_statement
+Closed under the global context
+candidate_update
+     : candidate_statement
+Closed under the global context
+conflict
+     : conflict_statement
+Closed under the global context
+join_not_disjunction
+     : separation_statement
+Closed under the global context
+two_steps_witness
+     : typed (realize [(0, true)] ++ realize [(1, false)])
+         [(0, true); (1, false)]
+Closed under the global context
+inconsistent_fields
+     : ~ typed (realize [(0, true)]) [(0, true); (0, false)]
+Closed under the global context
+typing_statement =
+forall (r : record) (F : schema), typed r F <-> requirements r F
+     : Prop
+realization_statement =
+forall F : list (nat * bool),
+NoDup (map fst F) -> typed (realize F) F /\ TTR.wf_rec bool (realize F)
+     : Prop
+incremental_statement =
+forall (A : list (nat * bool)) (B : schema) (r : record),
+NoDup (map fst A) ->
+fresh A B -> typed r B -> typed (realize A ++ r) (A ++ B)
+     : Prop
+merge_statement =
+forall (A : schema) (B : list (nat * bool))
+  (r : list (TTR.label * TTR.val bool)),
+NoDup (map fst B) ->
+TTR_Model.typing object_model [] (TTR.VRec r) (merged A B) <->
+typed r A /\ typed r B
+     : Prop
+lattice_statement =
+forall A B H : schema,
+precise A (common A B) /\
+precise B (common A B) /\
+(precise A H /\ precise B H <-> precise (common A B) H) /\
+precise (A ++ B) A /\
+precise (A ++ B) B /\ (precise H A /\ precise H B <-> precise H (A ++ B))
+     : Prop
+candidate_statement =
+forall (r : record) (A B : list (nat * bool)),
+(typed r (A ++ B) <-> typed r A /\ typed r B) /\
+(typed r A \/ typed r B -> typed r (common A B))
+     : Prop
+conflict_statement =
+forall (A B : list (nat * bool)) (l : nat),
+In (l, true) A -> In (l, false) B -> forall r : record, ~ typed r (A ++ B)
+     : Prop
+separation_statement =
+common redsquare bluecircle = [] /\
+typed redcircle (common redsquare bluecircle) /\
+~ typed redcircle redsquare /\ ~ typed redcircle bluecircle
+     : Prop
+functional_incremental
+     : functional_incremental_statement
+Closed under the global context
+subtype_exact
+     : subtype_statement
+Closed under the global context
+common_is_minimal
+     : minimal_statement
+Closed under the global context
+functional_incremental_statement =
+forall (A : list (nat * bool)) (B : schema) (r : TTR.rec bool),
+NoDup (map fst A) ->
+fresh A B ->
+TTR.wf_rec bool r ->
+(forall (l : nat) (b : bool), In (l, b) A -> ~ In l (map fst r)) ->
+typed r B ->
+typed (realize A ++ r) (A ++ B) /\ TTR.wf_rec bool (realize A ++ r)
+     : Prop
+subtype_statement =
+forall (A : list (nat * bool)) (B : schema),
+NoDup (map fst A) ->
+(forall r : record, typed r A -> typed r B) <-> precise A B
+     : Prop
+minimal_statement =
+forall (A B : list (nat * bool)) (H : schema),
+NoDup (map fst A) ->
+NoDup (map fst B) ->
+(forall r : record, typed r A -> typed r H) /\
+(forall r : record, typed r B -> typed r H) <->
+(forall r : record, typed r (common A B) -> typed r H)
+     : Prop
+Post-section audit
+Require LatticesSpec LatticesProofs.
+Check @LatticesSpec.RecordLattices.pair_eq_dec.
+Print Assumptions LatticesSpec.RecordLattices.pair_eq_dec.
+Print LatticesSpec.RecordLattices.typing_statement.
+Print LatticesSpec.RecordLattices.realization_statement.
+Print LatticesSpec.RecordLattices.incremental_statement.
+Print LatticesSpec.RecordLattices.functional_incremental_statement.
+Print LatticesSpec.RecordLattices.subtype_statement.
+Print LatticesSpec.RecordLattices.minimal_statement.
+Print LatticesSpec.RecordLattices.merge_statement.
+Print LatticesSpec.RecordLattices.lattice_statement.
+Print LatticesSpec.RecordLattices.candidate_statement.
+Print LatticesSpec.RecordLattices.conflict_statement.
+Print LatticesSpec.RecordLattices.separation_statement.
+Check @LatticesSpec.RecordLattices.two_steps_witness.
+Print Assumptions LatticesSpec.RecordLattices.two_steps_witness.
+Check @LatticesSpec.RecordLattices.inconsistent_fields.
+Print Assumptions LatticesSpec.RecordLattices.inconsistent_fields.
+Check @LatticesProofs.typing_exact.
+Print Assumptions LatticesProofs.typing_exact.
+Check @LatticesProofs.lookup_realize.
+Print Assumptions LatticesProofs.lookup_realize.
+Check @LatticesProofs.labels_realize.
+Print Assumptions LatticesProofs.labels_realize.
+Check @LatticesProofs.realization.
+Print Assumptions LatticesProofs.realization.
+Check @LatticesProofs.lookup_app_present.
+Print Assumptions LatticesProofs.lookup_app_present.
+Check @LatticesProofs.lookup_realize_absent.
+Print Assumptions LatticesProofs.lookup_realize_absent.
+Check @LatticesProofs.incremental.
+Print Assumptions LatticesProofs.incremental.
+Check @LatticesProofs.wellformed_fields.
+Print Assumptions LatticesProofs.wellformed_fields.
+Check @LatticesProofs.unit_eq.
+Print Assumptions LatticesProofs.unit_eq.
+Check @LatticesProofs.merge_witness.
+Print Assumptions LatticesProofs.merge_witness.
+Check @LatticesProofs.common_member.
+Print Assumptions LatticesProofs.common_member.
+Check @LatticesProofs.lattice_bounds.
+Print Assumptions LatticesProofs.lattice_bounds.
+Check @LatticesProofs.candidate_update.
+Print Assumptions LatticesProofs.candidate_update.
+Check @LatticesProofs.conflict.
+Print Assumptions LatticesProofs.conflict.
+Check @LatticesProofs.join_not_disjunction.
+Print Assumptions LatticesProofs.join_not_disjunction.
+Check @LatticesProofs.functional_incremental.
+Print Assumptions LatticesProofs.functional_incremental.
+Check @LatticesProofs.lookup_realize_member.
+Print Assumptions LatticesProofs.lookup_realize_member.
+Check @LatticesProofs.subtype_sound.
+Print Assumptions LatticesProofs.subtype_sound.
+Check @LatticesProofs.subtype_exact.
+Print Assumptions LatticesProofs.subtype_exact.
+Check @LatticesProofs.common_is_minimal.
+Print Assumptions LatticesProofs.common_is_minimal.
+LatticesSpec.RecordLattices.pair_eq_dec
+     : forall x y : nat * bool, {x = y} + {x <> y}
+Closed under the global context
+LatticesSpec.RecordLattices.typing_statement =
+forall (r : LatticesSpec.RecordLattices.record)
+  (F : LatticesSpec.RecordLattices.schema),
+LatticesSpec.RecordLattices.typed r F <->
+LatticesSpec.RecordLattices.requirements r F
+     : Prop
+LatticesSpec.RecordLattices.realization_statement =
+forall F : list (nat * bool),
+List.NoDup (List.map fst F) ->
+LatticesSpec.RecordLattices.typed (LatticesSpec.RecordLattices.realize F) F /\
+TTR.wf_rec bool (LatticesSpec.RecordLattices.realize F)
+     : Prop
+LatticesSpec.RecordLattices.incremental_statement =
+forall (A : list (nat * bool)) (B : LatticesSpec.RecordLattices.schema)
+  (r : LatticesSpec.RecordLattices.record),
+List.NoDup (List.map fst A) ->
+LatticesSpec.RecordLattices.fresh A B ->
+LatticesSpec.RecordLattices.typed r B ->
+LatticesSpec.RecordLattices.typed
+  (LatticesSpec.RecordLattices.realize A ++ r)%list
+  (A ++ B)%list
+     : Prop
+LatticesSpec.RecordLattices.functional_incremental_statement =
+forall (A : list (nat * bool)) (B : LatticesSpec.RecordLattices.schema)
+  (r : TTR.rec bool),
+List.NoDup (List.map fst A) ->
+LatticesSpec.RecordLattices.fresh A B ->
+TTR.wf_rec bool r ->
+(forall (l : nat) (b : bool),
+ List.In (l, b) A -> ~ List.In l (List.map fst r)) ->
+LatticesSpec.RecordLattices.typed r B ->
+LatticesSpec.RecordLattices.typed
+  (LatticesSpec.RecordLattices.realize A ++ r)%list
+  (A ++ B)%list /\
+TTR.wf_rec bool (LatticesSpec.RecordLattices.realize A ++ r)%list
+     : Prop
+LatticesSpec.RecordLattices.subtype_statement =
+forall (A : list (nat * bool)) (B : LatticesSpec.RecordLattices.schema),
+List.NoDup (List.map fst A) ->
+(forall r : LatticesSpec.RecordLattices.record,
+ LatticesSpec.RecordLattices.typed r A ->
+ LatticesSpec.RecordLattices.typed r B) <->
+LatticesSpec.RecordLattices.precise A B
+     : Prop
+LatticesSpec.RecordLattices.minimal_statement =
+forall (A B : list (nat * bool)) (H : LatticesSpec.RecordLattices.schema),
+List.NoDup (List.map fst A) ->
+List.NoDup (List.map fst B) ->
+(forall r : LatticesSpec.RecordLattices.record,
+ LatticesSpec.RecordLattices.typed r A ->
+ LatticesSpec.RecordLattices.typed r H) /\
+(forall r : LatticesSpec.RecordLattices.record,
+ LatticesSpec.RecordLattices.typed r B ->
+ LatticesSpec.RecordLattices.typed r H) <->
+(forall r : LatticesSpec.RecordLattices.record,
+ LatticesSpec.RecordLattices.typed r (LatticesSpec.RecordLattices.common A B) ->
+ LatticesSpec.RecordLattices.typed r H)
+     : Prop
+LatticesSpec.RecordLattices.merge_statement =
+forall (A : LatticesSpec.RecordLattices.schema) (B : list (nat * bool))
+  (r : list (TTR.label * TTR.val bool)),
+List.NoDup (List.map fst B) ->
+TTR_Model.typing LatticesSpec.RecordLattices.object_model nil
+  (TTR.VRec r) (LatticesSpec.RecordLattices.merged A B) <->
+LatticesSpec.RecordLattices.typed r A /\
+LatticesSpec.RecordLattices.typed r B
+     : Prop
+LatticesSpec.RecordLattices.lattice_statement =
+forall A B H : LatticesSpec.RecordLattices.schema,
+LatticesSpec.RecordLattices.precise A
+  (LatticesSpec.RecordLattices.common A B) /\
+LatticesSpec.RecordLattices.precise B
+  (LatticesSpec.RecordLattices.common A B) /\
+(LatticesSpec.RecordLattices.precise A H /\
+ LatticesSpec.RecordLattices.precise B H <->
+ LatticesSpec.RecordLattices.precise (LatticesSpec.RecordLattices.common A B)
+   H) /\
+LatticesSpec.RecordLattices.precise (A ++ B)%list A /\
+LatticesSpec.RecordLattices.precise (A ++ B)%list B /\
+(LatticesSpec.RecordLattices.precise H A /\
+ LatticesSpec.RecordLattices.precise H B <->
+ LatticesSpec.RecordLattices.precise H (A ++ B)%list)
+     : Prop
+LatticesSpec.RecordLattices.candidate_statement =
+forall (r : LatticesSpec.RecordLattices.record) (A B : list (nat * bool)),
+(LatticesSpec.RecordLattices.typed r (A ++ B)%list <->
+ LatticesSpec.RecordLattices.typed r A /\
+ LatticesSpec.RecordLattices.typed r B) /\
+(LatticesSpec.RecordLattices.typed r A \/
+ LatticesSpec.RecordLattices.typed r B ->
+ LatticesSpec.RecordLattices.typed r (LatticesSpec.RecordLattices.common A B))
+     : Prop
+LatticesSpec.RecordLattices.conflict_statement =
+forall (A B : list (nat * bool)) (l : nat),
+List.In (l, true) A ->
+List.In (l, false) B ->
+forall r : LatticesSpec.RecordLattices.record,
+~ LatticesSpec.RecordLattices.typed r (A ++ B)%list
+     : Prop
+LatticesSpec.RecordLattices.separation_statement =
+LatticesSpec.RecordLattices.common LatticesSpec.RecordLattices.redsquare
+  LatticesSpec.RecordLattices.bluecircle = nil /\
+LatticesSpec.RecordLattices.typed LatticesSpec.RecordLattices.redcircle
+  (LatticesSpec.RecordLattices.common LatticesSpec.RecordLattices.redsquare
+     LatticesSpec.RecordLattices.bluecircle) /\
+~
+LatticesSpec.RecordLattices.typed LatticesSpec.RecordLattices.redcircle
+  LatticesSpec.RecordLattices.redsquare /\
+~
+LatticesSpec.RecordLattices.typed LatticesSpec.RecordLattices.redcircle
+  LatticesSpec.RecordLattices.bluecircle
+     : Prop
+LatticesSpec.RecordLattices.two_steps_witness
+     : LatticesSpec.RecordLattices.typed
+         (LatticesSpec.RecordLattices.realize ((0, true) :: nil) ++
+          LatticesSpec.RecordLattices.realize ((1, false) :: nil))%list
+         ((0, true) :: (1, false) :: nil)%list
+Closed under the global context
+LatticesSpec.RecordLattices.inconsistent_fields
+     : ~
+       LatticesSpec.RecordLattices.typed
+         (LatticesSpec.RecordLattices.realize ((0, true) :: nil)%list)
+         ((0, true) :: (0, false) :: nil)%list
+Closed under the global context
+LatticesProofs.typing_exact
+     : LatticesSpec.RecordLattices.typing_statement
+Closed under the global context
+LatticesProofs.lookup_realize
+     : forall (F : list (nat * bool)) (l : nat) (b : bool),
+       List.NoDup (List.map fst F) ->
+       List.In (l, b) F ->
+       TTR.rlookup (LatticesSpec.RecordLattices.realize F) l =
+       Some (TTR.VBase b)
+Closed under the global context
+LatticesProofs.labels_realize
+     : forall F : LatticesSpec.RecordLattices.schema,
+       List.map fst (LatticesSpec.RecordLattices.realize F) = List.map fst F
+Closed under the global context
+LatticesProofs.realization
+     : LatticesSpec.RecordLattices.realization_statement
+Closed under the global context
+LatticesProofs.lookup_app_present
+     : forall (r s : LatticesSpec.RecordLattices.record)
+         (l : TTR.label) (v : TTR.val bool),
+       TTR.rlookup r l = Some v -> TTR.rlookup (r ++ s)%list l = Some v
+Closed under the global context
+LatticesProofs.lookup_realize_absent
+     : forall (F : list (nat * bool))
+         (r : LatticesSpec.RecordLattices.record)
+         (l : nat),
+       ~ List.In l (List.map fst F) ->
+       TTR.rlookup (LatticesSpec.RecordLattices.realize F ++ r)%list l =
+       TTR.rlookup r l
+Closed under the global context
+LatticesProofs.incremental
+     : LatticesSpec.RecordLattices.incremental_statement
+Closed under the global context
+LatticesProofs.wellformed_fields
+     : forall F : list (nat * bool),
+       List.NoDup (List.map fst F) ->
+       TTR.wf_ty bool unit
+         (TTR.TRec (LatticesSpec.RecordLattices.field_types F))
+Closed under the global context
+LatticesProofs.unit_eq
+     : forall a b : unit, Bool.reflect (a = b) true
+Closed under the global context
+LatticesProofs.merge_witness
+     : LatticesSpec.RecordLattices.merge_statement
+Closed under the global context
+LatticesProofs.common_member
+     : forall (p : nat * bool) (A B : LatticesSpec.RecordLattices.schema),
+       List.In p (LatticesSpec.RecordLattices.common A B) <->
+       List.In p A /\ List.In p B
+Closed under the global context
+LatticesProofs.lattice_bounds
+     : LatticesSpec.RecordLattices.lattice_statement
+Closed under the global context
+LatticesProofs.candidate_update
+     : LatticesSpec.RecordLattices.candidate_statement
+Closed under the global context
+LatticesProofs.conflict
+     : LatticesSpec.RecordLattices.conflict_statement
+Closed under the global context
+LatticesProofs.join_not_disjunction
+     : LatticesSpec.RecordLattices.separation_statement
+Closed under the global context
+LatticesProofs.functional_incremental
+     : LatticesSpec.RecordLattices.functional_incremental_statement
+Closed under the global context
+LatticesProofs.lookup_realize_member
+     : forall (A : LatticesSpec.RecordLattices.schema)
+         (l : TTR.label) (b : bool),
+       TTR.rlookup (LatticesSpec.RecordLattices.realize A) l =
+       Some (TTR.VBase b) -> List.In (l, b) A
+Closed under the global context
+LatticesProofs.subtype_sound
+     : forall A B : LatticesSpec.RecordLattices.schema,
+       LatticesSpec.RecordLattices.precise A B ->
+       forall r : LatticesSpec.RecordLattices.record,
+       LatticesSpec.RecordLattices.typed r A ->
+       LatticesSpec.RecordLattices.typed r B
+Closed under the global context
+LatticesProofs.subtype_exact
+     : LatticesSpec.RecordLattices.subtype_statement
+Closed under the global context
+LatticesProofs.common_is_minimal
+     : LatticesSpec.RecordLattices.minimal_statement
+Closed under the global context
+coqchk -silent -o LatticesSpec LatticesProofs
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+07_record_lattices | {'Definition': 1, 'Example': 2, 'Theorem': 11, 'Lemma': 9} | 23 closed | coqchk passed

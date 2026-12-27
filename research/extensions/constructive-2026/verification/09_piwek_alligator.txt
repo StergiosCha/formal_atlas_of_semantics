@@ -1,0 +1,252 @@
+The Coq Proof Assistant, version 8.20.1
+compiled with OCaml 5.2.1
+09_piwek_alligator
+Shared source SHA256
+9b6ffbd7f82c30be4efc37cc85c435fa0412b354f082d000ba1348e6e8ac0a39  atlas/mtt_ranta/Ranta.v
+e0d183763e204f851cc719e8bd87649063a0c5f1814d6828eee46168b7b81fc8  atlas/mtt_ranta/MTT.v
+86b2d8d21d7a36a28703c74e9fe4b2d57bf5dffeee69145f1b0a50393a3920c8  atlas/mtt_ranta/DTS.v
+187ecf4857868d18af7e277c33839764184f90351e4f2470c3ebb24bf0f97818  atlas/mtt_ranta/DTS_Resolution.v
+c9dd3f947031e40f7d51f8ca82403182a90785b9df97cf025a3e65e0c79aebf8  atlas/mtt_ranta/Ranta_GQ.v
+a2412bf87f1a32da74546a5f6b4f20b379d51e3e248ff37ed7f2571824ee4468  atlas/mtt_ranta/Donkey_Sums.v
+885c53a1775aed2e056ad626579d74cd9d0e6c4c3bc0c6c070224ad6c17822c1  research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/constructive/Donkey_Relative.v
+3d3647202929eb3c234e3ee044171e00cb668f6715d95b658d624ed1e82b1830  atlas/ttr/TTR.v
+d1144efd70b6e68c452f1cf25e1bf2e10e81d1843afdf8e522d06a82e5d35072  atlas/ttr/TTR_Model.v
+Study and local dependency SHA256
+63ec28d7ec615011af185e56f841ba934e100256bf2182d55f56aca8f0b492a5  BarnProofs.v
+b8ebc8ce7429e1b1a5b8d0002c78eb70b8abfddb1313d2b6fb579118601145d0  BarnSpec.v
+coqc -q BarnSpec.v
+coqc -q BarnProofs.v
+same_branch
+     : branch red = branch blue
+Closed under the global context
+distinct_branch
+     : branch red <> branch green
+Closed under the global context
+prefix
+     : forall p q u : Prop, (p -> u) -> (q -> u) -> encoded p q -> ~ ~ u
+Closed under the global context
+figure_one
+     : forall p q u : Prop,
+       stable u -> (p -> u) -> (q -> u) -> encoded p q -> u
+Closed under the global context
+stability_exact
+     : stability_statement
+Closed under the global context
+decidable_route
+     : decidable_statement
+Closed under the global context
+persistence
+     : forall P Q U : bool -> Prop,
+       increasing P ->
+       increasing Q ->
+       increasing U ->
+       forall (a : form) (w v : bool),
+       future w v -> forces P Q U w a -> forces P Q U v a
+Closed under the global context
+sound
+     : forall P Q U : bool -> Prop, soundness_statement P Q U
+Closed under the global context
+context_at_root
+     : forall b : form, In b background -> forces later never later false b
+Closed under the global context
+no_plain_proof
+     : ~ derives background thing
+Closed under the global context
+derive_prefix
+     : forall G : list form, incl background G -> derives G (neg (neg thing))
+Closed under the global context
+boundary
+     : boundary_statement
+Closed under the global context
+pack
+     : forall S D : ?E -> Type, tools S D -> identified S D
+where
+?E : [ |- Type]
+Closed under the global context
+unpack
+     : forall S D : ?E -> Type, identified S D -> tools S D
+where
+?E : [ |- Type]
+Closed under the global context
+refinement
+     : forall S D : ?E -> Type, refinement_statement S D
+where
+?E : [ |- Type]
+Closed under the global context
+recover_entities
+     : projT1 (pack red) = red_saw /\ projT1 (pack green) = green_drill
+Closed under the global context
+branch_insufficient
+     : ~
+       (exists resolve : bool -> tool,
+          forall t : tools IsSaw IsDrill,
+          resolve (branch t) = projT1 (pack t))
+Closed under the global context
+Post-section audit
+Require BarnSpec BarnProofs.
+Print BarnSpec.stability_statement.
+Print BarnSpec.decidable_statement.
+Print BarnSpec.soundness_statement.
+Print BarnSpec.boundary_statement.
+Print BarnSpec.refinement_statement.
+Check @BarnSpec.same_branch.
+Print Assumptions BarnSpec.same_branch.
+Check @BarnSpec.distinct_branch.
+Print Assumptions BarnSpec.distinct_branch.
+Check @BarnProofs.prefix.
+Print Assumptions BarnProofs.prefix.
+Check @BarnProofs.figure_one.
+Print Assumptions BarnProofs.figure_one.
+Check @BarnProofs.stability_exact.
+Print Assumptions BarnProofs.stability_exact.
+Check @BarnProofs.decidable_route.
+Print Assumptions BarnProofs.decidable_route.
+Check @BarnProofs.persistence.
+Print Assumptions BarnProofs.persistence.
+Check @BarnProofs.sound.
+Print Assumptions BarnProofs.sound.
+Check @BarnProofs.context_at_root.
+Print Assumptions BarnProofs.context_at_root.
+Check @BarnProofs.no_plain_proof.
+Print Assumptions BarnProofs.no_plain_proof.
+Check @BarnProofs.derive_prefix.
+Print Assumptions BarnProofs.derive_prefix.
+Check @BarnProofs.boundary.
+Print Assumptions BarnProofs.boundary.
+Check @BarnProofs.pack.
+Print Assumptions BarnProofs.pack.
+Check @BarnProofs.unpack.
+Print Assumptions BarnProofs.unpack.
+Check @BarnProofs.refinement.
+Print Assumptions BarnProofs.refinement.
+Check @BarnProofs.recover_entities.
+Print Assumptions BarnProofs.recover_entities.
+Check @BarnProofs.branch_insufficient.
+Print Assumptions BarnProofs.branch_insufficient.
+BarnSpec.stability_statement =
+forall u : Prop, BarnSpec.uniform u <-> BarnSpec.stable u
+     : Prop
+BarnSpec.decidable_statement =
+forall p q u : Prop,
+{p} + {~ p} -> (p -> u) -> (q -> u) -> BarnSpec.encoded p q -> u
+     : Prop
+BarnSpec.soundness_statement =
+fun P Q U : bool -> Prop =>
+BarnSpec.increasing P ->
+BarnSpec.increasing Q ->
+BarnSpec.increasing U ->
+forall (G : list BarnSpec.form) (a : BarnSpec.form),
+BarnSpec.derives G a ->
+forall w : bool,
+(forall b : BarnSpec.form, List.In b G -> BarnSpec.forces P Q U w b) ->
+BarnSpec.forces P Q U w a
+     : (bool -> Prop) -> (bool -> Prop) -> (bool -> Prop) -> Prop
+
+Arguments BarnSpec.soundness_statement (P Q U)%function_scope
+BarnSpec.boundary_statement =
+BarnSpec.derives BarnSpec.background
+  (BarnSpec.neg (BarnSpec.neg BarnSpec.thing)) /\
+~ BarnSpec.derives BarnSpec.background BarnSpec.thing /\
+BarnSpec.derives
+  (BarnSpec.arr (BarnSpec.neg (BarnSpec.neg BarnSpec.thing)) BarnSpec.thing
+   :: BarnSpec.background) BarnSpec.thing
+     : Prop
+BarnSpec.refinement_statement =
+fun (E : Type) (S D : E -> Type) =>
+{pack : BarnSpec.tools S D -> BarnSpec.identified S D &
+{unpack : BarnSpec.identified S D -> BarnSpec.tools S D
+| (forall t : BarnSpec.tools S D, unpack (pack t) = t) /\
+  (forall z : BarnSpec.identified S D, pack (unpack z) = z) /\
+  (forall s : Ranta.some E S, projT1 (pack (inl s)) = projT1 s) /\
+  (forall d : Ranta.some E D, projT1 (pack (inr d)) = projT1 d)}}
+     : forall {E : Type}, (E -> Type) -> (E -> Type) -> Type
+
+Arguments BarnSpec.refinement_statement {E}%type_scope (S D)%function_scope
+BarnSpec.same_branch
+     : BarnSpec.branch BarnSpec.red = BarnSpec.branch BarnSpec.blue
+Closed under the global context
+BarnSpec.distinct_branch
+     : BarnSpec.branch BarnSpec.red <> BarnSpec.branch BarnSpec.green
+Closed under the global context
+BarnProofs.prefix
+     : forall p q u : Prop,
+       (p -> u) -> (q -> u) -> BarnSpec.encoded p q -> ~ ~ u
+Closed under the global context
+BarnProofs.figure_one
+     : forall p q u : Prop,
+       BarnSpec.stable u -> (p -> u) -> (q -> u) -> BarnSpec.encoded p q -> u
+Closed under the global context
+BarnProofs.stability_exact
+     : BarnSpec.stability_statement
+Closed under the global context
+BarnProofs.decidable_route
+     : BarnSpec.decidable_statement
+Closed under the global context
+BarnProofs.persistence
+     : forall P Q U : bool -> Prop,
+       BarnSpec.increasing P ->
+       BarnSpec.increasing Q ->
+       BarnSpec.increasing U ->
+       forall (a : BarnSpec.form) (w v : bool),
+       BarnSpec.future w v ->
+       BarnSpec.forces P Q U w a -> BarnSpec.forces P Q U v a
+Closed under the global context
+BarnProofs.sound
+     : forall P Q U : bool -> Prop, BarnSpec.soundness_statement P Q U
+Closed under the global context
+BarnProofs.context_at_root
+     : forall b : BarnSpec.form,
+       List.In b BarnSpec.background ->
+       BarnSpec.forces BarnProofs.later BarnProofs.never BarnProofs.later
+         false b
+Closed under the global context
+BarnProofs.no_plain_proof
+     : ~ BarnSpec.derives BarnSpec.background BarnSpec.thing
+Closed under the global context
+BarnProofs.derive_prefix
+     : forall G : list BarnSpec.form,
+       List.incl BarnSpec.background G ->
+       BarnSpec.derives G (BarnSpec.neg (BarnSpec.neg BarnSpec.thing))
+Closed under the global context
+BarnProofs.boundary
+     : BarnSpec.boundary_statement
+Closed under the global context
+@BarnProofs.pack
+     : forall (E : Type) (S D : E -> Type),
+       BarnSpec.tools S D -> BarnSpec.identified S D
+Closed under the global context
+@BarnProofs.unpack
+     : forall (E : Type) (S D : E -> Type),
+       BarnSpec.identified S D -> BarnSpec.tools S D
+Closed under the global context
+@BarnProofs.refinement
+     : forall (E : Type) (S D : E -> Type), BarnSpec.refinement_statement S D
+Closed under the global context
+BarnProofs.recover_entities
+     : projT1 (BarnProofs.pack BarnSpec.red) = BarnSpec.red_saw /\
+       projT1 (BarnProofs.pack BarnSpec.green) = BarnSpec.green_drill
+Closed under the global context
+BarnProofs.branch_insufficient
+     : ~
+       (exists resolve : bool -> BarnSpec.tool,
+          forall t : BarnSpec.tools BarnSpec.IsSaw BarnSpec.IsDrill,
+          resolve (BarnSpec.branch t) = projT1 (BarnProofs.pack t))
+Closed under the global context
+coqchk -silent -o BarnSpec BarnProofs
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+09_piwek_alligator | {'Example': 4, 'Definition': 4, 'Theorem': 6, 'Lemma': 3} | 17 closed | coqchk passed

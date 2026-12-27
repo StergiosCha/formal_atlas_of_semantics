@@ -1,0 +1,316 @@
+The Coq Proof Assistant, version 8.20.1
+compiled with OCaml 5.2.1
+03_certified_nli
+Shared source SHA256
+9b6ffbd7f82c30be4efc37cc85c435fa0412b354f082d000ba1348e6e8ac0a39  atlas/mtt_ranta/Ranta.v
+e0d183763e204f851cc719e8bd87649063a0c5f1814d6828eee46168b7b81fc8  atlas/mtt_ranta/MTT.v
+86b2d8d21d7a36a28703c74e9fe4b2d57bf5dffeee69145f1b0a50393a3920c8  atlas/mtt_ranta/DTS.v
+187ecf4857868d18af7e277c33839764184f90351e4f2470c3ebb24bf0f97818  atlas/mtt_ranta/DTS_Resolution.v
+c9dd3f947031e40f7d51f8ca82403182a90785b9df97cf025a3e65e0c79aebf8  atlas/mtt_ranta/Ranta_GQ.v
+a2412bf87f1a32da74546a5f6b4f20b379d51e3e248ff37ed7f2571824ee4468  atlas/mtt_ranta/Donkey_Sums.v
+885c53a1775aed2e056ad626579d74cd9d0e6c4c3bc0c6c070224ad6c17822c1  research/extensions/FORMALIZATIONS_AND_GREEK_HISTORY_2026-11-21/constructive/Donkey_Relative.v
+3d3647202929eb3c234e3ee044171e00cb668f6715d95b658d624ed1e82b1830  atlas/ttr/TTR.v
+d1144efd70b6e68c452f1cf25e1bf2e10e81d1843afdf8e522d06a82e5d35072  atlas/ttr/TTR_Model.v
+Study and local dependency SHA256
+799bb357d3aeef036ecca0fa196de1cc46c0cb50e5bbcf7fb8aa8dc8948c20a5  NliProofs.v
+7648a1c802a41761b0028addf12e798be380968728b162823e8128292ec4bdf8  NliSpec.v
+coqc -q NliSpec.v
+coqc -q NliProofs.v
+search_sound
+     : search_sound_statement
+Closed under the global context
+labels_sound
+     : labels_sound_statement
+Closed under the global context
+exclusivity
+     : exclusivity_statement
+Closed under the global context
+realization
+     : forall lexical : nat -> Type, realization_statement lexical
+Closed under the global context
+model_consistency
+     : forall lexical : nat -> Type, model_consistency_statement lexical
+Closed under the global context
+timeout_not_refutation
+     : timeout_not_refutation_statement
+Closed under the global context
+inconsistent_both
+     : inconsistent_both_statement
+Closed under the global context
+forward_complete
+     : forward_complete_statement
+Closed under the global context
+independent_control
+     : independent_control_statement
+Closed under the global context
+shallow_unknown
+     : judge 1 chain R = Unknown
+Closed under the global context
+deeper_yes
+     : judge 3 chain R = Yes (app (hyp 1) (app (hyp 0) (hyp 2)))
+Closed under the global context
+sigma_forward
+     : judge 1 [both P (both Q R)] R = Yes (second (second (hyp 0)))
+Closed under the global context
+certified_no
+     : judge 1 [arrow P bottom] P = No (hyp 0)
+Closed under the global context
+implication_intro
+     : search 2 [] (arrow P P) = Some (lam (hyp 0))
+Closed under the global context
+both_intro
+     : search 2 [P; Q] (both P Q) = Some (pair (hyp 0) (hyp 1))
+Closed under the global context
+unrelated_unknown
+     : judge 4 [P] Q = Unknown
+Closed under the global context
+Post-section audit
+Require NliSpec NliProofs.
+Check @NliSpec.formula_eq_dec.
+Print Assumptions NliSpec.formula_eq_dec.
+Print NliSpec.search_sound_statement.
+Print NliSpec.labels_sound_statement.
+Print NliSpec.exclusivity_statement.
+Print NliSpec.realization_statement.
+Print NliSpec.model_consistency_statement.
+Check @NliSpec.shallow_unknown.
+Print Assumptions NliSpec.shallow_unknown.
+Check @NliSpec.deeper_yes.
+Print Assumptions NliSpec.deeper_yes.
+Check @NliSpec.sigma_forward.
+Print Assumptions NliSpec.sigma_forward.
+Check @NliSpec.certified_no.
+Print Assumptions NliSpec.certified_no.
+Check @NliSpec.implication_intro.
+Print Assumptions NliSpec.implication_intro.
+Check @NliSpec.both_intro.
+Print Assumptions NliSpec.both_intro.
+Check @NliSpec.unrelated_unknown.
+Print Assumptions NliSpec.unrelated_unknown.
+Print NliSpec.timeout_not_refutation_statement.
+Print NliSpec.inconsistent_both_statement.
+Print NliSpec.forward_complete_statement.
+Print NliSpec.independent_control_statement.
+Check @NliProofs.decompose_sound.
+Print Assumptions NliProofs.decompose_sound.
+Check @NliProofs.facts_from_sound.
+Print Assumptions NliProofs.facts_from_sound.
+Check @NliProofs.facts_sound.
+Print Assumptions NliProofs.facts_sound.
+Check @NliProofs.find_sound.
+Print Assumptions NliProofs.find_sound.
+Check @NliProofs.arrows_sound.
+Print Assumptions NliProofs.arrows_sound.
+Check @NliProofs.search_sound.
+Print Assumptions NliProofs.search_sound.
+Check @NliProofs.labels_sound.
+Print Assumptions NliProofs.labels_sound.
+Check @NliProofs.exclusivity.
+Print Assumptions NliProofs.exclusivity.
+Check @NliProofs.hypothesis_realizes.
+Print Assumptions NliProofs.hypothesis_realizes.
+Check @NliProofs.realization.
+Print Assumptions NliProofs.realization.
+Check @NliProofs.model_consistency.
+Print Assumptions NliProofs.model_consistency.
+Check @NliProofs.timeout_not_refutation.
+Print Assumptions NliProofs.timeout_not_refutation.
+Check @NliProofs.inconsistent_both.
+Print Assumptions NliProofs.inconsistent_both.
+Check @NliProofs.find_complete.
+Print Assumptions NliProofs.find_complete.
+Check @NliProofs.forward_complete.
+Print Assumptions NliProofs.forward_complete.
+Check @NliProofs.independent_control.
+Print Assumptions NliProofs.independent_control.
+NliSpec.formula_eq_dec
+     : forall a b : NliSpec.formula, {a = b} + {a <> b}
+Closed under the global context
+NliSpec.search_sound_statement =
+forall (fuel : nat) (G : list NliSpec.formula) (A : NliSpec.formula)
+  (t : NliSpec.proofterm),
+NliSpec.search fuel G A = Some t -> NliSpec.derives G t A
+     : Prop
+NliSpec.labels_sound_statement =
+forall (fuel : nat) (G : list NliSpec.formula) (A : NliSpec.formula)
+  (t : NliSpec.proofterm),
+(NliSpec.judge fuel G A = NliSpec.Yes t -> NliSpec.derives G t A) /\
+(NliSpec.judge fuel G A = NliSpec.No t ->
+ NliSpec.derives G t (NliSpec.arrow A NliSpec.bottom))
+     : Prop
+NliSpec.exclusivity_statement =
+forall (G : list NliSpec.formula) (A : NliSpec.formula),
+NliSpec.consistent G ->
+~
+((exists t : NliSpec.proofterm, NliSpec.derives G t A) /\
+ (exists t : NliSpec.proofterm,
+    NliSpec.derives G t (NliSpec.arrow A NliSpec.bottom)))
+     : Prop
+NliSpec.realization_statement =
+fun lexical : nat -> Type =>
+forall (G : list NliSpec.formula) (A : NliSpec.formula)
+  (t : NliSpec.proofterm),
+NliSpec.derives G t A ->
+inhabited
+  (DTS.resolution (NliSpec.environment lexical G) (NliSpec.meaning lexical A))
+     : (nat -> Type) -> Prop
+
+Arguments NliSpec.realization_statement lexical%function_scope
+NliSpec.model_consistency_statement =
+fun lexical : nat -> Type =>
+forall G : list NliSpec.formula,
+inhabited (NliSpec.environment lexical G) -> NliSpec.consistent G
+     : (nat -> Type) -> Prop
+
+Arguments NliSpec.model_consistency_statement lexical%function_scope
+NliSpec.shallow_unknown
+     : NliSpec.judge 1 NliSpec.chain NliSpec.R = NliSpec.Unknown
+Closed under the global context
+NliSpec.deeper_yes
+     : NliSpec.judge 3 NliSpec.chain NliSpec.R =
+       NliSpec.Yes
+         (NliSpec.app (NliSpec.hyp 1)
+            (NliSpec.app (NliSpec.hyp 0) (NliSpec.hyp 2)))
+Closed under the global context
+NliSpec.sigma_forward
+     : NliSpec.judge 1
+         (NliSpec.both NliSpec.P (NliSpec.both NliSpec.Q NliSpec.R) :: nil)
+         NliSpec.R =
+       NliSpec.Yes (NliSpec.second (NliSpec.second (NliSpec.hyp 0)))
+Closed under the global context
+NliSpec.certified_no
+     : NliSpec.judge 1 (NliSpec.arrow NliSpec.P NliSpec.bottom :: nil)
+         NliSpec.P = NliSpec.No (NliSpec.hyp 0)
+Closed under the global context
+NliSpec.implication_intro
+     : NliSpec.search 2 nil (NliSpec.arrow NliSpec.P NliSpec.P) =
+       Some (NliSpec.lam (NliSpec.hyp 0))
+Closed under the global context
+NliSpec.both_intro
+     : NliSpec.search 2 (NliSpec.P :: NliSpec.Q :: nil)
+         (NliSpec.both NliSpec.P NliSpec.Q) =
+       Some (NliSpec.pair (NliSpec.hyp 0) (NliSpec.hyp 1))
+Closed under the global context
+NliSpec.unrelated_unknown
+     : NliSpec.judge 4 (NliSpec.P :: nil) NliSpec.Q = NliSpec.Unknown
+Closed under the global context
+NliSpec.timeout_not_refutation_statement =
+NliSpec.judge 1 NliSpec.chain NliSpec.R = NliSpec.Unknown /\
+(exists t : NliSpec.proofterm, NliSpec.derives NliSpec.chain t NliSpec.R)
+     : Prop
+NliSpec.inconsistent_both_statement =
+exists t u : NliSpec.proofterm,
+  NliSpec.derives
+    (NliSpec.P :: NliSpec.arrow NliSpec.P NliSpec.bottom :: nil) t NliSpec.P /\
+  NliSpec.derives
+    (NliSpec.P :: NliSpec.arrow NliSpec.P NliSpec.bottom :: nil) u
+    (NliSpec.arrow NliSpec.P NliSpec.bottom)
+     : Prop
+NliSpec.forward_complete_statement =
+forall (G : list NliSpec.formula) (A : NliSpec.formula)
+  (t : NliSpec.proofterm) (k : nat),
+List.In (A, t) (NliSpec.facts G) ->
+exists u : NliSpec.proofterm, NliSpec.search (S k) G A = Some u
+     : Prop
+NliSpec.independent_control_statement =
+(forall t : NliSpec.proofterm,
+ ~ NliSpec.derives (NliSpec.P :: nil) t NliSpec.Q) /\
+(forall t : NliSpec.proofterm,
+ ~
+ NliSpec.derives (NliSpec.P :: nil) t
+   (NliSpec.arrow NliSpec.Q NliSpec.bottom))
+     : Prop
+NliProofs.decompose_sound
+     : forall (A : NliSpec.formula) (G : list NliSpec.formula)
+         (t : NliSpec.proofterm),
+       NliSpec.derives G t A ->
+       NliProofs.valid_facts G (NliSpec.decompose A t)
+Closed under the global context
+NliProofs.facts_from_sound
+     : forall (rest G : list NliSpec.formula) (n : nat),
+       (forall (k : nat) (A : NliSpec.formula),
+        List.nth_error rest k = Some A ->
+        NliSpec.derives G (NliSpec.hyp (n + k)) A) ->
+       NliProofs.valid_facts G (NliSpec.facts_from rest n)
+Closed under the global context
+NliProofs.facts_sound
+     : forall G : list NliSpec.formula,
+       NliProofs.valid_facts G (NliSpec.facts G)
+Closed under the global context
+NliProofs.find_sound
+     : forall (fs : list (NliSpec.formula * NliSpec.proofterm))
+         (G : list NliSpec.formula) (A : NliSpec.formula)
+         (t : NliSpec.proofterm),
+       NliProofs.valid_facts G fs ->
+       NliSpec.find_fact A fs = Some t -> NliSpec.derives G t A
+Closed under the global context
+NliProofs.arrows_sound
+     : forall (fs : list (NliSpec.formula * NliSpec.proofterm))
+         (G : list NliSpec.formula) (A : NliSpec.formula)
+         (query : NliSpec.formula -> option NliSpec.proofterm)
+         (t : NliSpec.proofterm),
+       NliProofs.valid_facts G fs ->
+       (forall (B : NliSpec.formula) (u : NliSpec.proofterm),
+        query B = Some u -> NliSpec.derives G u B) ->
+       NliSpec.try_arrows query A fs = Some t -> NliSpec.derives G t A
+Closed under the global context
+NliProofs.search_sound
+     : NliSpec.search_sound_statement
+Closed under the global context
+NliProofs.labels_sound
+     : NliSpec.labels_sound_statement
+Closed under the global context
+NliProofs.exclusivity
+     : NliSpec.exclusivity_statement
+Closed under the global context
+NliProofs.hypothesis_realizes
+     : forall (lexical : nat -> Type) (G : list NliSpec.formula)
+         (n : nat) (A : NliSpec.formula),
+       List.nth_error G n = Some A ->
+       inhabited
+         (DTS.resolution (NliSpec.environment lexical G)
+            (NliSpec.meaning lexical A))
+Closed under the global context
+NliProofs.realization
+     : forall lexical : nat -> Type, NliSpec.realization_statement lexical
+Closed under the global context
+NliProofs.model_consistency
+     : forall lexical : nat -> Type,
+       NliSpec.model_consistency_statement lexical
+Closed under the global context
+NliProofs.timeout_not_refutation
+     : NliSpec.timeout_not_refutation_statement
+Closed under the global context
+NliProofs.inconsistent_both
+     : NliSpec.inconsistent_both_statement
+Closed under the global context
+NliProofs.find_complete
+     : forall (fs : list (NliSpec.formula * NliSpec.proofterm))
+         (A : NliSpec.formula) (t : NliSpec.proofterm),
+       List.In (A, t) fs ->
+       exists u : NliSpec.proofterm, NliSpec.find_fact A fs = Some u
+Closed under the global context
+NliProofs.forward_complete
+     : NliSpec.forward_complete_statement
+Closed under the global context
+NliProofs.independent_control
+     : NliSpec.independent_control_statement
+Closed under the global context
+coqchk -silent -o NliSpec NliProofs
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+
+* Theory: Rewrite rules are not allowed
+
+* Axioms: <none>
+
+* Constants/Inductives relying on type-in-type: <none>
+
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+
+* Inductives whose positivity is assumed: <none>
+
+03_certified_nli | {'Definition': 1, 'Example': 7, 'Lemma': 7, 'Theorem': 9} | 24 closed | coqchk passed
